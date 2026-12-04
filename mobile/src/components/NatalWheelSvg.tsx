@@ -105,13 +105,24 @@ export const NatalWheelSvg: React.FC<Props> = ({
   onSelectPlanet,
   showMinorAspects = false,
 }) => {
+  const isSynastry = rawChart.chartType === "synastry" && Boolean(rawChart.synastry);
+  const syn = rawChart.synastry;
   const hasHouses = !rawChart.metadata.unknownTime && rawChart.houses.length === 12;
   const refLeftLon = hasHouses ? rawChart.houses[0].longitude : 0;
+  const rAspectEff = isSynastry ? 96 : R_ASPECT;
 
   const spreadPlanets = useMemo(() => resolvePlanetSpread(rawChart.planets), [rawChart.planets]);
+  const spreadPlanetsA = useMemo(
+    () => (syn ? resolvePlanetSpread(syn.personA.planets.filter((p) => p.key !== "true_node"), 9.5) : []),
+    [syn]
+  );
+  const spreadPlanetsB = useMemo(
+    () => (syn ? resolvePlanetSpread(syn.personB.planets.filter((p) => p.key !== "true_node"), 8.5) : []),
+    [syn]
+  );
   const selectedPlanet = useMemo(
-    () => rawChart.planets.find((p) => p.key === selectedPlanetKey) || null,
-    [rawChart.planets, selectedPlanetKey]
+    () => (!isSynastry ? rawChart.planets.find((p) => p.key === selectedPlanetKey) || null : null),
+    [rawChart.planets, selectedPlanetKey, isSynastry]
   );
 
   const bodyLonMap = useMemo(() => {
@@ -121,15 +132,40 @@ export const NatalWheelSvg: React.FC<Props> = ({
   }, [rawChart.planets]);
 
   const highlightedHouseSector = useMemo(() => {
-    if (!hasHouses || !selectedPlanet || !selectedPlanet.mathematicalHouse) return null;
+    if (isSynastry || !hasHouses || !selectedPlanet || !selectedPlanet.mathematicalHouse) return null;
     const hIdx = selectedPlanet.mathematicalHouse - 1;
     const startLon = rawChart.houses[hIdx].longitude;
     const endLon = rawChart.houses[(hIdx + 1) % 12].longitude;
     return sectorPath(R_ZODIAC_IN, R_CORE, startLon, endLon, refLeftLon);
-  }, [hasHouses, selectedPlanet, rawChart.houses, refLeftLon]);
+  }, [isSynastry, hasHouses, selectedPlanet, rawChart.houses, refLeftLon]);
 
-  // Preparamos todas las cuerdas de aspectos (todas siempre visibles + capa iluminada del planeta elegido)
+  // Preparamos todas las cuerdas de aspectos (en Sinastría: inter-carta A↔B; en Natal/RS: intra-carta)
   const aspectChords = useMemo(() => {
+    if (isSynastry && syn) {
+      const lonA: Record<string, number> = {};
+      const lonB: Record<string, number> = {};
+      for (const p of syn.personA.planets) lonA[p.key] = p.longitude;
+      for (const p of syn.personB.planets) lonB[p.key] = p.longitude;
+      if (syn.personA.houses.length === 12) lonA.ac = syn.personA.houses[0].longitude;
+      if (syn.personB.houses.length === 12) lonB.ac = syn.personB.houses[0].longitude;
+
+      return syn.interAspects
+        .slice(0, 40)
+        .filter((asp) => lonA[asp.person1PointKey] !== undefined && lonB[asp.person2PointKey] !== undefined)
+        .map((asp, idx) => {
+          const p1 = polar(CX, CY, rAspectEff - 3, lonToSvgDeg(lonA[asp.person1PointKey], refLeftLon));
+          const p2 = polar(CX, CY, rAspectEff - 3, lonToSvgDeg(lonB[asp.person2PointKey], refLeftLon));
+          let stroke = COLORS.water;
+          if (asp.nature === "tense") stroke = COLORS.fire;
+          else if (asp.nature === "conjunction") stroke = COLORS.goldBright;
+          const isSelectedLine = Boolean(
+            selectedPlanetKey &&
+              (selectedPlanetKey === `A:${asp.person1PointKey}` || selectedPlanetKey === `B:${asp.person2PointKey}`)
+          );
+          return { asp: { nature: asp.nature, timeSensitive: false }, idx, p1, p2, stroke, isSelectedLine };
+        });
+    }
+
     return rawChart.aspects
       .filter((asp) => {
         if (asp.point2Key === "ac" || asp.point2Key === "mc") return false;
@@ -137,8 +173,8 @@ export const NatalWheelSvg: React.FC<Props> = ({
         return bodyLonMap[asp.point1Key] !== undefined && bodyLonMap[asp.point2Key] !== undefined;
       })
       .map((asp, idx) => {
-        const p1 = polar(CX, CY, R_ASPECT - 3, lonToSvgDeg(bodyLonMap[asp.point1Key], refLeftLon));
-        const p2 = polar(CX, CY, R_ASPECT - 3, lonToSvgDeg(bodyLonMap[asp.point2Key], refLeftLon));
+        const p1 = polar(CX, CY, rAspectEff - 3, lonToSvgDeg(bodyLonMap[asp.point1Key], refLeftLon));
+        const p2 = polar(CX, CY, rAspectEff - 3, lonToSvgDeg(bodyLonMap[asp.point2Key], refLeftLon));
         let stroke = COLORS.water;
         if (asp.nature === "tense") stroke = COLORS.fire;
         else if (asp.nature === "conjunction") stroke = COLORS.goldBright;
@@ -148,7 +184,7 @@ export const NatalWheelSvg: React.FC<Props> = ({
         );
         return { asp, idx, p1, p2, stroke, isSelectedLine };
       });
-  }, [rawChart.aspects, showMinorAspects, bodyLonMap, refLeftLon, selectedPlanetKey]);
+  }, [isSynastry, syn, rawChart.aspects, showMinorAspects, bodyLonMap, refLeftLon, selectedPlanetKey, rAspectEff]);
 
   return (
     <View style={styles.container}>
@@ -243,8 +279,15 @@ export const NatalWheelSvg: React.FC<Props> = ({
 
           {/* Anillos orbitales de latón fino */}
           <Circle cx={CX} cy={CY} r={R_ZODIAC_IN} fill="none" stroke={COLORS.goldAntique} strokeWidth={1.15} strokeOpacity={0.65} />
-          <Circle cx={CX} cy={CY} r={R_PLANET} fill="none" stroke="rgba(217,183,116,0.1)" strokeWidth={0.8} strokeDasharray="2,4" />
-          <Circle cx={CX} cy={CY} r={R_ASPECT} fill="rgba(7,5,15,0.72)" stroke="rgba(217,183,116,0.34)" strokeWidth={1.1} />
+          {isSynastry ? (
+            <>
+              <Circle cx={CX} cy={CY} r={151} fill="none" stroke="rgba(185,157,246,0.22)" strokeWidth={0.8} strokeDasharray="2,4" />
+              <Circle cx={CX} cy={CY} r={122} fill="none" stroke="rgba(217,183,116,0.22)" strokeWidth={0.8} strokeDasharray="2,4" />
+            </>
+          ) : (
+            <Circle cx={CX} cy={CY} r={R_PLANET} fill="none" stroke="rgba(217,183,116,0.1)" strokeWidth={0.8} strokeDasharray="2,4" />
+          )}
+          <Circle cx={CX} cy={CY} r={rAspectEff} fill="rgba(7,5,15,0.72)" stroke="rgba(217,183,116,0.34)" strokeWidth={1.1} />
 
           {/* 2. Cúspides de Casas + Ejes AC/IC/DC/MC */}
           {hasHouses && (
@@ -380,107 +423,206 @@ export const NatalWheelSvg: React.FC<Props> = ({
             </SvgText>
           )}
 
-          {/* 4. Medallones planetarios vectoriales con líneas guía y halo de luz */}
-          <G>
-            {spreadPlanets.map((p) => {
-              const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
-              const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
+          {/* 4. Medallones planetarios vectoriales (Bi-Rueda en Sinastría o Anillo Único en Natal/RS) */}
+          {isSynastry && syn ? (
+            <G>
+              {/* Persona B (Anillo Exterior — Amatista) */}
+              {spreadPlanetsB.map((p) => {
+                const keyB = `B:${p.key}`;
+                const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
+                const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
+                const pRim = polar(CX, CY, R_ZODIAC_IN, trueSvg);
+                const pGlyph = polar(CX, CY, 151, dispSvg);
+                const pDot = polar(CX, CY, rAspectEff - 3, trueSvg);
+                const isSel = selectedPlanetKey === keyB;
+                return (
+                  <G key={keyB} onPress={() => onSelectPlanet(isSel ? null : keyB)}>
+                    <Circle cx={pDot.x} cy={pDot.y} r={isSel ? 3.6 : 2.1} fill={isSel ? "#E5D5FF" : "#B99DF6"} />
+                    <Line
+                      x1={pRim.x}
+                      y1={pRim.y}
+                      x2={pGlyph.x}
+                      y2={pGlyph.y}
+                      stroke={isSel ? "#E5D5FF" : "rgba(185,157,246,0.5)"}
+                      strokeWidth={isSel ? 1.5 : 0.75}
+                    />
+                    <Circle
+                      cx={pGlyph.x}
+                      cy={pGlyph.y}
+                      r={12.5}
+                      fill={isSel ? "#35225F" : "#150F2B"}
+                      stroke={isSel ? "#E5D5FF" : "#B99DF6"}
+                      strokeWidth={isSel ? 2 : 1.15}
+                    />
+                    <InlineAstroGlyph
+                      name={p.key}
+                      cx={pGlyph.x}
+                      cy={pGlyph.y}
+                      size={13.5}
+                      color={isSel ? "#FFFFFF" : "#DECFFF"}
+                      strokeWidth={1.7}
+                    />
+                  </G>
+                );
+              })}
 
-              const pRim = polar(CX, CY, R_ZODIAC_IN, trueSvg);
-              const pTick = polar(CX, CY, R_HOUSE_TICK - 2, trueSvg);
-              const pGuideEnd = polar(CX, CY, R_PLANET + 15, dispSvg);
-              const pGlyph = polar(CX, CY, R_PLANET, dispSvg);
-              const pDeg = polar(CX, CY, R_DEG_LABEL, dispSvg);
-              const pDot = polar(CX, CY, R_ASPECT - 3, trueSvg);
-              const isSel = selectedPlanetKey === p.key;
+              {/* Persona A (Anillo Interior — Oro) */}
+              {spreadPlanetsA.map((p) => {
+                const keyA = `A:${p.key}`;
+                const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
+                const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
+                const pGlyph = polar(CX, CY, 122, dispSvg);
+                const pDot = polar(CX, CY, rAspectEff - 3, trueSvg);
+                const isSel = selectedPlanetKey === keyA;
+                return (
+                  <G key={keyA} onPress={() => onSelectPlanet(isSel ? null : keyA)}>
+                    <Circle cx={pDot.x} cy={pDot.y} r={isSel ? 3.6 : 2.1} fill={isSel ? COLORS.goldBright : COLORS.goldAccent} />
+                    <Line
+                      x1={pDot.x}
+                      y1={pDot.y}
+                      x2={pGlyph.x}
+                      y2={pGlyph.y}
+                      stroke={isSel ? COLORS.goldBright : "rgba(217,183,116,0.5)"}
+                      strokeWidth={isSel ? 1.5 : 0.75}
+                    />
+                    <Circle
+                      cx={pGlyph.x}
+                      cy={pGlyph.y}
+                      r={12.5}
+                      fill={isSel ? "#2C1F4A" : "#110C21"}
+                      stroke={isSel ? COLORS.goldBright : COLORS.goldAccent}
+                      strokeWidth={isSel ? 2 : 1.15}
+                    />
+                    <InlineAstroGlyph
+                      name={p.key}
+                      cx={pGlyph.x}
+                      cy={pGlyph.y}
+                      size={13.5}
+                      color={isSel ? COLORS.goldBright : COLORS.textPrimary}
+                      strokeWidth={1.7}
+                    />
+                  </G>
+                );
+              })}
+            </G>
+          ) : (
+            <G>
+              {spreadPlanets.map((p) => {
+                const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
+                const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
 
-              return (
-                <G key={p.key} onPress={() => onSelectPlanet(isSel ? null : p.key)}>
-                  <Circle
-                    cx={pDot.x}
-                    cy={pDot.y}
-                    r={isSel ? 3.8 : 2.3}
-                    fill={isSel ? COLORS.goldBright : ELEMENT_COLORS[p.element]}
-                  />
-                  <Path
-                    d={`M ${pRim.x.toFixed(1)} ${pRim.y.toFixed(1)} L ${pTick.x.toFixed(1)} ${pTick.y.toFixed(
-                      1
-                    )} L ${pGuideEnd.x.toFixed(1)} ${pGuideEnd.y.toFixed(1)}`}
-                    fill="none"
-                    stroke={isSel ? COLORS.goldBright : ELEMENT_COLORS[p.element]}
-                    strokeWidth={isSel ? 1.8 : 0.9}
-                    strokeOpacity={isSel ? 1 : 0.72}
-                  />
-                  {isSel && <Circle cx={pGlyph.x} cy={pGlyph.y} r={24} fill="url(#planetHalo)" />}
-                  <Circle
-                    cx={pGlyph.x}
-                    cy={pGlyph.y}
-                    r={15}
-                    fill={isSel ? "#291D4A" : "#110C21"}
-                    stroke={isSel ? COLORS.goldBright : "rgba(217,183,116,0.42)"}
-                    strokeWidth={isSel ? 2 : 1.05}
-                  />
-                  <InlineAstroGlyph
-                    name={p.key}
-                    cx={pGlyph.x}
-                    cy={pGlyph.y}
-                    size={16.5}
-                    color={isSel ? COLORS.goldBright : COLORS.textPrimary}
-                    strokeWidth={1.75}
-                  />
-                  {p.displayRetrograde && (
+                const pRim = polar(CX, CY, R_ZODIAC_IN, trueSvg);
+                const pTick = polar(CX, CY, R_HOUSE_TICK - 2, trueSvg);
+                const pGuideEnd = polar(CX, CY, R_PLANET + 15, dispSvg);
+                const pGlyph = polar(CX, CY, R_PLANET, dispSvg);
+                const pDeg = polar(CX, CY, R_DEG_LABEL, dispSvg);
+                const pDot = polar(CX, CY, R_ASPECT - 3, trueSvg);
+                const isSel = selectedPlanetKey === p.key;
+
+                return (
+                  <G key={p.key} onPress={() => onSelectPlanet(isSel ? null : p.key)}>
+                    <Circle
+                      cx={pDot.x}
+                      cy={pDot.y}
+                      r={isSel ? 3.8 : 2.3}
+                      fill={isSel ? COLORS.goldBright : ELEMENT_COLORS[p.element]}
+                    />
+                    <Path
+                      d={`M ${pRim.x.toFixed(1)} ${pRim.y.toFixed(1)} L ${pTick.x.toFixed(1)} ${pTick.y.toFixed(
+                        1
+                      )} L ${pGuideEnd.x.toFixed(1)} ${pGuideEnd.y.toFixed(1)}`}
+                      fill="none"
+                      stroke={isSel ? COLORS.goldBright : ELEMENT_COLORS[p.element]}
+                      strokeWidth={isSel ? 1.8 : 0.9}
+                      strokeOpacity={isSel ? 1 : 0.72}
+                    />
+                    {isSel && <Circle cx={pGlyph.x} cy={pGlyph.y} r={24} fill="url(#planetHalo)" />}
+                    <Circle
+                      cx={pGlyph.x}
+                      cy={pGlyph.y}
+                      r={15}
+                      fill={isSel ? "#291D4A" : "#110C21"}
+                      stroke={isSel ? COLORS.goldBright : "rgba(217,183,116,0.42)"}
+                      strokeWidth={isSel ? 2 : 1.05}
+                    />
+                    <InlineAstroGlyph
+                      name={p.key}
+                      cx={pGlyph.x}
+                      cy={pGlyph.y}
+                      size={16.5}
+                      color={isSel ? COLORS.goldBright : COLORS.textPrimary}
+                      strokeWidth={1.75}
+                    />
+                    {p.displayRetrograde && (
+                      <SvgText
+                        x={pGlyph.x + 12}
+                        y={pGlyph.y + 11}
+                        fill={COLORS.fire}
+                        fontSize={9}
+                        fontWeight="700"
+                        fontFamily={FONTS.display}
+                        textAnchor="middle"
+                      >
+                        Rx
+                      </SvgText>
+                    )}
                     <SvgText
-                      x={pGlyph.x + 12}
-                      y={pGlyph.y + 11}
-                      fill={COLORS.fire}
-                      fontSize={9}
-                      fontWeight="700"
+                      x={pDeg.x}
+                      y={pDeg.y + 3}
+                      fill={isSel ? COLORS.goldBright : "#B5A8CA"}
+                      fontSize={8.5}
+                      fontWeight={isSel ? "700" : "500"}
                       fontFamily={FONTS.display}
                       textAnchor="middle"
                     >
-                      Rx
+                      {`${p.degree}°${String(p.minute).padStart(2, "0")}'`}
                     </SvgText>
-                  )}
-                  <SvgText
-                    x={pDeg.x}
-                    y={pDeg.y + 3}
-                    fill={isSel ? COLORS.goldBright : "#B5A8CA"}
-                    fontSize={8.5}
-                    fontWeight={isSel ? "700" : "500"}
-                    fontFamily={FONTS.display}
-                    textAnchor="middle"
-                  >
-                    {`${p.degree}°${String(p.minute).padStart(2, "0")}'`}
-                  </SvgText>
-                </G>
-              );
-            })}
-          </G>
+                  </G>
+                );
+              })}
+            </G>
+          )}
         </Svg>
       </View>
 
-      {/* Barra rápida con sellos vectoriales planetarios */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.planetStrip}>
-        {rawChart.planets.map((p) => {
-          const active = selectedPlanetKey === p.key;
-          return (
-            <TouchableOpacity
-              key={p.key}
-              onPress={() => onSelectPlanet(active ? null : p.key)}
-              style={[styles.planetChip, active && styles.planetChipActive]}
-              activeOpacity={0.78}
-            >
-              <AstroGlyph
-                name={p.key}
-                size={14}
-                color={active ? COLORS.goldBright : ELEMENT_COLORS[p.element]}
-                strokeWidth={1.75}
-              />
-              <Text style={[styles.planetChipLabel, active && styles.planetChipLabelActive]}>{p.nameEs}</Text>
-            </TouchableOpacity>
-          );
-        })}
-      </ScrollView>
+      {isSynastry && syn ? (
+        <View style={styles.synLegendRow}>
+          <View style={styles.synLegendItem}>
+            <View style={[styles.synDot, { backgroundColor: COLORS.goldAccent }]} />
+            <Text style={styles.synLegendTxt} numberOfLines={1}>
+              Interior: {syn.personA.metadata.fullName}
+            </Text>
+          </View>
+          <View style={styles.synLegendItem}>
+            <View style={[styles.synDot, { backgroundColor: "#B99DF6" }]} />
+            <Text style={styles.synLegendTxt} numberOfLines={1}>
+              Exterior: {syn.personB.metadata.fullName}
+            </Text>
+          </View>
+        </View>
+      ) : (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.planetStrip}>
+          {rawChart.planets.map((p) => {
+            const active = selectedPlanetKey === p.key;
+            return (
+              <TouchableOpacity
+                key={p.key}
+                onPress={() => onSelectPlanet(active ? null : p.key)}
+                style={[styles.planetChip, active && styles.planetChipActive]}
+                activeOpacity={0.78}
+              >
+                <AstroGlyph
+                  name={p.key}
+                  size={14}
+                  color={active ? COLORS.goldBright : ELEMENT_COLORS[p.element]}
+                  strokeWidth={1.75}
+                />
+                <Text style={[styles.planetChipLabel, active && styles.planetChipLabelActive]}>{p.nameEs}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      )}
     </View>
   );
 };
@@ -525,4 +667,14 @@ const styles = StyleSheet.create({
     color: COLORS.goldBright,
     fontWeight: "700",
   },
+  synLegendRow: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 16,
+    paddingVertical: 4,
+  },
+  synLegendItem: { flexDirection: "row", alignItems: "center", gap: 6, maxWidth: "46%" },
+  synDot: { width: 9, height: 9, borderRadius: 5 },
+  synLegendTxt: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 11.5, fontWeight: "600" },
 });

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "author": "Curso Revolución Solar (Módulos 3, 4, 5, 7 y 8) · Fernando Roverano · Alexandre Volguine",
+    "title": "Patrones Dinámicos y Comparación Revolución Solar vs. Carta Natal",
+    "chapter": "Ángulos, Retrógrados, Grados 0° y 29°, Repeticiones y Superposición"
+  },
+  "angularPlanets": {
+    "title": "Planetas Protagonistas en Ángulos de la Revolución Solar",
+    "summary": "Los planetas situados en Casas Angulares (1, 4, 7 y 10) o a 5° o menos de un ángulo desde casas cadentes se vuelven altamente visibles y protagonistas del año. Cuantos más planetas ocupen posiciones angulares, más trascendente y dinámico será el período.",
+    "emptySummary": "Al no haber planetas próximos a los ángulos de la Revolución Solar, el año tiende a desarrollarse de manera más serena o enfocada en procesos internos y de transición."
+  },
+  "degree29": {
+    "title": "Grado 29° (Cierre de etapa)",
+    "summary": "Un planeta o cúspide en el grado 29° de la Revolución Solar marca la culminación de un proceso o el final de una etapa prolongada. Indica transición, cambio intenso o la conclusión de un largo período de esfuerzo."
+  },
+  "degree0": {
+    "title": "Grado 0° (Inicio de ciclo)",
+    "summary": "Un planeta o cúspide en el grado 0° de la Revolución Solar señala el inicio de una etapa completamente nueva. Establece el clima inicial de un proceso o proyecto que comenzará a desplegarse a lo largo del año."
+  },
+  "retrogradePersonal": {
+    "mercury": "Mercurio retrógrado en la Revolución Solar (ocurre aproximadamente cada 5 o 6 años): favorece un año de introspección, revisión y organización de información ya adquirida, con menor dependencia de ideas ajenas. En los asuntos de su Casa anual pueden presentarse demoras, revisiones o negociaciones con idas y vueltas.",
+    "venus": "Venus retrógrada en la Revolución Solar: invita a revisar deseos, vínculos y prioridades económicas, pudiendo postergar definiciones afectivas o acuerdos hasta que maduren internamente.",
+    "mars": "Marte retrógrado en la Revolución Solar: señala demoras, replanteos o necesidad de recalibrar la forma de accionar en los asuntos de la Casa donde se ubica, retomando a menudo iniciativas que ya habían comenzado en el año previo."
+  },
+  "mercuryRelationToSun": {
+    "same_sign": "Mercurio en el mismo signo que el Sol: la voluntad, las decisiones y el foco del año están alineados con el pensamiento, brindando coherencia mental.",
+    "previous_sign": "Mercurio en el signo anterior al Sol: año más reflexivo en el que primero se explora y recopila información antes de tomar decisiones.",
+    "next_sign": "Mercurio en el signo siguiente al Sol: tendencia a actuar y decidir primero con la voluntad, sacando luego las conclusiones y reflexiones a partir de la experiencia."
+  },
+  "repetitions": {
+    "ascendantSign": "Repetición del signo del Ascendente natal en la Revolución Solar: es una de las repeticiones más significativas. Señala un año bisagra en el que se reactiva con claridad la promesa natal y el camino personal.",
+    "moonSign": "Repetición del signo de la Luna natal en la Revolución Solar: subraya un año emocionalmente significativo donde vuelven a cobrar fuerza temáticas profundas del mundo afectivo y familiar.",
+    "planetSign": "Repetición de signo planetario respecto a la Carta Natal: reactiva la promesa natal de ese planeta, ofreciéndole durante este año una oportunidad concreta para expresarse en su cualidad de signo.",
+    "planetHouse": "Repetición de casa planetaria respecto a la Carta Natal: vuelve a poner en escena el ámbito natal de ese planeta, facilitando que se concreten experiencias largamente gestadas en esa área."
+  },
+  "superpositionRules": {
+    "houseOverlay": "En la superposición de casas, la Casa Natal donde cae una cúspide anual muestra las circunstancias, ámbitos o personas a través de las cuales se desarrollarán los asuntos de esa Casa Solar.",
+    "planetToNatalPlanet": "Un planeta de la Revolución Solar en aspecto estrecho (orbe hasta 4°) con un planeta natal actúa como un tránsito clave del cumpleaños que permanece activo durante todo el año, especialmente cuando involucra planetas personales o aspectos exactos de planetas lentos.",
+    "cuspToNatalPlanet": "Una cúspide de la Revolución Solar en conjunción estrecha (orbe hasta 2°) con un planeta natal le da salida concreta a esa energía natal a través de las circunstancias de la casa anual correspondiente."
+  }
+}

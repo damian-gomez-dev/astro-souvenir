@@ -1,0 +1,138 @@
+{
+  "source": {
+    "author": "Stephen Arroyo · Liz Greene",
+    "title": "Person-to-Person Astrology & Relationships and How to Survive Them",
+    "chapter": "Compatibilidad de Elementos y Ascendente en Sinastría"
+  },
+  "ascendantSynastryNote": "Cuando se conoce la hora exacta de nacimiento, el elemento del Ascendente señala otra energía vital con la que cada persona está dinámicamente sintonizada, sumándose al Sol, la Luna, Venus y Marte en el intercambio energético entre ambas cartas.",
+  "missingElementNote": "Cuando una persona carece de un elemento suele sentirse atraída por alguien que lo encarna con fuerza, ya que representa una cualidad complementaria de la cual aprender. Sin embargo, esperar que la pareja supla por sí sola lo que falta en uno puede generar distancia con el tiempo: ese elemento débil suele reflejar un aspecto propio aún no vivido que se proyecta en el otro —oscilando entre idealizarlo o criticarlo— hasta que se integra conscientemente.",
+  "pairs": {
+    "air_air": {
+      "harmony": "natural",
+      "light": [
+        "Comunicación ágil, estímulo intelectual constante y placer compartido al moverse en el plano de las ideas.",
+        "Comprensión mutua y sin fricciones de la necesidad de libertad mental, espacio y afinidad intelectual."
+      ],
+      "shadow": [
+        "Riesgo de «tormentas eléctricas» cuando chocan corrientes mentales opuestas, como aire frío frente a aire cálido.",
+        "Exceso de desapego o desconexión de lo emocional y lo concreto si el vínculo queda suspendido solo en lo abstracto."
+      ],
+      "summary": "Para el elemento Aire, las ideas y los conceptos constituyen la realidad más tangible, por lo que dos personas de Aire conectan de inmediato mediante el diálogo, la afinidad mental y el intercambio de perspectivas. Juntos fluyen con ligereza y disfrutan de encontrarse con alguien que comprende su forma de pensar y expresarse. Sin embargo, incluso dentro del mismo elemento pueden surgir choques bruscos de ideas o una falta de anclaje en la vida práctica y afectiva.",
+      "title": "Aire y Aire"
+    },
+    "air_water": {
+      "harmony": "challenging",
+      "light": [
+        "En dosis equilibradas, el Aire oxigena al Agua para evitar que se estanque y el Agua refresca, calma y purifica al Aire."
+      ],
+      "shadow": [
+        "Un Aire demasiado fuerte o desapegado agita la superficie del Agua y la saca de su cauce; demasiada Agua forma nubes que nublan la claridad del Aire.",
+        "Brecha comunicativa entre la necesidad del Aire de hablar y analizar con desapego y la preferencia del Agua por una fusión empática y silenciosa."
+      ],
+      "summary": "El Aire y el Agua perciben la experiencia desde planos muy distintos: el Aire prioriza la mente, los conceptos y el intercambio verbal, mientras el Agua se guía por sentimientos privados, intuiciones y una unión silenciosa que prescinde de las palabras. Aunque en la medida justa el Aire airea al Agua y el Agua limpia y refresca al Aire, en la convivencia cercana suelen chocar por su forma opuesta de procesar la intimidad. Quien habita el Agua puede sentir poca cercanía o respeto hacia quien vive solo en su cabeza, mientras que el Aire puede sentirse desbordado por la intensidad afectiva.",
+      "title": "Aire y Agua"
+    },
+    "earth_air": {
+      "harmony": "complementary",
+      "light": [
+        "La Tierra ofrece gravedad y sostén para que el Aire no se disperse en el vacío, mientras el Aire oxigena y renueva el suelo práctico de la Tierra.",
+        "Aprendizaje complementario cuando uno aporta estabilidad concreta y el otro abre perspectivas mentales más amplias."
+      ],
+      "shadow": [
+        "Un exceso de gravedad terrestre vuelve pesado y lento al Aire, mientras un Aire demasiado intenso o frío reseca la Tierra y erosiona su superficie.",
+        "Falta de sensibilidad compartida frente a las necesidades emocionales o de cuidado si ambos permanecen centrados únicamente en lo mental o en los hechos objetivos."
+      ],
+      "summary": "La Tierra y el Aire pueden complementarse de manera funcional cuando logran dosificar sus diferencias: el Aire aporta circulación e ideas que evitan que la Tierra se vuelva estéril, y la Tierra brinda el anclaje necesario para que el Aire no se disuelva sin dirección. Ambos tienden a relacionarse sin dejarse arrastrar por la turbulencia emocional, lo que facilita acuerdos prácticos o intelectuales. Sin embargo, la relación se vuelve árida o pesada si la rigidez material frena al Aire o si la frialdad mental desconecta a la Tierra.",
+      "title": "Tierra y Aire"
+    },
+    "earth_earth": {
+      "harmony": "natural",
+      "light": [
+        "Compromiso profundo, constancia y disfrute sensual de lo concreto una vez que deciden apostar por la relación.",
+        "Enriquecimiento mutuo cuando se combinan cualidades distintas de Tierra —como arena que aligera la arcilla—, construyendo una base sólida y productiva."
+      ],
+      "shadow": [
+        "Riesgo de estancamiento si «se mezcla arcilla con arcilla»: rigidez, tradicionalismo excesivo, deseo de control o rutina aburrida.",
+        "Dificultad para expresar afecto espontáneo, lo que puede generar dudas sobre si el vínculo nace del cariño genuino o de la búsqueda de seguridad práctica."
+      ],
+      "summary": "Dos naturalezas de Tierra comparten una sintonía espontánea con el mundo físico, los ritmos pacientes y la búsqueda de estabilidad y compromiso duradero. Al combinar distintos matices de Tierra, construyen una relación confiable, sensual y productiva que resiste el paso del tiempo. El mayor riesgo aparece cuando la cautela y la necesidad de control se vuelven excesivas y privan al vínculo de frescura y espontaneidad.",
+      "title": "Tierra y Tierra"
+    },
+    "earth_water": {
+      "harmony": "natural",
+      "light": [
+        "Contención y fertilidad mutua: la Tierra da cauce y soporte al Agua, mientras el Agua humedece y vuelve fértil a la Tierra para que produzca en abundancia.",
+        "Clima de refugio afectivo y constancia donde el cuidado receptivo del Agua y la presencia firme de la Tierra se complementan sin esfuerzo."
+      ],
+      "shadow": [
+        "Si el Agua desborda sus límites o es excesiva, convierte la Tierra en barro o pantano e inunda la estabilidad de ambos.",
+        "La cautela, el control y el apego a las formas externas propios de la Tierra pueden chocar con la necesidad del Agua de una entrega emocional íntima y profunda."
+      ],
+      "summary": "La Tierra y el Agua son elementos tradicionalmente compatibles que descansan con naturalidad el uno en el otro, reflejando la polaridad complementaria de los signos opuestos. El Agua encuentra en la Tierra el sostén que necesita para no fluir sin rumbo, y la Tierra recibe del Agua la sensibilidad necesaria para no endurecerse ni volverse estéril. En equilibrio, conforman una pareja nutritiva, estable y profundamente acogedora.",
+      "title": "Tierra y Agua"
+    },
+    "fire_air": {
+      "harmony": "natural",
+      "light": [
+        "Estimulación recíproca: el Aire da oxígeno para que el Fuego arda y el Fuego aporta el calor que pone en movimiento al Aire.",
+        "Polaridad naturalmente compatible y vivificante que despierta entusiasmo, creatividad compartida y dinamismo en la pareja."
+      ],
+      "shadow": [
+        "Demasiado Aire hace que el Fuego se queme demasiado rápido, mientras que un exceso de Fuego termina consumiendo al Aire.",
+        "El desapego mental del Aire puede frustrar al Fuego si este siente que su pareja no se suma con pasión a su gran visión de la vida."
+      ],
+      "summary": "El Fuego y el Aire forman una de las combinaciones más estimulantes y naturalmente compatibles: el Fuego necesita del Aire para mantenerse vivo y el Aire se estanca sin el calor del Fuego que lo impulse hacia nuevas alturas. Al representar signos opuestos en el zodíaco, suelen activar una polaridad creativa que mantiene viva la energía y el interés mutuo. Solo necesitan cuidar el equilibrio para que la intensidad o la dispersión no terminen consumiendo el intercambio.",
+      "title": "Fuego y Aire"
+    },
+    "fire_earth": {
+      "harmony": "challenging",
+      "light": [
+        "La Tierra aporta combustible para que el Fuego siga ardiendo, y un Fuego ocasional puede despejar la maleza y fertilizar la Tierra para un nuevo crecimiento."
+      ],
+      "shadow": [
+        "La cautela, lentitud y necesidad de control de la Tierra pueden sofocar al Fuego, mientras que demasiado Fuego calcina a la Tierra y la deja estéril.",
+        "Fricción cotidiana entre un Fuego movido por la inspiración e impaciente ante la rutina y una Tierra enfocada en la seguridad, el deber y lo práctico."
+      ],
+      "summary": "El Fuego y la Tierra perciben la realidad desde polos muy distintos: mientras el Fuego vive de inspiraciones y se aburre mortalmente con la rutina cotidiana, la Tierra valora lo concreto, la utilidad práctica, la paciencia y el control. En dosis breves pueden beneficiarse mutuamente, pues la Tierra alimenta al Fuego y el Fuego despeja y renueva a una Tierra estancada. Sin embargo, en la convivencia diaria sus ritmos suelen chocar con fuerza y generan el riesgo de asfixia o desgaste mutuo.",
+      "title": "Fuego y Tierra"
+    },
+    "fire_fire": {
+      "harmony": "natural",
+      "light": [
+        "Flujo espontáneo de entusiasmo, alegría compartida y una visión vibrante y apasionada de la vida.",
+        "Vitalización intensa y creativa cuando comparten metas y actividades dinámicas, especialmente si pertenecen a signos de Fuego distintos."
+      ],
+      "shadow": [
+        "Riesgo de «combustión inversa» cuando chocan dos egos fuertes, impacientes, centrados en sí mismos o acostumbrados a dirigir al otro.",
+        "Si comparten el mismo signo solar sin otros contactos estimulantes, el intercambio puede volverse neutro y no recargarse entre sí."
+      ],
+      "summary": "Dos energías de Fuego se reconocen y se funden con facilidad, ya que comparten el mismo impulso vital, la franqueza y el deseo de vivir guiados por el entusiasmo y las grandes aspiraciones. Cuando se encuentran, suelen encenderse mutuamente y compartir una dinámica intensa, alegre y apasionada, sobre todo si pertenecen a signos distintos dentro del elemento. Aun así, necesitan moderar el ego y la impaciencia para que su propia intensidad no se vuelva en contra de la pareja.",
+      "title": "Fuego y Fuego"
+    },
+    "fire_water": {
+      "harmony": "challenging",
+      "light": [
+        "En dosis medidas y breves, el Fuego aporta calor y purificación al Agua, mientras que el Agua ayuda a mantener al Fuego bajo control."
+      ],
+      "shadow": [
+        "Incompatibilidad energética que puede agotar el campo magnético de ambos: demasiada Agua ahoga al Fuego y la cercanía prolongada al Fuego hace hervir y evaporar al Agua.",
+        "Choque entre la expresión extrovertida, directa y egocéntrica del Fuego y la sensibilidad privada, pasiva y fácilmente herida del Agua."
+      ],
+      "summary": "El Fuego y el Agua son elementos señalados como incompatibles porque sus energías operan en sentidos opuestos: el Fuego proyecta emociones extrovertidas, impetuosas y centradas en reafirmar su identidad, mientras el Agua vive sentimientos profundos, receptivos y silenciosos. Aunque en momentos puntuales pueden equilibrarse, la cercanía sostenida suele provocar desgaste en ambos planos. Sin mucha conciencia y espacio mutuo, uno termina apagando al otro o consumiendo sus reservas emocionales.",
+      "title": "Fuego y Agua"
+    },
+    "water_water": {
+      "harmony": "natural",
+      "light": [
+        "Fusión emocional profunda, empatía inmediata y cuidado mutuo que nutre a ambos más allá de las palabras.",
+        "Capacidad natural de consolar, sanar y crear un refugio afectivo cálido, receptivo y comprensivo."
+      ],
+      "shadow": [
+        "Choque de «dos grandes olas» en direcciones contrarias, o pasividad mutua al esperar ambos que el otro dé el primer paso por temor a mostrarse vulnerables.",
+        "Riesgo de encerrarse en una coraza defensiva, escatimar afecto o caer en dinámicas donde uno absorbe energía del otro sin aportar en igual medida."
+      ],
+      "summary": "Dos personas de Agua se comprenden sin esfuerzo mediante una sensibilidad receptiva, silenciosa y empática que disuelve las barreras entre ambos. Juntas suelen crear un vínculo sanador y protector en el que disfrutan tanto de nutrir al otro como de sentirse emocionalmente sostenidas. No obstante, al compartir un elemento pasivo e hipersensible, pueden quedar atrapadas en silencios defensivos, dependencias o marejadas emocionales encontradas.",
+      "title": "Agua y Agua"
+    }
+  }
+}

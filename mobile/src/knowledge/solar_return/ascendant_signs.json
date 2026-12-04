@@ -1,0 +1,116 @@
+{
+  "source": {
+    "author": "Curso Revolución Solar · Alexandre Volguine",
+    "title": "Ascendente de la Revolución Solar",
+    "chapter": "Signo del Ascendente anual, Modalidad y Elemento"
+  },
+  "modalities": {
+    "cardinal": "Año de inicios e iniciativas, a menudo cortando con la rutina previa. Uno marca la pauta de lo que va surgiendo; período de acción y despliegue de energía.",
+    "fixed": "Año de estabilidad, continuidad e inercia: las situaciones avanzan a ritmo más lento para conservar y afianzar lo iniciado, reservando energía y con menor tolerancia a los cambios bruscos.",
+    "mutable": "Año de cambios, adaptación y mucho movimiento. Suelen coexistir dos frentes o situaciones a lo largo del año; puede haber dispersión o indecisión, pero con fuerte necesidad de comunicar, intercambiar y socializar."
+  },
+  "elements": {
+    "fire": "Motivación por la libertad, el espacio propio y el ejercicio de la voluntad. Año para emprender, registrar el propio deseo antes que el ajeno y moverse con independencia.",
+    "earth": "Motivación por concretar, ahorrar y consolidar recursos materiales y prácticos. Ritmo propio y más pausado, orientado a cerrar el año con logros palpables.",
+    "air": "Motivación por estudiar, viajar, comunicar y conectarse con el entorno. Sintonía con experiencias frescas, sociales y variadas, enlazando ideas y personas.",
+    "water": "Motivación por profundizar en los vínculos íntimos (pareja, familia, amistades cercanas) y en la sensibilidad e imaginación."
+  },
+  "signs": {
+    "aries": {
+      "title": "Ascendente Solar en Aries",
+      "mood": "Impulso de iniciar, afrontar retos con valor y coraje, y moverse de manera independiente sin tolerar presiones ni órdenes excesivas.",
+      "themes": "Comienzo de proyectos, búsqueda de libertad de acción y posibles cortes o decisiones postergadas desde hace tiempo.",
+      "typicalEvents": "Nuevos emprendimientos, inicio de proyectos postergados y situaciones que se desenvuelven con velocidad.",
+      "growthAdvice": "Practicar la independencia, seguir el propio deseo con espontaneidad, tomar decisiones autónomas y animarse a nuevos desafíos.",
+      "keywords": ["Inicios", "Independencia", "Coraje", "Decisiones rápidas"]
+    },
+    "taurus": {
+      "title": "Ascendente Solar en Tauro",
+      "mood": "Ritmo más lento, aplomo, perseverancia y ganas de concretar y sostener lo existente, con cierta tenacidad frente a las temáticas del año.",
+      "themes": "El cuerpo físico, la alimentación, las finanzas personales (ahorros, gastos, orden económico) y la concreción de proyectos ya iniciados.",
+      "typicalEvents": "Posibles demoras económicas que invitan a ordenar las cuentas y ahorrar más que a hacer grandes inversiones apresuradas; mayor atención al cuerpo y la dieta.",
+      "growthAdvice": "Cultivar la paciencia, manejar la ansiedad, ordenar los gastos y disfrutar de los pequeños placeres, la naturaleza y la belleza.",
+      "keywords": ["Concreción", "Finanzas", "Paciencia", "Cuerpo y disfrute"]
+    },
+    "gemini": {
+      "title": "Ascendente Solar en Géminis",
+      "mood": "Fresco, curioso y abierto a novedades; ganas de estudiar, viajar, comunicar, escribir y socializar con mayor frecuencia.",
+      "themes": "Vínculos con hermanos, parientes y el entorno cotidiano cercano; circulación de ideas, aprendizajes y comunicación.",
+      "typicalEvents": "Viajes cortos, mayor movilidad diaria, contacto con gente diversa e inicio de cursos o estudios.",
+      "growthAdvice": "Desarrollar la flexibilidad mental, el diálogo y el rol de puente entre personas o ideas, saliendo de la rutina mediante nuevos aprendizajes.",
+      "keywords": ["Comunicación", "Movilidad", "Aprendizaje", "Flexibilidad"]
+    },
+    "cancer": {
+      "title": "Ascendente Solar en Cáncer",
+      "mood": "Emocional, perceptivo y fluctuante, con la mirada orientada hacia el pasado personal, familiar o ancestral.",
+      "themes": "La familia de origen y la propia, el hogar como refugio y como propiedad inmueble, y el trabajo consciente sobre las raíces.",
+      "typicalEvents": "Mejoras o cambios en el hogar (remodelaciones, mudanzas o renovaciones), reconexión con parientes o asuntos familiares destacados.",
+      "growthAdvice": "Reconocer el propio rol familiar, atender las raíces y la intuición, y aprender a nutrir, contener y crear hogar.",
+      "keywords": ["Hogar", "Familia", "Raíces", "Sensibilidad"]
+    },
+    "leo": {
+      "title": "Ascendente Solar en Leo",
+      "mood": "Deseo de mostrarse, expresar talentos y opiniones, o bien ser requerido por el entorno para ocupar un lugar de mayor visibilidad.",
+      "themes": "Autoafirmación, autoestima, creatividad, imagen personal, liderazgo y reconocimiento público.",
+      "typicalEvents": "Mayor exposición y resonancia con el entorno; momento propicio para dar a conocer obras, proyectos o talentos ya madurados.",
+      "growthAdvice": "Asumir el propio protagonismo con autenticidad, poner el corazón en los proyectos, valorar las propias capacidades y expresarse creativamente.",
+      "keywords": ["Visibilidad", "Autoafirmación", "Creatividad", "Liderazgo"]
+    },
+    "virgo": {
+      "title": "Ascendente Solar en Virgo",
+      "mood": "Realista, práctico y analítico; tendencia a buscar eficiencia, orden, perfeccionamiento e introspección.",
+      "themes": "Trabajo cotidiano, rutinas, servicio, organización de tiempos y recursos, y cuidado preventivo de la salud.",
+      "typicalEvents": "Atención a chequeos médicos, dietas o rutinas de ejercicio; cierre de trámites o materias pendientes y adaptación a demandas del entorno.",
+      "growthAdvice": "Ordenar espacios, rutinas y gastos; respetar los propios límites, cuidar el cuerpo y perfeccionar herramientas o habilidades concretas.",
+      "keywords": ["Orden", "Trabajo cotidiano", "Salud", "Eficiencia"]
+    },
+    "libra": {
+      "title": "Ascendente Solar en Libra",
+      "mood": "Búsqueda de armonía, equilibrio y bienestar compartido; predisposición para mediar, reconciliar y contemplar el punto de vista ajeno.",
+      "themes": "Pareja, sociedades, vínculos significativos, vida social, estética y relaciones públicas.",
+      "typicalEvents": "Reuniones sociales, acercamientos o acuerdos con otros, mayor aceptación del entorno y cuidado de la imagen personal.",
+      "growthAdvice": "Practicar la escucha y la complementariedad, sumar miradas sin perder el equilibrio propio y cultivar la estética y la empatía.",
+      "keywords": ["Vínculos", "Equilibrio", "Acuerdos", "Vida social"]
+    },
+    "scorpio": {
+      "title": "Ascendente Solar en Escorpio",
+      "mood": "Intenso y profundo; tendencia a vivir las temáticas del año con fuerte carga emocional y necesidad de depurar o soltar lo que ya pesaba.",
+      "themes": "Finales y renacimientos importantes, procesos terapéuticos o de transformación personal y asuntos vinculados al dinero compartido.",
+      "typicalEvents": "Año transformador que puede traer cierres de etapas largas, mudanzas profundas, depuración física o psicológica y movimientos en recursos compartidos.",
+      "growthAdvice": "Integrar la propia sombra, mirar más allá de la superficie de los conflictos, transitar cierres con conciencia y fortalecer la intimidad auténtica.",
+      "keywords": ["Transformación", "Depuración", "Profundidad", "Cierres y renacer"]
+    },
+    "sagittarius": {
+      "title": "Ascendente Solar en Sagitario",
+      "mood": "Expansivo, optimista y orientado hacia el futuro, con necesidad de libertad de movimiento y conexión con un sentido o fe personal.",
+      "themes": "Ampliación de horizontes, viajes, estudios superiores, contacto con el extranjero, filosofía personal y asuntos legales.",
+      "typicalEvents": "Viajes largos o vínculos con personas del exterior, inicio o cierre de estudios superiores y resolución de trámites o cuestiones jurídicas.",
+      "growthAdvice": "Darle un sentido más amplio a la experiencia cotidiana, abrirse a nuevas culturas y aprendizajes, y liberarse de ataduras innecesarias.",
+      "keywords": ["Expansión", "Horizontes", "Viajes y estudios", "Sentido vital"]
+    },
+    "capricorn": {
+      "title": "Ascendente Solar en Capricornio",
+      "mood": "Serio, responsable y enfocado en metas de largo plazo; ritmo más exigente que pide planificación, paciencia y constancia.",
+      "themes": "Carrera profesional, consolidación de estructuras, reputación social y administración madura del tiempo y los esfuerzos.",
+      "typicalEvents": "Aumento de responsabilidades y carga laboral con procesos que avanzan paso a paso y requieren insistencia sostenida.",
+      "growthAdvice": "Planificar cada etapa con prudencia, sostener la constancia sin desgastarse, administrar bien los recursos y construir bases duraderas.",
+      "keywords": ["Responsabilidad", "Estructura", "Metas", "Perseverancia"]
+    },
+    "aquarius": {
+      "title": "Ascendente Solar en Acuario",
+      "mood": "Deseo de renovación, originalidad, espacio propio y mayor libertad frente a estructuras que se sienten restrictivas.",
+      "themes": "Cambios imprevistos, amistades, grupos, comunidades, redes y proyectos innovadores o colectivos.",
+      "typicalEvents": "Modificaciones inesperadas o decisiones poco convencionales; planificación que requiere dejar margen para imponderables y novedades.",
+      "growthAdvice": "Cultivar el desapego y la creatividad, abrirse a grupos e ideas nuevas, aceptar lo imprevisto y soltar lo antiguo con flexibilidad.",
+      "keywords": ["Renovación", "Libertad", "Grupos y redes", "Imprevistos"]
+    },
+    "pisces": {
+      "title": "Ascendente Solar en Piscis",
+      "mood": "Sensible, introspectivo e imaginativo; menor apego por lo puramente material y mayor sintonía con el mundo interior y lo sutil.",
+      "themes": "Cierre de ciclos, sueños, espiritualidad, compasión, creatividad intuitiva y adaptación a circunstancias que no dependen solo de la voluntad.",
+      "typicalEvents": "Año propicio para concluir asuntos pendientes y depurar el pasado más que para forzar inicios apresurados desde cero.",
+      "growthAdvice": "Escuchar la intuición y los sueños, resolver desde la percepción y la compasión, y dedicar espacio al descanso, el arte o la contemplación.",
+      "keywords": ["Cierre de ciclo", "Intuición", "Sensibilidad", "Introspección"]
+    }
+  }
+}

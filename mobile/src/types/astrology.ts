@@ -1,4 +1,5 @@
 export type HouseSystemCode = "P" | "W" | "E";
+export type ChartTypeKey = "natal" | "solar_return" | "solar_progressed" | "synastry";
 export type CuspRuleMode = "bridge_3" | "shift_3" | "strict";
 export type ElementKey = "fire" | "earth" | "air" | "water";
 export type ModalityKey = "cardinal" | "fixed" | "mutable";
@@ -168,6 +169,9 @@ export interface RawChartData {
   elementModalityMatrix: Record<ElementKey, Record<ModalityKey, BalanceCell>>;
   elementTotals: Record<ElementKey, number>;
   modalityTotals: Record<ModalityKey, number>;
+  chartType?: ChartTypeKey;
+  solarReturn?: SolarReturnOverlay | null;
+  synastry?: SynastryData | null;
 }
 
 export interface BibliographicCitation {
@@ -287,7 +291,160 @@ export interface CuratedInterceptedCard {
   citation: BibliographicCitation;
 }
 
+export interface SolarReturnOptions {
+  targetYear: number;
+  locationName?: string;
+  latitude?: number;
+  longitude?: number;
+  timezone?: string;
+}
+
+export interface SolarReturnCrossAspect {
+  srPointKey: string;
+  srPointEs: string;
+  srPointGlyph: string;
+  natalPointKey: string;
+  natalPointEs: string;
+  natalPointGlyph: string;
+  aspectKey: string;
+  aspectEs: string;
+  aspectGlyph: string;
+  orb: number;
+  nature: "harmonious" | "tense" | "conjunction";
+  isCuspContact: boolean;
+}
+
+export interface SolarReturnPlanetNatalLink {
+  planetKey: string;
+  planetEs: string;
+  natalSignEs: string;
+  natalHouse: number | null;
+  natalRuledHouses: number[];
+  srHouse: number | null;
+  srRuledHouses: number[];
+}
+
+export interface SolarReturnRepeatedAspect {
+  point1Es: string;
+  point2Es: string;
+  natalAspectEs: string;
+  srAspectEs: string;
+  exactSameType: boolean;
+}
+
+export interface SolarReturnOverlay {
+  targetYear: number;
+  exactUtcDateTime: string;
+  exactLocalDate: string;
+  exactLocalTime: string;
+  exactLocalTimeSeconds: string;
+  utcOffset: string;
+  natalSunFormatted: string;
+  srSunFormatted: string;
+  natalAscSignEs: string | null;
+  ascInNatalHouse: number | null;
+  mcInNatalHouse: number | null;
+  yearRulerKey: string | null;
+  yearRulerEs: string | null;
+  yearRulerSrSignEs: string | null;
+  yearRulerSrHouse: number | null;
+  yearRulerNatalHouse: number | null;
+  yearRulerNatalRuledHouses: number[];
+  ascModality: ModalityKey | null;
+  mcModality: ModalityKey | null;
+  ascElement: ElementKey | null;
+  leoCuspHouse: number | null;
+  houseOverlays: { srHouse: number; srSignEs: string; natalHouse: number }[];
+  planetNatalLinks: SolarReturnPlanetNatalLink[];
+  angularPlanets: {
+    planetKey: string;
+    planetEs: string;
+    house: number;
+    angleLabel: string;
+    orbToAngle: number | null;
+  }[];
+  retrogradePersonal: { planetKey: string; planetEs: string; house: number | null }[];
+  degree0Points: { label: string; signEs: string }[];
+  degree29Points: { label: string; signEs: string }[];
+  lunarPhase: "new_moon" | "full_moon" | "waxing" | "waning";
+  mercurySunRelation: "same_sign" | "previous_sign" | "next_sign";
+  ascSignRepeated: boolean;
+  moonSignRepeated: boolean;
+  planetRepetitions: {
+    planetKey: string;
+    planetEs: string;
+    sameSign: boolean;
+    sameHouse: boolean;
+    signEs: string;
+    house: number | null;
+  }[];
+  repeatedNatalAspects: SolarReturnRepeatedAspect[];
+  crossAspects: SolarReturnCrossAspect[];
+}
+
+export interface SolarReturnCard {
+  id: string;
+  iconKey: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  extraNotes?: { badge: string; text: string }[];
+  keywords: string[];
+  light: string[];
+  shadow: string[];
+  growthAdvice?: string;
+}
+
+export interface SolarReturnAnalysisData {
+  targetYear: number;
+  exactMomentLabel: string;
+  locationName: string;
+  housesAvailable: boolean;
+  unknownTimeNotice: string | null;
+  overviewCards: SolarReturnCard[];
+  planetsCards: SolarReturnCard[];
+  comparisonCards: SolarReturnCard[];
+}
+
+export interface SynastryAspectItem {
+  id: string;
+  person1PointKey: string;
+  person1PointEs: string;
+  person1PointGlyph: string;
+  person2PointKey: string;
+  person2PointEs: string;
+  person2PointGlyph: string;
+  aspectKey: string;
+  aspectEs: string;
+  aspectGlyph: string;
+  exactAngle: number;
+  orb: number;
+  nature: "harmonious" | "tense" | "conjunction";
+  priority: number;
+}
+
+export interface SynastryData {
+  personA: RawChartData;
+  personB: RawChartData;
+  interAspects: SynastryAspectItem[];
+  dominantElementA: ElementKey;
+  dominantElementB: ElementKey;
+  missingElementsA: ElementKey[];
+  missingElementsB: ElementKey[];
+  complementaryElements: { element: ElementKey; lacksPersonName: string; providesPersonName: string }[];
+  harmonyCounts: { conjunction: number; harmonious: number; tense: number };
+}
+
+export interface SynastryAnalysisData {
+  personAName: string;
+  personBName: string;
+  affinityCards: SolarReturnCard[];
+  aspectCards: SolarReturnCard[];
+  stylesAndDynamicsCards: SolarReturnCard[];
+}
+
 export interface ChartAnalysisData {
+  chartType?: ChartTypeKey;
   housesAvailable: boolean;
   unknownTimeNotice: string | null;
   cuspOrbDeg: number;
@@ -304,4 +461,6 @@ export interface ChartAnalysisData {
   housesBySignAnalogy: CuratedHouseCuspCard[];
   interceptedAxesCards: CuratedInterceptedCard[];
   interceptedNotice: string;
+  solarReturnAnalysis?: SolarReturnAnalysisData | null;
+  synastryAnalysis?: SynastryAnalysisData | null;
 }

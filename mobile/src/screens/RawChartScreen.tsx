@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Share, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { AstroGlyph, IconShareArcane } from "../components/AstroGlyphs";
 import { formatSlashDateEs } from "../components/DateTimePickerModal";
@@ -17,11 +17,24 @@ type AspectFilter = "major" | "all" | "tense" | "harmonious" | "conjunction";
 
 export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis }) => {
   const [subTab, setSubTab] = useState<SubTab>("wheel");
-  const [selectedPlanetKey, setSelectedPlanetKey] = useState<string | null>("sun");
+  const [selectedPlanetKey, setSelectedPlanetKey] = useState<string | null>(null);
   const [showMinorInWheel, setShowMinorInWheel] = useState(true);
   const [aspectFilter, setAspectFilter] = useState<AspectFilter>("all");
 
+  useEffect(() => {
+    setSelectedPlanetKey(null);
+  }, [rawChart]);
+
   const meta = rawChart.metadata;
+  const isSolarReturn = rawChart.chartType === "solar_return";
+  const isSynastry = rawChart.chartType === "synastry" && Boolean(rawChart.synastry);
+  const srInfo = rawChart.solarReturn;
+  const synInfo = rawChart.synastry;
+  const chartTitleLabel = isSynastry
+    ? "SINASTRÍA DE PAREJAS"
+    : isSolarReturn
+    ? `REVOLUCIÓN SOLAR${srInfo ? ` ${srInfo.targetYear}` : ""}`
+    : "CARTA NATAL";
   const selectedPlanet = rawChart.planets.find((p) => p.key === selectedPlanetKey) || null;
   const relatedAspects = selectedPlanet
     ? rawChart.aspects
@@ -53,7 +66,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
 
   const handleShareChart = async () => {
     const lines = [
-      `✦ Carta natal de ${meta.fullName} · Astro Souvenir`,
+      `✦ ${isSolarReturn ? `Revolución Solar ${srInfo?.targetYear ?? ""}` : "Carta natal"} de ${meta.fullName} · Astro Souvenir`,
       line1,
       line2,
       `Sol en ${meta.sunSignEs} · Luna en ${meta.moonSignEs}${
@@ -75,13 +88,247 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
   const moonObj = rawChart.planets.find((p) => p.key === "moon");
   const acHouse = rawChart.houses[0];
 
+  if (isSynastry && synInfo) {
+    const pA = synInfo.personA;
+    const pB = synInfo.personB;
+    const filteredInterAspects = synInfo.interAspects.filter((a) => {
+      if (aspectFilter === "tense") return a.nature === "tense";
+      if (aspectFilter === "harmonious") return a.nature === "harmonious";
+      if (aspectFilter === "conjunction") return a.nature === "conjunction";
+      return true;
+    });
+
+    let selectedSynSummary: { title: string; subtitle: string; contacts: string[] } | null = null;
+    if (selectedPlanetKey && (selectedPlanetKey.startsWith("A:") || selectedPlanetKey.startsWith("B:"))) {
+      const side = selectedPlanetKey.slice(0, 1);
+      const pKey = selectedPlanetKey.slice(2);
+      const ownerChart = side === "A" ? pA : pB;
+      const partnerName = side === "A" ? pB.metadata.fullName : pA.metadata.fullName;
+      const pObj = ownerChart.planets.find((x) => x.key === pKey);
+      if (pObj) {
+        const hits = synInfo.interAspects
+          .filter((a) => (side === "A" ? a.person1PointKey === pKey : a.person2PointKey === pKey))
+          .slice(0, 6)
+          .map((a) => {
+            const other = side === "A" ? a.person2PointEs : a.person1PointEs;
+            return `${a.aspectEs} ${other} de ${partnerName} (${a.orb.toFixed(1)}°)`;
+          });
+        selectedSynSummary = {
+          title: `${pObj.nameEs} de ${ownerChart.metadata.fullName} en ${pObj.signEs}`,
+          subtitle: pObj.formatted,
+          contacts: hits,
+        };
+      }
+    }
+
+    const elemNames: Record<ElementKey, string> = { fire: "Fuego", earth: "Tierra", air: "Aire", water: "Agua" };
+
+    return (
+      <View style={styles.container}>
+        <ArcaneCard style={styles.summaryCard}>
+          <Text style={styles.kicker}>SINASTRÍA DE PAREJAS</Text>
+          <Text style={styles.personName}>
+            {pA.metadata.fullName} ✦ {pB.metadata.fullName}
+          </Text>
+          <Text style={styles.metaLine}>
+            {pA.metadata.fullName}: Sol {pA.metadata.sunSignEs} · Luna {pA.metadata.moonSignEs}
+            {pA.metadata.ascendantSignEs ? ` · Asc ${pA.metadata.ascendantSignEs}` : ""}
+          </Text>
+          <Text style={styles.metaSubLine}>
+            {pB.metadata.fullName}: Sol {pB.metadata.sunSignEs} · Luna {pB.metadata.moonSignEs}
+            {pB.metadata.ascendantSignEs ? ` · Asc ${pB.metadata.ascendantSignEs}` : ""}
+          </Text>
+          <Text style={styles.srDetailLine}>
+            {synInfo.interAspects.length} aspectos entre cartas · {synInfo.harmonyCounts.conjunction} conj. ·{" "}
+            {synInfo.harmonyCounts.harmonious} armónicos · {synInfo.harmonyCounts.tense} tensos
+          </Text>
+        </ArcaneCard>
+
+        <View style={styles.segRow}>
+          {(
+            [
+              ["wheel", "Rueda"],
+              ["planets", "Planetas"],
+              ["houses", "Aspectos"],
+              ["matrix", "Elementos"],
+            ] as const
+          ).map(([key, label]) => (
+            <TouchableOpacity
+              key={key}
+              onPress={() => setSubTab(key)}
+              style={[styles.segBtn, subTab === key && styles.segBtnActive]}
+            >
+              <Text style={[styles.segTxt, subTab === key && styles.segTxtActive]}>{label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {subTab === "wheel" && (
+          <View style={{ gap: 11 }}>
+            <ArcaneCard style={styles.wheelCard}>
+              <View style={styles.wheelTopBar}>
+                <Text style={styles.wheelTopLbl}>BI-RUEDA DE SINASTRÍA</Text>
+              </View>
+              <NatalWheelSvg
+                rawChart={rawChart}
+                selectedPlanetKey={selectedPlanetKey}
+                onSelectPlanet={(key) => setSelectedPlanetKey((prev) => (prev === key ? null : key))}
+                showMinorAspects={false}
+              />
+            </ArcaneCard>
+
+            {selectedSynSummary ? (
+              <ArcaneCard highlighted style={styles.inspectorCard}>
+                <Text style={styles.inspectorTitle}>{selectedSynSummary.title}</Text>
+                <Text style={styles.mono}>{selectedSynSummary.subtitle}</Text>
+                <Text style={[styles.inspectorAspects, { marginTop: 6 }]}>
+                  <Text style={{ fontWeight: "700", color: COLORS.goldAccent }}>Contactos con la pareja: </Text>
+                  {selectedSynSummary.contacts.length
+                    ? selectedSynSummary.contacts.join("  ·  ")
+                    : "Sin aspectos mayores dentro de orbe"}
+                </Text>
+              </ArcaneCard>
+            ) : (
+              <ArcaneCard style={styles.inspectorHintCard}>
+                <Text style={styles.inspectorHintTxt}>
+                  Toca cualquier planeta de la rueda interior o exterior para iluminar sus vínculos con la pareja.
+                </Text>
+              </ArcaneCard>
+            )}
+          </View>
+        )}
+
+        {subTab === "planets" && (
+          <ArcaneCard style={styles.tableCard}>
+            <View style={styles.tableHeader}>
+              <Text style={[styles.th, { flex: 0.9 }]}>Astro</Text>
+              <Text style={[styles.th, { flex: 1.1 }]}>{pA.metadata.fullName}</Text>
+              <Text style={[styles.th, { flex: 1.1 }]}>{pB.metadata.fullName}</Text>
+            </View>
+            {pA.planets
+              .filter((p) => p.key !== "true_node")
+              .map((pa) => {
+                const pb = pB.planets.find((x) => x.key === pa.key);
+                return (
+                  <View key={pa.key} style={styles.tr}>
+                    <View style={[styles.planetCell, { flex: 0.9 }]}>
+                      <AstroGlyph name={pa.key} size={13} color={COLORS.goldAccent} />
+                      <Text style={styles.tdPrimary} numberOfLines={1}>
+                        {pa.nameEs}
+                      </Text>
+                    </View>
+                    <Text style={[styles.td, { flex: 1.1 }]} numberOfLines={1}>
+                      {pa.signEs} {pa.degree}°
+                    </Text>
+                    <Text style={[styles.td, { flex: 1.1, color: "#DECFFF" }]} numberOfLines={1}>
+                      {pb ? `${pb.signEs} ${pb.degree}°` : "—"}
+                    </Text>
+                  </View>
+                );
+              })}
+          </ArcaneCard>
+        )}
+
+        {subTab === "houses" && (
+          <View style={{ gap: 10 }}>
+            <View style={styles.filterRow}>
+              {(
+                [
+                  ["all", "Todos"],
+                  ["conjunction", "Conjunciones"],
+                  ["harmonious", "Armónicos"],
+                  ["tense", "Tensos"],
+                ] as const
+              ).map(([k, lbl]) => (
+                <TouchableOpacity
+                  key={k}
+                  onPress={() => setAspectFilter(k)}
+                  style={[styles.filterPill, aspectFilter === k && styles.filterPillActive]}
+                >
+                  <Text style={[styles.filterPillTxt, aspectFilter === k && styles.filterPillTxtActive]}>{lbl}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            <ArcaneCard style={styles.tableCard}>
+              <View style={styles.tableHeader}>
+                <Text style={[styles.th, { flex: 1 }]}>{pA.metadata.fullName}</Text>
+                <Text style={[styles.th, { flex: 1.05 }]}>Aspecto</Text>
+                <Text style={[styles.th, { flex: 1 }]}>{pB.metadata.fullName}</Text>
+                <Text style={[styles.th, { flex: 0.55 }]}>Orbe</Text>
+              </View>
+              {filteredInterAspects.map((a) => (
+                <View key={a.id} style={styles.tr}>
+                  <Text style={[styles.tdPrimary, { flex: 1 }]} numberOfLines={1}>
+                    {a.person1PointEs}
+                  </Text>
+                  <Text
+                    style={[
+                      styles.td,
+                      {
+                        flex: 1.05,
+                        fontWeight: "700",
+                        color:
+                          a.nature === "tense"
+                            ? COLORS.fire
+                            : a.nature === "harmonious"
+                            ? COLORS.water
+                            : COLORS.goldBright,
+                      },
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {a.aspectEs}
+                  </Text>
+                  <Text style={[styles.td, { flex: 1, color: "#DECFFF" }]} numberOfLines={1}>
+                    {a.person2PointEs}
+                  </Text>
+                  <Text style={[styles.mono, { flex: 0.55 }]}>{a.orb.toFixed(1)}°</Text>
+                </View>
+              ))}
+            </ArcaneCard>
+          </View>
+        )}
+
+        {subTab === "matrix" && (
+          <ArcaneCard style={styles.tableCard}>
+            <View style={{ padding: 13, gap: 10 }}>
+              <Text style={styles.kicker}>BALANCE ELEMENTAL COMPARADO</Text>
+              {(["fire", "earth", "air", "water"] as ElementKey[]).map((elKey) => (
+                <View key={elKey} style={{ gap: 4 }}>
+                  <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+                    <Text style={[styles.tdPrimary, { color: ELEMENT_COLORS[elKey] }]}>{elemNames[elKey]}</Text>
+                    <Text style={styles.td}>
+                      {pA.metadata.fullName}: {pA.elementTotals[elKey]} · {pB.metadata.fullName}: {pB.elementTotals[elKey]}
+                    </Text>
+                  </View>
+                </View>
+              ))}
+            </View>
+          </ArcaneCard>
+        )}
+
+        <OrnamentalDivider />
+
+        <ArcaneCard highlighted style={styles.ctaBox}>
+          <Text style={styles.ctaTitle}>Desvelar la lectura de la pareja</Text>
+          <Text style={styles.ctaDesc}>
+            Explora la afinidad elemental, los aspectos clave entre ambas cartas y las dinámicas afectivas del vínculo.
+          </Text>
+          <TouchableOpacity style={styles.ctaBtn} onPress={() => onRequestAnalysis(undefined, "signs")} activeOpacity={0.86}>
+            <Text style={styles.ctaBtnTxt}>Explorar Lectura de Sinastría →</Text>
+          </TouchableOpacity>
+        </ArcaneCard>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       {/* Cabecera Ceremonial Resumida */}
       <ArcaneCard style={styles.summaryCard}>
         <View style={styles.summaryTop}>
           <View style={{ flex: 1 }}>
-            <Text style={styles.kicker}>CARTA NATAL</Text>
+            <Text style={styles.kicker}>{chartTitleLabel}</Text>
             <Text style={styles.personName}>{meta.fullName}</Text>
           </View>
           <TouchableOpacity style={styles.shareBtn} onPress={handleShareChart} activeOpacity={0.8}>
@@ -92,6 +339,12 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
 
         <Text style={styles.metaLine}>{line1}</Text>
         <Text style={styles.metaSubLine}>{line2}</Text>
+        {isSolarReturn && srInfo && (
+          <Text style={styles.srDetailLine}>
+            Retorno del Sol: {srInfo.srSunFormatted}
+            {srInfo.ascInNatalHouse ? ` · Ascendente Solar en Casa ${srInfo.ascInNatalHouse} Natal` : ""}
+          </Text>
+        )}
 
         {/* Medallones de Tríada con glifos vectoriales */}
         <View style={styles.triadRow}>
@@ -171,12 +424,12 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
             <NatalWheelSvg
               rawChart={rawChart}
               selectedPlanetKey={selectedPlanetKey}
-              onSelectPlanet={setSelectedPlanetKey}
+              onSelectPlanet={(key) => setSelectedPlanetKey((prev) => (prev === key ? null : key))}
               showMinorAspects={showMinorInWheel}
             />
           </ArcaneCard>
 
-          {selectedPlanet && (
+          {selectedPlanet ? (
             <ArcaneCard highlighted style={styles.inspectorCard}>
               <View style={styles.inspectorTop}>
                 <View style={styles.inspectorLeft}>
@@ -225,6 +478,12 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
                       })
                       .join("  ·  ")
                   : "Sin aspectos mayores dentro de orbe"}
+              </Text>
+            </ArcaneCard>
+          ) : (
+            <ArcaneCard style={styles.inspectorHintCard}>
+              <Text style={styles.inspectorHintTxt}>
+                Toca cualquier planeta en la rueda para inspeccionar su posición y resaltar sus aspectos.
               </Text>
             </ArcaneCard>
           )}
@@ -425,12 +684,18 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
       <OrnamentalDivider />
 
       <ArcaneCard highlighted style={styles.ctaBox}>
-        <Text style={styles.ctaTitle}>Desvelar la lectura de tu cielo</Text>
+        <Text style={styles.ctaTitle}>
+          {isSolarReturn ? `Desvelar tu año solar ${srInfo?.targetYear ?? ""}` : "Desvelar la lectura de tu cielo"}
+        </Text>
         <Text style={styles.ctaDesc}>
-          Adéntrate en el significado de tus signos, tu ascendente, tus casas y tus aspectos.
+          {isSolarReturn
+            ? "Explora tu Ascendente solar, el foco anual del Sol y la Luna, los planetas en casas y la comparación con tu carta natal."
+            : "Adéntrate en el significado de tus signos, tu ascendente, tus casas y tus aspectos."}
         </Text>
         <TouchableOpacity style={styles.ctaBtn} onPress={() => onRequestAnalysis(undefined, "signs")} activeOpacity={0.86}>
-          <Text style={styles.ctaBtnTxt}>Explorar Interpretación →</Text>
+          <Text style={styles.ctaBtnTxt}>
+            {isSolarReturn ? "Explorar Lectura Anual →" : "Explorar Interpretación →"}
+          </Text>
         </TouchableOpacity>
       </ArcaneCard>
     </View>
@@ -443,6 +708,9 @@ const styles = StyleSheet.create({
   summaryTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 8 },
   kicker: { color: COLORS.goldAntique, fontFamily: FONTS.display, fontSize: 9.5, letterSpacing: 2.2 },
   personName: { color: COLORS.textPrimary, fontFamily: FONTS.display, fontSize: 22, fontWeight: "700", marginTop: 2 },
+  srDetailLine: { color: COLORS.goldAccent, fontFamily: FONTS.body, fontSize: 11.5, fontWeight: "600", marginTop: 4 },
+  inspectorHintCard: { paddingHorizontal: 13, paddingVertical: 10 },
+  inspectorHintTxt: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12, textAlign: "center" },
   shareBtn: {
     flexDirection: "row",
     alignItems: "center",

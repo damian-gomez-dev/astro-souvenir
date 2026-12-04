@@ -1,5 +1,5 @@
-import { calculateOfflineRawChart } from "../src/core/ephemeris";
-import { buildOfflineCuratedAnalysis } from "../src/core/interpreter";
+import { calculateOfflineRawChart, calculateOfflineSolarReturnChart, calculateOfflineSynastryChart } from "../src/core/ephemeris";
+import { buildOfflineCuratedAnalysis, buildOfflineSolarReturnAnalysis, buildOfflineSynastryAnalysis } from "../src/core/interpreter";
 import { BirthProfileInput } from "../src/types/astrology";
 
 function assertEq<T>(actual: T, expected: T, msg = ""): void {
@@ -108,6 +108,48 @@ const anaLondon = buildOfflineCuratedAnalysis(rawLondon, "bridge_3");
 assertTrue(rawLondon.interceptedAxes.length >= 1, "Expected intercepted axis at 51.5N");
 assertTrue(anaLondon.interceptedAxesCards.length >= 1, "Expected Vidal intercepted axis card");
 
+// 6. Validar Revolución Solar 2026 de Aika contra Swiss Ephemeris C (2026-12-15 18:42:36 UTC, AC Tauro 0°26')
+const { natalChart: natCheck, solarReturnChart: sr2026 } = calculateOfflineSolarReturnChart(aikaInput, {
+  targetYear: 2026,
+});
+assertEq(sr2026.chartType, "solar_return", "SR chartType");
+assertEq(sr2026.planets[0].degree, natCheck.planets[0].degree, "SR Sun degree equals Natal Sun degree");
+assertEq(sr2026.planets[0].minute, natCheck.planets[0].minute, "SR Sun minute equals Natal Sun minute");
+assertTrue(
+  sr2026.metadata.utcDateTime.startsWith("2026-12-15 18:42:"),
+  `SR 2026 UTC expected ~2026-12-15 18:42:36 UTC, got ${sr2026.metadata.utcDateTime}`
+);
+assertEq(sr2026.houses[0].signEs, "Tauro", "SR 2026 AC sign Tauro");
+assertEq(sr2026.houses[9].signEs, "Acuario", "SR 2026 MC sign Acuario");
+const srAna = buildOfflineSolarReturnAnalysis(sr2026);
+assertTrue(srAna.overviewCards.length === 3, `Expected 3 SR overview cards, got ${srAna.overviewCards.length}`);
+assertTrue(srAna.planetsCards.length === 8, `Expected 8 SR planet cards, got ${srAna.planetsCards.length}`);
+assertTrue(srAna.comparisonCards.length >= 2, `Expected >=2 SR comparison cards, got ${srAna.comparisonCards.length}`);
+
+// 7. Validar Sinastría de Parejas (entre dos cartas natales)
+const partnerInput: BirthProfileInput = {
+  fullName: "Mateo",
+  birthDate: "1995-05-10",
+  birthTime: "10:30",
+  unknownTime: false,
+  locationName: "Buenos Aires, Argentina",
+  latitude: -34.6037,
+  longitude: -58.3816,
+  timezone: "America/Argentina/Buenos_Aires",
+  houseSystem: "P",
+};
+const rawSyn = calculateOfflineSynastryChart(aikaInput, partnerInput);
+assertEq(rawSyn.chartType, "synastry", "Synastry chartType");
+assertTrue(Boolean(rawSyn.synastry), "Synastry payload present");
+assertTrue(rawSyn.synastry!.interAspects.length >= 10, `Expected >=10 synastry inter-aspects, got ${rawSyn.synastry!.interAspects.length}`);
+const synAna = buildOfflineSynastryAnalysis(rawSyn);
+assertEq(synAna.affinityCards.length, 4, "Synastry 4 affinity cards");
+assertTrue(synAna.aspectCards.length >= 5, `Expected >=5 synastry aspect cards, got ${synAna.aspectCards.length}`);
+assertTrue(synAna.stylesAndDynamicsCards.length >= 2, `Expected >=2 synastry styles/dynamics cards, got ${synAna.stylesAndDynamicsCards.length}`);
+const synCurated = buildOfflineCuratedAnalysis(rawSyn, "bridge_3");
+assertEq(synCurated.chartType, "synastry", "Curated synastry chartType");
+assertTrue(Boolean(synCurated.synastryAnalysis), "Curated synastryAnalysis attached");
+
 console.log(
-  `ALL TESTS PASSED! Aika relevance filter: ${anaAika.relevanceStats.matchedCount} matched, ${anaAika.relevanceStats.filteredOutCount} irrelevant passages filtered out.`
+  `ALL TESTS PASSED! Aika relevance filter: ${anaAika.relevanceStats.matchedCount} matched, ${anaAika.relevanceStats.filteredOutCount} irrelevant passages filtered out. SR 2026 UTC: ${sr2026.metadata.utcDateTime} (AC ${sr2026.houses[0].formatted}). Synastry aspects: ${rawSyn.synastry!.interAspects.length} (${synAna.aspectCards.length} interpreted).`
 );

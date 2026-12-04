@@ -6,13 +6,18 @@ import { ArcaneCard, OrnamentalDivider } from "../components/MysticChrome";
 import { searchOfflineCities } from "../core/locations";
 import { EMPTY_BIRTH_FORM_INPUT } from "../core/storage";
 import { COLORS, FONTS, RADIUS } from "../theme/colors";
-import { BirthProfileInput, HouseSystemCode, OfflineCity, SavedBirthProfile } from "../types/astrology";
+import { BirthProfileInput, ChartTypeKey, HouseSystemCode, OfflineCity, SavedBirthProfile, SolarReturnOptions } from "../types/astrology";
 
 interface Props {
   initialInput: BirthProfileInput | null;
+  initialChartType: ChartTypeKey;
+  initialSolarReturnOptions: SolarReturnOptions;
+  initialSynastryIds: { aId: string | null; bId: string | null };
   savedProfiles: SavedBirthProfile[];
   guardNotice?: string | null;
-  onCalculate: (input: BirthProfileInput) => Promise<void> | void;
+  onCalculate: (input: BirthProfileInput, chartType: ChartTypeKey, srOpts: SolarReturnOptions) => Promise<void> | void;
+  onCalculateSynastry: (aId: string, bId: string) => void;
+  onChartTypeChange: (chartType: ChartTypeKey) => void;
   onSaveProfile: (input: BirthProfileInput) => Promise<SavedBirthProfile | void> | void;
   onSetFavorite: (id: string) => void;
   onDeleteProfile: (id: string) => void;
@@ -21,16 +26,23 @@ interface Props {
 
 export const BirthFormScreen: React.FC<Props> = ({
   initialInput,
+  initialChartType,
+  initialSolarReturnOptions,
+  initialSynastryIds,
   savedProfiles,
   guardNotice,
   onCalculate,
+  onCalculateSynastry,
+  onChartTypeChange,
   onSaveProfile,
   onSetFavorite,
   onDeleteProfile,
   onSelectSavedProfile,
 }) => {
   const seed = initialInput || EMPTY_BIRTH_FORM_INPUT;
-  const [editingId, setEditingId] = useState<string | undefined>(seed.id);
+  // editingId solo se activa cuando el usuario presiona explícitamente "Editar" en una carta guardada
+  const [editingId, setEditingId] = useState<string | undefined>(undefined);
+  const [editingName, setEditingName] = useState<string | null>(null);
   const [fullName, setFullName] = useState(seed.fullName);
   const [birthDate, setBirthDate] = useState(seed.birthDate);
   const [birthTime, setBirthTime] = useState(seed.birthTime);
@@ -42,6 +54,16 @@ export const BirthFormScreen: React.FC<Props> = ({
   const [cityConfirmed, setCityConfirmed] = useState(Boolean(seed.locationName));
   const [houseSystem, setHouseSystem] = useState<HouseSystemCode>(seed.houseSystem);
 
+  const [chartType, setChartType] = useState<ChartTypeKey>(initialChartType);
+  const [synAId, setSynAId] = useState<string | null>(initialSynastryIds.aId || savedProfiles[0]?.id || null);
+  const [synBId, setSynBId] = useState<string | null>(initialSynastryIds.bId || savedProfiles[1]?.id || null);
+  const [srYearText, setSrYearText] = useState(String(initialSolarReturnOptions.targetYear || new Date().getFullYear()));
+  const [srCityQuery, setSrCityQuery] = useState(initialSolarReturnOptions.locationName || "");
+  const [srLat, setSrLat] = useState<number | undefined>(initialSolarReturnOptions.latitude);
+  const [srLon, setSrLon] = useState<number | undefined>(initialSolarReturnOptions.longitude);
+  const [srTz, setSrTz] = useState<string | undefined>(initialSolarReturnOptions.timezone);
+  const [showSrCitySuggestions, setShowSrCitySuggestions] = useState(false);
+
   const [savedDropdownOpen, setSavedDropdownOpen] = useState(false);
   const [showCitySuggestions, setShowCitySuggestions] = useState(false);
   const [dateModalOpen, setDateModalOpen] = useState(false);
@@ -52,17 +74,36 @@ export const BirthFormScreen: React.FC<Props> = ({
   useEffect(() => {
     if (savedProfiles.length === 0) {
       setEditingId(undefined);
+      setEditingName(null);
       setSavedDropdownOpen(false);
-    } else if (editingId && !savedProfiles.some((p) => p.id === editingId)) {
-      setEditingId(undefined);
+      setSynAId(null);
+      setSynBId(null);
+    } else {
+      if (editingId && !savedProfiles.some((p) => p.id === editingId)) {
+        setEditingId(undefined);
+        setEditingName(null);
+      }
+      if (!synAId || !savedProfiles.some((p) => p.id === synAId)) {
+        setSynAId(savedProfiles[0].id);
+      }
+      if (savedProfiles.length >= 2 && (!synBId || !savedProfiles.some((p) => p.id === synBId) || synBId === synAId)) {
+        const second = savedProfiles.find((p) => p.id !== (synAId || savedProfiles[0].id));
+        if (second) setSynBId(second.id);
+      }
     }
-  }, [savedProfiles, editingId]);
+  }, [savedProfiles, editingId, synAId, synBId]);
 
   const cityResults = useMemo(() => searchOfflineCities(cityQuery, 6), [cityQuery]);
-  const activeSaved = savedProfiles.find((p) => p.id === editingId) || savedProfiles.find((p) => p.isFavorite) || savedProfiles[0];
+  const srCityResults = useMemo(() => searchOfflineCities(srCityQuery, 6), [srCityQuery]);
+  const activeSaved =
+    savedProfiles.find((p) => p.id === (editingId || initialInput?.id)) ||
+    savedProfiles.find((p) => p.isFavorite) ||
+    savedProfiles[0];
 
   const loadIntoForm = (p: SavedBirthProfile, openChartImmediately: boolean) => {
-    setEditingId(p.id);
+    // Solo activamos modo edición si el usuario tocó el botón "Editar" (openChartImmediately === false)
+    setEditingId(openChartImmediately ? undefined : p.id);
+    setEditingName(openChartImmediately ? null : p.fullName);
     setFullName(p.fullName);
     setBirthDate(p.birthDate);
     setBirthTime(p.birthTime);
@@ -82,6 +123,7 @@ export const BirthFormScreen: React.FC<Props> = ({
 
   const resetForNewPerson = () => {
     setEditingId(undefined);
+    setEditingName(null);
     setFullName("");
     setBirthDate(EMPTY_BIRTH_FORM_INPUT.birthDate);
     setBirthTime(EMPTY_BIRTH_FORM_INPUT.birthTime);
@@ -160,17 +202,57 @@ export const BirthFormScreen: React.FC<Props> = ({
   };
 
   const handleCalcPress = async () => {
+    if (chartType === "synastry") {
+      if (savedProfiles.length < 2) {
+        setFormError("Guarda al menos 2 cartas natales para calcular una Sinastría de Parejas.");
+        return;
+      }
+      const idA = synAId || savedProfiles[0].id;
+      const idB = synBId || savedProfiles.find((p) => p.id !== idA)?.id || null;
+      if (!idA || !idB || idA === idB) {
+        setFormError("Selecciona dos personas distintas de tus cartas guardadas.");
+        return;
+      }
+      setFormError(null);
+      onCalculateSynastry(idA, idB);
+      return;
+    }
+
     const valid = buildValidatedInput();
-    if (valid) await onCalculate(valid);
+    if (!valid) return;
+    let parsedYear = Number(srYearText.trim());
+    if (!Number.isFinite(parsedYear) || parsedYear < 1920 || parsedYear > 2050) {
+      parsedYear = new Date().getFullYear();
+      setSrYearText(String(parsedYear));
+    }
+    let srOpts: SolarReturnOptions = { targetYear: parsedYear };
+    if (chartType === "solar_return" && srCityQuery.trim()) {
+      if (srLat !== undefined && srLon !== undefined && srTz) {
+        srOpts = { targetYear: parsedYear, locationName: srCityQuery.trim(), latitude: srLat, longitude: srLon, timezone: srTz };
+      } else {
+        const bestSr = searchOfflineCities(srCityQuery.trim(), 1)[0];
+        if (bestSr) {
+          srOpts = {
+            targetYear: parsedYear,
+            locationName: bestSr.displayName,
+            latitude: bestSr.latitude,
+            longitude: bestSr.longitude,
+            timezone: bestSr.timezone,
+          };
+        }
+      }
+    }
+    setEditingId(undefined);
+    setEditingName(null);
+    await onCalculate(valid, chartType, srOpts);
   };
 
   const handleSavePress = async () => {
     const valid = buildValidatedInput();
     if (valid) {
-      const saved = await onSaveProfile(valid);
-      if (saved && typeof saved === "object" && "id" in saved) {
-        setEditingId(saved.id);
-      }
+      await onSaveProfile(valid);
+      setEditingId(undefined);
+      setEditingName(null);
       setSavedFeedback(true);
       setTimeout(() => setSavedFeedback(false), 1800);
     }
@@ -323,6 +405,16 @@ export const BirthFormScreen: React.FC<Props> = ({
       </Text>
 
       <ArcaneCard style={styles.card}>
+        {editingId && (
+          <View style={styles.editBanner}>
+            <Text style={styles.editBannerTxt} numberOfLines={1}>
+              Editando: {editingName || fullName}
+            </Text>
+            <TouchableOpacity onPress={resetForNewPerson}>
+              <Text style={styles.editCancelTxt}>Cancelar</Text>
+            </TouchableOpacity>
+          </View>
+        )}
         <View style={styles.field}>
           <Text style={styles.label}>NOMBRE</Text>
           <TextInput
@@ -436,40 +528,201 @@ export const BirthFormScreen: React.FC<Props> = ({
           </View>
         </View>
 
-        {/* Tipo de carta (solo Carta Natal habilitada por ahora) */}
+        {/* Tipo de carta (Carta Natal, Revolución Solar y Sinastría de Parejas habilitadas) */}
         <View style={styles.field}>
           <Text style={styles.label}>TIPO DE CARTA</Text>
           <View style={styles.chartTypeGrid}>
             {(
               [
                 ["natal", "Carta Natal", true],
-                ["solar_return", "Revolución Solar", false],
+                ["solar_return", "Revolución Solar", true],
                 ["solar_progressed", "Revolución Solar Progresada", false],
-                ["synastry", "Sinastría de Parejas", false],
+                ["synastry", "Sinastría de Parejas", true],
               ] as const
-            ).map(([key, label, enabled]) => (
-              <TouchableOpacity
-                key={key}
-                disabled={!enabled}
-                activeOpacity={enabled ? 0.85 : 1}
-                style={[styles.chartTypePill, enabled ? styles.chartTypePillActive : styles.chartTypePillDisabled]}
-              >
-                <Text
-                  style={[styles.chartTypeTxt, enabled ? styles.chartTypeTxtActive : styles.chartTypeTxtDisabled]}
-                  numberOfLines={2}
+            ).map(([key, label, enabled]) => {
+              const isSelected = chartType === key;
+              return (
+                <TouchableOpacity
+                  key={key}
+                  disabled={!enabled}
+                  activeOpacity={enabled ? 0.85 : 1}
+                  onPress={() => {
+                    if (!enabled) return;
+                    setChartType(key);
+                    onChartTypeChange(key);
+                    setFormError(null);
+                  }}
+                  style={[
+                    styles.chartTypePill,
+                    !enabled
+                      ? styles.chartTypePillDisabled
+                      : isSelected
+                      ? styles.chartTypePillActive
+                      : styles.chartTypePillIdle,
+                  ]}
                 >
-                  {label}
-                </Text>
-                {!enabled && <Text style={styles.soonTag}>Próximamente</Text>}
-              </TouchableOpacity>
-            ))}
+                  <Text
+                    style={[
+                      styles.chartTypeTxt,
+                      !enabled
+                        ? styles.chartTypeTxtDisabled
+                        : isSelected
+                        ? styles.chartTypeTxtActive
+                        : styles.chartTypeTxtIdle,
+                    ]}
+                    numberOfLines={2}
+                  >
+                    {label}
+                  </Text>
+                  {!enabled && <Text style={styles.soonTag}>Próximamente</Text>}
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </View>
+
+        {chartType === "synastry" && (
+          <View style={styles.srOptionsBox}>
+            <Text style={styles.label}>SELECCIONAR LAS DOS CARTAS NATALES</Text>
+            {savedProfiles.length < 2 ? (
+              <Text style={styles.warnText}>
+                Necesitas al menos 2 cartas guardadas para calcular una Sinastría de Parejas. Guarda una segunda carta natal y luego vuelve a elegir esta opción.
+              </Text>
+            ) : (
+              <>
+                <View style={styles.field}>
+                  <Text style={styles.srSubLabel}>Persona 1 (anillo interior dorado)</Text>
+                  <View style={styles.synPickWrap}>
+                    {savedProfiles.map((p) => {
+                      const sel = synAId === p.id;
+                      return (
+                        <TouchableOpacity
+                          key={`a-${p.id}`}
+                          onPress={() => {
+                            setSynAId(p.id);
+                            if (synBId === p.id) {
+                              const other = savedProfiles.find((x) => x.id !== p.id);
+                              if (other) setSynBId(other.id);
+                            }
+                          }}
+                          style={[styles.synPickPill, sel && styles.synPickPillA]}
+                        >
+                          <Text style={[styles.synPickTxt, sel && styles.synPickTxtA]} numberOfLines={1}>
+                            {p.fullName}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                </View>
+
+                <View style={styles.field}>
+                  <Text style={styles.srSubLabel}>Persona 2 (anillo exterior amatista)</Text>
+                  <View style={styles.synPickWrap}>
+                    {savedProfiles.map((p) => {
+                      const sel = synBId === p.id;
+                      const sameAsA = synAId === p.id;
+                      return (
+                        <TouchableOpacity
+                          key={`b-${p.id}`}
+                          disabled={sameAsA}
+                          onPress={() => setSynBId(p.id)}
+                          style={[
+                            styles.synPickPill,
+                            sel && styles.synPickPillB,
+                            sameAsA && { opacity: 0.32 },
+                          ]}
+                        >
+                          <Text style={[styles.synPickTxt, sel && styles.synPickTxtB]} numberOfLines={1}>
+                            {p.fullName}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                </View>
+              </>
+            )}
+          </View>
+        )}
+
+        {chartType === "solar_return" && (
+          <View style={styles.srOptionsBox}>
+            <Text style={styles.label}>PARÁMETROS DE REVOLUCIÓN SOLAR</Text>
+            <View style={styles.srYearRow}>
+              <Text style={styles.srSubLabel}>Año del retorno</Text>
+              <View style={styles.srStepper}>
+                <TouchableOpacity
+                  style={styles.srStepBtn}
+                  onPress={() => setSrYearText((y) => String(Math.max(1920, (Number(y) || new Date().getFullYear()) - 1)))}
+                >
+                  <Text style={styles.srStepBtnTxt}>−</Text>
+                </TouchableOpacity>
+                <TextInput
+                  style={styles.srYearInput}
+                  value={srYearText}
+                  onChangeText={setSrYearText}
+                  keyboardType="number-pad"
+                  maxLength={4}
+                />
+                <TouchableOpacity
+                  style={styles.srStepBtn}
+                  onPress={() => setSrYearText((y) => String(Math.min(2050, (Number(y) || new Date().getFullYear()) + 1)))}
+                >
+                  <Text style={styles.srStepBtnTxt}>+</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            <View style={styles.field}>
+              <Text style={styles.srSubLabel}>Lugar de residencia / cumpleaños (opcional)</Text>
+              <TextInput
+                style={styles.input}
+                value={srCityQuery}
+                onFocus={() => setShowSrCitySuggestions(true)}
+                onChangeText={(txt) => {
+                  setSrCityQuery(txt);
+                  setSrLat(undefined);
+                  setSrLon(undefined);
+                  setSrTz(undefined);
+                  setShowSrCitySuggestions(true);
+                }}
+                placeholder="Mismo lugar de nacimiento"
+                placeholderTextColor={COLORS.textMuted}
+              />
+              {showSrCitySuggestions && srCityQuery.trim().length > 0 && srCityResults.length > 0 && (
+                <View style={styles.dropdown}>
+                  {srCityResults.map((c) => (
+                    <TouchableOpacity
+                      key={c.id}
+                      style={styles.dropdownItem}
+                      onPress={() => {
+                        setSrCityQuery(c.displayName);
+                        setSrLat(c.latitude);
+                        setSrLon(c.longitude);
+                        setSrTz(c.timezone);
+                        setShowSrCitySuggestions(false);
+                      }}
+                    >
+                      <Text style={styles.dropdownName}>{c.displayName}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+            </View>
+          </View>
+        )}
 
         {formError && <Text style={styles.errorTxt}>{formError}</Text>}
 
         <TouchableOpacity style={styles.primaryBtn} onPress={handleCalcPress} activeOpacity={0.86}>
-          <Text style={styles.primaryBtnTxt}>Crear Carta Natal</Text>
+          <Text style={styles.primaryBtnTxt}>
+            {chartType === "synastry"
+              ? "Crear Sinastría de Parejas"
+              : chartType === "solar_return"
+              ? "Crear Revolución Solar"
+              : "Crear Carta Natal"}
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.secondaryBtn} onPress={handleSavePress} activeOpacity={0.8}>
@@ -648,6 +901,19 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   card: { padding: 15, gap: 13 },
+  editBanner: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: COLORS.goldSoft,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    borderRadius: RADIUS.xs,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+  },
+  editBannerTxt: { color: COLORS.goldBright, fontFamily: FONTS.body, fontSize: 12, fontWeight: "700", flex: 1 },
+  editCancelTxt: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 11.5, fontWeight: "600", marginLeft: 8 },
   field: { gap: 6 },
   row2: { flexDirection: "row", gap: 10 },
   label: { color: COLORS.goldAntique, fontFamily: FONTS.body, fontSize: 10.5, fontWeight: "700", letterSpacing: 1.2 },
@@ -736,6 +1002,7 @@ const styles = StyleSheet.create({
     minHeight: 50,
   },
   chartTypePillActive: { borderColor: COLORS.goldAccent, backgroundColor: COLORS.goldSoft },
+  chartTypePillIdle: { borderColor: COLORS.borderSubtle, backgroundColor: COLORS.bgInput },
   chartTypePillDisabled: {
     borderColor: COLORS.borderSubtle,
     backgroundColor: COLORS.bgInput,
@@ -743,6 +1010,7 @@ const styles = StyleSheet.create({
   },
   chartTypeTxt: { fontFamily: FONTS.body, fontSize: 12, textAlign: "center", lineHeight: 15 },
   chartTypeTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
+  chartTypeTxtIdle: { color: COLORS.textPrimary, fontWeight: "600" },
   chartTypeTxtDisabled: { color: COLORS.textSecondary, fontWeight: "600" },
   soonTag: {
     color: COLORS.textMuted,
@@ -751,6 +1019,55 @@ const styles = StyleSheet.create({
     marginTop: 3,
     letterSpacing: 0.4,
   },
+  srOptionsBox: {
+    backgroundColor: "rgba(26,19,48,0.68)",
+    borderRadius: RADIUS.sm,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    gap: 10,
+  },
+  srYearRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  srSubLabel: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12, fontWeight: "600" },
+  srStepper: { flexDirection: "row", alignItems: "center", gap: 6 },
+  srStepBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: RADIUS.xs,
+    backgroundColor: COLORS.bgElevated,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  srStepBtnTxt: { color: COLORS.goldBright, fontSize: 16, fontWeight: "700" },
+  srYearInput: {
+    width: 68,
+    textAlign: "center",
+    backgroundColor: COLORS.bgInput,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    borderRadius: RADIUS.xs,
+    paddingVertical: 5,
+    color: COLORS.goldBright,
+    fontFamily: FONTS.display,
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  synPickWrap: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  synPickPill: {
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: RADIUS.xs,
+    backgroundColor: COLORS.bgInput,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+  },
+  synPickPillA: { borderColor: COLORS.goldAccent, backgroundColor: COLORS.goldSoft },
+  synPickPillB: { borderColor: "#B99DF6", backgroundColor: "rgba(185,157,246,0.16)" },
+  synPickTxt: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12, fontWeight: "600" },
+  synPickTxtA: { color: COLORS.goldBright, fontWeight: "700" },
+  synPickTxtB: { color: "#E5D5FF", fontWeight: "700" },
   errorTxt: { color: COLORS.fire, fontFamily: FONTS.body, fontSize: 12, fontWeight: "600" },
   primaryBtn: {
     backgroundColor: COLORS.goldAccent,

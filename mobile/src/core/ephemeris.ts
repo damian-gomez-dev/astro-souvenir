@@ -4,12 +4,20 @@ import {
   AspectItem,
   BalanceCell,
   BirthProfileInput,
+  ChartTypeKey,
   ElementKey,
   HouseCusp,
   HouseSystemCode,
   ModalityKey,
   PlanetPosition,
   RawChartData,
+  SolarReturnCrossAspect,
+  SolarReturnOptions,
+  SolarReturnOverlay,
+  SolarReturnPlanetNatalLink,
+  SolarReturnRepeatedAspect,
+  SynastryAspectItem,
+  SynastryData,
 } from "../types/astrology";
 import { formatCoordDms } from "./locations";
 import { detectInterceptedAxes } from "./relevance";
@@ -398,6 +406,56 @@ export function calculateOfflineRawChart(input: BirthProfileInput): RawChartData
     0,
     input.timezone
   );
+
+  return buildChartAtUtcDate({
+    fullName: input.fullName,
+    displayDate: input.birthDate,
+    birthTimeInput: input.birthTime,
+    effectiveLocalTime: effectiveTimeStr,
+    unknownTime: input.unknownTime,
+    utcDate,
+    offsetFormatted,
+    locationName: input.locationName,
+    latitude: input.latitude,
+    longitude: input.longitude,
+    timezone: input.timezone,
+    houseSystem: input.houseSystem,
+    chartType: "natal",
+  });
+}
+
+interface BuildChartAtUtcParams {
+  fullName: string;
+  displayDate: string;
+  birthTimeInput: string;
+  effectiveLocalTime: string;
+  unknownTime: boolean;
+  utcDate: Date;
+  offsetFormatted: string;
+  locationName: string;
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  houseSystem: HouseSystemCode;
+  chartType: ChartTypeKey;
+  extraWarnings?: string[];
+  solarReturn?: SolarReturnOverlay | null;
+}
+
+function buildChartAtUtcDate(params: BuildChartAtUtcParams): RawChartData {
+  const { utcDate, offsetFormatted, effectiveLocalTime } = params;
+  const input = {
+    fullName: params.fullName,
+    birthDate: params.displayDate,
+    birthTime: params.birthTimeInput,
+    unknownTime: params.unknownTime,
+    locationName: params.locationName,
+    latitude: params.latitude,
+    longitude: params.longitude,
+    timezone: params.timezone,
+    houseSystem: params.houseSystem,
+  };
+  const effectiveTimeStr = effectiveLocalTime;
   const astroTime = Astronomy.MakeTime(utcDate);
   const jdUt = dateToJulianDayUt(utcDate);
 
@@ -636,6 +694,10 @@ export function calculateOfflineRawChart(input: BirthProfileInput): RawChartData
     );
   }
 
+  if (params.extraWarnings && params.extraWarnings.length) {
+    warnings.push(...params.extraWarnings);
+  }
+
   return {
     metadata: {
       fullName: input.fullName.trim() || "Consultante",
@@ -666,5 +728,655 @@ export function calculateOfflineRawChart(input: BirthProfileInput): RawChartData
     elementModalityMatrix: matrix,
     elementTotals,
     modalityTotals,
+    chartType: params.chartType,
+    solarReturn: params.solarReturn ?? null,
+  };
+}
+
+function utcDateToLocalParts(
+  utcDate: Date,
+  timeZone: string
+): { localDate: string; localTime: string; localTimeSeconds: string; offsetFormatted: string } {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    }).formatToParts(utcDate);
+    const get = (type: string) => parts.find((p) => p.type === type)?.value || "00";
+    const y = Number(get("year"));
+    const mo = Number(get("month"));
+    const d = Number(get("day"));
+    const h = Number(get("hour")) % 24;
+    const mi = Number(get("minute"));
+    const s = Number(get("second"));
+
+    const localAsUtc = Date.UTC(y, mo - 1, d, h, mi, s);
+    const offsetMin = Math.round((localAsUtc - utcDate.getTime()) / 60000);
+    const sign = offsetMin >= 0 ? "+" : "-";
+    const absMin = Math.abs(offsetMin);
+    const oh = String(Math.floor(absMin / 60)).padStart(2, "0");
+    const om = String(absMin % 60).padStart(2, "0");
+
+    return {
+      localDate: `${String(y).padStart(4, "0")}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+      localTime: `${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}`,
+      localTimeSeconds: `${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}:${String(s).padStart(2, "0")}`,
+      offsetFormatted: `UTC${sign}${oh}:${om}`,
+    };
+  } catch {
+    const iso = utcDate.toISOString();
+    return {
+      localDate: iso.slice(0, 10),
+      localTime: iso.slice(11, 16),
+      localTimeSeconds: iso.slice(11, 19),
+      offsetFormatted: "UTC+00:00",
+    };
+  }
+}
+
+/**
+ * Resuelve por Newton-Raphson el instante UTC exacto en que el Sol aparente geocéntrico
+ * vuelve a ocupar la misma longitud eclíptica tropical exacta del Sol natal (< 0.001").
+ */
+function findSolarReturnUtc(
+  natalSunLon: number,
+  targetYear: number,
+  birthMonth: number,
+  birthDay: number
+): Date {
+  let ms = Date.UTC(targetYear, birthMonth - 1, birthDay, 12, 0, 0);
+  for (let i = 0; i < 12; i++) {
+    const t = Astronomy.MakeTime(new Date(ms));
+    const curLon = apparentEclipticOfDate(Astronomy.Body.Sun, t).lon;
+    let diff = natalSunLon - curLon;
+    if (diff > 180) diff -= 360;
+    if (diff < -180) diff += 360;
+    if (Math.abs(diff) < 1e-7) break;
+    const spd = calcBodyPositionAndSpeed(Astronomy.Body.Sun, t).speed;
+    ms += (diff / spd) * 86400000;
+  }
+  return new Date(Math.round(ms / 1000) * 1000);
+}
+
+/**
+ * Calcula la carta completa de Revolución Solar para un año objetivo y una ubicación opcional
+ * (por defecto la ciudad natal), junto con la superposición y contactos estrechos con la Carta Natal.
+ */
+export function calculateOfflineSolarReturnChart(
+  natalInput: BirthProfileInput,
+  options: SolarReturnOptions
+): { natalChart: RawChartData; solarReturnChart: RawChartData } {
+  const natalChart = calculateOfflineRawChart(natalInput);
+  const [birthY, birthMo, birthDay] = natalInput.birthDate.split("-").map(Number);
+  const effectiveBirthTime = natalInput.unknownTime ? "12:00" : natalInput.birthTime || "12:00";
+  const [bh, bm] = effectiveBirthTime.split(":").map(Number);
+
+  const { utcDate: natalUtc } = resolveHistoricalLocalToUtc(
+    birthY,
+    birthMo,
+    birthDay,
+    bh,
+    bm || 0,
+    0,
+    natalInput.timezone
+  );
+  const natalSunLonExact = apparentEclipticOfDate(Astronomy.Body.Sun, Astronomy.MakeTime(natalUtc)).lon;
+
+  const targetYear = Math.max(1920, Math.min(2050, Math.round(options.targetYear)));
+  const srUtcDate = findSolarReturnUtc(natalSunLonExact, targetYear, birthMo, birthDay);
+
+  const srLocationName = options.locationName?.trim() || natalInput.locationName;
+  const srLat = options.latitude ?? natalInput.latitude;
+  const srLon = options.longitude ?? natalInput.longitude;
+  const srTz = options.timezone || natalInput.timezone;
+
+  const localParts = utcDateToLocalParts(srUtcDate, srTz);
+
+  const extraWarnings: string[] = [];
+  if (natalInput.unknownTime) {
+    extraWarnings.push(
+      "Al desconocerse la hora natal exacta, el grado exacto del Sol natal varía ~±0.5° (±12 hs en el retorno), por lo que se omiten Ascendente y Casas de la Revolución Solar."
+    );
+  }
+
+  const srBaseChart = buildChartAtUtcDate({
+    fullName: natalInput.fullName,
+    displayDate: localParts.localDate,
+    birthTimeInput: localParts.localTime,
+    effectiveLocalTime: localParts.localTime,
+    unknownTime: natalInput.unknownTime,
+    utcDate: srUtcDate,
+    offsetFormatted: localParts.offsetFormatted,
+    locationName: srLocationName,
+    latitude: srLat,
+    longitude: srLon,
+    timezone: srTz,
+    houseSystem: natalInput.houseSystem,
+    chartType: "solar_return",
+    extraWarnings,
+  });
+
+  // Superposición RS vs. Carta Natal (Volguine, Curso RS 2–8, Roverano)
+  const natalCuspsRaw = natalChart.houses.map((h) => h.longitude);
+  const srCuspsRaw = srBaseChart.houses.map((h) => h.longitude);
+
+  let ascInNatalHouse: number | null = null;
+  let mcInNatalHouse: number | null = null;
+  let ascModality: ModalityKey | null = null;
+  let mcModality: ModalityKey | null = null;
+  let ascElement: ElementKey | null = null;
+  let leoCuspHouse: number | null = null;
+  const houseOverlays: { srHouse: number; srSignEs: string; natalHouse: number }[] = [];
+
+  if (!natalInput.unknownTime && srBaseChart.houses.length === 12 && natalCuspsRaw.length === 12) {
+    ascInNatalHouse = findHouseForLongitude(srBaseChart.houses[0].longitude, natalCuspsRaw).house;
+    mcInNatalHouse = findHouseForLongitude(srBaseChart.houses[9].longitude, natalCuspsRaw).house;
+    const ascSignMeta = SIGNS_META.find((s) => s.key === srBaseChart.houses[0].signKey);
+    const mcSignMeta = SIGNS_META.find((s) => s.key === srBaseChart.houses[9].signKey);
+    ascModality = ascSignMeta?.modality ?? null;
+    ascElement = ascSignMeta?.element ?? null;
+    mcModality = mcSignMeta?.modality ?? null;
+
+    const leoHouseObj = srBaseChart.houses.find((h) => h.signKey === "leo");
+    leoCuspHouse = leoHouseObj ? leoHouseObj.house : null;
+
+    for (const h of srBaseChart.houses) {
+      houseOverlays.push({
+        srHouse: h.house,
+        srSignEs: h.signEs,
+        natalHouse: findHouseForLongitude(h.longitude, natalCuspsRaw).house,
+      });
+    }
+  }
+
+  // Planetas Angulares (en Casas 1, 4, 7, 10 o a <= 5° de un ángulo desde casas cadentes)
+  const angularPlanets: SolarReturnOverlay["angularPlanets"] = [];
+  if (!natalInput.unknownTime && srCuspsRaw.length === 12) {
+    const angles = [
+      { house: 1, label: "Ascendente (Casa 1)", lon: srCuspsRaw[0] },
+      { house: 4, label: "Fondo del Cielo (Casa 4)", lon: srCuspsRaw[3] },
+      { house: 7, label: "Descendente (Casa 7)", lon: srCuspsRaw[6] },
+      { house: 10, label: "Medio Cielo (Casa 10)", lon: srCuspsRaw[9] },
+    ];
+    for (const p of srBaseChart.planets) {
+      if (p.key === "true_node" || p.key === "chiron") continue;
+      let matchedAngle: { label: string; orb: number } | null = null;
+      for (const ang of angles) {
+        const orb = shortestAngle(p.longitude, ang.lon);
+        if (orb <= 5.0) {
+          matchedAngle = { label: ang.label, orb: Number(orb.toFixed(1)) };
+          break;
+        }
+      }
+      if (matchedAngle) {
+        angularPlanets.push({
+          planetKey: p.key,
+          planetEs: p.nameEs,
+          house: p.mathematicalHouse || 1,
+          angleLabel: matchedAngle.label,
+          orbToAngle: matchedAngle.orb,
+        });
+      } else if (p.mathematicalHouse && [1, 4, 7, 10].includes(p.mathematicalHouse)) {
+        const angObj = angles.find((a) => a.house === p.mathematicalHouse)!;
+        angularPlanets.push({
+          planetKey: p.key,
+          planetEs: p.nameEs,
+          house: p.mathematicalHouse,
+          angleLabel: angObj.label,
+          orbToAngle: null,
+        });
+      }
+    }
+  }
+
+  // Planetas personales retrógrados (Mercurio, Venus, Marte)
+  const retrogradePersonal = srBaseChart.planets
+    .filter((p) => ["mercury", "venus", "mars"].includes(p.key) && p.retrograde)
+    .map((p) => ({ planetKey: p.key, planetEs: p.nameEs, house: p.mathematicalHouse }));
+
+  // Puntos en Grado 0° o Grado 29° (planetas y ángulos principales)
+  const degree0Points: { label: string; signEs: string }[] = [];
+  const degree29Points: { label: string; signEs: string }[] = [];
+  for (const p of srBaseChart.planets) {
+    if (p.key === "true_node" || p.key === "chiron") continue;
+    if (p.degree === 0) degree0Points.push({ label: p.nameEs, signEs: p.signEs });
+    if (p.degree === 29) degree29Points.push({ label: p.nameEs, signEs: p.signEs });
+  }
+  if (!natalInput.unknownTime && srBaseChart.houses.length === 12) {
+    for (const [idx, lbl] of [
+      [0, "Ascendente Solar"],
+      [9, "Medio Cielo Solar"],
+    ] as const) {
+      const h = srBaseChart.houses[idx];
+      if (h.degree === 0) degree0Points.push({ label: lbl, signEs: h.signEs });
+      if (h.degree === 29) degree29Points.push({ label: lbl, signEs: h.signEs });
+    }
+  }
+
+  // Fase Lunar de la Revolución Solar
+  const srSun = srBaseChart.planets[0];
+  const srMoon = srBaseChart.planets[1];
+  const elongation = norm360(srMoon.longitude - srSun.longitude);
+  let lunarPhase: SolarReturnOverlay["lunarPhase"] = "waxing";
+  if (elongation <= 12 || elongation >= 348) lunarPhase = "new_moon";
+  else if (elongation >= 168 && elongation <= 192) lunarPhase = "full_moon";
+  else if (elongation < 180) lunarPhase = "waxing";
+  else lunarPhase = "waning";
+
+  // Relación de Mercurio con el Sol (mismo signo, anterior o siguiente)
+  const srMercury = srBaseChart.planets[2];
+  const sunSignIdx = SIGNS_META.findIndex((s) => s.key === srSun.signKey);
+  const mercSignIdx = SIGNS_META.findIndex((s) => s.key === srMercury.signKey);
+  let mercurySunRelation: SolarReturnOverlay["mercurySunRelation"] = "same_sign";
+  if ((mercSignIdx - sunSignIdx + 12) % 12 === 11) mercurySunRelation = "previous_sign";
+  else if ((mercSignIdx - sunSignIdx + 12) % 12 === 1) mercurySunRelation = "next_sign";
+
+  // Repeticiones con la Carta Natal
+  const ascSignRepeated = Boolean(
+    !natalInput.unknownTime &&
+      srBaseChart.houses.length === 12 &&
+      natalChart.houses.length === 12 &&
+      srBaseChart.houses[0].signKey === natalChart.houses[0].signKey
+  );
+  const moonSignRepeated = srMoon.signKey === natalChart.planets[1].signKey;
+
+  const planetRepetitions: SolarReturnOverlay["planetRepetitions"] = [];
+  for (const srP of srBaseChart.planets) {
+    if (["sun", "true_node", "chiron"].includes(srP.key)) continue;
+    const natP = natalChart.planets.find((np) => np.key === srP.key);
+    if (!natP) continue;
+    const sameSign = srP.signKey === natP.signKey;
+    const sameHouse = Boolean(srP.mathematicalHouse && natP.mathematicalHouse && srP.mathematicalHouse === natP.mathematicalHouse);
+    if (sameSign || sameHouse) {
+      planetRepetitions.push({
+        planetKey: srP.key,
+        planetEs: srP.nameEs,
+        sameSign,
+        sameHouse,
+        signEs: srP.signEs,
+        house: srP.mathematicalHouse,
+      });
+    }
+  }
+
+  // Vínculo natal de cada planeta (qué casa ocupa y qué casas rige en la Carta Natal y en la RS — Roverano / Volguine)
+  const planetNatalLinks: SolarReturnPlanetNatalLink[] = [];
+  for (const srP of srBaseChart.planets) {
+    if (srP.key === "true_node" || srP.key === "chiron") continue;
+    const natP = natalChart.planets.find((np) => np.key === srP.key);
+    if (!natP) continue;
+    const natalRuledHouses = !natalInput.unknownTime
+      ? natalChart.houses.filter((h) => h.rulerKey === srP.key).map((h) => h.house)
+      : [];
+    const srRuledHouses = !natalInput.unknownTime
+      ? srBaseChart.houses.filter((h) => h.rulerKey === srP.key).map((h) => h.house)
+      : [];
+    planetNatalLinks.push({
+      planetKey: srP.key,
+      planetEs: srP.nameEs,
+      natalSignEs: natP.signEs,
+      natalHouse: natP.mathematicalHouse,
+      natalRuledHouses,
+      srHouse: srP.mathematicalHouse,
+      srRuledHouses,
+    });
+  }
+
+  // Regente del año (regente del Ascendente Solar y su anclaje en la Carta Natal)
+  let yearRulerKey: string | null = null;
+  let yearRulerEs: string | null = null;
+  let yearRulerSrSignEs: string | null = null;
+  let yearRulerSrHouse: number | null = null;
+  let yearRulerNatalHouse: number | null = null;
+  let yearRulerNatalRuledHouses: number[] = [];
+
+  if (!natalInput.unknownTime && srBaseChart.houses.length === 12) {
+    const srAc = srBaseChart.houses[0];
+    yearRulerKey = srAc.rulerKey;
+    yearRulerEs = srAc.rulerEs;
+    const rulerSrObj = srBaseChart.planets.find((p) => p.key === yearRulerKey);
+    const rulerNatLink = planetNatalLinks.find((l) => l.planetKey === yearRulerKey);
+    yearRulerSrSignEs = rulerSrObj?.signEs ?? null;
+    yearRulerSrHouse = rulerSrObj?.mathematicalHouse ?? null;
+    yearRulerNatalHouse = rulerNatLink?.natalHouse ?? null;
+    yearRulerNatalRuledHouses = rulerNatLink?.natalRuledHouses ?? [];
+  }
+
+  // Repetición de aspectos natales dentro de la Revolución Solar (Curso RS 8)
+  const repeatedNatalAspects: SolarReturnRepeatedAspect[] = [];
+  const natMajorAsps = natalChart.aspects.filter(
+    (a) =>
+      a.major &&
+      !["true_node", "chiron", "ac", "mc"].includes(a.point1Key) &&
+      !["true_node", "chiron", "ac", "mc"].includes(a.point2Key)
+  );
+  const srMajorAsps = srBaseChart.aspects.filter(
+    (a) =>
+      a.major &&
+      !["true_node", "chiron", "ac", "mc"].includes(a.point1Key) &&
+      !["true_node", "chiron", "ac", "mc"].includes(a.point2Key)
+  );
+  for (const na of natMajorAsps) {
+    const match = srMajorAsps.find(
+      (sa) =>
+        (sa.point1Key === na.point1Key && sa.point2Key === na.point2Key) ||
+        (sa.point1Key === na.point2Key && sa.point2Key === na.point1Key)
+    );
+    if (match) {
+      repeatedNatalAspects.push({
+        point1Es: na.point1Es,
+        point2Es: na.point2Es,
+        natalAspectEs: na.aspectEs,
+        srAspectEs: match.aspectEs,
+        exactSameType: match.aspectKey === na.aspectKey,
+      });
+    }
+  }
+
+  // Contactos estrechos RS -> Natal (Curso RS 8 y Roverano: orbe <= 2° ángulos/cúspides RS con planetas natales, <= 4° planeta-planeta, <= 3° planetas RS a AC/MC natal)
+  const crossAspects: SolarReturnCrossAspect[] = [];
+  const majorDefs = ASPECT_DEFS.filter((d) => d.major);
+  const natTargets = natalChart.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron");
+  const srBodies = srBaseChart.planets.filter((p) => p.key !== "sun" && p.key !== "true_node" && p.key !== "chiron");
+
+  for (const srP of srBodies) {
+    for (const natP of natTargets) {
+      const ang = shortestAngle(srP.longitude, natP.longitude);
+      for (const def of majorDefs) {
+        const orb = Math.abs(ang - def.exact);
+        if (orb <= 4.0) {
+          crossAspects.push({
+            srPointKey: srP.key,
+            srPointEs: `${srP.nameEs} RS`,
+            srPointGlyph: srP.glyph,
+            natalPointKey: natP.key,
+            natalPointEs: `${natP.nameEs} natal`,
+            natalPointGlyph: natP.glyph,
+            aspectKey: def.key,
+            aspectEs: def.es,
+            aspectGlyph: def.glyph,
+            orb: Number(orb.toFixed(2)),
+            nature: def.nature as "harmonious" | "tense" | "conjunction",
+            isCuspContact: false,
+          });
+        }
+      }
+    }
+  }
+
+  if (!natalInput.unknownTime && srBaseChart.houses.length === 12) {
+    // Aspectos mayores del Ascendente RS y Medio Cielo RS a Planetas Natales (orbe <= 2°)
+    const srAngles = [
+      { key: "ac", es: "Ascendente RS", glyph: "AC", lon: srBaseChart.houses[0].longitude },
+      { key: "mc", es: "Medio Cielo RS", glyph: "MC", lon: srBaseChart.houses[9].longitude },
+    ];
+    for (const angPt of srAngles) {
+      for (const natP of natTargets) {
+        const ang = shortestAngle(angPt.lon, natP.longitude);
+        for (const def of majorDefs) {
+          const orb = Math.abs(ang - def.exact);
+          if (orb <= 2.0) {
+            crossAspects.push({
+              srPointKey: angPt.key,
+              srPointEs: angPt.es,
+              srPointGlyph: angPt.glyph,
+              natalPointKey: natP.key,
+              natalPointEs: `${natP.nameEs} natal`,
+              natalPointGlyph: natP.glyph,
+              aspectKey: def.key,
+              aspectEs: def.es,
+              aspectGlyph: def.glyph,
+              orb: Number(orb.toFixed(2)),
+              nature: def.nature as "harmonious" | "tense" | "conjunction",
+              isCuspContact: true,
+            });
+          }
+        }
+      }
+    }
+
+    // Planetas RS tocando por conjunción el Ascendente o Medio Cielo Natal (orbe <= 3°)
+    if (natalChart.houses.length === 12) {
+      const natAngles = [
+        { key: "ac", es: "Ascendente natal", glyph: "AC", lon: natalChart.houses[0].longitude },
+        { key: "mc", es: "Medio Cielo natal", glyph: "MC", lon: natalChart.houses[9].longitude },
+      ];
+      for (const srP of srBodies) {
+        for (const nAng of natAngles) {
+          const orb = shortestAngle(srP.longitude, nAng.lon);
+          if (orb <= 3.0) {
+            crossAspects.push({
+              srPointKey: srP.key,
+              srPointEs: `${srP.nameEs} RS`,
+              srPointGlyph: srP.glyph,
+              natalPointKey: nAng.key,
+              natalPointEs: nAng.es,
+              natalPointGlyph: nAng.glyph,
+              aspectKey: "conjunction",
+              aspectEs: "Conjunción",
+              aspectGlyph: "☌",
+              orb: Number(orb.toFixed(2)),
+              nature: "conjunction",
+              isCuspContact: true,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  crossAspects.sort((a, b) => a.orb - b.orb);
+
+  const solarReturnOverlay: SolarReturnOverlay = {
+    targetYear,
+    exactUtcDateTime: srUtcDate.toISOString().replace("T", " ").slice(0, 19) + " UTC",
+    exactLocalDate: localParts.localDate,
+    exactLocalTime: localParts.localTime,
+    exactLocalTimeSeconds: localParts.localTimeSeconds,
+    utcOffset: localParts.offsetFormatted,
+    natalSunFormatted: natalChart.planets[0].formatted,
+    srSunFormatted: srBaseChart.planets[0].formatted,
+    natalAscSignEs: natalChart.houses.length ? natalChart.houses[0].signEs : null,
+    ascInNatalHouse,
+    mcInNatalHouse,
+    yearRulerKey,
+    yearRulerEs,
+    yearRulerSrSignEs,
+    yearRulerSrHouse,
+    yearRulerNatalHouse,
+    yearRulerNatalRuledHouses,
+    ascModality,
+    mcModality,
+    ascElement,
+    leoCuspHouse,
+    houseOverlays,
+    planetNatalLinks,
+    angularPlanets,
+    retrogradePersonal,
+    degree0Points,
+    degree29Points,
+    lunarPhase,
+    mercurySunRelation,
+    ascSignRepeated,
+    moonSignRepeated,
+    planetRepetitions,
+    repeatedNatalAspects,
+    crossAspects: crossAspects.slice(0, 24),
+  };
+
+  srBaseChart.solarReturn = solarReturnOverlay;
+  return { natalChart, solarReturnChart: srBaseChart };
+}
+
+function getDominantElement(totals: Record<ElementKey, number>): ElementKey {
+  const order: ElementKey[] = ["fire", "earth", "air", "water"];
+  let best: ElementKey = "fire";
+  for (const el of order) {
+    if (totals[el] > totals[best]) best = el;
+  }
+  return best;
+}
+
+function synastryPairPriority(k1: string, k2: string): number {
+  const pair = [k1, k2].sort().join("_");
+  if (pair === "moon_sun") return 100;
+  if (pair === "mars_venus") return 96;
+  if (pair === "sun_venus" || pair === "moon_venus") return 92;
+  if (pair === "mars_sun" || pair === "mars_moon") return 88;
+  if (pair === "moon_moon" || pair === "sun_sun" || pair === "venus_venus") return 86;
+  if (k1 === "ac" || k2 === "ac") {
+    const other = k1 === "ac" ? k2 : k1;
+    if (["sun", "moon", "venus", "mars", "ac"].includes(other)) return 90;
+    return 72;
+  }
+  if (k1 === "saturn" || k2 === "saturn" || k1 === "pluto" || k2 === "pluto") {
+    const other = k1 === "saturn" || k1 === "pluto" ? k2 : k1;
+    if (["sun", "moon", "venus", "mars"].includes(other)) return 82;
+    return 60;
+  }
+  if (["jupiter", "neptune", "uranus", "mercury", "chiron"].includes(k1) || ["jupiter", "neptune", "uranus", "mercury", "chiron"].includes(k2)) {
+    const personal = ["sun", "moon", "venus", "mars", "mercury"];
+    if (personal.includes(k1) || personal.includes(k2)) return 74;
+    return 45;
+  }
+  return 50;
+}
+
+/**
+ * Calcula la Sinastría de Parejas entre las Cartas Natales exactas de dos personas guardadas.
+ */
+export function calculateOfflineSynastryChart(
+  inputA: BirthProfileInput,
+  inputB: BirthProfileInput
+): RawChartData {
+  const personA = calculateOfflineRawChart(inputA);
+  const personB = calculateOfflineRawChart(inputB);
+
+  const buildPoints = (chart: RawChartData) => {
+    const pts = chart.planets
+      .filter((p) => p.key !== "true_node")
+      .map((p) => ({
+        key: p.key,
+        es: p.nameEs,
+        glyph: p.glyph,
+        lon: p.longitude,
+      }));
+    if (!chart.metadata.unknownTime && chart.houses.length === 12) {
+      pts.push({
+        key: "ac",
+        es: "Ascendente",
+        glyph: "AC",
+        lon: chart.houses[0].longitude,
+      });
+    }
+    return pts;
+  };
+
+  const ptsA = buildPoints(personA);
+  const ptsB = buildPoints(personB);
+  const majorDefs = ASPECT_DEFS.filter((d) => d.major);
+  const interAspects: SynastryAspectItem[] = [];
+  const luminariesOrAc = new Set(["sun", "moon", "ac"]);
+  const personalSet = new Set(["mercury", "venus", "mars"]);
+  const outerSet = new Set(["uranus", "neptune", "pluto", "chiron"]);
+
+  for (const a of ptsA) {
+    for (const b of ptsB) {
+      // Omitimos aspectos generacionales lento-lento entre pares externos que no distinguen a la pareja
+      if (outerSet.has(a.key) && outerSet.has(b.key)) continue;
+
+      const ang = shortestAngle(a.lon, b.lon);
+      let maxOrb = 4.5;
+      if (luminariesOrAc.has(a.key) || luminariesOrAc.has(b.key)) maxOrb = 6.0;
+      else if (personalSet.has(a.key) || personalSet.has(b.key)) maxOrb = 5.0;
+      if (a.key === "chiron" || b.key === "chiron") maxOrb = Math.min(maxOrb, 3.5);
+
+      for (const def of majorDefs) {
+        const orb = Math.abs(ang - def.exact);
+        if (orb <= maxOrb) {
+          interAspects.push({
+            id: `${a.key}_${def.key}_${b.key}`,
+            person1PointKey: a.key,
+            person1PointEs: a.es,
+            person1PointGlyph: a.glyph,
+            person2PointKey: b.key,
+            person2PointEs: b.es,
+            person2PointGlyph: b.glyph,
+            aspectKey: def.key,
+            aspectEs: def.es,
+            aspectGlyph: def.glyph,
+            exactAngle: def.exact,
+            orb: Number(orb.toFixed(2)),
+            nature: def.nature as "harmonious" | "tense" | "conjunction",
+            priority: synastryPairPriority(a.key, b.key),
+          });
+        }
+      }
+    }
+  }
+
+  interAspects.sort((x, y) => {
+    const scoreX = x.priority - x.orb * 4;
+    const scoreY = y.priority - y.orb * 4;
+    return scoreY - scoreX;
+  });
+
+  const elements: ElementKey[] = ["fire", "earth", "air", "water"];
+  const dominantElementA = getDominantElement(personA.elementTotals);
+  const dominantElementB = getDominantElement(personB.elementTotals);
+  const missingElementsA = elements.filter((el) => personA.elementTotals[el] <= 1);
+  const missingElementsB = elements.filter((el) => personB.elementTotals[el] <= 1);
+
+  const complementaryElements: SynastryData["complementaryElements"] = [];
+  for (const el of elements) {
+    if (personA.elementTotals[el] <= 1 && personB.elementTotals[el] >= 3) {
+      complementaryElements.push({
+        element: el,
+        lacksPersonName: personA.metadata.fullName,
+        providesPersonName: personB.metadata.fullName,
+      });
+    }
+    if (personB.elementTotals[el] <= 1 && personA.elementTotals[el] >= 3) {
+      complementaryElements.push({
+        element: el,
+        lacksPersonName: personB.metadata.fullName,
+        providesPersonName: personA.metadata.fullName,
+      });
+    }
+  }
+
+  const harmonyCounts = {
+    conjunction: interAspects.filter((a) => a.nature === "conjunction").length,
+    harmonious: interAspects.filter((a) => a.nature === "harmonious").length,
+    tense: interAspects.filter((a) => a.nature === "tense").length,
+  };
+
+  const synastryData: SynastryData = {
+    personA,
+    personB,
+    interAspects,
+    dominantElementA,
+    dominantElementB,
+    missingElementsA,
+    missingElementsB,
+    complementaryElements,
+    harmonyCounts,
+  };
+
+  return {
+    ...personA,
+    metadata: {
+      ...personA.metadata,
+      fullName: `${personA.metadata.fullName} ✦ ${personB.metadata.fullName}`,
+    },
+    chartType: "synastry",
+    solarReturn: null,
+    synastry: synastryData,
   };
 }

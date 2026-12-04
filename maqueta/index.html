@@ -60,6 +60,10 @@
             <p class="section-desc">Ingresa el instante y el lugar exactos para crear la carta astral.</p>
 
             <form id="birthForm" class="arcane-card form-card" novalidate>
+              <div id="editingBanner" class="edit-banner" style="display:none;">
+                <span id="editingBannerTxt">Editando carta</span>
+                <button type="button" id="cancelEditBtn" class="edit-cancel-btn">Cancelar</button>
+              </div>
               <div class="field-group">
                 <label for="fullNameInput">Nombre</label>
                 <input id="fullNameInput" type="text" value="" placeholder="Tu nombre completo" required />
@@ -112,27 +116,59 @@
               <div class="field-group">
                 <label>Tipo de carta</label>
                 <div class="chart-type-grid" role="group" aria-label="Tipo de carta">
-                  <button type="button" class="chart-type-pill active" aria-pressed="true">
+                  <button type="button" class="chart-type-pill active" data-charttype="natal" aria-pressed="true">
                     <span>Carta Natal</span>
                   </button>
-                  <button type="button" class="chart-type-pill" disabled>
+                  <button type="button" class="chart-type-pill" data-charttype="solar_return" aria-pressed="false">
                     <span>Revolución Solar</span>
-                    <small class="soon-tag">Próximamente</small>
                   </button>
-                  <button type="button" class="chart-type-pill" disabled>
+                  <button type="button" class="chart-type-pill" data-charttype="solar_progressed" disabled>
                     <span>Revolución Solar Progresada</span>
                     <small class="soon-tag">Próximamente</small>
                   </button>
-                  <button type="button" class="chart-type-pill" disabled>
+                  <button type="button" class="chart-type-pill" data-charttype="synastry" aria-pressed="false">
                     <span>Sinastría de Parejas</span>
-                    <small class="soon-tag">Próximamente</small>
                   </button>
+                </div>
+              </div>
+
+              <div id="srOptionsBox" class="sr-options-box" style="display:none;">
+                <div class="kicker" style="margin-bottom:8px;">PARÁMETROS DE REVOLUCIÓN SOLAR</div>
+                <div class="sr-year-row">
+                  <span class="sr-sub-label">Año del retorno</span>
+                  <div class="sr-stepper">
+                    <button type="button" id="srYearMinusBtn" class="sr-step-btn">−</button>
+                    <input id="srYearInput" class="sr-year-input" type="number" min="1920" max="2050" value="2026" />
+                    <button type="button" id="srYearPlusBtn" class="sr-step-btn">+</button>
+                  </div>
+                </div>
+                <div class="field-group" style="margin-top:8px;">
+                  <label for="srLocationInput">Lugar de residencia / cumpleaños (opcional)</label>
+                  <input id="srLocationInput" type="text" value="" placeholder="Mismo lugar de nacimiento" autocomplete="off" />
+                  <div id="srLocationDropdown" class="autocomplete-list"></div>
+                </div>
+              </div>
+
+              <div id="synOptionsBox" class="sr-options-box" style="display:none;">
+                <div class="kicker" style="margin-bottom:8px;">SELECCIÓN DE PAREJA (CARTAS NATALES)</div>
+                <div id="synNeedTwoWarn" class="warn-inline" style="display:none;">
+                  Necesitas al menos <strong>2 cartas natales guardadas</strong> para comparar en una sinastría. Crea y guarda primero las cartas de ambas personas.
+                </div>
+                <div id="synPickersGrid" class="syn-pickers-grid">
+                  <div class="field-group">
+                    <label for="synPersonASelect"><span class="syn-dot gold"></span> Persona 1 (anillo interior)</label>
+                    <select id="synPersonASelect"></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="synPersonBSelect"><span class="syn-dot amethyst"></span> Persona 2 (anillo exterior)</label>
+                    <select id="synPersonBSelect"></select>
+                  </div>
                 </div>
               </div>
 
               <div id="formErrorMsg" class="form-error-msg" style="display:none;"></div>
 
-              <button type="submit" class="primary-cta">Crear Carta Natal</button>
+              <button type="submit" id="birthSubmitBtn" class="primary-cta">Crear Carta Natal</button>
               <button type="button" id="saveProfileBtn" class="secondary-cta">Guardar en Mis Cartas</button>
             </form>
           </section>
@@ -142,12 +178,13 @@
             <div class="arcane-card chart-summary-banner">
               <div class="chart-summary-top">
                 <div>
-                  <div class="kicker">CARTA NATAL</div>
+                  <div id="rawChartKicker" class="kicker">CARTA NATAL</div>
                   <h2 id="rawPersonName"></h2>
                 </div>
               </div>
               <div id="rawMetaLine" class="chart-meta-line"></div>
               <div id="rawLocLine" class="chart-loc-line"></div>
+              <div id="rawSrDetailLine" class="sr-detail-line" style="display:none;"></div>
               <div id="triadMount" class="triad-row"></div>
             </div>
 
@@ -167,6 +204,7 @@
                   <button type="button" id="wheelMinorToggle" class="mini-toggle active">Aspectos: Todos</button>
                 </div>
                 <div id="wheelSvgMount"></div>
+                <div id="synLegendRow" class="syn-legend-row" style="display:none;"></div>
                 <div id="planetStripMount" class="planet-strip"></div>
               </div>
               <div id="planetInspectorBox" class="arcane-card highlighted planet-inspector"></div>
@@ -175,7 +213,7 @@
             <div id="rawpane-planets" class="raw-subpane" style="display:none;">
               <div class="arcane-card">
                 <table class="raw-table">
-                  <thead>
+                  <thead id="planetsTableHead">
                     <tr>
                       <th>Astro</th>
                       <th>Signo</th>
@@ -191,7 +229,7 @@
             <div id="rawpane-houses" class="raw-subpane" style="display:none;">
               <div class="arcane-card">
                 <table class="raw-table">
-                  <thead>
+                  <thead id="housesTableHead">
                     <tr>
                       <th>Casa</th>
                       <th>Signo</th>
@@ -206,7 +244,7 @@
 
             <div id="rawpane-matrix" class="raw-subpane" style="display:none;">
               <div class="arcane-card" style="padding:12px;margin-bottom:12px;">
-                <div class="kicker" style="margin-bottom:8px;">ALQUIMIA DE ELEMENTOS</div>
+                <div id="elementsKicker" class="kicker" style="margin-bottom:8px;">ALQUIMIA DE ELEMENTOS</div>
                 <div id="elementBarsMount"></div>
               </div>
 
@@ -220,7 +258,7 @@
 
               <div class="arcane-card" style="margin-bottom:12px;">
                 <table class="raw-table">
-                  <thead>
+                  <thead id="aspectsTableHead">
                     <tr>
                       <th>Astro 1</th>
                       <th>Aspecto</th>
@@ -236,43 +274,83 @@
             <div class="ornamental-divider">✦</div>
 
             <div class="arcane-card highlighted analysis-cta-box">
-              <div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--gold-bright);">
+              <div id="rawCtaTitle" style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--gold-bright);">
                 Desvelar la lectura de tu cielo
               </div>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin:4px 0 11px;">
+              <p id="rawCtaDesc" style="font-size:13.5px;color:var(--text-secondary);margin:4px 0 11px;">
                 Adéntrate en el significado de tus signos, tu ascendente, tus casas y tus aspectos.
               </p>
               <button type="button" id="goToAnalysisBtn" class="primary-cta">Explorar Interpretación →</button>
             </div>
           </section>
 
-          <!-- PANTALLA 3: LECTURA ASTRAL (Signos[+Asc] - Casas - Aspectos - Cúspides) -->
+          <!-- PANTALLA 3: LECTURA ASTRAL (Signos[+Asc] - Casas - Aspectos - Cúspides | Revolución Solar) -->
           <section id="screen-analysis" class="screen-view">
-            <div class="kicker">LECTURA ASTRAL</div>
-            <h2 id="anaPersonName" class="section-heading" style="margin-bottom:12px;"></h2>
+            <div id="anaKicker" class="kicker">LECTURA ASTRAL</div>
+            <h2 id="anaPersonName" class="section-heading" style="margin-bottom:4px;"></h2>
+            <div id="anaSubLine" class="chart-loc-line" style="margin-bottom:12px;display:none;"></div>
 
-            <div class="segmented-tabs">
-              <button type="button" class="seg-btn active" data-anatab="signs">Signos</button>
-              <button type="button" class="seg-btn" data-anatab="houses">Casas</button>
-              <button type="button" class="seg-btn" data-anatab="aspects">Aspectos</button>
-              <button type="button" class="seg-btn" data-anatab="cusps">Cúspides</button>
+            <div id="natalAnalysisWrap">
+              <div class="segmented-tabs">
+                <button type="button" class="seg-btn active" data-anatab="signs">Signos</button>
+                <button type="button" class="seg-btn" data-anatab="houses">Casas</button>
+                <button type="button" class="seg-btn" data-anatab="aspects">Aspectos</button>
+                <button type="button" class="seg-btn" data-anatab="cusps">Cúspides</button>
+              </div>
+
+              <div id="anapane-signs" class="ana-subpane">
+                <div id="signsAndAscMount" class="interp-list"></div>
+              </div>
+
+              <div id="anapane-houses" class="ana-subpane" style="display:none;">
+                <input id="topicSearchInput" class="topic-search" type="text" placeholder="Buscar tema (vocación, vínculo, hogar, sombra...)" />
+                <div id="interpHousesPlanetsMount" class="interp-list"></div>
+              </div>
+
+              <div id="anapane-aspects" class="ana-subpane" style="display:none;">
+                <div id="interpAspectsMount" class="interp-list"></div>
+              </div>
+
+              <div id="anapane-cusps" class="ana-subpane" style="display:none;">
+                <div id="interpCuspsMount" class="interp-list"></div>
+              </div>
             </div>
 
-            <div id="anapane-signs" class="ana-subpane">
-              <div id="signsAndAscMount" class="interp-list"></div>
+            <div id="srAnalysisWrap" style="display:none;">
+              <div id="srUnknownNotice" class="warn-inline" style="display:none;margin-bottom:12px;"></div>
+              <div class="segmented-tabs" style="grid-template-columns:repeat(3,1fr);">
+                <button type="button" class="seg-btn active" data-srtab="overview">Claves del Año</button>
+                <button type="button" class="seg-btn" data-srtab="planets">Planetas</button>
+                <button type="button" class="seg-btn" data-srtab="comparison">Comparación</button>
+              </div>
+
+              <div id="srpane-overview" class="sr-subpane">
+                <div id="srOverviewMount" class="interp-list"></div>
+              </div>
+              <div id="srpane-planets" class="sr-subpane" style="display:none;">
+                <div id="srPlanetsMount" class="interp-list"></div>
+              </div>
+              <div id="srpane-comparison" class="sr-subpane" style="display:none;">
+                <div id="srComparisonMount" class="interp-list"></div>
+              </div>
             </div>
 
-            <div id="anapane-houses" class="ana-subpane" style="display:none;">
-              <input id="topicSearchInput" class="topic-search" type="text" placeholder="Buscar tema (vocación, vínculo, hogar, sombra...)" />
-              <div id="interpHousesPlanetsMount" class="interp-list"></div>
-            </div>
+            <div id="synAnalysisWrap" style="display:none;">
+              <div class="segmented-tabs" style="grid-template-columns:repeat(3,1fr);">
+                <button type="button" class="seg-btn active" data-syntab="affinity">Afinidad</button>
+                <button type="button" class="seg-btn" data-syntab="aspects">Aspectos</button>
+                <button type="button" class="seg-btn" data-syntab="styles">Estilos y Vínculo</button>
+              </div>
 
-            <div id="anapane-aspects" class="ana-subpane" style="display:none;">
-              <div id="interpAspectsMount" class="interp-list"></div>
-            </div>
-
-            <div id="anapane-cusps" class="ana-subpane" style="display:none;">
-              <div id="interpCuspsMount" class="interp-list"></div>
+              <div id="synpane-affinity" class="syn-subpane">
+                <div id="synAffinityMount" class="interp-list"></div>
+              </div>
+              <div id="synpane-aspects" class="syn-subpane" style="display:none;">
+                <div id="synAspectsMount" class="interp-list"></div>
+              </div>
+              <div id="synpane-styles" class="syn-subpane" style="display:none;">
+                <div id="synStylesMount" class="interp-list"></div>
+              </div>
             </div>
           </section>
         </div>
@@ -294,7 +372,7 @@
               <line x1="2" y1="12" x2="22" y2="12" opacity="0.7"/>
               <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
             </svg>
-            <span>Carta natal</span>
+            <span id="mobileRawTabLabel">Carta natal</span>
           </button>
           <button type="button" class="tab-item nav-locked" data-screen="analysis" aria-disabled="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">

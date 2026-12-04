@@ -1,9 +1,20 @@
 /* app.js — Astro Souvenir (A Starosta) · Simulador Móvil 1:1 */
 (function () {
-  const { searchOfflineCities, calculateOfflineRawChart, buildOfflineCuratedAnalysis } = window.AstroOfflineEngine;
+  const {
+    searchOfflineCities,
+    calculateOfflineRawChart,
+    calculateOfflineSolarReturnChart,
+    buildOfflineCuratedAnalysis,
+  } = window.AstroOfflineEngine;
 
   const STORAGE_KEY = "astro_souvenir_profiles_v2";
   const EL_COLOR = { fire: "#D96B52", earth: "#6EA687", air: "#DDB96A", water: "#6D9AD8" };
+  const CHART_TYPE_LABELS = {
+    natal: "Carta natal",
+    solar_return: "Revolución Solar",
+    solar_progressed: "Rev. Solar Progresada",
+    synastry: "Sinastría de Parejas",
+  };
 
   const EMPTY_INPUT = {
     fullName: "",
@@ -19,12 +30,22 @@
 
   const state = {
     activeScreen: "form",
-    selectedPlanetKey: "sun",
+    chartType: "natal",
+    srYear: new Date().getFullYear(),
+    srLocation: null,
+    selectedPlanetKey: null,
     showMinorInWheel: true,
     aspectFilter: "all",
     savedDropdownOpen: false,
+    activeProfileId: undefined,
     editingId: undefined,
     cityConfirmed: false,
+    formLocation: {
+      locationName: EMPTY_INPUT.locationName,
+      latitude: EMPTY_INPUT.latitude,
+      longitude: EMPTY_INPUT.longitude,
+      timezone: EMPTY_INPUT.timezone,
+    },
     currentInput: { ...EMPTY_INPUT },
     savedProfiles: [],
     rawChart: null,
@@ -141,6 +162,26 @@
     document.getElementById("newChartBtn").style.display = state.savedProfiles.length > 0 ? "inline-block" : "none";
   }
 
+  function updateChartTypeUI() {
+    const label = CHART_TYPE_LABELS[state.chartType] || "Carta natal";
+    const mobSpan = document.getElementById("mobileRawTabLabel");
+    if (mobSpan) mobSpan.textContent = label;
+
+    document.querySelectorAll("[data-charttype]").forEach((btn) => {
+      const isAct = btn.dataset.charttype === state.chartType;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+    });
+
+    const srBox = document.getElementById("srOptionsBox");
+    if (srBox) srBox.style.display = state.chartType === "solar_return" ? "block" : "none";
+
+    const submitBtn = document.getElementById("birthSubmitBtn");
+    if (submitBtn) {
+      submitBtn.textContent = state.chartType === "solar_return" ? "Crear Revolución Solar" : "Crear Carta Natal";
+    }
+  }
+
   function recomputeAll() {
     if (!state.savedProfiles.length || !state.currentInput || !state.currentInput.fullName) {
       state.rawChart = null;
@@ -148,12 +189,24 @@
       updateNavLockState();
       return;
     }
-    state.rawChart = calculateOfflineRawChart(state.currentInput);
+    if (state.chartType === "solar_return") {
+      const opts = { targetYear: state.srYear };
+      if (state.srLocation) {
+        opts.locationName = state.srLocation.displayName;
+        opts.latitude = state.srLocation.latitude;
+        opts.longitude = state.srLocation.longitude;
+        opts.timezone = state.srLocation.timezone;
+      }
+      state.rawChart = calculateOfflineSolarReturnChart(state.currentInput, opts).solarReturnChart;
+    } else {
+      state.rawChart = calculateOfflineRawChart(state.currentInput);
+    }
     // Regla fija de 3° (Dual / Puente silencioso)
     state.analysis = buildOfflineCuratedAnalysis(state.rawChart, "bridge_3", 3.0);
     renderRawChart();
     renderAnalysis();
     updateNavLockState();
+    updateChartTypeUI();
   }
 
   function switchScreen(screenName) {
@@ -181,19 +234,46 @@
     });
   }
 
+  function switchSrTab(target) {
+    document.querySelectorAll("[data-srtab]").forEach((b) => b.classList.toggle("active", b.dataset.srtab === target));
+    document.querySelectorAll(".sr-subpane").forEach((p) => {
+      p.style.display = p.id === `srpane-${target}` ? "block" : "none";
+    });
+  }
+
+  function syncEditingBanner() {
+    const banner = document.getElementById("editingBanner");
+    const txt = document.getElementById("editingBannerTxt");
+    const saveBtn = document.getElementById("saveProfileBtn");
+    const edited = state.editingId ? state.savedProfiles.find((x) => x.id === state.editingId) : null;
+    if (edited) {
+      banner.style.display = "flex";
+      txt.textContent = `Editando: ${edited.fullName}`;
+      saveBtn.textContent = "Actualizar carta guardada";
+    } else {
+      banner.style.display = "none";
+      saveBtn.textContent = "Guardar en Mis Cartas";
+    }
+  }
+
   function resetFormToEmpty() {
     state.editingId = undefined;
     state.cityConfirmed = false;
     state.savedDropdownOpen = false;
-    state.currentInput = { ...EMPTY_INPUT };
+    state.formLocation = {
+      locationName: EMPTY_INPUT.locationName,
+      latitude: EMPTY_INPUT.latitude,
+      longitude: EMPTY_INPUT.longitude,
+      timezone: EMPTY_INPUT.timezone,
+    };
     document.getElementById("fullNameInput").value = "";
     document.getElementById("birthDateInput").value = EMPTY_INPUT.birthDate;
     document.getElementById("birthTimeInput").value = EMPTY_INPUT.birthTime;
     document.getElementById("unknownTimeCheck").checked = false;
     document.getElementById("birthLocationInput").value = "";
     document.getElementById("houseSystemSelect").value = "P";
-    document.getElementById("saveProfileBtn").textContent = "Guardar en Mis Cartas";
     showFormError(null);
+    syncEditingBanner();
     syncUnknownTimeFormState();
   }
 
@@ -201,7 +281,8 @@
     const list = document.getElementById("savedProfilesMount");
     const trigger = document.getElementById("savedDropdownTrigger");
     const chevron = document.getElementById("savedChevron");
-    const activeProf = state.savedProfiles.find((x) => x.id === state.editingId) || getFavoriteProfile();
+    const activeProf =
+      state.savedProfiles.find((x) => x.id === (state.editingId || state.activeProfileId)) || getFavoriteProfile();
 
     document.getElementById("savedCountPill").textContent = String(state.savedProfiles.length);
 
@@ -232,7 +313,7 @@
     list.innerHTML = state.savedProfiles
       .map(
         (p) => `
-        <div class="saved-row-item ${p.id === state.editingId ? "active" : ""}">
+        <div class="saved-row-item ${p.id === (state.editingId || state.activeProfileId) ? "active" : ""}">
           <button type="button" class="star-fav-btn" data-favid="${p.id}" title="Marcar como carta por defecto" aria-label="Marcar como carta por defecto">
             ${starSvgHtml(Boolean(p.isFavorite), 16)}
           </button>
@@ -264,10 +345,12 @@
       btn.addEventListener("click", () => {
         const found = state.savedProfiles.find((x) => x.id === btn.dataset.loadid);
         if (found) {
-          state.editingId = found.id;
+          state.activeProfileId = found.id;
+          state.editingId = undefined;
           state.savedDropdownOpen = false;
+          state.currentInput = { ...found };
           applyInputToForm(found);
-          state.selectedPlanetKey = "sun";
+          state.selectedPlanetKey = null;
           recomputeAll();
           renderSavedProfilesStrip();
           switchScreen("raw");
@@ -293,15 +376,22 @@
         const delId = btn.dataset.delid;
         state.savedProfiles = normalizeProfiles(state.savedProfiles.filter((x) => x.id !== delId));
         if (!state.savedProfiles.length) {
+          state.activeProfileId = undefined;
           state.rawChart = null;
           state.analysis = null;
+          state.currentInput = { ...EMPTY_INPUT };
           resetFormToEmpty();
           persistProfiles();
           switchScreen("form");
         } else {
-          if (state.editingId === delId || state.currentInput.id === delId) {
+          if (state.editingId === delId) {
+            state.editingId = undefined;
+            syncEditingBanner();
+          }
+          if (state.activeProfileId === delId || state.currentInput.id === delId) {
             const fav = getFavoriteProfile();
-            state.editingId = fav.id;
+            state.activeProfileId = fav.id;
+            state.currentInput = { ...fav };
             applyInputToForm(fav);
             recomputeAll();
           }
@@ -318,12 +408,15 @@
     document.getElementById("unknownTimeCheck").checked = Boolean(inp.unknownTime);
     document.getElementById("birthLocationInput").value = inp.locationName;
     document.getElementById("houseSystemSelect").value = inp.houseSystem;
-    state.currentInput = { ...inp };
+    state.formLocation = {
+      locationName: inp.locationName,
+      latitude: inp.latitude,
+      longitude: inp.longitude,
+      timezone: inp.timezone,
+    };
     state.cityConfirmed = Boolean(inp.locationName);
     showFormError(null);
-    document.getElementById("saveProfileBtn").textContent = state.editingId
-      ? "Actualizar carta guardada"
-      : "Guardar en Mis Cartas";
+    syncEditingBanner();
     syncUnknownTimeFormState();
   }
 
@@ -342,7 +435,12 @@
   function renderRawChart() {
     const raw = state.rawChart;
     const meta = raw.metadata;
+    const isSR = raw.chartType === "solar_return";
+    const srInfo = raw.solarReturn;
 
+    document.getElementById("rawChartKicker").textContent = isSR
+      ? `REVOLUCIÓN SOLAR${srInfo ? ` ${srInfo.targetYear}` : ""}`
+      : "CARTA NATAL";
     document.getElementById("rawPersonName").textContent = meta.fullName;
     document.getElementById("anaPersonName").textContent = meta.fullName;
 
@@ -353,6 +451,26 @@
     document.getElementById("rawLocLine").textContent = meta.unknownTime
       ? meta.locationName
       : `${meta.locationName} · ${meta.houseSystemEs}`;
+
+    const srDetEl = document.getElementById("rawSrDetailLine");
+    if (isSR && srInfo) {
+      srDetEl.style.display = "block";
+      srDetEl.textContent = `Retorno del Sol: ${srInfo.srSunFormatted}${
+        srInfo.ascInNatalHouse ? ` · Ascendente Solar en Casa ${srInfo.ascInNatalHouse} Natal` : ""
+      }`;
+    } else {
+      srDetEl.style.display = "none";
+    }
+
+    document.getElementById("rawCtaTitle").textContent = isSR
+      ? `Desvelar tu año solar ${srInfo ? srInfo.targetYear : ""}`
+      : "Desvelar la lectura de tu cielo";
+    document.getElementById("rawCtaDesc").textContent = isSR
+      ? "Explora tu Ascendente solar, el foco anual del Sol y la Luna, los planetas en casas y la comparación con tu carta natal."
+      : "Adéntrate en el significado de tus signos, tu ascendente, tus casas y tus aspectos.";
+    document.getElementById("goToAnalysisBtn").textContent = isSR
+      ? "Explorar Lectura Anual →"
+      : "Explorar Interpretación →";
 
     const acSignKey = raw.houses.length ? raw.houses[0].signKey : "aries";
     document.getElementById("triadMount").innerHTML = `
@@ -378,7 +496,7 @@
       raw,
       state.selectedPlanetKey,
       (newKey) => {
-        state.selectedPlanetKey = newKey;
+        state.selectedPlanetKey = state.selectedPlanetKey === newKey ? null : newKey;
         renderRawChart();
       },
       state.showMinorInWheel
@@ -511,6 +629,20 @@
     `;
     document.getElementById("jumpToPlanetAnaBtn").addEventListener("click", () => {
       switchScreen("analysis");
+      if (raw.chartType === "solar_return") {
+        if (p.key === "sun" || p.key === "moon") {
+          switchSrTab("overview");
+          document.querySelectorAll("#srOverviewMount .interp-card").forEach((c) => {
+            c.classList.toggle("open", c.dataset.srid === `sr_${p.key}`);
+          });
+        } else {
+          switchSrTab("planets");
+          document.querySelectorAll("#srPlanetsMount .interp-card").forEach((c) => {
+            c.classList.toggle("open", c.dataset.srid === `sr_planet_${p.key}`);
+          });
+        }
+        return;
+      }
       const targetTab = raw.metadata.unknownTime ? "signs" : "houses";
       switchAnaTab(targetTab);
       const selector = targetTab === "houses" ? "#interpHousesPlanetsMount .interp-card" : "#signsAndAscMount .interp-card";
@@ -561,9 +693,85 @@
       </div>`;
   }
 
+  function renderSrCardsHtml(cards) {
+    if (!cards.length) {
+      return `<div class="warn-inline">No hay elementos disponibles en esta sección sin hora de nacimiento exacta.</div>`;
+    }
+    return cards
+      .map(
+        (card, idx) => `
+        <article class="arcane-card interp-card ${idx === 0 ? "open" : ""}" data-srid="${card.id}">
+          <button type="button" class="interp-header">
+            <div class="interp-title-wrap">
+              <div class="interp-seal">${window.astroGlyphHtml(card.iconKey, 17, "#F4E0B5")}</div>
+              <div>
+                <div class="interp-title">${card.title}</div>
+                <div class="interp-sub">${card.subtitle}</div>
+              </div>
+            </div>
+            <span style="color:var(--gold-accent);">▾</span>
+          </button>
+          <div class="interp-body">
+            ${card.keywords && card.keywords.length ? `<div class="kw-row">${card.keywords.map((kw) => `<span class="kw-chip">${kw}</span>`).join("")}</div>` : ""}
+            <div class="interp-summary">${card.summary}</div>
+            ${
+              card.extraNotes && card.extraNotes.length
+                ? card.extraNotes
+                    .map(
+                      (n) => `<div class="cond-box"><div class="cond-badge">${n.badge}</div><div style="white-space:pre-line;">${n.text}</div></div>`
+                    )
+                    .join("")
+                : ""
+            }
+            ${card.light && card.light.length ? `<div class="polarity-box polarity-light"><h5 style="color:var(--elem-earth)">Expresión favorable</h5><ul>${card.light.map((l) => `<li>${l}</li>`).join("")}</ul></div>` : ""}
+            ${card.shadow && card.shadow.length ? `<div class="polarity-box polarity-shadow"><h5 style="color:var(--elem-fire)">Recaudos y desafíos</h5><ul>${card.shadow.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+            ${card.growthAdvice ? `<div class="advice-box"><strong>Aprendizaje del año:</strong> ${card.growthAdvice}</div>` : ""}
+          </div>
+        </article>`
+      )
+      .join("");
+  }
+
   function renderAnalysis() {
     const ana = state.analysis;
     const raw = state.rawChart;
+    const isSR = ana.chartType === "solar_return" && ana.solarReturnAnalysis;
+
+    const natalWrap = document.getElementById("natalAnalysisWrap");
+    const srWrap = document.getElementById("srAnalysisWrap");
+    const kickerEl = document.getElementById("anaKicker");
+    const subEl = document.getElementById("anaSubLine");
+
+    if (isSR) {
+      const srAna = ana.solarReturnAnalysis;
+      kickerEl.textContent = `LECTURA DE REVOLUCIÓN SOLAR ${srAna.targetYear}`;
+      subEl.style.display = "block";
+      subEl.textContent = `${srAna.exactMomentLabel} · ${srAna.locationName}`;
+      natalWrap.style.display = "none";
+      srWrap.style.display = "block";
+
+      const srUnk = document.getElementById("srUnknownNotice");
+      if (srAna.unknownTimeNotice) {
+        srUnk.style.display = "block";
+        srUnk.textContent = srAna.unknownTimeNotice;
+      } else {
+        srUnk.style.display = "none";
+      }
+
+      document.getElementById("srOverviewMount").innerHTML = renderSrCardsHtml(srAna.overviewCards);
+      document.getElementById("srPlanetsMount").innerHTML = renderSrCardsHtml(srAna.planetsCards);
+      document.getElementById("srComparisonMount").innerHTML = renderSrCardsHtml(srAna.comparisonCards);
+
+      document.querySelectorAll("#srAnalysisWrap .interp-header").forEach((btn) => {
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+      });
+      return;
+    }
+
+    kickerEl.textContent = "LECTURA ASTRAL";
+    subEl.style.display = "none";
+    natalWrap.style.display = "block";
+    srWrap.style.display = "none";
 
     // 1. SIGNOS (Ascendente primero + Planetas en Signos + Interceptados si existen)
     let signsHtml = "";
@@ -744,10 +952,12 @@
         elItem.addEventListener("click", () => {
           const picked = results[idx];
           input.value = picked.displayName;
-          state.currentInput.locationName = picked.displayName;
-          state.currentInput.latitude = picked.latitude;
-          state.currentInput.longitude = picked.longitude;
-          state.currentInput.timezone = picked.timezone;
+          state.formLocation = {
+            locationName: picked.displayName,
+            latitude: picked.latitude,
+            longitude: picked.longitude,
+            timezone: picked.timezone,
+          };
           state.cityConfirmed = true;
           showFormError(null);
           dropdown.classList.remove("open");
@@ -756,8 +966,42 @@
     });
 
     document.addEventListener("click", (ev) => {
-      if (!ev.target.closest(".field-group")) dropdown.classList.remove("open");
+      if (!ev.target.closest(".field-group")) {
+        dropdown.classList.remove("open");
+        const srDd = document.getElementById("srLocationDropdown");
+        if (srDd) srDd.classList.remove("open");
+      }
     });
+
+    const srInput = document.getElementById("srLocationInput");
+    const srDropdown = document.getElementById("srLocationDropdown");
+    if (srInput && srDropdown) {
+      srInput.addEventListener("input", () => {
+        state.srLocation = null;
+        const q = srInput.value.trim();
+        if (!q) {
+          srDropdown.classList.remove("open");
+          return;
+        }
+        const results = searchOfflineCities(q, 6);
+        if (!results.length) {
+          srDropdown.classList.remove("open");
+          return;
+        }
+        srDropdown.innerHTML = results
+          .map((item, i) => `<div class="autocomplete-item" data-idx="${i}">${item.displayName}</div>`)
+          .join("");
+        srDropdown.classList.add("open");
+        srDropdown.querySelectorAll(".autocomplete-item").forEach((elItem, idx) => {
+          elItem.addEventListener("click", () => {
+            const picked = results[idx];
+            srInput.value = picked.displayName;
+            state.srLocation = picked;
+            srDropdown.classList.remove("open");
+          });
+        });
+      });
+    }
   }
 
   function readValidatedFormInput() {
@@ -785,9 +1029,9 @@
     }
 
     let locName = locationText;
-    let lat = state.currentInput.latitude;
-    let lon = state.currentInput.longitude;
-    let tz = state.currentInput.timezone;
+    let lat = state.formLocation.latitude;
+    let lon = state.formLocation.longitude;
+    let tz = state.formLocation.timezone;
 
     if (!state.cityConfirmed) {
       const best = searchOfflineCities(locationText, 1)[0];
@@ -799,6 +1043,12 @@
       lat = best.latitude;
       lon = best.longitude;
       tz = best.timezone;
+      state.formLocation = {
+        locationName: best.displayName,
+        latitude: best.latitude,
+        longitude: best.longitude,
+        timezone: best.timezone,
+      };
       document.getElementById("birthLocationInput").value = best.displayName;
       state.cityConfirmed = true;
     }
@@ -817,15 +1067,29 @@
     };
   }
 
+  function isSamePersonSignature(a, b) {
+    return (
+      String(a.fullName || "").trim().toLowerCase() === String(b.fullName || "").trim().toLowerCase() &&
+      String(a.birthDate || "").trim() === String(b.birthDate || "").trim() &&
+      Boolean(a.unknownTime) === Boolean(b.unknownTime) &&
+      (a.unknownTime || String(a.birthTime || "").trim() === String(b.birthTime || "").trim()) &&
+      String(a.locationName || "").trim().toLowerCase() === String(b.locationName || "").trim().toLowerCase()
+    );
+  }
+
   function upsertCurrentProfile(validData) {
-    const existing = state.editingId ? state.savedProfiles.find((x) => x.id === state.editingId) : null;
-    const id = existing ? existing.id : `prof-${Date.now()}`;
+    const existingByEdit = state.editingId ? state.savedProfiles.find((x) => x.id === state.editingId) : null;
+    const existingDup = !existingByEdit ? state.savedProfiles.find((x) => isSamePersonSignature(x, validData)) : null;
+    const existing = existingByEdit || existingDup;
+    const id = existing ? existing.id : `prof-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const isFavorite = state.savedProfiles.length === 0 ? true : Boolean(existing?.isFavorite);
     const next = { ...validData, id, isFavorite };
     state.savedProfiles = normalizeProfiles([next, ...state.savedProfiles.filter((x) => x.id !== id)]);
-    state.editingId = id;
+    state.activeProfileId = id;
+    state.editingId = undefined;
     state.currentInput = next;
     showNavGuard(null);
+    syncEditingBanner();
     recomputeAll();
     persistProfiles();
     return next;
@@ -837,7 +1101,9 @@
 
     const fav = getFavoriteProfile();
     if (fav) {
-      state.editingId = fav.id;
+      state.activeProfileId = fav.id;
+      state.editingId = undefined;
+      state.currentInput = { ...fav };
       applyInputToForm(fav);
       recomputeAll();
       renderSavedProfilesStrip();
@@ -865,6 +1131,11 @@
     });
 
     document.getElementById("newChartBtn").addEventListener("click", () => {
+      resetFormToEmpty();
+      renderSavedProfilesStrip();
+    });
+
+    document.getElementById("cancelEditBtn").addEventListener("click", () => {
       resetFormToEmpty();
       renderSavedProfilesStrip();
     });
@@ -905,11 +1176,56 @@
       renderRawChart();
     });
 
+    document.getElementById("srYearInput").value = String(state.srYear);
+    updateChartTypeUI();
+
+    document.querySelectorAll("[data-charttype]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        state.chartType = btn.dataset.charttype;
+        updateChartTypeUI();
+        if (hasSavedCharts()) {
+          state.selectedPlanetKey = null;
+          recomputeAll();
+        }
+      });
+    });
+
+    document.getElementById("srYearMinusBtn").addEventListener("click", () => {
+      state.srYear = Math.max(1920, state.srYear - 1);
+      document.getElementById("srYearInput").value = String(state.srYear);
+    });
+
+    document.getElementById("srYearPlusBtn").addEventListener("click", () => {
+      state.srYear = Math.min(2050, state.srYear + 1);
+      document.getElementById("srYearInput").value = String(state.srYear);
+    });
+
+    document.getElementById("srYearInput").addEventListener("change", (ev) => {
+      const n = Number(ev.target.value);
+      state.srYear = Number.isFinite(n) ? Math.max(1920, Math.min(2050, Math.round(n))) : new Date().getFullYear();
+      ev.target.value = String(state.srYear);
+    });
+
+    document.querySelectorAll("[data-srtab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchSrTab(btn.dataset.srtab));
+    });
+
     document.getElementById("birthForm").addEventListener("submit", (ev) => {
       ev.preventDefault();
       const valid = readValidatedFormInput();
       if (!valid) return;
-      state.selectedPlanetKey = "sun";
+      const yVal = Number(document.getElementById("srYearInput").value);
+      state.srYear = Number.isFinite(yVal) ? Math.max(1920, Math.min(2050, Math.round(yVal))) : new Date().getFullYear();
+      const srLocTxt = document.getElementById("srLocationInput").value.trim();
+      if (srLocTxt && !state.srLocation) {
+        const bestSr = searchOfflineCities(srLocTxt, 1)[0];
+        if (bestSr) {
+          state.srLocation = bestSr;
+          document.getElementById("srLocationInput").value = bestSr.displayName;
+        }
+      }
+      state.selectedPlanetKey = null;
       upsertCurrentProfile(valid);
       switchScreen("raw");
     });
@@ -921,16 +1237,18 @@
       const saveBtn = document.getElementById("saveProfileBtn");
       saveBtn.textContent = "Guardada en tu registro";
       setTimeout(() => {
-        saveBtn.textContent = "Actualizar carta guardada";
+        syncEditingBanner();
       }, 1500);
     });
 
     document.getElementById("favoriteQuickBtn").addEventListener("click", () => {
       const favProf = getFavoriteProfile();
       if (!favProf) return;
-      state.editingId = favProf.id;
+      state.activeProfileId = favProf.id;
+      state.editingId = undefined;
+      state.currentInput = { ...favProf };
       applyInputToForm(favProf);
-      state.selectedPlanetKey = "sun";
+      state.selectedPlanetKey = null;
       recomputeAll();
       renderSavedProfilesStrip();
       switchScreen("raw");
@@ -938,7 +1256,8 @@
 
     document.getElementById("goToAnalysisBtn").addEventListener("click", () => {
       switchScreen("analysis");
-      switchAnaTab("signs");
+      if (state.chartType === "solar_return") switchSrTab("overview");
+      else switchAnaTab("signs");
     });
 
     document.getElementById("topicSearchInput").addEventListener("input", (ev) => {

@@ -1,0 +1,225 @@
+{
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Person-to-Person Astrology",
+    "chapter": "Marte en los 12 Signos en pareja"
+  },
+  "signs": {
+    "aries": {
+      "keywords": [
+        "Iniciativa impulsiva",
+        "Franqueza directa",
+        "Competitividad",
+        "Hambre de novedad"
+      ],
+      "light": [
+        "Transparencia total en sus intenciones: lo que se ve es lo que hay, sin dobles discursos ni rodeos.",
+        "Entusiasmo intrépido, rápida captación de lo esencial y capacidad para rebotar pronto tras un tropiezo."
+      ],
+      "needs": "Se enciende con la novedad, los desafíos constantes, la espontaneidad de la conquista y una pareja independiente y directa que no frene su ritmo. Necesita estímulo físico o proyectos apasionantes para evitar la rutina y el aburrimiento, que apagan rápidamente su interés.",
+      "shadow": [
+        "Impaciencia extrema, terquedad para escuchar la mirada ajena y tendencia a arrollar por querer imponerse.",
+        "Pérdida rápida de interés cuando desaparece la novedad o la conquista, y estallidos bruscos si se siente restringido o aburrido."
+      ],
+      "summary": "Expresa el deseo y la iniciativa de forma directa, impulsiva y visceral, buscando acción rápida, conquista y resultados inmediatos sin ocultar sus motivaciones. Su energía erótica es intensa y física, más orientada a la descarga y la vitalidad del momento que a la fusión emocional prolongada. En el conflicto se irrita con facilidad ante las demoras o la sensación de límite, estalla rápido para descargar presión —sin rencores largos— y tiende a imponer su voluntad sin escuchar el punto de vista del otro."
+    },
+    "taurus": {
+      "keywords": [
+        "Sensualidad persistente",
+        "Cautela y seguridad",
+        "Resistencia pasiva",
+        "Posesividad terca"
+      ],
+      "light": [
+        "Constancia inquebrantable, paciencia y capacidad para construir estabilidad, disfrute y bienestar material en la pareja.",
+        "Profunda presencia física y sensibilidad táctil y estética que vuelve el encuentro cálido y reparador."
+      ],
+      "needs": "Se enciende a través de los sentidos, el contacto físico constante, el placer sin apuros y las muestras tangibles de deseo, confort y estabilidad. Necesita seguridad afectiva y material para bajar la guardia y entregarse por completo.",
+      "shadow": [
+        "Terquedad extrema, agresión pasiva y tendencia a la rutina predecible o a la complacencia cómoda.",
+        "Celos, posesividad, dificultad para verbalizar necesidades y actitud exigente más enfocada en recibir que en dar."
+      ],
+      "summary": "Avanza en el deseo y la iniciativa con paso lento, cauteloso y sumamente tenaz, evitando exponerse al ridículo hasta sentirse seguro del terreno. Una vez que despierta su pasión, despliega una sensualidad intensa, física y prolongada, aunque apegada a lo tradicional, rutinario y a veces centrada en recibir placer. En el conflicto rara vez busca el choque frontal: ejerce una resistencia pasiva inamovible hasta salirse con la suya, aunque puede volverse ferozmente terco, celoso o posesivo si siente amenazado lo que considera suyo."
+    },
+    "gemini": {
+      "keywords": [
+        "curiosidad mental",
+        "agilidad verbal",
+        "versatilidad",
+        "coqueteo lúdico"
+      ],
+      "light": [
+        "Mente despierta, ingeniosa y abierta que mantiene vivo el vínculo mediante el humor, la variedad y la comunicación fluida.",
+        "Gran capacidad para tender puentes, adaptarse con flexibilidad y conectar ideas, personas y experiencias nuevas."
+      ],
+      "needs": "Para encender su deseo necesita estímulos mentales y verbales constantes: una pareja ingeniosa, curiosa, ocurrente y con intereses variados que aporte ideas nuevas y un intercambio comunicativo vivo. También lo motiva la libertad de aprender, explorar experiencias distintas y mantener una conexión dinámica donde la mente y el diálogo sigan activos.",
+      "shadow": [
+        "Dispersión, inconstancia en el deseo y coqueteo habitual que dificultan el compromiso claro y el arraigo corporal en la intimidad.",
+        "Tendencia a discutir, adoptar una actitud de sabelotodo, hablar sin filtro o quedarse atrapado en el plano mental evitando la profundidad emocional."
+      ],
+      "summary": "Canaliza su energía e iniciativa a través de la palabra, el ingenio y la curiosidad constante, aunque el foco de su deseo cambia con rapidez y suele dispersarse o confundirse respecto a lo que realmente quiere en pareja. Su impulso sexual es más mental, verbal y lúdico que puramente físico, por lo que a menudo prefiere el coqueteo, los juegos de palabras o una charla estimulante antes que un encuentro corporal intenso. En el plano del conflicto, tiende a afirmarse de manera verbal e incisiva —disfrutando el debate y la discusión intelectual—, lo que puede derivar en un tono argumentativo, sabelotodo o en comentarios imprudentes."
+    },
+    "cancer": {
+      "keywords": [
+        "cautela emocional",
+        "protección y hogar",
+        "acción indirecta",
+        "contención afectiva"
+      ],
+      "light": [
+        "Calidez, amabilidad genuina y percepción instintiva de las necesidades emocionales de la pareja.",
+        "Tenacidad y valentía protectora para cuidar, sostener y resguardar a sus seres queridos y al hogar."
+      ],
+      "needs": "Lo enciende sentirse cuidado, protegido, querido y necesitado en un clima de empatía, calidez hogareña y cercanía emocional. Se siente atraído por personas gentiles, sensibles y afectuosas con las que pueda construir un refugio seguro y un cuidado mutuo.",
+      "shadow": [
+        "Susceptibilidad, cambios de humor y evasión de sus propios deseos que generan confusión, retraimiento rencoroso o juegos indirectos.",
+        "Apego asfixiante, dinámicas de sobreprotección o atracción por vínculos excesivamente dependientes y demandantes."
+      ],
+      "summary": "Su deseo y su iniciativa están ligados a la seguridad afectiva y fluyen como las mareas según su estado de ánimo, combinando una profunda sensualidad receptiva con un modo de actuar indirecto, tímido y cauteloso. Aunque por fuera parezca reservado, en la intimidad busca el contacto cálido, el abrigo y la contención emocional para entregarse, mostrando gran tenacidad protectora hacia quienes ama. Ante la herida, el miedo al rechazo o el conflicto, evita confrontar de frente: oculta lo que realmente quiere, se vuelve evasivo o se repliega en un silencio prolongado del que puede tardar años en salir."
+    },
+    "leo": {
+      "keywords": [
+        "Generosidad teatral",
+        "Orgullo y liderazgo",
+        "Necesidad de admiración",
+        "Pasión de corazón"
+      ],
+      "light": [
+        "Lealtad cálida, corazón generoso y capacidad de alentar y hacer brillar a su pareja con entusiasmo.",
+        "Dignidad, franqueza y un magnetismo vital que aporta juego, romance y disfrute a la relación."
+      ],
+      "needs": "Se enciende con la atención genuina, los elogios sinceros a su destreza física, creativa o sexual y una entrega demostrativa y entusiasta. Necesita admiración mutua, vitalidad compartida y sentirse orgulloso de la persona que tiene al lado.",
+      "shadow": [
+        "Egocentrismo, actitud dominante o avasallante y necesidad excesiva de atención cuando aflora la inseguridad.",
+        "Hipersensibilidad a la humillación o la crítica al ego, que desata estallidos de rabia indignada y rigidez."
+      ],
+      "summary": "Vive el deseo y la iniciativa con calidez, teatralidad y gran magnetismo, buscando impresionar y desplegar gestos románticos generosos y apasionados. En la intimidad combina un fuerte impulso vital con el rol de liderazgo, queriendo ser quien dirige la escena y mantiene el control. Frente al conflicto suele conservar la dignidad, pero si hieren su orgullo o se siente humillado reacciona con una ira indignada y vehemente, o intenta imponer lo que cree mejor para ambos."
+    },
+    "virgo": {
+      "keywords": [
+        "Mente analítica",
+        "Servicio práctico",
+        "Perfeccionismo crítico",
+        "Sensualidad contenida"
+      ],
+      "light": [
+        "Disposición humilde y servicial, sin arrogancia, que demuestra afecto mediante ayuda práctica, atención al detalle y cuidado real.",
+        "Inteligencia práctica, constancia artesanal y capacidad para combinar buena conversación con un contacto corporal atento."
+      ],
+      "needs": "Se enciende cuando hay buena comunicación verbal, orden, limpieza, autodisciplina y un contacto físico cálido y relajante —como los abrazos o las caricias sin presión— que lo ayude a bajar a tierra. Lo motiva sentirse útil, valorado por su cuidado práctico y seguro para dejar de evaluarse.",
+      "shadow": [
+        "Crítica minuciosa y tendencia a evaluar o querer reformar a la pareja, lo que enfría la intimidad y pone al otro a la defensiva.",
+        "Exceso de análisis, ansiedad y perfeccionismo que bloquean el deseo espontáneo o canalizan toda la energía hacia el trabajo."
+      ],
+      "summary": "Aborda el deseo y la iniciativa desde la modestia, el espíritu de servicio y una mente hiperanalítica que suele frenar la espontaneidad por exceso de detalle o autocrítica. Su impulso sexual tiende a ser moderado, cuidadoso y muy mental —a veces casi clínico o centrado en la técnica—, aunque es capaz de una sensualidad genuina y entregada si logra salir de la cabeza y habitar el cuerpo. Ante el conflicto o el rechazo, puede pasar de la humildad servicial a una defensiva punzante, mordaz y sumamente crítica con los defectos propios o de su pareja."
+    },
+    "libra": {
+      "keywords": [
+        "búsqueda de equilibrio",
+        "encanto diplomático",
+        "vacilación",
+        "juego visual"
+      ],
+      "light": [
+        "Trato considerado, refinado y cooperativo que sabe conciliar, impulsar a la pareja y sostener un clima agradable y justo.",
+        "Sensibilidad estética y ligereza afectiva que favorecen una intimidad delicada, personal y respetuosa de la libertad mutua."
+      ],
+      "needs": "Lo enciende el intercambio romántico y estético en un vínculo paritario (cincuenta y cincuenta) que respete su espacio social e intelectual propio. Se siente atraído por personas cultas, inteligentes, sofisticadas o con sensibilidad artística y presencia atractiva, cuya compañía despierte su energía vital y creativa.",
+      "shadow": [
+        "Indecisión crónica, análisis interminable y comparación constante con un ideal que impiden valorar el vínculo presente o actuar con firmeza.",
+        "Oscilación entre complacer anulando sus propias necesidades, provocar discusiones para estimularse o volverse frío cuando se le exige mayor profundidad."
+      ],
+      "summary": "Su deseo y su iniciativa nacen de la interacción uno a uno, buscando el equilibrio, la belleza y la armonía, aunque la tensión entre el empuje de Marte y la búsqueda de acuerdo de Libra genera vacilación e indecisión sobre lo que realmente quiere. En el sexo y el afecto prefiere un trato refinado, considerado, visual y lúdico —con un vaivén ligero de cercanía y espacio— antes que una intensidad posesiva o brusca. Frente al conflicto oscila entre evitar la histeria emocional siendo conciliador o complaciente y disfrutar del debate intelectual, pudiendo acumular frustración hasta pasar de golpe del encanto diplomático a una franqueza cortante o a la frialdad distante."
+    },
+    "scorpio": {
+      "keywords": [
+        "intensidad pasional",
+        "magnetismo",
+        "autocontrol y reserva",
+        "lealtad extrema"
+      ],
+      "light": [
+        "Pasión, lealtad inquebrantable, aguante y gran capacidad de entrega para atravesar crisis y transformar el vínculo.",
+        "Intuición penetrante, ingenio y determinación firme para sostener compromisos profundos y proteger a los suyos."
+      ],
+      "needs": "Lo enciende la intensidad emocional profunda, el desafío y la certeza de ser deseado y necesitado sin reservas. Busca una pareja fuerte, segura, apasionada y resistente que no se intimide ante su magnetismo y esté dispuesta a explorar vínculos transformadores y leales.",
+      "shadow": [
+        "Celos, posesividad, suspicacia crónica y necesidad de control total que ahogan la espontaneidad en la pareja.",
+        "Rencor persistente, terquedad, explosiones destructivas o sarcásticas y obsesión ante heridas o rechazos."
+      ],
+      "summary": "Vive el deseo, la iniciativa y la sexualidad con una intensidad magnética, apasionada y tenaz, entregándose por completo a metas y vínculos profundos que vive a todo o nada. Aunque valora el autocontrol y suele ocultar sus estrategias tras una coraza reservada, la intimidad despierta en él una fuerza emocional transformadora en la que busca fusión y entrega total. En los conflictos es susceptible, desconfiado y lento para perdonar: puede contener la rabia hasta estallar con sarcasmo o furia, replegarse mientras planea su respuesta, o caer en los celos, la posesividad y el impulso de venganza cuando se siente traicionado."
+    },
+    "sagittarius": {
+      "keywords": [
+        "Espíritu aventurero",
+        "Franqueza sin tacto",
+        "Idealismo moral",
+        "Independencia inquieta"
+      ],
+      "light": [
+        "Optimismo contagioso, sentido del humor y apertura mental que inspiran y fomentan el crecimiento mutuo.",
+        "Honestidad directa sin dobleces y genuino interés por que el vínculo sea alegre, libre y estimulante."
+      ],
+      "needs": "Se enciende con las experiencias aventureras, el aire libre, la complicidad intelectual y una pareja optimista que comparta sus ideales y su impulso de crecimiento. Necesita libertad de movimiento, honestidad directa y un propósito o visión de futuro que mantenga viva la inspiración.",
+      "shadow": [
+        "Insensibilidad o brusquedad emocional, falta de discreción y descuido de los detalles cotidianos del vínculo.",
+        "Doble vara moral: juzga con dureza y predica verdades hirientes, pero tolera mal la crítica hacia sí mismo."
+      ],
+      "summary": "Canaliza el deseo y la iniciativa desde el entusiasmo, la franqueza sin filtros y una búsqueda inquieta de aventura, libertad y horizontes amplios. Su sexualidad es directa, enérgica, abierta y poco sentimental, vivida con humor y espíritu explorador aunque a veces desconectada de los matices emocionales del otro. En el conflicto tiende a ser tajante, falto de tacto o moralista para señalar verdades ajenas, pero reacciona con ira indignada cuando le marcan sus propias fallas o se siente limitado."
+    },
+    "capricorn": {
+      "keywords": [
+        "Autocontrol férreo",
+        "Ambición paciente",
+        "Pasión contenida",
+        "Necesidad de control"
+      ],
+      "light": [
+        "Responsabilidad ejemplar, lealtad duradera y fortaleza serena que sostiene y fortalece a la pareja en momentos difíciles.",
+        "Resistencia física notable y capacidad de entrega intensa cuando siente aceptación, respeto y compromiso real."
+      ],
+      "needs": "Se enciende cuando percibe respeto, compromiso serio a largo plazo y un escenario seguro donde soltar sus inhibiciones sin temor a ser juzgado. Lo motiva asumir responsabilidades concretas, proyectar solidez material y sentirse admirado por su capacidad, estatus y fortaleza.",
+      "shadow": [
+        "Frialdad emocional, rigidez y resistencia a mostrar vulnerabilidad, tratando la intimidad de manera demasiado calculada o impersonal.",
+        "Obsesión por el control, la autoridad y la imagen social, junto con una retirada brusca ante la mínima señal de rechazo o burla."
+      ],
+      "summary": "Despliega el deseo y la iniciativa con cautela, autodisciplina y paciencia estratégica, manteniendo un férreo autocontrol sobre sus impulsos hasta encontrar el momento y el vínculo adecuados. Detrás de su apariencia sobria o reservada esconde una pasión terrenal profunda, autoritaria y de gran resistencia física, aunque suele vivir el sexo de forma práctica y con poco despliegue emocional vulnerable. En el conflicto evita exponerse al ridículo o al rechazo: si se siente desvalorizado se repliega de inmediato, y tiende a refugiarse en la frialdad, la seriedad o el control absoluto."
+    },
+    "aquarius": {
+      "keywords": [
+        "independencia radical",
+        "desapego mental",
+        "imprevisibilidad",
+        "lealtad idealista"
+      ],
+      "light": [
+        "Originalidad creativa, objetividad y fidelidad genuina a sus principios, causas compartidas y vínculos elegidos sin rigidez.",
+        "Mente brillante y abierta a la innovación que aporta humor agudo, estímulo intelectual y respeto por la autonomía."
+      ],
+      "needs": "Lo enciende la libertad sin ataduras, la experimentación y la emoción de explorar ideas y posibilidades inéditas junto a alguien inteligente que no siga la corriente. También lo motiva profundamente compartir una visión de futuro, causas humanitarias o proyectos intelectuales estimulantes que respeten su autonomía.",
+      "shadow": [
+        "Desconexión del cuerpo y las emociones que se traduce en frialdad, impaciencia sexual, trato impersonal o miedo a la intimidad profunda.",
+        "Terquedad, orgullo, actitud sabelotodo o rebeldía contraria e impredecible que hiere a los demás y levanta barreras."
+      ],
+      "summary": "Afirma su deseo de forma independiente, original e impredecible, con una energía intermitente que alterna ráfagas de gran entusiasmo mental con períodos de desapego o pasividad corporal. Aunque es capaz de una lealtad duradera hacia personas e ideales, suele quedar atrapado en la cabeza observando la experiencia desde afuera, lo que puede volverlo torpe, impaciente o errático en el contacto físico e incluso temeroso de la entrega emocional profunda. En los desacuerdos disfruta conceptualizar y debatir con humor agudo, pero puede mostrarse terco, dominante respecto a lo que cree saber o distante y hostil frente a las expectativas convencionales."
+    },
+    "pisces": {
+      "keywords": [
+        "empatía compasiva",
+        "romanticismo soñador",
+        "cautela sutil",
+        "energía fluctuante"
+      ],
+      "light": [
+        "Dulzura, compasión genuina y sensibilidad intuitiva que aportan delicadeza, entrega y capacidad sanadora al vínculo.",
+        "Rica imaginación romántica y artística capaz de conectar el amor con ideales elevados y gestos desinteresados."
+      ],
+      "needs": "Lo enciende un clima de ternura, devoción, misterio e inspiración romántica donde se sienta profundamente apreciado y cuidado en su sensibilidad. Se siente atraído por personas artísticas, espirituales, soñadoras o enigmáticas, y a menudo por quienes puedan contenerlo emocionalmente u ocuparse de lo práctico en el día a día.",
+      "shadow": [
+        "Pasividad, inseguridad y mensajes ambiguos que llevan a ceder sin querer y luego guardar resentimiento por no ser comprendido.",
+        "Tendencia a la evasión, al autoengaño en fantasías idealizadas, a la dispersión de energía o a desconectarse de la presencia cotidiana."
+      ],
+      "summary": "Su energía fluctúa como mareas y su deseo es más sensual, romántico y soñador que frontal o puramente físico, por lo que suele tantear el terreno con cautela e intuición antes de exponerse. Al ser el signo menos asertivo de Marte, le cuesta definir lo que quiere y tiende a insinuar sus necesidades de forma sutil —esperando que la pareja las adivine— o a ceder para complacer. Cuando estalla el malestar, suele reprimir el conflicto por miedo a herir o ser herido, acumulando resentimiento silencioso, dispersión o evasión en la fantasía."
+    }
+  }
+}

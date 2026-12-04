@@ -1,0 +1,101 @@
+{
+  "source": {
+    "author": "Curso Revolución Solar · Alexandre Volguine",
+    "title": "La Luna en la Revolución Solar",
+    "chapter": "Signo lunar anual, Casa lunar anual y Fase Lunar"
+  },
+  "signs": {
+    "aries": {
+      "title": "Luna de Revolución Solar en Aries",
+      "summary": "Necesidad emocional de empezar algo nuevo y dejar atrás el pasado. Promete un año activo, entusiasta y enérgico, de renovada confianza personal, con decisiones más directas e impulsivas orientadas a seguir el propio deseo.",
+      "keywords": ["Impulso emocional", "Nuevos comienzos", "Asertividad", "Iniciativa"]
+    },
+    "taurus": {
+      "title": "Luna de Revolución Solar en Tauro",
+      "summary": "Fuerte necesidad de seguridad, estabilidad y echar raíces, especialmente en el hogar y el entorno doméstico. Aporta templanza emocional para sostener presiones, ritmo más sereno y un terreno fértil para concretar deseos.",
+      "keywords": ["Estabilidad", "Seguridad", "Hogar confortable", "Fuerza serena"]
+    },
+    "gemini": {
+      "title": "Luna de Revolución Solar en Géminis",
+      "summary": "Año de ajustes emocionales, curiosidad y múltiples actividades simultáneas. Impulsa a aprender, estudiar, conversar, conocer personas nuevas y mantenerse en movimiento.",
+      "keywords": ["Curiosidad", "Comunicación", "Ajustes emocionales", "Movimiento"]
+    },
+    "cancer": {
+      "title": "Luna de Revolución Solar en Cáncer",
+      "summary": "El corazón se vuelve hacia la familia, el hogar y el pasado buscando refugio y pertenencia. Suele priorizar los asuntos domésticos y se asocia a nacimientos familiares o al nacimiento de un proyecto muy sentido.",
+      "keywords": ["Familia", "Refugio", "Raíces", "Gestación"]
+    },
+    "leo": {
+      "title": "Luna de Revolución Solar en Leo",
+      "summary": "Proyecta calidez, seguridad y ganas de disfrutar, crear y abrir el corazón. Favorece la autoestima, el entusiasmo afectivo o romántico y una expresión emocional más apasionada y lúdica.",
+      "keywords": ["Calidez", "Creatividad", "Autoestima", "Romance"]
+    },
+    "virgo": {
+      "title": "Luna de Revolución Solar en Virgo",
+      "summary": "Llega con una clara necesidad de orden, organización y cuidado práctico en distintas áreas de vida. Favorece atender la alimentación, sostener hábitos de salud y asumir responsabilidades cotidianas con dedicación.",
+      "keywords": ["Organización", "Salud y nutrición", "Rutina", "Responsabilidad"]
+    },
+    "libra": {
+      "title": "Luna de Revolución Solar en Libra",
+      "summary": "Las emociones se orientan hacia las relaciones, la pareja, la cooperación y el equilibrio interior. Aumenta el magnetismo social y la sensibilidad respecto a cómo nuestras acciones generan armonía con los demás.",
+      "keywords": ["Relaciones", "Cooperación", "Armonía", "Vida social"]
+    },
+    "scorpio": {
+      "title": "Luna de Revolución Solar en Escorpio",
+      "summary": "Emociones intensas pero contenidas, con notable perspicacia para leer personas y situaciones. Brinda fortaleza emocional para esperar el momento justo y afrontar desafíos profundos sin precipitarse.",
+      "keywords": ["Intensidad", "Perspicacia", "Fortaleza interna", "Profundidad"]
+    },
+    "sagittarius": {
+      "title": "Luna de Revolución Solar en Sagitario",
+      "summary": "Inquietud emocional orientada a buscar nuevas experiencias, aventuras y horizontes más amplios, incluyendo posibles viajes. Conecta con la fe en un propósito mayor, cuidando de no dispersarse si surgen muchas propuestas.",
+      "keywords": ["Aventura", "Viajes", "Optimismo", "Propósito"]
+    },
+    "capricorn": {
+      "title": "Luna de Revolución Solar en Capricornio",
+      "summary": "La atención se concentra en el trabajo, las metas concretas y el cumplimiento de responsabilidades. Puede traer mayor reserva emocional o necesidad de soledad para consolidar logros duraderos.",
+      "keywords": ["Logros", "Reserva emocional", "Trabajo", "Consolidación"]
+    },
+    "aquarius": {
+      "title": "Luna de Revolución Solar en Acuario",
+      "summary": "Clara necesidad de espacio emocional, independencia y perspectiva. Favorece la curiosidad, las nuevas amistades y la conexión con grupos o comunidades distintas a lo habitual.",
+      "keywords": ["Espacio emocional", "Amistades", "Grupos", "Independencia"]
+    },
+    "pisces": {
+      "title": "Luna de Revolución Solar en Piscis",
+      "summary": "Año de cierres emocionales, disolución de rutinas que cumplieron su ciclo y mayor sensibilidad frente al entorno. Invita a atender lo sutil, la intuición y el descanso emocional.",
+      "keywords": ["Sensibilidad", "Disolución", "Intuición", "Cierre emocional"]
+    }
+  },
+  "houses": {
+    "1": "Mayor sensibilidad frente al entorno, estados de ánimo cambiantes e inclinación a iniciar cambios personales. Los asuntos familiares, el hogar, el contacto con el público y los vínculos con figuras femeninas cobran protagonismo.",
+    "2": "Fluctuaciones y mucho movimiento en las finanzas (ingresos y gastos). El bienestar y el estado de ánimo se ven estrechamente ligados a la sensación de seguridad material y a la administración de los recursos.",
+    "3": "Énfasis en la comunicación, el aprendizaje y los vínculos cotidianos. Facilita poner en palabras lo que se siente (o analizar las emociones) y trae movimiento a través de viajes cortos, visitas y contactos frecuentes.",
+    "4": "Cambios en el hogar y la vida familiar que requieren atención cotidiana: posibles mudanzas, remodelaciones, renovación de espacios domésticos o llegada de nuevos integrantes.",
+    "5": "Inspiración creativa, búsqueda de disfrute y cambios en la vida afectiva. Favorece la conexión con niños, la expresión lúdica y proyectos gestados desde el deseo.",
+    "6": "Año para cuidar conscientemente la salud —en especial la alimentación y el descanso— y acompañar cambios en el ámbito laboral, rutinas, compañeros o equipo de trabajo.",
+    "7": "Protagonismo de la pareja, las sociedades y las relaciones significativas. Puede marcar profundización de vínculos (convivencia, acuerdos o compromiso) y apoyo proveniente de personas cercanas.",
+    "8": "Movimientos y ajustes en finanzas compartidas, recursos de pareja o asuntos económicos pendientes (créditos, acuerdos, sucesiones). Invita a manejar con serenidad la sensibilidad emocional frente a cambios profundos.",
+    "9": "Favorece viajes familiares o al extranjero, posibles mudanzas a distancia y mayor búsqueda de seguridad emocional en estudios superiores, creencias o prácticas intuitivas.",
+    "10": "Aumento de la actividad pública y la relación con clientes o público en general. Los acontecimientos visibles del año suelen entrelazar la profesión con el hogar, la familia o cambios en el estado civil.",
+    "11": "Año fértil para sembrar proyectos de futuro y dar un lugar destacado a las amistades, los grupos y el sentido de pertenencia colectiva.",
+    "12": "Cierre de ciclo en una experiencia emocional o familiar, con necesidad de soledad, descanso y contemplación. Conviene proteger la energía emocional y soltar apegos antiguos."
+  },
+  "phases": {
+    "new_moon": {
+      "title": "Fase de Luna Nueva en la Revolución Solar",
+      "summary": "El Sol y la Luna se encuentran en conjunción al momento del retorno solar (ciclo que ocurre aproximadamente cada 19 años). Señala la siembra de una nueva etapa vital que se desplegará con especial fuerza en los temas de la Casa Solar donde cae la conjunción."
+    },
+    "full_moon": {
+      "title": "Fase de Luna Llena en la Revolución Solar",
+      "summary": "El Sol y la Luna se encuentran en oposición al momento del retorno solar. Indica culminación o visibilidad plena de un proceso importante y subraya el protagonismo de los vínculos (pareja, sociedades o amistades) durante el año."
+    },
+    "waxing": {
+      "title": "Fase Lunar Creciente en la Revolución Solar",
+      "summary": "La Luna avanza en fase creciente respecto al Sol anual, acompañando un clima de desarrollo, impulso progresivo y construcción activa de los proyectos sembrados en ciclos recientes."
+    },
+    "waning": {
+      "title": "Fase Lunar Menguante en la Revolución Solar",
+      "summary": "La Luna se encuentra en fase menguante respecto al Sol anual, favoreciendo la asimilación de experiencias, el ajuste de estrategias y el cierre consciente de etapas antes de un nuevo comienzo."
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Person-to-Person Astrology",
+    "chapter": "Venus en los 12 Signos en pareja"
+  },
+  "signs": {
+    "aries": {
+      "keywords": [
+        "afecto directo",
+        "impulsividad",
+        "independencia",
+        "entusiasmo inicial"
+      ],
+      "light": [
+        "Expresión afectiva franca, espontánea y entusiasta que responde con mucha energía al impulso de los demás.",
+        "Valoración firme de la autonomía, la iniciativa personal y el coraje para defender lo que importa."
+      ],
+      "needs": "Busca y valora la independencia, la iniciativa y la individualidad tanto en sí mismo como en su pareja, sintiéndose atraído por personas enérgicas, decididas y con empuje propio. Necesita estímulos constantes, admiración y experiencias o desafíos nuevos para no caer en el aburrimiento.",
+      "shadow": [
+        "Adicción a la novedad e idealización extrema que hacen perder el interés apenas pasan la emoción inicial o aparecen imperfecciones.",
+        "Actitud competitiva, impaciente o centrada en sí mismo que dificulta ceder, recibir afecto y lograr una intimidad equilibrada."
+      ],
+      "summary": "Expresa el afecto de manera directa, impulsiva y entusiasta, con una franqueza acompañada a menudo de un humor atrevido y mucha vitalidad al comienzo de las relaciones. Necesita sentir que dirige la acción y que conquista nuevos retos, por lo que disfruta especialmente las primeras etapas del vínculo. Su idealización de la pareja y su fuerte autoafirmación suelen dificultar el intercambio sensible y la estabilidad a largo plazo."
+    },
+    "taurus": {
+      "keywords": [
+        "sensualidad",
+        "estabilidad",
+        "afecto físico",
+        "posesividad"
+      ],
+      "light": [
+        "Ternura física, paciencia y lealtad firme que sostienen y nutren el bienestar cotidiano de la relación.",
+        "Apreciación profunda de los sentidos, la naturaleza, el arte y el confort compartido sin apuros."
+      ],
+      "needs": "Busca seguridad material, estabilidad, calma sin prisas y un entorno armonioso y confortable donde disfrutar del contacto físico y la sensualidad. Aprecia una pareja confiable, sólida y atenta, así como las muestras tangibles de cuidado, el buen gusto y la continuidad en el vínculo.",
+      "shadow": [
+        "Posesividad, terquedad y apego excesivo a lo material o a la rutina que frenan la espontaneidad.",
+        "Resistencia a mostrar vulnerabilidad emocional, pudiendo volverse cerrado, mezquino o irritable si no obtiene lo que desea."
+      ],
+      "summary": "Expresa el cariño de forma física, cálida, paciente y constante, disfrutando profundamente de los cinco sentidos, la belleza y los placeres simples del presente. No es amigo de las sorpresas ni de los cambios bruscos: una vez que se compromete, se aferra con tenacidad, cuida lo práctico y construye rutinas serenas junto a su pareja. Aunque resulta afectuoso y protector en los hechos, suele ser reservado para abrir lo que siente por miedo a exponerse o perder el control."
+    },
+    "gemini": {
+      "keywords": [
+        "afecto verbal",
+        "sintonía mental",
+        "curiosidad",
+        "libertad"
+      ],
+      "light": [
+        "Trato ameno, ingenioso, diplomático y genuinamente curioso hacia las personas",
+        "Capacidad de sostener vínculos amistosos y diálogos estimulantes más allá de la pasión inicial"
+      ],
+      "needs": "Busca una verdadera sintonía mental, humor ágil y conversaciones constantes donde hablar de sus ideas y percepciones para sentirse cerca. Aprecia la libertad para relacionarse con distintas personas y necesita alguien que valore su intelecto, además de cierto cable a tierra que estabilice sus vaivenes emocionales.",
+      "shadow": [
+        "Aburrimiento rápido, inconstancia y temor al compromiso profundo que pueden llevar a racionalizar la falta de lealtad",
+        "Exceso de análisis mental que desconecta de los sentimientos reales y genera confusión afectiva o indiscreción"
+      ],
+      "summary": "Expresa el afecto de forma verbal, ingeniosa, ligera y juguetona, filtrando sus emociones a través de la mente y el diálogo. Tiene una curiosidad insaciable, encanto social y un gusto agudo por los detalles creativos, y suele coquetear con naturalidad o explorar los vínculos de manera abierta y experimental. Su energía afectiva es cambiante y puede vivir el amor con poca profundidad emocional o sentirse confundida respecto a lo que realmente siente y desea."
+    },
+    "cancer": {
+      "keywords": [
+        "ternura",
+        "protección",
+        "hogar",
+        "sensibilidad"
+      ],
+      "light": [
+        "Capacidad genuina de nutrir, consolar y sintonizar empáticamente con las necesidades ajenas",
+        "Lealtad afectiva y talento para crear un ambiente cálido, cercano y acogedor"
+      ],
+      "needs": "Busca cuidar y sentirse cuidada, construir un refugio afectivo o sentido de familia y compartir placeres cotidianos y sencillos en casa. Aprecia los abrazos, la ternura y una aceptación segura que le dé confianza para abrirse sin temor al rechazo o la burla.",
+      "shadow": [
+        "Encierro defensivo, cambios de humor, apego excesivo o tacañería emocional por miedo a ser herida",
+        "Ambivalencia, evasión o proyección de roles familiares dependientes que restan estabilidad al compromiso"
+      ],
+      "summary": "Expresa el afecto de manera tierna, protectora, reconfortante y perseverante, con una sensibilidad muy atenta al clima emocional de quienes la rodean. Vive el amor con un tono tradicional y hogareño, más compasivo que ardiente, donde el contacto físico y la intimidad son una forma de compartir sentimientos y confirmar la seguridad del lazo. Sus emociones oscilan con su estado de ánimo, alternando una gran entrega cálida con momentos de repliegue defensivo."
+    },
+    "leo": {
+      "keywords": [
+        "generosidad",
+        "dramatismo",
+        "orgullo",
+        "lealtad"
+      ],
+      "light": [
+        "Afecto cálido, lúdico, leal y muy generoso que inspira, alienta y llena de vitalidad a la pareja.",
+        "Capacidad de entregarse con creatividad y recibir con gracia cuando trasciende el ego para amar con nobleza de corazón."
+      ],
+      "needs": "Busca respeto profundo, reconocimiento constante, elogios y muestras visibles de devoción, además de poder sentirse orgulloso de su pareja ante los demás. Aprecia el romance grandioso, el entusiasmo compartido y a alguien que valore su generosidad con calidez y fidelidad.",
+      "shadow": [
+        "Necesidad continua de halagos y de ser el centro de atención que vuelve manipulable o dominante la vida afectiva.",
+        "Orgullo susceptible ante el menor desaire, actitudes condescendientes o una lealtad ciega que nubla el sentido común."
+      ],
+      "summary": "Ama con calidez, entrega teatral, juego y entusiasmo, sin hacer nada a medias cuando demuestra su cariño. Es capaz de una lealtad y generosidad notables, y tiene el don de dar ánimo y vitalidad a quienes quiere creyendo en ellos. Sin embargo, su orgullo vulnerable y su necesidad de recibir admiración o ocupar el centro de la escena pueden volver calculada su expresión y dificultar un intercambio afectivo sencillo."
+    },
+    "virgo": {
+      "keywords": [
+        "servicio práctico",
+        "análisis",
+        "modestia",
+        "perfeccionismo"
+      ],
+      "light": [
+        "Honestidad, fidelidad y vocación de servicio que se traducen en apoyo práctico, atento y verdaderamente reparador.",
+        "Sensibilidad hacia los pequeños detalles y capacidad de sostener un vínculo disciplinado y confiable."
+      ],
+      "needs": "Busca una relación sana, honesta y ordenada que combine entendimiento mental y comunicación fluida antes que impulsos meramente físicos. Aprecia el buen gusto, la delicadeza en los pequeños gestos, la pulcritud y una pareja coherente, confiable o dedicada a su labor.",
+      "shadow": [
+        "Crítica minuciosa hacia uno mismo y hacia la pareja, acompañada de exigencias perfeccionistas que generan frialdad o culpa.",
+        "Exceso de reserva, pudor o análisis mental que bloquean la pasión, la soltura y el disfrute físico."
+      ],
+      "summary": "Demuestra el afecto de manera práctica, modesta, servicial y discreta, encontrando verdadera satisfacción al cuidar los detalles y brindar apoyo útil y concreto a quien quiere. Es muy cauteloso y analítico al comienzo de un vínculo, y solo se entrega con disciplina y fidelidad cuando la otra persona supera sus exigentes criterios. Sin embargo, su tendencia a analizarlo todo y a dudar de sí mismo suele restar espontaneidad y dificultar que se relaje en la intimidad."
+    },
+    "libra": {
+      "keywords": [
+        "armonía",
+        "reciprocidad",
+        "romanticismo",
+        "estética"
+      ],
+      "light": [
+        "Trato justo, considerado y encantador que facilita la convivencia y el entendimiento mutuo",
+        "Fidelidad genuina y fe constante en la belleza y el compañerismo dentro de la pareja"
+      ],
+      "needs": "Busca una relación equilibrada basada en la cooperación, el intercambio mutuo igualitario, la honestidad y la confianza. Aprecia un ambiente cotidiano de paz, respeto y armonía estética, y le atrae una pareja amable, digna y alejada de la brusquedad o las escenas exageradas.",
+      "shadow": [
+        "Evitación de conflictos o conversaciones incómodas que limita la intimidad real y lleva a ceder en exceso",
+        "Idealización distante, vanidad o hipersensibilidad extrema ante el rechazo y cualquier acusación injusta"
+      ],
+      "summary": "Expresa el cariño con sinceridad, consideración, encanto y un trato dulce y armonioso, buscando siempre ver el punto de vista del otro. Aunque puede mostrarse algo serena o poco apasionada en lo físico, es profundamente romántica, fiel y orientada al vínculo de pareja, con una visión idealista y más bien tradicional del amor. Valora enormemente la belleza, el buen gusto y las formas refinadas tanto en la convivencia como en la intimidad."
+    },
+    "scorpio": {
+      "keywords": [
+        "intensidad",
+        "pasión",
+        "lealtad",
+        "transformación"
+      ],
+      "light": [
+        "Compromiso inquebrantable y entrega apasionada capaz de generar un vínculo sanador y enriquecedor",
+        "Intuición profunda y respeto por la autenticidad emocional lejos de toda frivolidad"
+      ],
+      "needs": "Busca una conexión profunda y transformadora, con entrega total, privacidad absoluta y hechos concretos que demuestren lealtad constante. Aprecia a una pareja comprensiva que no tema su intensidad y que transmita autenticidad, profundidad y magnetismo sutil.",
+      "shadow": [
+        "Celos, paranoia, secretismo y deseo de control o dominio que pueden asfixiar a la pareja",
+        "Desconfianza defensiva, manipulación o reacciones vengativas cuando se siente herida o traicionada"
+      ],
+      "summary": "Ama de manera intensa, apasionada, absorbente y sin términos medios, entregándose por completo cuando confía. Percibe las emociones ocultas con una intuición aguda, rechaza los coqueteos superficiales y vive el amor y la sexualidad como fuerzas profundas capaces de sanar y transformar. Su compromiso es firme y leal, aunque suele ocultar la magnitud de lo que siente tras una actitud reservada y cautelosa."
+    },
+    "sagittarius": {
+      "keywords": [
+        "libertad",
+        "idealismo",
+        "honestidad",
+        "espíritu aventurero"
+      ],
+      "light": [
+        "Afecto espontáneo, generoso, optimista y tolerante que aporta alegría, frescura y entusiasmo al vínculo.",
+        "Valoración genuina de la sinceridad, el sentido del humor y la sintonía filosófica o espiritual."
+      ],
+      "needs": "Busca libertad personal, espacio físico y mental para explorar y aprender, y una pareja honesta, positiva y con sentido del humor que no sea posesiva ni sombría. Aprecia por encima de todo la afinidad filosófica, el intercambio de ideas y compartir principios éticos o aspiraciones inspiradoras.",
+      "shadow": [
+        "Inquietud constante y expectativa de que siempre hay algo mejor más allá, lo que dificulta echar raíces y sostener relaciones duraderas.",
+        "Franqueza brusca e insensible que hiere los sentimientos ajenos mientras justifica sus propios fallos o evade el compromiso."
+      ],
+      "summary": "Vive el afecto de manera libre, entusiasta, generosa e idealista, con una fe optimista en la vida y un espíritu alegre que ve el amor como una aventura. Necesita movimiento, sorpresas y horizontes abiertos, por lo que suele costarle lidiar con la rutina, los límites prácticos y el presente cotidiano. Aunque es tolerante y de mente abierta, su trato tiende a ser más ligero y amistoso que íntimamente profundo."
+    },
+    "capricorn": {
+      "keywords": [
+        "autocontrol",
+        "compromiso sólido",
+        "cautela",
+        "lealtad"
+      ],
+      "light": [
+        "Perseverancia, fidelidad y compromiso genuino capaces de sostener, fortalecer e impulsar el crecimiento de la pareja.",
+        "Pasión terrenal profunda y sentimientos físicos sinceros que se entregan con constancia una vez establecida la confianza."
+      ],
+      "needs": "Busca una relación fiel, duradera y con una estructura clara que le brinde respaldo emocional, respeto mutuo y seguridad material. Suele sentirse atraído por personas maduras, exitosas, serias o con autoridad a las que admire, y valora la discreción, la lealtad y la belleza práctica con propósito.",
+      "shadow": [
+        "Frialdad defensiva, distancia emocional y necesidad de control que dificultan el encuentro espontáneo de igual a igual.",
+        "Rigidez conservadora, preocupación excesiva por la imagen o lo material y tendencia a soportar vínculos insatisfactorios por sentido del deber."
+      ],
+      "summary": "Vive el afecto con seriedad, cautela y un gran autocontrol, prefiriendo demostrar lo que siente mediante hechos, deberes cumplidos y apoyo firme antes que con palabras. Aunque su trato inicial parezca distante o formal para protegerse, guarda una pasión profunda y una entrega sincera que solo libera cuando percibe seguridad y compromiso real. Sostiene con perseverancia el trabajo que implica una relación estable, aunque le cuesta soltar el control y mostrarse vulnerable."
+    },
+    "aquarius": {
+      "keywords": [
+        "libertad",
+        "independencia",
+        "originalidad",
+        "desapego"
+      ],
+      "light": [
+        "Mentalidad abierta, tolerante y libre de posesividad que fomenta amistades y vínculos estimulantes",
+        "Trato amable, carismático y auténtico, sin juegos falsos ni prejuicios hacia lo diferente"
+      ],
+      "needs": "Busca libertad individual y social, intercambio constante de ideas y una pareja inteligente, original o fuera de lo común con quien pueda reír y conversar sin presiones. Aprecia el romance espontáneo e inesperado, sin demandas posesivas ni obligaciones convencionales.",
+      "shadow": [
+        "Frialdad, distancia afectiva y rechazo a hablar de lo personal que dificultan la intimidad profunda",
+        "Actitud rebelde, llevada a la contra o excesivamente desconectada del cuerpo y de las necesidades emocionales de la pareja"
+      ],
+      "summary": "Ama de forma libre, abierta, poco convencional y muchas veces con humor, coqueteo y espíritu experimental. Se siente incómoda con la intensidad emocional desbordada y suele vivir el afecto desde la mente, mostrando cariño al dar espacio y respetar la independencia del otro. Aunque rechaza los celos y las ataduras, paradójicamente le gusta mantener cierto control y puede mostrarse sorprendentemente distante en el plano físico o íntimo."
+    },
+    "pisces": {
+      "keywords": [
+        "compasión",
+        "idealismo",
+        "entrega",
+        "sensibilidad"
+      ],
+      "light": [
+        "Empatía sanadora, bondad genuina y apoyo incondicional que infunde calma y valor a los demás",
+        "Amor desinteresado y sensibilidad artística o espiritual capaz de trascender el egoísmo"
+      ],
+      "needs": "Busca una armonía mágica y romántica basada en ideales compartidos —espirituales, artísticos o humanitarios— donde se valore su inmensa capacidad de dar afecto. Aprecia a personas sensibles, emotivas, devotas o con sensibilidad artística, ya que los perfiles duros o excesivamente autosuficientes no la conmueven.",
+      "shadow": [
+        "Evasión, confusión afectiva y falta de discernimiento que llevan a idealizar vínculos dañinos o no correspondidos",
+        "Autocompasión, sacrificio excesivo o relaciones sostenidas por lástima, miedo u obligación"
+      ],
+      "summary": "Ama de forma soñadora, compasiva, amable y romántica, con una enorme capacidad de entrega desinteresada y adaptación a las emociones ajenas. Tiende a idealizar al ser amado y al amor mismo, usando la cercanía afectiva y física como un canal espiritual, artístico o sanador que alivia las tensiones del otro. Sin embargo, suele tardar años y experiencias en definir qué tipo de relación concreta desea realmente."
+    }
+  }
+}

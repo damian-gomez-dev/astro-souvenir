@@ -1,0 +1,225 @@
+{
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Person-to-Person Astrology",
+    "chapter": "La Luna en los vínculos y la convivencia"
+  },
+  "signs": {
+    "aquarius": {
+      "keywords": [
+        "Independencia",
+        "Amistad leal",
+        "Desapego emocional",
+        "Anticonvencionalismo"
+      ],
+      "light": [
+        "Lealtad incondicional y aceptación genuina del otro sin presionarlo para que cambie",
+        "Claridad objetiva y serenidad para acompañar crisis emocionales sin perder la perspectiva"
+      ],
+      "needs": "Necesita libertad personal plena, espacio mental y ausencia de rutinas rígidas o intentos de control por parte de su pareja. Se siente seguro cuando el vínculo se apoya en una amistad honesta, trato directo y apertura a ideas o estilos de vida poco convencionales.",
+      "shadow": [
+        "Distancia afectiva, desconexión ante los detalles emocionales cotidianos y retirada súbita frente a los conflictos",
+        "Contradicción o cambios repentinos y radicales cuando la presión emocional acumulada estalla"
+      ],
+      "summary": "Vive los vínculos desde la independencia, la franqueza directa y una cercanía casi fraternal, evitando las ataduras convencionales y las escenas emocionales turbulentas. Aunque en lo cotidiano puede parecer distante, frío o difícil de descifrar cuando se repliega ante las tensiones, es un compañero sumamente leal que acepta a las personas tal como son. En la convivencia rechaza la rutina asfixiante y necesita mantener su propio margen de autonomía e intereses originales."
+    },
+    "aries": {
+      "keywords": [
+        "Franqueza directa",
+        "Independencia",
+        "Impaciencia",
+        "Desafío constante"
+      ],
+      "light": [
+        "Autenticidad emocional sin rodeos y capacidad de pasar página rápido sin guardar rencor",
+        "Energía entusiasta que impulsa proyectos y respeta o facilita la independencia del otro"
+      ],
+      "needs": "Necesita espacio para actuar con libertad, nuevos desafíos que alejen el aburrimiento y una pareja que respete su autonomía sin intentar controlarlo ni frenarlo. Se siente cómodo cuando la relación es directa y libre de dramas prolongados o exigencias emocionales constantes.",
+      "shadow": [
+        "Impaciencia, egocentrismo y poca escucha o empatía ante las necesidades afectivas de su pareja",
+        "Reacciones impulsivas o bruscas cuando se siente limitado, aburrido o cuestionado en su independencia"
+      ],
+      "summary": "Vive los vínculos con una honestidad directa, espontánea y sin filtros, volcando toda su atención en aquello que lo entusiasma en cada momento. Su carácter independiente y competitivo lo lleva a proteger su libertad de acción y a olvidar pronto los roces, salvo cuando percibe que alguien intenta controlarlo o restringirlo. En la convivencia mantiene un ritmo inquieto y activo, y suele impacientarse ante la lentitud, las vueltas emocionales o los reclamos de atención."
+    },
+    "cancer": {
+      "keywords": [
+        "Sensibilidad",
+        "Refugio hogareño",
+        "Cuidado mutuo",
+        "Autoprotección"
+      ],
+      "light": [
+        "Escucha empática excepcional y sintonía intuitiva con el otro cuando está tranquilo y centrado",
+        "Calidez protectora, lealtad hacia los suyos y entrega en el cuidado del hogar y la familia"
+      ],
+      "needs": "Necesita sentirse cuidado, protegido y emocionalmente a salvo dentro de un entorno doméstico familiar, tranquilo y sin influencias perturbadoras. Para abrirse con confianza requiere delicadeza en el trato, lealtad y gestos claros de cercanía y pertenencia.",
+      "shadow": [
+        "Susceptibilidad extrema a desaires mínimos, que puede hacer sentir a su pareja que camina sobre cáscaras de huevo",
+        "Tendencia a encerrarse en su caparazón, aferrarse por miedo al cambio o provocar culpa en el otro"
+      ],
+      "summary": "Vive los vínculos con una sensibilidad profunda y receptiva, buscando en la pareja y en el hogar un refugio íntimo donde sentirse a salvo. Se siente seguro cuando puede cuidar y proteger a los suyos, aunque su fuerte instinto de autodefensa lo vuelve muy vulnerable a cualquier cambio en el clima afectivo o a la mínima desatención. En la convivencia valora la familiaridad, las tradiciones y la cercanía cotidiana, pero tiende a replegarse si se siente herido."
+    },
+    "capricorn": {
+      "keywords": [
+        "Responsabilidad",
+        "Cautela afectiva",
+        "Estabilidad material",
+        "Autocontrol"
+      ],
+      "light": [
+        "Compromiso serio, constancia y disposición firme a sostener, organizar y proteger la vida en común",
+        "Lealtad duradera y sentido práctico que aporta seguridad concreta a largo plazo"
+      ],
+      "needs": "Necesita estabilidad material, respeto, reconocimiento por su esfuerzo y una estructura clara donde su papel de sostén sea valorado. Para bajar la guardia y relajarse requiere tiempo, ausencia de frivolidad y una pareja leal que aprecie su entrega sin exigirle efusividad constante.",
+      "shadow": [
+        "Frialdad aparente o tendencia a cuidar dando órdenes de modo seco en lugar de ofrecer ternura emocional",
+        "Autocontrol defensivo y afán de autoridad que pueden bloquear la intimidad y despertar desconfianza"
+      ],
+      "summary": "Vive los vínculos con seriedad, cautela y un profundo sentido del deber, prefiriendo pocas relaciones estables y duraderas antes que el coqueteo o la charla superficial. Como le cuesta mostrar vulnerabilidad o pedir ayuda, suele expresar su afecto haciéndose cargo de las responsabilidades y cuidando la seguridad material del hogar. En la convivencia es confiable y constante, aunque su reserva y necesidad de control pueden hacer que parezca distante o duro."
+    },
+    "gemini": {
+      "keywords": [
+        "Verbalización emocional",
+        "Curiosidad",
+        "Inconstancia",
+        "Agilidad mental"
+      ],
+      "light": [
+        "Comunicación viva, ingeniosa y adaptable que aporta frescura y variedad al día a día",
+        "Rapidez para conectar ideas y mantener un intercambio mental dinámico con todo tipo de personas"
+      ],
+      "needs": "Necesita estímulo intelectual continuo, variedad y libertad para hablar sobre lo que siente sin que pongan en duda su inteligencia. Se siente cómodo en un vínculo ágil, conversado y sin presiones afectivas pesadas que lo hagan sentir encerrado.",
+      "shadow": [
+        "Inconsistencia afectiva, superficialidad y fuerte aversión al compromiso estable",
+        "Exceso de racionalización que lo desconecta de sus sentimientos profundos o lo lleva a hablar sin notar realmente al otro"
+      ],
+      "summary": "Vive los vínculos desde la curiosidad mental, el ingenio y la necesidad constante de poner en palabras sus emociones para poder entenderlas. Su mundo afectivo es cambiante y algo desconcertante para él mismo, lo que a menudo lo lleva a experimentar con lo que siente y a enviar señales contradictorias que frustran a su pareja. En la convivencia aporta dinamismo y conversación, pero tiende a dispersarse y a evitar los compromisos firmes."
+    },
+    "leo": {
+      "keywords": [
+        "Calidez expresiva",
+        "Orgullo sensible",
+        "Lealtad",
+        "Necesidad de reconocimiento"
+      ],
+      "light": [
+        "Generosidad de corazón y capacidad de alentar y sostener con firmeza a su pareja en momentos de crisis",
+        "Entusiasmo afectivo, sentido del humor y lealtad profunda hacia quienes ama"
+      ],
+      "needs": "Necesita admiración sincera, reconocimiento explícito y muestras de afecto cálidas y demostrativas que confirmen su lugar especial. Para sentirse seguro requiere además cuidado frente a su orgullo y no ser expuesto a críticas que hieran su autoestima.",
+      "shadow": [
+        "Susceptibilidad ante la falta de atención y tendencia al melodrama o a monopolizar el centro emocional",
+        "Orgullo que dificulta escuchar comentarios honestos sobre sí mismo o notar el efecto de sus excesos en los demás"
+      ],
+      "summary": "Vive los vínculos con calidez, generosidad y una intensidad expresiva algo teatral, buscando que el cariño se note y se celebre abiertamente. Su orgullo sensible lo vuelve muy vulnerable cuando siente que su entrega pasa inadvertida o que no recibe suficiente atención y afecto demostrativo. En la convivencia es leal y protector, aunque puede dramatizar sus emociones para captar la atención total de su pareja."
+    },
+    "libra": {
+      "keywords": [
+        "Armonía",
+        "Empatía relacional",
+        "Complacencia",
+        "Compañerismo"
+      ],
+      "light": [
+        "Capacidad notable de ponerse en el lugar del otro y buscar acuerdos con justicia y suavidad",
+        "Vocación por equilibrar las distintas áreas de la vida compartida con trato amable y considerado"
+      ],
+      "needs": "Necesita compañerismo activo, intercambio de ideas e ideales en común y un clima de trato respetuoso y armonioso. Sin esa complicidad dialogada y sin un balance sano entre trabajo, ocio, vida social y hogar, no se siente seguro ni pleno.",
+      "shadow": [
+        "Tendencia a ceder en exceso para evitar conflictos, disimular lo que piensa o perderse en el estado de ánimo ajeno",
+        "Miedo profundo a la intimidad que puede inhibir su espontaneidad o volverlo rígido y distante en sus posturas"
+      ],
+      "summary": "Vive los vínculos con seriedad y tacto, evaluando cada situación para preservar el equilibrio y la armonía con su pareja. Su enorme capacidad para ponerse en el lugar del otro puede llevarlo a postergar sus propios intereses con tal de agradar, modificando sus reacciones según el ánimo de quien tiene enfrente. En la convivencia busca un trato justo y agradable, aunque si teme abrirse de verdad puede caer en la complacencia superficial o encerrarse en posturas inflexibles."
+    },
+    "pisces": {
+      "keywords": [
+        "Empatía ilimitada",
+        "Evasión",
+        "Límites difusos",
+        "Idealismo afectivo"
+      ],
+      "light": [
+        "Compasión profunda, ternura y capacidad natural para escuchar y consolar sin juzgar",
+        "Sensibilidad imaginativa e idealismo que aportan calidez, poesía y comprensión al vínculo"
+      ],
+      "needs": "Necesita comprensión suave, afecto tierno y momentos de retiro, música o ensueño para despejarse de las cargas emocionales que absorbe del entorno. Se siente más cómodo junto a una pareja paciente que respete su vulnerabilidad sin exigirle confrontaciones duras.",
+      "shadow": [
+        "Ambivalencia frente al compromiso, mensajes vagos y tendencia a victimizarse o manipular pasivamente para que el otro decida",
+        "Falta de límites claros que confunde sus propios sentimientos con los de su pareja o hace que el otro no se sienta especial"
+      ],
+      "summary": "Vive los vínculos con una empatía profunda, ternura e idealismo, absorbiendo con facilidad las emociones y tensiones de quienes lo rodean. Sin embargo, su naturaleza dual y cambiante lo vuelve ambiguo ante los compromisos concretos: oscila entre la necesidad afectiva o la dependencia y el impulso de evadirse hacia su mundo interior. En la convivencia resulta compasivo y cálido, aunque a veces confuso, evasivo o difícil de descifrar."
+    },
+    "sagittarius": {
+      "keywords": [
+        "Optimismo",
+        "Libertad mental",
+        "Idealismo",
+        "Franqueza brusca"
+      ],
+      "light": [
+        "Actitud entusiasta, tolerante y generosa que aporta humor y aliento en la vida en común",
+        "Mirada amplia y optimista que ayuda a relativizar tropiezos mirando hacia adelante"
+      ],
+      "needs": "Necesita libertad mental y espacial para explorar ideas o horizontes nuevos, y una pareja con amplitud de miras que no lo encierre en exigencias rutinarias. Se siente cómodo en un ambiente alegre y abierto donde pueda compartir ideales sin que ataquen sus convicciones.",
+      "shadow": [
+        "Falta de tacto al decir su verdad, orgullo oculto frente a las críticas y cierta superioridad moral o intelectual",
+        "Incomodidad ante la densidad emocional cotidiana y tendencia a prometer más de lo que luego cumple en los detalles diarios"
+      ],
+      "summary": "Vive los vínculos con entusiasmo, amplitud de miras y una actitud optimista que prefiere mirar hacia el futuro antes que atascarse en los tropiezos del pasado. Suele mantener una marcada independencia emocional y tiende a esquivar la pesadez de los problemas cotidianos, prometiendo a veces más de lo que luego logra sostener en lo práctico. En la convivencia aporta alegría e ideales compartidos, aunque su franqueza sin filtro puede resultar hiriente."
+    },
+    "scorpio": {
+      "keywords": [
+        "Intensidad emocional",
+        "Reserva",
+        "Control y vulnerabilidad",
+        "Intimidad profunda"
+      ],
+      "light": [
+        "Gran temple en las crisis y capacidad de entrega intensa y leal cuando logra confiar",
+        "Intuición penetrante y fuerza emocional para sostener un vínculo profundo y transformador"
+      ],
+      "needs": "Necesita intimidad emocional verdadera, honestidad sin máscaras y una pareja paciente, firme y valiente que no tema a sus sentimientos profundos. Solo logra sentirse seguro cuando descubre que puede mostrar su vulnerabilidad sin ser traicionado ni dominado.",
+      "shadow": [
+        "Hermetismo, desconfianza automática y acumulación silenciosa de rencor que puede estallar con dureza",
+        "Extremismo emocional que oscila entre el control rígido y el impulso inconsciente de provocar crisis para sentir intensidad"
+      ],
+      "summary": "Vive los vínculos con una intensidad apasionada y una necesidad profunda de entrega, aunque suele debatirse entre el deseo de controlar sus emociones y la urgencia de expresarlas. Tiende a mantener una vida afectiva reservada y a rumiar en silencio lo que lo afecta, por lo que le cuesta confiar y mostrarse vulnerable sin temor a salir herido. Cuando supera la sospecha defensiva, convierte la convivencia en un lazo profundo, leal y muy comprometido."
+    },
+    "taurus": {
+      "keywords": [
+        "Estabilidad afectiva",
+        "Sensualidad",
+        "Ritmo propio",
+        "Resistencia al cambio"
+      ],
+      "light": [
+        "Presencia serena, confiable y muy estable que transmite calma y apoyo sólido en el día a día",
+        "Calidez sensual, buena escucha y talento para crear un hogar confortable y placentero"
+      ],
+      "needs": "Necesita estabilidad, calma, afecto físico cotidiano —como los abrazos y el contacto cercano— y tiempo para disfrutar los placeres sencillos de la vida sin apuros. Para sentirse seguro requiere compromiso firme, un hogar agradable y respeto por su ritmo propio.",
+      "shadow": [
+        "Terquedad y resistencia a los cambios bruscos, a la espontaneidad imprevista o a los vaivenes anímicos de su pareja",
+        "Tendencia a cerrarse a lo que ocurre bajo la superficie o a caer en una comodidad pasiva y autoindulgente"
+      ],
+      "summary": "Vive los vínculos con una estabilidad serena, afectuosa y muy arraigada en el contacto físico y los placeres cotidianos del hogar. Aunque no suele ser efusivo para expresar lo que siente, ofrece una escucha atenta, apoyo constante y acepta a su pareja con pocas exigencias. En la convivencia prioriza el compromiso y la comodidad, pero insiste en hacer todo a su propio ritmo y se resiste con fuerza a los cambios inesperados."
+    },
+    "virgo": {
+      "keywords": [
+        "Vocación de servicio",
+        "Orden",
+        "Perfeccionismo",
+        "Reserva emocional"
+      ],
+      "light": [
+        "Disposición genuina a ayudar, cuidar la vida cotidiana y resolver lo práctico con esmero",
+        "Modestia, atención al detalle y constancia en los gestos concretos de cuidado hacia su pareja"
+      ],
+      "needs": "Necesita orden en el entorno, claridad práctica y un clima tranquilo que calme su nerviosismo y su tendencia a preocuparse. Se siente seguro cuando su pareja valora su ayuda cotidiana con afecto y no alimenta sus inseguridades ni su autocrítica.",
+      "shadow": [
+        "Tendencia a corregir o señalar imperfecciones en su pareja con poca delicadeza",
+        "Inhibición emocional que lleva a contener los sentimientos, refugiarse en el trabajo y dudar en exceso"
+      ],
+      "summary": "Vive los vínculos desde la reserva afectiva, el análisis constante y el deseo sincero de ser útil y mejorar el bienestar práctico de su pareja. Como los sentimientos desordenados lo inquietan, suele contener sus reacciones emocionales y buscar calma a través de la rutina, el orden y las tareas concretas. En la convivencia es atento y servicial, aunque su nerviosismo y perfeccionismo pueden generar tensión si se vuelve hipercrítico."
+    }
+  }
+}

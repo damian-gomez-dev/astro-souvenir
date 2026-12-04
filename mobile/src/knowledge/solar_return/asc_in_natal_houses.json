@@ -1,0 +1,78 @@
+{
+  "source": {
+    "author": "Curso Revolución Solar · Alexandre Volguine · Fernando Roverano",
+    "title": "Superposición del Ascendente y Medio Cielo Solar sobre la Carta Natal",
+    "chapter": "Casa Natal del Ascendente Solar, Medio Cielo y Combinaciones Asc/MC"
+  },
+  "ascInNatalHouse": {
+    "1": {
+      "title": "Ascendente Solar en Casa 1 Natal",
+      "summary": "El foco principal del año recae sobre uno mismo: la identidad, el cuerpo, la imagen personal y los proyectos propios. Es un ciclo de mayor libertad de acción en el que se destraba una dirección personal y la iniciativa propia marca el tono del año.",
+      "keywords": ["Protagonismo personal", "Autonomía", "Nuevos proyectos", "Imagen"]
+    },
+    "2": {
+      "title": "Ascendente Solar en Casa 2 Natal",
+      "summary": "La atención del año se concentra en los recursos materiales, los valores personales y las necesidades concretas. Cobra importancia la economía —aumentar ingresos, ahorrar, invertir o reorganizar finanzas—, así como el cuidado del cuerpo y el fortalecimiento de la autoestima.",
+      "keywords": ["Recursos", "Economía", "Autoestima", "Valores propios"]
+    },
+    "3": {
+      "title": "Ascendente Solar en Casa 3 Natal",
+      "summary": "Año favorable para la actividad intelectual, el aprendizaje y la recepción de nuevas informaciones. Adquieren protagonismo el entorno cercano, los hermanos o parientes, los estudios, escritos, cursos, negocios locales y los desplazamientos frecuentes.",
+      "keywords": ["Estudios", "Comunicación", "Entorno cercano", "Movilidad"]
+    },
+    "4": {
+      "title": "Ascendente Solar en Casa 4 Natal",
+      "summary": "La energía del año se dirige hacia el hogar, la familia y los asuntos domésticos. Marca el cierre de una forma habitual de interactuar con el entorno y favorece la introspección, el trabajo terapéutico sobre las raíces y posibles mudanzas, convivencias o cambios de vivienda.",
+      "keywords": ["Hogar", "Familia", "Raíces", "Fin de ciclo"]
+    },
+    "5": {
+      "title": "Ascendente Solar en Casa 5 Natal",
+      "summary": "Los objetivos del año se orientan hacia la expresión creativa, el disfrute, los afectos y los hijos o proyectos creativos. Es un ciclo propicio para iniciar o profundizar vínculos sentimentales, dar a conocer obras propias y afirmar la identidad individual.",
+      "keywords": ["Creatividad", "Romance", "Hijos", "Autoexpresión"]
+    },
+    "6": {
+      "title": "Ascendente Solar en Casa 6 Natal",
+      "summary": "El foco anual está puesto en el trabajo cotidiano, la organización de tareas y el cuidado del cuerpo y la salud. Puede traer cambios de tareas, locación o equipo laboral, junto con la necesidad de atender hábitos, alimentación y bienestar físico (propio o de alguien cercano).",
+      "keywords": ["Trabajo diario", "Salud", "Rutinas", "Servicio"]
+    },
+    "7": {
+      "title": "Ascendente Solar en Casa 7 Natal",
+      "summary": "Año de gran relevancia vincular y social: la pareja, las sociedades, los acuerdos y el encuentro con los otros ocupan el centro de la escena. Invita a buscar equilibrio entre los opuestos, sabiendo que parte de las decisiones dependen de la cooperación con terceros.",
+      "keywords": ["Pareja", "Sociedades", "Acuerdos", "Equilibrio vincular"]
+    },
+    "8": {
+      "title": "Ascendente Solar en Casa 8 Natal",
+      "summary": "Ciclo de transformaciones personales profundas que puede generar mayor intensidad emocional o cambios en el nivel de vitalidad. Focaliza la atención en finanzas compartidas, deudas, herencias o recursos de terceros, así como en procesos psicológicos profundos y depuración interna.",
+      "keywords": ["Transformación", "Recursos compartidos", "Depuración", "Profundidad"]
+    },
+    "9": {
+      "title": "Ascendente Solar en Casa 9 Natal",
+      "summary": "Año propicio para ampliar horizontes mediante viajes largos, contacto con el extranjero o el inicio, avance y cierre de estudios superiores. También destacan asuntos ligados a publicaciones, exámenes, enseñanza, comercio exterior o cuestiones legales.",
+      "keywords": ["Viajes largos", "Estudios superiores", "Extranjero", "Expansión"]
+    },
+    "10": {
+      "title": "Ascendente Solar en Casa 10 Natal",
+      "summary": "La atención se orienta de lleno a la profesión, la vocación y el lugar ocupado en la sociedad. Es un período de impulso y ambición para definir metas, asumir responsabilidades o realizar cambios importantes en la trayectoria pública y laboral.",
+      "keywords": ["Profesión", "Proyección pública", "Logros", "Decisiones de carrera"]
+    },
+    "11": {
+      "title": "Ascendente Solar en Casa 11 Natal",
+      "summary": "Las amistades, los grupos y las redes de apoyo pasan a primer plano. Favorece el surgimiento de nuevas amistades, proyectos colectivos y la concreción de anhelos y metas que cuentan con el respaldo o la colaboración del entorno social.",
+      "keywords": ["Amistades", "Grupos", "Proyectos futuros", "Anhelos"]
+    },
+    "12": {
+      "title": "Ascendente Solar en Casa 12 Natal",
+      "summary": "Año de balance general, introspección y búsqueda interior. Favorece las actividades realizadas con recogimiento, la terapia o el estudio espiritual, y pide atención a la salud y al descanso para disolver viejas formas de ser y reconocer aspectos internos postergados.",
+      "keywords": ["Introspección", "Balance de ciclo", "Recogimiento", "Sanación"]
+    }
+  },
+  "mcInNatalHouseNote": "El Medio Cielo de la Revolución Solar señala las metas, el acontecimiento concreto y aquello que se vuelve más visible durante el año. La temática de la Casa Natal donde cae el MC Solar se exterioriza y participa directamente de los logros o cambios públicos del período.",
+  "ascMcModalityCombos": {
+    "cardinal_fixed": "Ascendente Cardinal con MC Fijo: comienzo de año activo y resolutivo que tiende a consolidarse con productividad; liderazgo rápido en lo personal y ritmo más pausado pero firme en lo profesional.",
+    "cardinal_mutable": "Ascendente Cardinal con MC Mutable: año dinámico y de mucho intercambio. La iniciativa es propia, aunque la resolución final requiere adaptabilidad y diálogo con el entorno.",
+    "fixed_mutable": "Ascendente Fijo con MC Mutable: tendencia a sostener y continuar procesos ya iniciados, con ritmo pausado para vincularse pero buena capacidad de adaptación en lo social o laboral.",
+    "fixed_cardinal": "Ascendente Fijo con MC Cardinal: procesos que comienzan con cautela pero luego cobran fuerte impulso; liderazgo claro cuando se trata de concretar en lo profesional, social o familiar.",
+    "mutable_fixed": "Ascendente Mutable con MC Fijo: gran sociabilidad, adaptabilidad y necesidad de variedad, combinadas con la exigencia de sostener paciencia y constancia para ver resultados concretos.",
+    "mutable_cardinal": "Ascendente Mutable con MC Cardinal: mucha actividad, diversidad de frentes y movimiento constante; conviene enfocar la dirección para evitar dispersión y convertir la energía en resultados."
+  }
+}

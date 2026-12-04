@@ -1,4 +1,4 @@
-/* Auto-generated 100% Offline Astronomical + 5-Author Curated Relevance Bundle */
+/* Auto-generated 100% Offline Astronomical + Natal & Solar Return Curated Bundle */
 /*
  MIT
 
@@ -1368,6 +1368,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.HOUSE_SYSTEM_NAMES = exports.SIGNS_META = void 0;
 exports.resolveHistoricalLocalToUtc = resolveHistoricalLocalToUtc;
 exports.calculateOfflineRawChart = calculateOfflineRawChart;
+exports.calculateOfflineSolarReturnChart = calculateOfflineSolarReturnChart;
+exports.calculateOfflineSynastryChart = calculateOfflineSynastryChart;
 const Astronomy = __importStar(require("astronomy-engine"));
 const chiron_1920_2050_json_1 = __importDefault(require("../knowledge/ephe/chiron_1920_2050.json"));
 const locations_1 = require("./locations");
@@ -1670,6 +1672,36 @@ function calculateOfflineRawChart(input) {
     const effectiveTimeStr = input.unknownTime ? "12:00" : input.birthTime || "12:00";
     const [hh, mm] = effectiveTimeStr.split(":").map(Number);
     const { utcDate, offsetFormatted } = resolveHistoricalLocalToUtc(yy, mo, dd, hh, mm || 0, 0, input.timezone);
+    return buildChartAtUtcDate({
+        fullName: input.fullName,
+        displayDate: input.birthDate,
+        birthTimeInput: input.birthTime,
+        effectiveLocalTime: effectiveTimeStr,
+        unknownTime: input.unknownTime,
+        utcDate,
+        offsetFormatted,
+        locationName: input.locationName,
+        latitude: input.latitude,
+        longitude: input.longitude,
+        timezone: input.timezone,
+        houseSystem: input.houseSystem,
+        chartType: "natal",
+    });
+}
+function buildChartAtUtcDate(params) {
+    const { utcDate, offsetFormatted, effectiveLocalTime } = params;
+    const input = {
+        fullName: params.fullName,
+        birthDate: params.displayDate,
+        birthTime: params.birthTimeInput,
+        unknownTime: params.unknownTime,
+        locationName: params.locationName,
+        latitude: params.latitude,
+        longitude: params.longitude,
+        timezone: params.timezone,
+        houseSystem: params.houseSystem,
+    };
+    const effectiveTimeStr = effectiveLocalTime;
     const astroTime = Astronomy.MakeTime(utcDate);
     const jdUt = dateToJulianDayUt(utcDate);
     // 1. Casas (solo cuando se conoce la hora exacta de nacimiento)
@@ -1881,6 +1913,9 @@ function calculateOfflineRawChart(input) {
         warnings.push("Se omiten las 12 Casas, el Ascendente (AC) y el Medio Cielo (MC) para evitar interpretaciones erróneas.");
         warnings.push(`La Luna (${moonP.signEs}) recorre ±${moonP.moonUncertaintyDeg ?? 6.5}° entre las 00:00 y las 23:59; sus aspectos pueden variar según la hora real.`);
     }
+    if (params.extraWarnings && params.extraWarnings.length) {
+        warnings.push(...params.extraWarnings);
+    }
     return {
         metadata: {
             fullName: input.fullName.trim() || "Consultante",
@@ -1911,6 +1946,607 @@ function calculateOfflineRawChart(input) {
         elementModalityMatrix: matrix,
         elementTotals,
         modalityTotals,
+        chartType: params.chartType,
+        solarReturn: params.solarReturn ?? null,
+    };
+}
+function utcDateToLocalParts(utcDate, timeZone) {
+    try {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone,
+            hourCycle: "h23",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+        }).formatToParts(utcDate);
+        const get = (type) => parts.find((p) => p.type === type)?.value || "00";
+        const y = Number(get("year"));
+        const mo = Number(get("month"));
+        const d = Number(get("day"));
+        const h = Number(get("hour")) % 24;
+        const mi = Number(get("minute"));
+        const s = Number(get("second"));
+        const localAsUtc = Date.UTC(y, mo - 1, d, h, mi, s);
+        const offsetMin = Math.round((localAsUtc - utcDate.getTime()) / 60000);
+        const sign = offsetMin >= 0 ? "+" : "-";
+        const absMin = Math.abs(offsetMin);
+        const oh = String(Math.floor(absMin / 60)).padStart(2, "0");
+        const om = String(absMin % 60).padStart(2, "0");
+        return {
+            localDate: `${String(y).padStart(4, "0")}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+            localTime: `${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}`,
+            localTimeSeconds: `${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}:${String(s).padStart(2, "0")}`,
+            offsetFormatted: `UTC${sign}${oh}:${om}`,
+        };
+    }
+    catch {
+        const iso = utcDate.toISOString();
+        return {
+            localDate: iso.slice(0, 10),
+            localTime: iso.slice(11, 16),
+            localTimeSeconds: iso.slice(11, 19),
+            offsetFormatted: "UTC+00:00",
+        };
+    }
+}
+/**
+ * Resuelve por Newton-Raphson el instante UTC exacto en que el Sol aparente geocéntrico
+ * vuelve a ocupar la misma longitud eclíptica tropical exacta del Sol natal (< 0.001").
+ */
+function findSolarReturnUtc(natalSunLon, targetYear, birthMonth, birthDay) {
+    let ms = Date.UTC(targetYear, birthMonth - 1, birthDay, 12, 0, 0);
+    for (let i = 0; i < 12; i++) {
+        const t = Astronomy.MakeTime(new Date(ms));
+        const curLon = apparentEclipticOfDate(Astronomy.Body.Sun, t).lon;
+        let diff = natalSunLon - curLon;
+        if (diff > 180)
+            diff -= 360;
+        if (diff < -180)
+            diff += 360;
+        if (Math.abs(diff) < 1e-7)
+            break;
+        const spd = calcBodyPositionAndSpeed(Astronomy.Body.Sun, t).speed;
+        ms += (diff / spd) * 86400000;
+    }
+    return new Date(Math.round(ms / 1000) * 1000);
+}
+/**
+ * Calcula la carta completa de Revolución Solar para un año objetivo y una ubicación opcional
+ * (por defecto la ciudad natal), junto con la superposición y contactos estrechos con la Carta Natal.
+ */
+function calculateOfflineSolarReturnChart(natalInput, options) {
+    const natalChart = calculateOfflineRawChart(natalInput);
+    const [birthY, birthMo, birthDay] = natalInput.birthDate.split("-").map(Number);
+    const effectiveBirthTime = natalInput.unknownTime ? "12:00" : natalInput.birthTime || "12:00";
+    const [bh, bm] = effectiveBirthTime.split(":").map(Number);
+    const { utcDate: natalUtc } = resolveHistoricalLocalToUtc(birthY, birthMo, birthDay, bh, bm || 0, 0, natalInput.timezone);
+    const natalSunLonExact = apparentEclipticOfDate(Astronomy.Body.Sun, Astronomy.MakeTime(natalUtc)).lon;
+    const targetYear = Math.max(1920, Math.min(2050, Math.round(options.targetYear)));
+    const srUtcDate = findSolarReturnUtc(natalSunLonExact, targetYear, birthMo, birthDay);
+    const srLocationName = options.locationName?.trim() || natalInput.locationName;
+    const srLat = options.latitude ?? natalInput.latitude;
+    const srLon = options.longitude ?? natalInput.longitude;
+    const srTz = options.timezone || natalInput.timezone;
+    const localParts = utcDateToLocalParts(srUtcDate, srTz);
+    const extraWarnings = [];
+    if (natalInput.unknownTime) {
+        extraWarnings.push("Al desconocerse la hora natal exacta, el grado exacto del Sol natal varía ~±0.5° (±12 hs en el retorno), por lo que se omiten Ascendente y Casas de la Revolución Solar.");
+    }
+    const srBaseChart = buildChartAtUtcDate({
+        fullName: natalInput.fullName,
+        displayDate: localParts.localDate,
+        birthTimeInput: localParts.localTime,
+        effectiveLocalTime: localParts.localTime,
+        unknownTime: natalInput.unknownTime,
+        utcDate: srUtcDate,
+        offsetFormatted: localParts.offsetFormatted,
+        locationName: srLocationName,
+        latitude: srLat,
+        longitude: srLon,
+        timezone: srTz,
+        houseSystem: natalInput.houseSystem,
+        chartType: "solar_return",
+        extraWarnings,
+    });
+    // Superposición RS vs. Carta Natal (Volguine, Curso RS 2–8, Roverano)
+    const natalCuspsRaw = natalChart.houses.map((h) => h.longitude);
+    const srCuspsRaw = srBaseChart.houses.map((h) => h.longitude);
+    let ascInNatalHouse = null;
+    let mcInNatalHouse = null;
+    let ascModality = null;
+    let mcModality = null;
+    let ascElement = null;
+    let leoCuspHouse = null;
+    const houseOverlays = [];
+    if (!natalInput.unknownTime && srBaseChart.houses.length === 12 && natalCuspsRaw.length === 12) {
+        ascInNatalHouse = findHouseForLongitude(srBaseChart.houses[0].longitude, natalCuspsRaw).house;
+        mcInNatalHouse = findHouseForLongitude(srBaseChart.houses[9].longitude, natalCuspsRaw).house;
+        const ascSignMeta = exports.SIGNS_META.find((s) => s.key === srBaseChart.houses[0].signKey);
+        const mcSignMeta = exports.SIGNS_META.find((s) => s.key === srBaseChart.houses[9].signKey);
+        ascModality = ascSignMeta?.modality ?? null;
+        ascElement = ascSignMeta?.element ?? null;
+        mcModality = mcSignMeta?.modality ?? null;
+        const leoHouseObj = srBaseChart.houses.find((h) => h.signKey === "leo");
+        leoCuspHouse = leoHouseObj ? leoHouseObj.house : null;
+        for (const h of srBaseChart.houses) {
+            houseOverlays.push({
+                srHouse: h.house,
+                srSignEs: h.signEs,
+                natalHouse: findHouseForLongitude(h.longitude, natalCuspsRaw).house,
+            });
+        }
+    }
+    // Planetas Angulares (en Casas 1, 4, 7, 10 o a <= 5° de un ángulo desde casas cadentes)
+    const angularPlanets = [];
+    if (!natalInput.unknownTime && srCuspsRaw.length === 12) {
+        const angles = [
+            { house: 1, label: "Ascendente (Casa 1)", lon: srCuspsRaw[0] },
+            { house: 4, label: "Fondo del Cielo (Casa 4)", lon: srCuspsRaw[3] },
+            { house: 7, label: "Descendente (Casa 7)", lon: srCuspsRaw[6] },
+            { house: 10, label: "Medio Cielo (Casa 10)", lon: srCuspsRaw[9] },
+        ];
+        for (const p of srBaseChart.planets) {
+            if (p.key === "true_node" || p.key === "chiron")
+                continue;
+            let matchedAngle = null;
+            for (const ang of angles) {
+                const orb = shortestAngle(p.longitude, ang.lon);
+                if (orb <= 5.0) {
+                    matchedAngle = { label: ang.label, orb: Number(orb.toFixed(1)) };
+                    break;
+                }
+            }
+            if (matchedAngle) {
+                angularPlanets.push({
+                    planetKey: p.key,
+                    planetEs: p.nameEs,
+                    house: p.mathematicalHouse || 1,
+                    angleLabel: matchedAngle.label,
+                    orbToAngle: matchedAngle.orb,
+                });
+            }
+            else if (p.mathematicalHouse && [1, 4, 7, 10].includes(p.mathematicalHouse)) {
+                const angObj = angles.find((a) => a.house === p.mathematicalHouse);
+                angularPlanets.push({
+                    planetKey: p.key,
+                    planetEs: p.nameEs,
+                    house: p.mathematicalHouse,
+                    angleLabel: angObj.label,
+                    orbToAngle: null,
+                });
+            }
+        }
+    }
+    // Planetas personales retrógrados (Mercurio, Venus, Marte)
+    const retrogradePersonal = srBaseChart.planets
+        .filter((p) => ["mercury", "venus", "mars"].includes(p.key) && p.retrograde)
+        .map((p) => ({ planetKey: p.key, planetEs: p.nameEs, house: p.mathematicalHouse }));
+    // Puntos en Grado 0° o Grado 29° (planetas y ángulos principales)
+    const degree0Points = [];
+    const degree29Points = [];
+    for (const p of srBaseChart.planets) {
+        if (p.key === "true_node" || p.key === "chiron")
+            continue;
+        if (p.degree === 0)
+            degree0Points.push({ label: p.nameEs, signEs: p.signEs });
+        if (p.degree === 29)
+            degree29Points.push({ label: p.nameEs, signEs: p.signEs });
+    }
+    if (!natalInput.unknownTime && srBaseChart.houses.length === 12) {
+        for (const [idx, lbl] of [
+            [0, "Ascendente Solar"],
+            [9, "Medio Cielo Solar"],
+        ]) {
+            const h = srBaseChart.houses[idx];
+            if (h.degree === 0)
+                degree0Points.push({ label: lbl, signEs: h.signEs });
+            if (h.degree === 29)
+                degree29Points.push({ label: lbl, signEs: h.signEs });
+        }
+    }
+    // Fase Lunar de la Revolución Solar
+    const srSun = srBaseChart.planets[0];
+    const srMoon = srBaseChart.planets[1];
+    const elongation = norm360(srMoon.longitude - srSun.longitude);
+    let lunarPhase = "waxing";
+    if (elongation <= 12 || elongation >= 348)
+        lunarPhase = "new_moon";
+    else if (elongation >= 168 && elongation <= 192)
+        lunarPhase = "full_moon";
+    else if (elongation < 180)
+        lunarPhase = "waxing";
+    else
+        lunarPhase = "waning";
+    // Relación de Mercurio con el Sol (mismo signo, anterior o siguiente)
+    const srMercury = srBaseChart.planets[2];
+    const sunSignIdx = exports.SIGNS_META.findIndex((s) => s.key === srSun.signKey);
+    const mercSignIdx = exports.SIGNS_META.findIndex((s) => s.key === srMercury.signKey);
+    let mercurySunRelation = "same_sign";
+    if ((mercSignIdx - sunSignIdx + 12) % 12 === 11)
+        mercurySunRelation = "previous_sign";
+    else if ((mercSignIdx - sunSignIdx + 12) % 12 === 1)
+        mercurySunRelation = "next_sign";
+    // Repeticiones con la Carta Natal
+    const ascSignRepeated = Boolean(!natalInput.unknownTime &&
+        srBaseChart.houses.length === 12 &&
+        natalChart.houses.length === 12 &&
+        srBaseChart.houses[0].signKey === natalChart.houses[0].signKey);
+    const moonSignRepeated = srMoon.signKey === natalChart.planets[1].signKey;
+    const planetRepetitions = [];
+    for (const srP of srBaseChart.planets) {
+        if (["sun", "true_node", "chiron"].includes(srP.key))
+            continue;
+        const natP = natalChart.planets.find((np) => np.key === srP.key);
+        if (!natP)
+            continue;
+        const sameSign = srP.signKey === natP.signKey;
+        const sameHouse = Boolean(srP.mathematicalHouse && natP.mathematicalHouse && srP.mathematicalHouse === natP.mathematicalHouse);
+        if (sameSign || sameHouse) {
+            planetRepetitions.push({
+                planetKey: srP.key,
+                planetEs: srP.nameEs,
+                sameSign,
+                sameHouse,
+                signEs: srP.signEs,
+                house: srP.mathematicalHouse,
+            });
+        }
+    }
+    // Vínculo natal de cada planeta (qué casa ocupa y qué casas rige en la Carta Natal y en la RS — Roverano / Volguine)
+    const planetNatalLinks = [];
+    for (const srP of srBaseChart.planets) {
+        if (srP.key === "true_node" || srP.key === "chiron")
+            continue;
+        const natP = natalChart.planets.find((np) => np.key === srP.key);
+        if (!natP)
+            continue;
+        const natalRuledHouses = !natalInput.unknownTime
+            ? natalChart.houses.filter((h) => h.rulerKey === srP.key).map((h) => h.house)
+            : [];
+        const srRuledHouses = !natalInput.unknownTime
+            ? srBaseChart.houses.filter((h) => h.rulerKey === srP.key).map((h) => h.house)
+            : [];
+        planetNatalLinks.push({
+            planetKey: srP.key,
+            planetEs: srP.nameEs,
+            natalSignEs: natP.signEs,
+            natalHouse: natP.mathematicalHouse,
+            natalRuledHouses,
+            srHouse: srP.mathematicalHouse,
+            srRuledHouses,
+        });
+    }
+    // Regente del año (regente del Ascendente Solar y su anclaje en la Carta Natal)
+    let yearRulerKey = null;
+    let yearRulerEs = null;
+    let yearRulerSrSignEs = null;
+    let yearRulerSrHouse = null;
+    let yearRulerNatalHouse = null;
+    let yearRulerNatalRuledHouses = [];
+    if (!natalInput.unknownTime && srBaseChart.houses.length === 12) {
+        const srAc = srBaseChart.houses[0];
+        yearRulerKey = srAc.rulerKey;
+        yearRulerEs = srAc.rulerEs;
+        const rulerSrObj = srBaseChart.planets.find((p) => p.key === yearRulerKey);
+        const rulerNatLink = planetNatalLinks.find((l) => l.planetKey === yearRulerKey);
+        yearRulerSrSignEs = rulerSrObj?.signEs ?? null;
+        yearRulerSrHouse = rulerSrObj?.mathematicalHouse ?? null;
+        yearRulerNatalHouse = rulerNatLink?.natalHouse ?? null;
+        yearRulerNatalRuledHouses = rulerNatLink?.natalRuledHouses ?? [];
+    }
+    // Repetición de aspectos natales dentro de la Revolución Solar (Curso RS 8)
+    const repeatedNatalAspects = [];
+    const natMajorAsps = natalChart.aspects.filter((a) => a.major &&
+        !["true_node", "chiron", "ac", "mc"].includes(a.point1Key) &&
+        !["true_node", "chiron", "ac", "mc"].includes(a.point2Key));
+    const srMajorAsps = srBaseChart.aspects.filter((a) => a.major &&
+        !["true_node", "chiron", "ac", "mc"].includes(a.point1Key) &&
+        !["true_node", "chiron", "ac", "mc"].includes(a.point2Key));
+    for (const na of natMajorAsps) {
+        const match = srMajorAsps.find((sa) => (sa.point1Key === na.point1Key && sa.point2Key === na.point2Key) ||
+            (sa.point1Key === na.point2Key && sa.point2Key === na.point1Key));
+        if (match) {
+            repeatedNatalAspects.push({
+                point1Es: na.point1Es,
+                point2Es: na.point2Es,
+                natalAspectEs: na.aspectEs,
+                srAspectEs: match.aspectEs,
+                exactSameType: match.aspectKey === na.aspectKey,
+            });
+        }
+    }
+    // Contactos estrechos RS -> Natal (Curso RS 8 y Roverano: orbe <= 2° ángulos/cúspides RS con planetas natales, <= 4° planeta-planeta, <= 3° planetas RS a AC/MC natal)
+    const crossAspects = [];
+    const majorDefs = ASPECT_DEFS.filter((d) => d.major);
+    const natTargets = natalChart.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron");
+    const srBodies = srBaseChart.planets.filter((p) => p.key !== "sun" && p.key !== "true_node" && p.key !== "chiron");
+    for (const srP of srBodies) {
+        for (const natP of natTargets) {
+            const ang = shortestAngle(srP.longitude, natP.longitude);
+            for (const def of majorDefs) {
+                const orb = Math.abs(ang - def.exact);
+                if (orb <= 4.0) {
+                    crossAspects.push({
+                        srPointKey: srP.key,
+                        srPointEs: `${srP.nameEs} RS`,
+                        srPointGlyph: srP.glyph,
+                        natalPointKey: natP.key,
+                        natalPointEs: `${natP.nameEs} natal`,
+                        natalPointGlyph: natP.glyph,
+                        aspectKey: def.key,
+                        aspectEs: def.es,
+                        aspectGlyph: def.glyph,
+                        orb: Number(orb.toFixed(2)),
+                        nature: def.nature,
+                        isCuspContact: false,
+                    });
+                }
+            }
+        }
+    }
+    if (!natalInput.unknownTime && srBaseChart.houses.length === 12) {
+        // Aspectos mayores del Ascendente RS y Medio Cielo RS a Planetas Natales (orbe <= 2°)
+        const srAngles = [
+            { key: "ac", es: "Ascendente RS", glyph: "AC", lon: srBaseChart.houses[0].longitude },
+            { key: "mc", es: "Medio Cielo RS", glyph: "MC", lon: srBaseChart.houses[9].longitude },
+        ];
+        for (const angPt of srAngles) {
+            for (const natP of natTargets) {
+                const ang = shortestAngle(angPt.lon, natP.longitude);
+                for (const def of majorDefs) {
+                    const orb = Math.abs(ang - def.exact);
+                    if (orb <= 2.0) {
+                        crossAspects.push({
+                            srPointKey: angPt.key,
+                            srPointEs: angPt.es,
+                            srPointGlyph: angPt.glyph,
+                            natalPointKey: natP.key,
+                            natalPointEs: `${natP.nameEs} natal`,
+                            natalPointGlyph: natP.glyph,
+                            aspectKey: def.key,
+                            aspectEs: def.es,
+                            aspectGlyph: def.glyph,
+                            orb: Number(orb.toFixed(2)),
+                            nature: def.nature,
+                            isCuspContact: true,
+                        });
+                    }
+                }
+            }
+        }
+        // Planetas RS tocando por conjunción el Ascendente o Medio Cielo Natal (orbe <= 3°)
+        if (natalChart.houses.length === 12) {
+            const natAngles = [
+                { key: "ac", es: "Ascendente natal", glyph: "AC", lon: natalChart.houses[0].longitude },
+                { key: "mc", es: "Medio Cielo natal", glyph: "MC", lon: natalChart.houses[9].longitude },
+            ];
+            for (const srP of srBodies) {
+                for (const nAng of natAngles) {
+                    const orb = shortestAngle(srP.longitude, nAng.lon);
+                    if (orb <= 3.0) {
+                        crossAspects.push({
+                            srPointKey: srP.key,
+                            srPointEs: `${srP.nameEs} RS`,
+                            srPointGlyph: srP.glyph,
+                            natalPointKey: nAng.key,
+                            natalPointEs: nAng.es,
+                            natalPointGlyph: nAng.glyph,
+                            aspectKey: "conjunction",
+                            aspectEs: "Conjunción",
+                            aspectGlyph: "☌",
+                            orb: Number(orb.toFixed(2)),
+                            nature: "conjunction",
+                            isCuspContact: true,
+                        });
+                    }
+                }
+            }
+        }
+    }
+    crossAspects.sort((a, b) => a.orb - b.orb);
+    const solarReturnOverlay = {
+        targetYear,
+        exactUtcDateTime: srUtcDate.toISOString().replace("T", " ").slice(0, 19) + " UTC",
+        exactLocalDate: localParts.localDate,
+        exactLocalTime: localParts.localTime,
+        exactLocalTimeSeconds: localParts.localTimeSeconds,
+        utcOffset: localParts.offsetFormatted,
+        natalSunFormatted: natalChart.planets[0].formatted,
+        srSunFormatted: srBaseChart.planets[0].formatted,
+        natalAscSignEs: natalChart.houses.length ? natalChart.houses[0].signEs : null,
+        ascInNatalHouse,
+        mcInNatalHouse,
+        yearRulerKey,
+        yearRulerEs,
+        yearRulerSrSignEs,
+        yearRulerSrHouse,
+        yearRulerNatalHouse,
+        yearRulerNatalRuledHouses,
+        ascModality,
+        mcModality,
+        ascElement,
+        leoCuspHouse,
+        houseOverlays,
+        planetNatalLinks,
+        angularPlanets,
+        retrogradePersonal,
+        degree0Points,
+        degree29Points,
+        lunarPhase,
+        mercurySunRelation,
+        ascSignRepeated,
+        moonSignRepeated,
+        planetRepetitions,
+        repeatedNatalAspects,
+        crossAspects: crossAspects.slice(0, 24),
+    };
+    srBaseChart.solarReturn = solarReturnOverlay;
+    return { natalChart, solarReturnChart: srBaseChart };
+}
+function getDominantElement(totals) {
+    const order = ["fire", "earth", "air", "water"];
+    let best = "fire";
+    for (const el of order) {
+        if (totals[el] > totals[best])
+            best = el;
+    }
+    return best;
+}
+function synastryPairPriority(k1, k2) {
+    const pair = [k1, k2].sort().join("_");
+    if (pair === "moon_sun")
+        return 100;
+    if (pair === "mars_venus")
+        return 96;
+    if (pair === "sun_venus" || pair === "moon_venus")
+        return 92;
+    if (pair === "mars_sun" || pair === "mars_moon")
+        return 88;
+    if (pair === "moon_moon" || pair === "sun_sun" || pair === "venus_venus")
+        return 86;
+    if (k1 === "ac" || k2 === "ac") {
+        const other = k1 === "ac" ? k2 : k1;
+        if (["sun", "moon", "venus", "mars", "ac"].includes(other))
+            return 90;
+        return 72;
+    }
+    if (k1 === "saturn" || k2 === "saturn" || k1 === "pluto" || k2 === "pluto") {
+        const other = k1 === "saturn" || k1 === "pluto" ? k2 : k1;
+        if (["sun", "moon", "venus", "mars"].includes(other))
+            return 82;
+        return 60;
+    }
+    if (["jupiter", "neptune", "uranus", "mercury", "chiron"].includes(k1) || ["jupiter", "neptune", "uranus", "mercury", "chiron"].includes(k2)) {
+        const personal = ["sun", "moon", "venus", "mars", "mercury"];
+        if (personal.includes(k1) || personal.includes(k2))
+            return 74;
+        return 45;
+    }
+    return 50;
+}
+/**
+ * Calcula la Sinastría de Parejas entre las Cartas Natales exactas de dos personas guardadas.
+ */
+function calculateOfflineSynastryChart(inputA, inputB) {
+    const personA = calculateOfflineRawChart(inputA);
+    const personB = calculateOfflineRawChart(inputB);
+    const buildPoints = (chart) => {
+        const pts = chart.planets
+            .filter((p) => p.key !== "true_node")
+            .map((p) => ({
+            key: p.key,
+            es: p.nameEs,
+            glyph: p.glyph,
+            lon: p.longitude,
+        }));
+        if (!chart.metadata.unknownTime && chart.houses.length === 12) {
+            pts.push({
+                key: "ac",
+                es: "Ascendente",
+                glyph: "AC",
+                lon: chart.houses[0].longitude,
+            });
+        }
+        return pts;
+    };
+    const ptsA = buildPoints(personA);
+    const ptsB = buildPoints(personB);
+    const majorDefs = ASPECT_DEFS.filter((d) => d.major);
+    const interAspects = [];
+    const luminariesOrAc = new Set(["sun", "moon", "ac"]);
+    const personalSet = new Set(["mercury", "venus", "mars"]);
+    const outerSet = new Set(["uranus", "neptune", "pluto", "chiron"]);
+    for (const a of ptsA) {
+        for (const b of ptsB) {
+            // Omitimos aspectos generacionales lento-lento entre pares externos que no distinguen a la pareja
+            if (outerSet.has(a.key) && outerSet.has(b.key))
+                continue;
+            const ang = shortestAngle(a.lon, b.lon);
+            let maxOrb = 4.5;
+            if (luminariesOrAc.has(a.key) || luminariesOrAc.has(b.key))
+                maxOrb = 6.0;
+            else if (personalSet.has(a.key) || personalSet.has(b.key))
+                maxOrb = 5.0;
+            if (a.key === "chiron" || b.key === "chiron")
+                maxOrb = Math.min(maxOrb, 3.5);
+            for (const def of majorDefs) {
+                const orb = Math.abs(ang - def.exact);
+                if (orb <= maxOrb) {
+                    interAspects.push({
+                        id: `${a.key}_${def.key}_${b.key}`,
+                        person1PointKey: a.key,
+                        person1PointEs: a.es,
+                        person1PointGlyph: a.glyph,
+                        person2PointKey: b.key,
+                        person2PointEs: b.es,
+                        person2PointGlyph: b.glyph,
+                        aspectKey: def.key,
+                        aspectEs: def.es,
+                        aspectGlyph: def.glyph,
+                        exactAngle: def.exact,
+                        orb: Number(orb.toFixed(2)),
+                        nature: def.nature,
+                        priority: synastryPairPriority(a.key, b.key),
+                    });
+                }
+            }
+        }
+    }
+    interAspects.sort((x, y) => {
+        const scoreX = x.priority - x.orb * 4;
+        const scoreY = y.priority - y.orb * 4;
+        return scoreY - scoreX;
+    });
+    const elements = ["fire", "earth", "air", "water"];
+    const dominantElementA = getDominantElement(personA.elementTotals);
+    const dominantElementB = getDominantElement(personB.elementTotals);
+    const missingElementsA = elements.filter((el) => personA.elementTotals[el] <= 1);
+    const missingElementsB = elements.filter((el) => personB.elementTotals[el] <= 1);
+    const complementaryElements = [];
+    for (const el of elements) {
+        if (personA.elementTotals[el] <= 1 && personB.elementTotals[el] >= 3) {
+            complementaryElements.push({
+                element: el,
+                lacksPersonName: personA.metadata.fullName,
+                providesPersonName: personB.metadata.fullName,
+            });
+        }
+        if (personB.elementTotals[el] <= 1 && personA.elementTotals[el] >= 3) {
+            complementaryElements.push({
+                element: el,
+                lacksPersonName: personB.metadata.fullName,
+                providesPersonName: personA.metadata.fullName,
+            });
+        }
+    }
+    const harmonyCounts = {
+        conjunction: interAspects.filter((a) => a.nature === "conjunction").length,
+        harmonious: interAspects.filter((a) => a.nature === "harmonious").length,
+        tense: interAspects.filter((a) => a.nature === "tense").length,
+    };
+    const synastryData = {
+        personA,
+        personB,
+        interAspects,
+        dominantElementA,
+        dominantElementB,
+        missingElementsA,
+        missingElementsB,
+        complementaryElements,
+        harmonyCounts,
+    };
+    return {
+        ...personA,
+        metadata: {
+            ...personA.metadata,
+            fullName: `${personA.metadata.fullName} ✦ ${personB.metadata.fullName}`,
+        },
+        chartType: "synastry",
+        solarReturn: null,
+        synastry: synastryData,
     };
 }
 
@@ -1923,6 +2559,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ROMAN_HOUSES = exports.DEFAULT_CUSP_ORB_DEG = void 0;
 exports.buildOfflineCuratedAnalysis = buildOfflineCuratedAnalysis;
+exports.buildOfflineSolarReturnAnalysis = buildOfflineSolarReturnAnalysis;
+exports.buildOfflineSynastryAnalysis = buildOfflineSynastryAnalysis;
 // 1. Howard Sasportas — Las doce casas (Planetas, Quirón y Nodos en Casas, purificado con conditional_notes)
 const sun_json_1 = __importDefault(require("../knowledge/sasportas/planets_in_houses/sun.json"));
 const moon_json_1 = __importDefault(require("../knowledge/sasportas/planets_in_houses/moon.json"));
@@ -1958,6 +2596,19 @@ const saturn_json_3 = __importDefault(require("../knowledge/tompkins/aspects/sat
 const outer_json_2 = __importDefault(require("../knowledge/tompkins/aspects/outer.json"));
 // 5. Alejandra Vidal — Signos Interceptados
 const intercepted_axes_json_1 = __importDefault(require("../knowledge/vidal/intercepted_axes.json"));
+// 6. Revolución Solar — Volguine · Marie Shea · Curso Revolución Solar (Módulos 2–8) · Fernando Roverano
+const ascendant_signs_json_1 = __importDefault(require("../knowledge/solar_return/ascendant_signs.json"));
+const asc_in_natal_houses_json_1 = __importDefault(require("../knowledge/solar_return/asc_in_natal_houses.json"));
+const sun_in_houses_json_1 = __importDefault(require("../knowledge/solar_return/sun_in_houses.json"));
+const moon_in_sr_json_1 = __importDefault(require("../knowledge/solar_return/moon_in_sr.json"));
+const planets_in_houses_json_1 = __importDefault(require("../knowledge/solar_return/planets_in_houses.json"));
+const annual_patterns_json_1 = __importDefault(require("../knowledge/solar_return/annual_patterns.json"));
+// 7. Sinastría de Parejas — Stephen Arroyo (Person-to-Person Astrology) · Liz Greene (Relationships and How to Survive Them)
+const elements_compatibility_json_1 = __importDefault(require("../knowledge/synastry/elements_compatibility.json"));
+const moon_relationship_json_1 = __importDefault(require("../knowledge/synastry/moon_relationship.json"));
+const venus_relationship_json_1 = __importDefault(require("../knowledge/synastry/venus_relationship.json"));
+const mars_relationship_json_1 = __importDefault(require("../knowledge/synastry/mars_relationship.json"));
+const synastry_aspects_json_1 = __importDefault(require("../knowledge/synastry/synastry_aspects.json"));
 const relevance_1 = require("./relevance");
 exports.DEFAULT_CUSP_ORB_DEG = 3.0;
 exports.ROMAN_HOUSES = {
@@ -2265,6 +2916,25 @@ function buildInterceptedCards(rawChart) {
  * - Signos Interceptados (Alejandra Vidal, solo si existen en la carta)
  */
 function buildOfflineCuratedAnalysis(rawChart, cuspRuleMode = "bridge_3", cuspOrbDeg = exports.DEFAULT_CUSP_ORB_DEG) {
+    if (rawChart.chartType === "synastry" && rawChart.synastry) {
+        return {
+            chartType: "synastry",
+            housesAvailable: true,
+            unknownTimeNotice: null,
+            cuspOrbDeg,
+            cuspRuleMode,
+            relevanceStats: { evaluatedRules: 0, matchedCount: 0, filteredOutCount: 0 },
+            ascendantCard: null,
+            planetsInHouses: [],
+            planetsInSigns: [],
+            aspectsAnalysis: [],
+            housesBySignAnalogy: [],
+            interceptedAxesCards: [],
+            interceptedNotice: "",
+            solarReturnAnalysis: null,
+            synastryAnalysis: buildOfflineSynastryAnalysis(rawChart),
+        };
+    }
     const planetsInSigns = buildPlanetsInSigns(rawChart);
     const ascendantCard = buildAscendantCard(rawChart);
     const aspectsBundle = buildAspectsAnalysis(rawChart);
@@ -2273,8 +2943,9 @@ function buildOfflineCuratedAnalysis(rawChart, cuspRuleMode = "bridge_3", cuspOr
     let filteredOutCount = aspectsBundle.filteredOutSpecificCount;
     if (rawChart.metadata.unknownTime || rawChart.houses.length === 0) {
         return {
+            chartType: rawChart.chartType || "natal",
             housesAvailable: false,
-            unknownTimeNotice: "Hora de nacimiento desconocida: por rigor astrológico se omiten Ascendente, Casas e Interceptados (y las lecturas de H. Sasportas / E. Carutti). Puedes consultar Planetas en Signos (Arroyo) y Aspectos (Sue Tompkins).",
+            unknownTimeNotice: "Hora de nacimiento desconocida: se omiten Ascendente, Casas e Interceptados para preservar la fidelidad de la lectura. Puedes consultar Planetas en Signos y Aspectos.",
             cuspOrbDeg,
             cuspRuleMode,
             relevanceStats: {
@@ -2289,6 +2960,7 @@ function buildOfflineCuratedAnalysis(rawChart, cuspRuleMode = "bridge_3", cuspOr
             housesBySignAnalogy: [],
             interceptedAxesCards: [],
             interceptedNotice: interceptedBundle.notice,
+            solarReturnAnalysis: rawChart.chartType === "solar_return" ? buildOfflineSolarReturnAnalysis(rawChart) : null,
         };
     }
     const planetsInHouses = rawChart.planets.map((p) => {
@@ -2364,7 +3036,9 @@ function buildOfflineCuratedAnalysis(rawChart, cuspRuleMode = "bridge_3", cuspOr
             block,
         };
     });
+    const solarReturnAnalysis = rawChart.chartType === "solar_return" ? buildOfflineSolarReturnAnalysis(rawChart) : null;
     return {
+        chartType: rawChart.chartType || "natal",
         housesAvailable: true,
         unknownTimeNotice: null,
         cuspOrbDeg,
@@ -2381,6 +3055,796 @@ function buildOfflineCuratedAnalysis(rawChart, cuspRuleMode = "bridge_3", cuspOr
         housesBySignAnalogy,
         interceptedAxesCards: interceptedBundle.cards,
         interceptedNotice: interceptedBundle.notice,
+        solarReturnAnalysis,
+    };
+}
+function fmtSlashDateSimple(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso))
+        return iso;
+    const [y, m, d] = iso.split("-");
+    return `${d}/${m}/${y}`;
+}
+function buildOfflineSolarReturnAnalysis(srChart) {
+    const ov = srChart.solarReturn;
+    const meta = srChart.metadata;
+    const housesAvailable = !meta.unknownTime && srChart.houses.length === 12;
+    const targetYear = ov?.targetYear ?? Number(meta.birthDate.slice(0, 4));
+    const exactMomentLabel = ov
+        ? `${fmtSlashDateSimple(ov.exactLocalDate)} · ${ov.exactLocalTime} hs (${ov.utcOffset})`
+        : `${fmtSlashDateSimple(meta.birthDate)} · ${meta.effectiveLocalTime} hs (${meta.utcOffset})`;
+    const overviewCards = [];
+    const planetsCards = [];
+    const comparisonCards = [];
+    const ascSignsData = ascendant_signs_json_1.default;
+    const ascNatalData = asc_in_natal_houses_json_1.default;
+    const sunHousesData = sun_in_houses_json_1.default;
+    const moonData = moon_in_sr_json_1.default;
+    const planetsHousesData = planets_in_houses_json_1.default;
+    const patternsData = annual_patterns_json_1.default;
+    const formatRuledList = (houses) => {
+        if (!houses.length)
+            return "";
+        if (houses.length === 1)
+            return `la Casa ${houses[0]}`;
+        return `las Casas ${houses.join(" y ")}`;
+    };
+    const describeNatalRoot = (planetKey, srHouseNum) => {
+        const link = ov?.planetNatalLinks?.find((l) => l.planetKey === planetKey);
+        if (!link)
+            return null;
+        const parts = [];
+        if (link.natalHouse) {
+            parts.push(`ocupa tu Casa ${link.natalHouse} natal (${link.natalSignEs})`);
+        }
+        else {
+            parts.push(`nace en ${link.natalSignEs}`);
+        }
+        if (link.natalRuledHouses.length) {
+            parts.push(`rige ${formatRuledList(link.natalRuledHouses)} natal${link.natalRuledHouses.length > 1 ? "es" : ""}`);
+        }
+        const targetTxt = srHouseNum
+            ? `Durante este año solar, arrastra esas temáticas natales hacia el escenario de tu Casa ${exports.ROMAN_HOUSES[srHouseNum]} Solar.`
+            : "Durante este año solar, reactiva esa base natal.";
+        return `En tu Carta Natal, ${link.planetEs} ${parts.join(" y ")}. ${targetTxt}`;
+    };
+    const describeDirectNatalActivations = (srPointKey) => {
+        if (!ov?.crossAspects?.length)
+            return null;
+        const hits = ov.crossAspects.filter((c) => c.srPointKey === srPointKey);
+        if (!hits.length)
+            return null;
+        return hits
+            .slice(0, 4)
+            .map((c) => {
+            const natLink = ov.planetNatalLinks?.find((l) => l.planetKey === c.natalPointKey);
+            const natCtx = natLink?.natalHouse
+                ? ` (Casa ${natLink.natalHouse} natal${natLink.natalRuledHouses.length ? `, rige ${formatRuledList(natLink.natalRuledHouses)}` : ""})`
+                : "";
+            return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs}${natCtx} — orbe ${c.orb.toFixed(1)}°`;
+        })
+            .join("\n");
+    };
+    // 1. ASCENDENTE SOLAR (Escenario Natal activado + Signo + Regente del Año + MC + Modalidad/Elemento)
+    if (housesAvailable) {
+        const ac = srChart.houses[0];
+        const mc = srChart.houses[9];
+        const ascSignInfo = ascSignsData.signs[ac.signKey];
+        const ascNatInfo = ov?.ascInNatalHouse ? ascNatalData.ascInNatalHouse[String(ov.ascInNatalHouse)] : null;
+        if (ascSignInfo) {
+            const extraNotes = [];
+            if (ascNatInfo) {
+                const matizNatal = ov?.natalAscSignEs
+                    ? `Este año tu Ascendente natal (${ov.natalAscSignEs}) se matiza con la energía de ${ac.signEs}, activando el escenario de tu Casa ${ov.ascInNatalHouse} natal.\n\n`
+                    : "";
+                extraNotes.push({
+                    badge: `✦ Escenario natal activado · ${ascNatInfo.title}`,
+                    text: `${matizNatal}${ascNatInfo.summary}`,
+                });
+            }
+            if (ov?.yearRulerEs && ov?.yearRulerSrHouse) {
+                const natRootRuler = ov.yearRulerNatalHouse
+                    ? ` En tu Carta Natal ocupa la Casa ${ov.yearRulerNatalHouse}${ov.yearRulerNatalRuledHouses.length
+                        ? ` y rige ${formatRuledList(ov.yearRulerNatalRuledHouses)}`
+                        : ""}, enlazando esos temas natales con el protagonismo del año.`
+                    : "";
+                extraNotes.push({
+                    badge: `✦ Regente del Año: ${ov.yearRulerEs}`,
+                    text: `${ov.yearRulerEs} actúa como director de orquesta de tu año desde ${ov.yearRulerSrSignEs} en la Casa ${exports.ROMAN_HOUSES[ov.yearRulerSrHouse]} Solar.${natRootRuler}`,
+                });
+            }
+            const ascNatalHits = describeDirectNatalActivations("ac");
+            if (ascNatalHits) {
+                extraNotes.push({
+                    badge: "✦ Planetas natales tocados por tu Ascendente Solar",
+                    text: `El Ascendente del año activa directamente posiciones clave de tu Carta Natal:\n${ascNatalHits}`,
+                });
+            }
+            if (ov?.ascModality && ascSignsData.modalities[ov.ascModality]) {
+                extraNotes.push({
+                    badge: "✦ Ritmo y modalidad anual",
+                    text: ascSignsData.modalities[ov.ascModality],
+                });
+            }
+            if (ov?.ascElement && ascSignsData.elements[ov.ascElement]) {
+                extraNotes.push({
+                    badge: "✦ Motivación elemental",
+                    text: ascSignsData.elements[ov.ascElement],
+                });
+            }
+            if (ov?.ascModality && ov?.mcModality && ov.ascModality !== ov.mcModality) {
+                const comboKey = `${ov.ascModality}_${ov.mcModality}`;
+                if (ascNatalData.ascMcModalityCombos[comboKey]) {
+                    extraNotes.push({
+                        badge: "✦ Combinación Ascendente / Medio Cielo",
+                        text: ascNatalData.ascMcModalityCombos[comboKey],
+                    });
+                }
+            }
+            if (ov?.mcInNatalHouse) {
+                extraNotes.push({
+                    badge: `✦ Medio Cielo Solar en ${mc.signEs} (Casa ${ov.mcInNatalHouse} Natal)`,
+                    text: ascNatalData.mcInNatalHouseNote,
+                });
+            }
+            overviewCards.push({
+                id: "sr_asc",
+                iconKey: ac.signKey,
+                title: ascSignInfo.title,
+                subtitle: `${ac.formatted}${ov?.ascInNatalHouse ? ` · Activa Casa ${ov.ascInNatalHouse} Natal` : ""} · Regente: ${ac.rulerEs}`,
+                summary: `Estado de ánimo: ${ascSignInfo.mood}\n\nTemáticas del año: ${ascSignInfo.themes}\n\nHechos típicos: ${ascSignInfo.typicalEvents}`,
+                extraNotes,
+                keywords: ascSignInfo.keywords,
+                light: [],
+                shadow: [],
+                growthAdvice: ascSignInfo.growthAdvice,
+            });
+        }
+    }
+    // 2. SOL EN LA REVOLUCIÓN SOLAR (con raíz natal)
+    const srSun = srChart.planets.find((p) => p.key === "sun");
+    if (srSun && housesAvailable && srSun.mathematicalHouse) {
+        const sh = sunHousesData.houses[String(srSun.mathematicalHouse)];
+        if (sh) {
+            const extraNotes = [];
+            const sunNatalRoot = describeNatalRoot("sun", srSun.mathematicalHouse);
+            if (sunNatalRoot) {
+                extraNotes.push({ badge: "✦ Base natal que activa el Sol", text: sunNatalRoot });
+            }
+            extraNotes.push({ badge: "✦ Mochila del año anterior", text: sh.previousBackpack }, { badge: "✦ Desafío hacia el año próximo", text: sh.nextChallenge });
+            if (ov?.leoCuspHouse) {
+                extraNotes.push({
+                    badge: `✦ Cúspide de Casa ${exports.ROMAN_HOUSES[ov.leoCuspHouse]} en Leo`,
+                    text: sunHousesData.leoCuspNote,
+                });
+            }
+            overviewCards.push({
+                id: "sr_sun",
+                iconKey: "sun",
+                title: sh.title,
+                subtitle: `${srSun.formatted} · Foco vital del año`,
+                summary: sh.summary,
+                extraNotes,
+                keywords: sh.keywords,
+                light: [],
+                shadow: [],
+            });
+        }
+    }
+    // 3. LUNA EN LA REVOLUCIÓN SOLAR (Signo + Casa + Fase Lunar + Cruce Natal)
+    const srMoon = srChart.planets.find((p) => p.key === "moon");
+    if (srMoon) {
+        const mSign = moonData.signs[srMoon.signKey];
+        const mHouseTxt = housesAvailable && srMoon.mathematicalHouse ? moonData.houses[String(srMoon.mathematicalHouse)] : null;
+        const phaseInfo = ov ? moonData.phases[ov.lunarPhase] : null;
+        if (mSign) {
+            const extraNotes = [];
+            if (mHouseTxt && srMoon.mathematicalHouse) {
+                extraNotes.push({
+                    badge: `✦ Luna Solar en Casa ${exports.ROMAN_HOUSES[srMoon.mathematicalHouse]}`,
+                    text: mHouseTxt,
+                });
+            }
+            const moonNatalRoot = describeNatalRoot("moon", srMoon.mathematicalHouse);
+            if (moonNatalRoot) {
+                extraNotes.push({ badge: "✦ Raíz natal de tu Luna", text: moonNatalRoot });
+            }
+            const moonHits = describeDirectNatalActivations("moon");
+            if (moonHits) {
+                extraNotes.push({ badge: "✦ Activaciones sobre tu Carta Natal", text: moonHits });
+            }
+            if (phaseInfo) {
+                extraNotes.push({
+                    badge: `✦ ${phaseInfo.title}`,
+                    text: phaseInfo.summary,
+                });
+            }
+            overviewCards.push({
+                id: "sr_moon",
+                iconKey: "moon",
+                title: `${mSign.title}${srMoon.mathematicalHouse ? ` · Casa ${srMoon.mathematicalHouse}` : ""}`,
+                subtitle: srMoon.formatted,
+                summary: mSign.summary,
+                extraNotes,
+                keywords: mSign.keywords,
+                light: [],
+                shadow: [],
+            });
+        }
+    }
+    // 4. PLANETAS EN CASAS DE REVOLUCIÓN SOLAR (Mercurio a Plutón + Raíz Natal + Activaciones Natales)
+    if (housesAvailable) {
+        const srPlanetOrder = ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"];
+        for (const pk of srPlanetOrder) {
+            const p = srChart.planets.find((x) => x.key === pk);
+            if (!p || !p.mathematicalHouse)
+                continue;
+            const entry = planetsHousesData.planets[pk]?.[String(p.mathematicalHouse)];
+            if (!entry)
+                continue;
+            const extraNotes = [];
+            const natalRoot = describeNatalRoot(pk, p.mathematicalHouse);
+            if (natalRoot) {
+                extraNotes.push({ badge: "✦ Raíz natal que arrastra este año", text: natalRoot });
+            }
+            const natalHits = describeDirectNatalActivations(pk);
+            if (natalHits) {
+                extraNotes.push({
+                    badge: "✦ Toca posiciones de tu Carta Natal",
+                    text: natalHits,
+                });
+            }
+            if (pk === "mercury" && ov?.mercurySunRelation && patternsData.mercuryRelationToSun[ov.mercurySunRelation]) {
+                extraNotes.push({
+                    badge: "✦ Relación Mercurio–Sol anual",
+                    text: patternsData.mercuryRelationToSun[ov.mercurySunRelation],
+                });
+            }
+            if (p.retrograde && patternsData.retrogradePersonal[pk]) {
+                extraNotes.push({
+                    badge: `✦ ${p.nameEs} retrógrado en el retorno`,
+                    text: patternsData.retrogradePersonal[pk],
+                });
+            }
+            planetsCards.push({
+                id: `sr_planet_${pk}`,
+                iconKey: pk,
+                title: `${p.nameEs} en Casa ${exports.ROMAN_HOUSES[p.mathematicalHouse]} Solar`,
+                subtitle: `${p.formatted} · ${p.signEs}${p.displayRetrograde ? " (Retrógrado)" : ""}`,
+                summary: entry.summary,
+                extraNotes: extraNotes.length ? extraNotes : undefined,
+                keywords: entry.keywords || [],
+                light: entry.light || [],
+                shadow: entry.shadow || [],
+            });
+        }
+    }
+    // 5. COMPARACIÓN CON LA CARTA NATAL Y PATRONES ANUALES (Condicional estricto)
+    if (ov) {
+        // 5a. Planetas Angulares
+        if (housesAvailable) {
+            const angText = ov.angularPlanets.length
+                ? `${patternsData.angularPlanets.summary}\n\nProtagonistas en tu retorno:\n${ov.angularPlanets
+                    .map((a) => `• ${a.planetEs} en ${a.angleLabel}${a.orbToAngle !== null ? ` (orbe ${a.orbToAngle}°)` : ""}`)
+                    .join("\n")}`
+                : patternsData.angularPlanets.emptySummary;
+            comparisonCards.push({
+                id: "sr_angular",
+                iconKey: "sun",
+                title: patternsData.angularPlanets.title,
+                subtitle: ov.angularPlanets.length
+                    ? `${ov.angularPlanets.length} planeta${ov.angularPlanets.length > 1 ? "s" : ""} destacado${ov.angularPlanets.length > 1 ? "s" : ""}`
+                    : "Sin planetas en ángulos",
+                summary: angText,
+                keywords: ov.angularPlanets.length ? ov.angularPlanets.map((a) => a.planetEs) : ["Ritmo interno"],
+                light: [],
+                shadow: [],
+            });
+        }
+        // 5b. Repeticiones con la Carta Natal (solo si existen)
+        const repNotes = [];
+        if (ov.ascSignRepeated) {
+            repNotes.push({
+                badge: `✦ Repetición de Ascendente (${srChart.houses[0]?.signEs})`,
+                text: patternsData.repetitions.ascendantSign,
+            });
+        }
+        if (ov.moonSignRepeated) {
+            repNotes.push({
+                badge: `✦ Repetición de Luna (${srMoon?.signEs})`,
+                text: patternsData.repetitions.moonSign,
+            });
+        }
+        for (const r of ov.planetRepetitions) {
+            if (r.sameSign) {
+                repNotes.push({
+                    badge: `✦ ${r.planetEs} repite signo natal (${r.signEs})`,
+                    text: patternsData.repetitions.planetSign,
+                });
+            }
+            if (r.sameHouse && r.house) {
+                repNotes.push({
+                    badge: `✦ ${r.planetEs} repite Casa ${r.house} natal`,
+                    text: patternsData.repetitions.planetHouse,
+                });
+            }
+        }
+        if (ov.repeatedNatalAspects && ov.repeatedNatalAspects.length) {
+            for (const ra of ov.repeatedNatalAspects.slice(0, 6)) {
+                repNotes.push({
+                    badge: `✦ ${ra.point1Es} – ${ra.point2Es} (${ra.exactSameType ? `repite ${ra.srAspectEs}` : `${ra.natalAspectEs} natal → ${ra.srAspectEs} RS`})`,
+                    text: ra.exactSameType
+                        ? "Este aspecto natal se repite exactamente en la Revolución Solar, señalando un año en que se experimenta de manera concreta lo prometido en tu Carta Natal."
+                        : "El diálogo natal entre estos planetas se reactiva este año bajo una nueva dinámica angular, ofreciendo una oportunidad para transformarlo.",
+                });
+            }
+        }
+        if (repNotes.length) {
+            comparisonCards.push({
+                id: "sr_repetitions",
+                iconKey: "moon",
+                title: "Promesas Natales Activadas este Año",
+                subtitle: `${repNotes.length} activación${repNotes.length > 1 ? "es" : ""} directa${repNotes.length > 1 ? "s" : ""}`,
+                summary: "La Revolución Solar solo puede manifestar aquello que ya está contenido en tu Carta Natal. Cuando un signo, una casa o un aspecto natal se repite en el retorno, esa promesa natal pasa a primer plano.",
+                extraNotes: repNotes,
+                keywords: ["Promesa natal", "Activación anual"],
+                light: [],
+                shadow: [],
+            });
+        }
+        // 5c. Grado 0° o Grado 29° (solo si existen)
+        if (ov.degree0Points.length) {
+            comparisonCards.push({
+                id: "sr_deg0",
+                iconKey: "aries",
+                title: patternsData.degree0.title,
+                subtitle: ov.degree0Points.map((d) => `${d.label} (0° ${d.signEs})`).join(" · "),
+                summary: patternsData.degree0.summary,
+                keywords: ["Grado 0°", "Inicio de ciclo"],
+                light: [],
+                shadow: [],
+            });
+        }
+        if (ov.degree29Points.length) {
+            comparisonCards.push({
+                id: "sr_deg29",
+                iconKey: "pisces",
+                title: patternsData.degree29.title,
+                subtitle: ov.degree29Points.map((d) => `${d.label} (29° ${d.signEs})`).join(" · "),
+                summary: patternsData.degree29.summary,
+                keywords: ["Grado 29°", "Culminación"],
+                light: [],
+                shadow: [],
+            });
+        }
+        // 5d. Contactos Estrechos RS -> Carta Natal (con casas natales ocupadas y regidas)
+        if (ov.crossAspects.length) {
+            const formatContactLine = (c) => {
+                const natLink = ov.planetNatalLinks?.find((l) => l.planetKey === c.natalPointKey);
+                const natCtx = natLink?.natalHouse
+                    ? ` — Casa ${natLink.natalHouse} natal${natLink.natalRuledHouses.length ? `, rige ${formatRuledList(natLink.natalRuledHouses)}` : ""}`
+                    : "";
+                return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs}${natCtx} (${c.orb.toFixed(1)}°)`;
+            };
+            const cuspContacts = ov.crossAspects.filter((c) => c.isCuspContact);
+            const planetContacts = ov.crossAspects.filter((c) => !c.isCuspContact);
+            const notes = [];
+            if (cuspContacts.length) {
+                notes.push({
+                    badge: "✦ Ángulos y Puntos Clave entre ambas Cartas",
+                    text: `${patternsData.superpositionRules.cuspToNatalPlanet}\n${cuspContacts
+                        .map(formatContactLine)
+                        .join("\n")}`,
+                });
+            }
+            if (planetContacts.length) {
+                notes.push({
+                    badge: "✦ Planetas Solares activando Planetas Natales (orbe ≤ 4°)",
+                    text: `${patternsData.superpositionRules.planetToNatalPlanet}\n${planetContacts
+                        .slice(0, 12)
+                        .map(formatContactLine)
+                        .join("\n")}`,
+                });
+            }
+            comparisonCards.push({
+                id: "sr_cross_aspects",
+                iconKey: "jupiter",
+                title: "Cruce con tu Carta Natal (Contactos Clave)",
+                subtitle: `${ov.crossAspects.length} contacto${ov.crossAspects.length > 1 ? "s" : ""} dentro de orbe`,
+                summary: "Los planetas y ángulos de la Revolución Solar que tocan posiciones de tu Carta Natal señalan exactamente qué potenciales natales se despiertan desde este cumpleaños hasta el siguiente.",
+                extraNotes: notes,
+                keywords: ["Cruce Natal–RS", "Activación anual"],
+                light: [],
+                shadow: [],
+            });
+        }
+        // 5e. Superposición de Casas Solares sobre Casas Natales
+        if (housesAvailable && ov.houseOverlays.length === 12) {
+            comparisonCards.push({
+                id: "sr_house_overlays",
+                iconKey: srChart.houses[0].signKey,
+                title: "Superposición de Casas Solares sobre Natales",
+                subtitle: `Ascendente Solar en Casa ${ov.ascInNatalHouse} Natal · MC en Casa ${ov.mcInNatalHouse} Natal`,
+                summary: `${patternsData.superpositionRules.houseOverlay}\n\n${ov.houseOverlays
+                    .map((ho) => `• Casa ${exports.ROMAN_HOUSES[ho.srHouse]} Solar (${ho.srSignEs}) → sobre Casa ${ho.natalHouse} Natal`)
+                    .join("\n")}`,
+                keywords: ["Casas Solares", "Casas Natales"],
+                light: [],
+                shadow: [],
+            });
+        }
+    }
+    return {
+        targetYear,
+        exactMomentLabel,
+        locationName: meta.locationName,
+        housesAvailable,
+        unknownTimeNotice: !housesAvailable
+            ? "Para calcular el Ascendente y las 12 Casas exactas de la Revolución Solar es necesario conocer tu hora de nacimiento exacta. Se muestran el signo lunar, la fase lunar y los contactos planetarios del año."
+            : null,
+        overviewCards,
+        planetsCards,
+        comparisonCards,
+    };
+}
+function elementPairKey(e1, e2) {
+    const order = ["fire", "earth", "air", "water"];
+    const i1 = order.indexOf(e1);
+    const i2 = order.indexOf(e2);
+    return i1 <= i2 ? `${e1}_${e2}` : `${e2}_${e1}`;
+}
+function resolveSynastryPairKey(k1, k2) {
+    if (k1 === "ac" || k2 === "ac")
+        return "ascendant_any";
+    const pair = [k1, k2].sort().join("_");
+    if (pair === "moon_sun")
+        return "sun_moon";
+    if (pair === "sun_sun")
+        return "sun_sun";
+    if (pair === "moon_moon")
+        return "moon_moon";
+    if (pair === "mars_venus")
+        return "venus_mars";
+    if (pair === "venus_venus")
+        return "venus_venus";
+    if (pair === "sun_venus")
+        return "sun_venus";
+    if (pair === "moon_venus")
+        return "moon_venus";
+    if (pair === "mars_sun")
+        return "sun_mars";
+    if (pair === "mars_moon")
+        return "moon_mars";
+    if (pair === "mars_mars")
+        return "mars_mars";
+    if (k1 === "pluto" || k2 === "pluto")
+        return "pluto_any";
+    if (k1 === "saturn" || k2 === "saturn")
+        return "saturn_any";
+    if (k1 === "neptune" || k2 === "neptune")
+        return "neptune_any";
+    if (k1 === "uranus" || k2 === "uranus")
+        return "uranus_any";
+    if (k1 === "chiron" || k2 === "chiron")
+        return "chiron_any";
+    if (k1 === "jupiter" || k2 === "jupiter")
+        return "jupiter_any";
+    return "mercury_any";
+}
+function buildOfflineSynastryAnalysis(rawChart) {
+    const syn = rawChart.synastry;
+    const pA = syn.personA;
+    const pB = syn.personB;
+    const nameA = pA.metadata.fullName;
+    const nameB = pB.metadata.fullName;
+    const elemNames = {
+        fire: "Fuego",
+        earth: "Tierra",
+        air: "Aire",
+        water: "Agua",
+    };
+    const harmonyLabels = {
+        natural: "Afinidad natural",
+        complementary: "Complementariedad",
+        challenging: "Contraste y ajuste consciente",
+    };
+    const elemData = elements_compatibility_json_1.default;
+    const moonData = moon_relationship_json_1.default;
+    const venusData = venus_relationship_json_1.default;
+    const marsData = mars_relationship_json_1.default;
+    const aspData = synastry_aspects_json_1.default;
+    const affinityCards = [];
+    const aspectCards = [];
+    const stylesAndDynamicsCards = [];
+    // 1. AFINIDAD ELEMENTAL GENERAL Y COMPLEMENTARIEDAD
+    const domPair = elemData.pairs[elementPairKey(syn.dominantElementA, syn.dominantElementB)];
+    const domNotes = [];
+    if (syn.complementaryElements.length) {
+        domNotes.push({
+            badge: "✦ Elementos complementarios entre ambos",
+            text: `${syn.complementaryElements
+                .map((c) => `• ${c.providesPersonName} aporta abundante ${elemNames[c.element]} frente a la baja presencia de ese elemento en ${c.lacksPersonName}.`)
+                .join("\n")}\n\n${elemData.missingElementNote}`,
+        });
+    }
+    if (pA.houses.length === 12 && pB.houses.length === 12) {
+        domNotes.push({
+            badge: `✦ Ascendentes: ${pA.houses[0].signEs} (${nameA}) y ${pB.houses[0].signEs} (${nameB})`,
+            text: elemData.ascendantSynastryNote,
+        });
+    }
+    affinityCards.push({
+        id: "syn_elements_overview",
+        iconKey: "sun",
+        title: `Balance Elemental: ${elemNames[syn.dominantElementA]} y ${elemNames[syn.dominantElementB]}`,
+        subtitle: `${nameA} (${elemNames[syn.dominantElementA]}) · ${nameB} (${elemNames[syn.dominantElementB]}) · ${harmonyLabels[domPair.harmony] || ""}`,
+        summary: domPair.summary,
+        extraNotes: domNotes.length ? domNotes : undefined,
+        keywords: [elemNames[syn.dominantElementA], elemNames[syn.dominantElementB], harmonyLabels[domPair.harmony] || "Sinastría"],
+        light: domPair.light,
+        shadow: domPair.shadow,
+    });
+    // 2. SOL ↔ SOL
+    const sunA = pA.planets[0];
+    const sunB = pB.planets[0];
+    const sunPair = elemData.pairs[elementPairKey(sunA.element, sunB.element)];
+    affinityCards.push({
+        id: "syn_sun_sun",
+        iconKey: "sun",
+        title: `Soles: ${sunA.signEs} (${nameA}) y ${sunB.signEs} (${nameB})`,
+        subtitle: `${sunPair.title} · ${harmonyLabels[sunPair.harmony] || ""}`,
+        summary: sunPair.summary,
+        keywords: ["Identidad", "Vitalidad", sunPair.title],
+        light: sunPair.light,
+        shadow: sunPair.shadow,
+    });
+    // 3. LUNA ↔ LUNA (Convivencia emocional)
+    const moonA = pA.planets[1];
+    const moonB = pB.planets[1];
+    const moonPair = elemData.pairs[elementPairKey(moonA.element, moonB.element)];
+    affinityCards.push({
+        id: "syn_moon_moon",
+        iconKey: "moon",
+        title: `Lunas en Convivencia: ${moonA.signEs} y ${moonB.signEs}`,
+        subtitle: `${moonPair.title} · ${harmonyLabels[moonPair.harmony] || ""}`,
+        summary: moonPair.summary,
+        extraNotes: [
+            {
+                badge: `✦ Qué necesita ${nameA} (Luna en ${moonA.signEs})`,
+                text: moonData.signs[moonA.signKey]?.needs || "",
+            },
+            {
+                badge: `✦ Qué necesita ${nameB} (Luna en ${moonB.signEs})`,
+                text: moonData.signs[moonB.signKey]?.needs || "",
+            },
+        ],
+        keywords: ["Convivencia", "Seguridad emocional", moonPair.title],
+        light: moonPair.light,
+        shadow: moonPair.shadow,
+    });
+    // 4. QUÍMICA VENUS ↔ MARTE
+    const venusA = pA.planets.find((p) => p.key === "venus");
+    const marsA = pA.planets.find((p) => p.key === "mars");
+    const venusB = pB.planets.find((p) => p.key === "venus");
+    const marsB = pB.planets.find((p) => p.key === "mars");
+    const vm1 = elemData.pairs[elementPairKey(venusA.element, marsB.element)];
+    const vm2 = elemData.pairs[elementPairKey(venusB.element, marsA.element)];
+    affinityCards.push({
+        id: "syn_venus_mars",
+        iconKey: "venus",
+        title: "Química Afectiva y Deseo (Venus ↔ Marte)",
+        subtitle: `Venus ${venusA.signEs} / Marte ${marsB.signEs} · Venus ${venusB.signEs} / Marte ${marsA.signEs}`,
+        summary: `El cruce entre Venus (cómo se ama y atrae) y Marte (cómo se desea y acciona) marca el pulso erótico y afectivo de la pareja.`,
+        extraNotes: [
+            {
+                badge: `✦ Venus de ${nameA} (${venusA.signEs}) ↔ Marte de ${nameB} (${marsB.signEs}) · ${vm1.title}`,
+                text: vm1.summary,
+            },
+            {
+                badge: `✦ Venus de ${nameB} (${venusB.signEs}) ↔ Marte de ${nameA} (${marsA.signEs}) · ${vm2.title}`,
+                text: vm2.summary,
+            },
+        ],
+        keywords: ["Atracción", "Deseo", "Afecto", "Química"],
+        light: [...vm1.light.slice(0, 1), ...vm2.light.slice(0, 1)],
+        shadow: [...vm1.shadow.slice(0, 1), ...vm2.shadow.slice(0, 1)],
+    });
+    // 5. ASPECTOS INTER-CARTA DE SINASTRÍA
+    for (const asp of syn.interAspects.slice(0, 22)) {
+        const pairKey = resolveSynastryPairKey(asp.person1PointKey, asp.person2PointKey);
+        const dyn = aspData.pairDynamics[pairKey];
+        if (!dyn)
+            continue;
+        const specificText = asp.nature === "conjunction"
+            ? dyn.conjunction
+            : asp.nature === "harmonious"
+                ? dyn.harmonious
+                : dyn.tense;
+        const aspectNatureNote = aspData.aspectNatures[asp.aspectKey];
+        aspectCards.push({
+            id: `syn_asp_${asp.id}`,
+            iconKey: asp.person1PointKey === "ac" ? pA.houses[0]?.signKey || "aries" : asp.person1PointKey,
+            title: `${asp.person1PointEs} de ${nameA} ${asp.aspectEs} ${asp.person2PointEs} de ${nameB}`,
+            subtitle: `Orbe ${asp.orb.toFixed(1)}° · ${dyn.title}`,
+            summary: dyn.core,
+            extraNotes: [
+                {
+                    badge: `✦ Dinámica de ${asp.aspectEs} entre ambos`,
+                    text: specificText,
+                },
+                ...(aspectNatureNote
+                    ? [{ badge: `✦ Naturaleza de la ${asp.aspectEs}`, text: aspectNatureNote }]
+                    : []),
+            ],
+            keywords: dyn.keywords,
+            light: [],
+            shadow: [],
+        });
+    }
+    // 6. ESTILOS VINCULARES DE CADA PERSONA (Luna, Venus y Marte de A y de B)
+    const buildPersonStyleCard = (personName, chart, side) => {
+        const m = chart.planets[1];
+        const v = chart.planets.find((p) => p.key === "venus");
+        const ma = chart.planets.find((p) => p.key === "mars");
+        const mInfo = moonData.signs[m.signKey];
+        const vInfo = venusData.signs[v.signKey];
+        const maInfo = marsData.signs[ma.signKey];
+        return {
+            id: `syn_style_${side}`,
+            iconKey: "venus",
+            title: `Estilo Vincular de ${personName}`,
+            subtitle: `Luna en ${m.signEs} · Venus en ${v.signEs} · Marte en ${ma.signEs}`,
+            summary: `Cómo vive las emociones, expresa el afecto y canaliza el deseo ${personName} dentro de una relación de pareja:`,
+            extraNotes: [
+                {
+                    badge: `✦ Luna en ${m.signEs} (Convivencia y afecto cotidiano)`,
+                    text: `${mInfo.summary}\nNecesidad clave: ${mInfo.needs}`,
+                },
+                {
+                    badge: `✦ Venus en ${v.signEs} (Forma de amar y valorar)`,
+                    text: `${vInfo.summary}\nQué busca en el vínculo: ${vInfo.needs}`,
+                },
+                {
+                    badge: `✦ Marte en ${ma.signEs} (Deseo, iniciativa y conflicto)`,
+                    text: `${maInfo.summary}\nQué enciende su impulso: ${maInfo.needs}`,
+                },
+            ],
+            keywords: [...(vInfo.keywords || []).slice(0, 2), ...(mInfo.keywords || []).slice(0, 2)],
+            light: [...(vInfo.light || []).slice(0, 1), ...(mInfo.light || []).slice(0, 1)],
+            shadow: [...(vInfo.shadow || []).slice(0, 1), ...(maInfo.shadow || []).slice(0, 1)],
+        };
+    };
+    stylesAndDynamicsCards.push(buildPersonStyleCard(nameA, pA, "A"));
+    stylesAndDynamicsCards.push(buildPersonStyleCard(nameB, pB, "B"));
+    // 7. DINÁMICAS PSICOLÓGICAS PROFUNDAS (Condicional estricto — solo si realmente existen esos contactos)
+    const hasPlanetContact = (pk) => syn.interAspects.filter((a) => a.person1PointKey === pk || a.person2PointKey === pk);
+    const satHits = hasPlanetContact("saturn");
+    if (satHits.length) {
+        stylesAndDynamicsCards.push({
+            id: "syn_theme_saturn",
+            iconKey: "saturn",
+            title: "Compromiso, Límites y Durabilidad (Saturno)",
+            subtitle: `${satHits.length} contacto${satHits.length > 1 ? "s" : ""} de Saturno entre ambas cartas`,
+            summary: aspData.bondThemes.enduring_saturn,
+            extraNotes: [
+                {
+                    badge: "✦ Contactos presentes",
+                    text: satHits
+                        .slice(0, 5)
+                        .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
+                        .join("\n"),
+                },
+            ],
+            keywords: ["Compromiso", "Estabilidad", "Madurez"],
+            light: [],
+            shadow: [],
+        });
+    }
+    const pluHits = hasPlanetContact("pluto");
+    if (pluHits.length) {
+        stylesAndDynamicsCards.push({
+            id: "syn_theme_pluto",
+            iconKey: "pluto",
+            title: "Intensidad, Profundidad y Poder (Plutón)",
+            subtitle: `${pluHits.length} contacto${pluHits.length > 1 ? "s" : ""} de Plutón entre ambas cartas`,
+            summary: aspData.bondThemes.intensity_pluto,
+            extraNotes: [
+                {
+                    badge: "✦ Contactos presentes",
+                    text: pluHits
+                        .slice(0, 5)
+                        .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
+                        .join("\n"),
+                },
+            ],
+            keywords: ["Intensidad", "Transformación", "Lealtad"],
+            light: [],
+            shadow: [],
+        });
+    }
+    const nepHits = hasPlanetContact("neptune");
+    if (nepHits.length) {
+        stylesAndDynamicsCards.push({
+            id: "syn_theme_neptune",
+            iconKey: "neptune",
+            title: "Romanticismo, Empatía e Idealización (Neptuno)",
+            subtitle: `${nepHits.length} contacto${nepHits.length > 1 ? "s" : ""} de Neptuno entre ambas cartas`,
+            summary: aspData.bondThemes.idealization_neptune,
+            extraNotes: [
+                {
+                    badge: "✦ Contactos presentes",
+                    text: nepHits
+                        .slice(0, 5)
+                        .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
+                        .join("\n"),
+                },
+            ],
+            keywords: ["Empatía", "Romanticismo", "Límites claros"],
+            light: [],
+            shadow: [],
+        });
+    }
+    const uraHits = hasPlanetContact("uranus");
+    if (uraHits.length) {
+        stylesAndDynamicsCards.push({
+            id: "syn_theme_uranus",
+            iconKey: "uranus",
+            title: "Espacio Individual y Renovación (Urano)",
+            subtitle: `${uraHits.length} contacto${uraHits.length > 1 ? "s" : ""} de Urano entre ambas cartas`,
+            summary: aspData.bondThemes.freedom_uranus,
+            extraNotes: [
+                {
+                    badge: "✦ Contactos presentes",
+                    text: uraHits
+                        .slice(0, 5)
+                        .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
+                        .join("\n"),
+                },
+            ],
+            keywords: ["Libertad", "Originalidad", "Espacio mutuo"],
+            light: [],
+            shadow: [],
+        });
+    }
+    const chiHits = hasPlanetContact("chiron");
+    if (chiHits.length) {
+        stylesAndDynamicsCards.push({
+            id: "syn_theme_chiron",
+            iconKey: "chiron",
+            title: "Sensibilidad, Confianza y Sanación (Quirón)",
+            subtitle: `${chiHits.length} contacto${chiHits.length > 1 ? "s" : ""} de Quirón entre ambas cartas`,
+            summary: aspData.bondThemes.healing_chiron,
+            extraNotes: [
+                {
+                    badge: "✦ Contactos presentes",
+                    text: chiHits
+                        .slice(0, 5)
+                        .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
+                        .join("\n"),
+                },
+            ],
+            keywords: ["Sanación", "Compasión", "Diálogo honesto"],
+            light: [],
+            shadow: [],
+        });
+    }
+    if (syn.harmonyCounts.tense > 0) {
+        stylesAndDynamicsCards.push({
+            id: "syn_theme_tense_growth",
+            iconKey: "mars",
+            title: "Los Desafíos como Motor de Crecimiento",
+            subtitle: `${syn.harmonyCounts.tense} aspecto${syn.harmonyCounts.tense > 1 ? "s" : ""} tenso${syn.harmonyCounts.tense > 1 ? "s" : ""} entre ambas cartas`,
+            summary: aspData.bondThemes.hard_aspects_growth,
+            keywords: ["Conciencia", "Diálogo", "Evolución en pareja"],
+            light: [],
+            shadow: [],
+        });
+    }
+    return {
+        personAName: nameA,
+        personBName: nameB,
+        affinityCards,
+        aspectCards,
+        stylesAndDynamicsCards,
     };
 }
 
@@ -11281,6 +12745,2924 @@ function buildOfflineCuratedAnalysis(rawChart, cuspRuleMode = "bridge_3", cuspOr
   }
 }
 ; })(); };
+  __mods["../knowledge/solar_return/ascendant_signs.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Curso Revolución Solar · Alexandre Volguine",
+    "title": "Ascendente de la Revolución Solar",
+    "chapter": "Signo del Ascendente anual, Modalidad y Elemento"
+  },
+  "modalities": {
+    "cardinal": "Año de inicios e iniciativas, a menudo cortando con la rutina previa. Uno marca la pauta de lo que va surgiendo; período de acción y despliegue de energía.",
+    "fixed": "Año de estabilidad, continuidad e inercia: las situaciones avanzan a ritmo más lento para conservar y afianzar lo iniciado, reservando energía y con menor tolerancia a los cambios bruscos.",
+    "mutable": "Año de cambios, adaptación y mucho movimiento. Suelen coexistir dos frentes o situaciones a lo largo del año; puede haber dispersión o indecisión, pero con fuerte necesidad de comunicar, intercambiar y socializar."
+  },
+  "elements": {
+    "fire": "Motivación por la libertad, el espacio propio y el ejercicio de la voluntad. Año para emprender, registrar el propio deseo antes que el ajeno y moverse con independencia.",
+    "earth": "Motivación por concretar, ahorrar y consolidar recursos materiales y prácticos. Ritmo propio y más pausado, orientado a cerrar el año con logros palpables.",
+    "air": "Motivación por estudiar, viajar, comunicar y conectarse con el entorno. Sintonía con experiencias frescas, sociales y variadas, enlazando ideas y personas.",
+    "water": "Motivación por profundizar en los vínculos íntimos (pareja, familia, amistades cercanas) y en la sensibilidad e imaginación."
+  },
+  "signs": {
+    "aries": {
+      "title": "Ascendente Solar en Aries",
+      "mood": "Impulso de iniciar, afrontar retos con valor y coraje, y moverse de manera independiente sin tolerar presiones ni órdenes excesivas.",
+      "themes": "Comienzo de proyectos, búsqueda de libertad de acción y posibles cortes o decisiones postergadas desde hace tiempo.",
+      "typicalEvents": "Nuevos emprendimientos, inicio de proyectos postergados y situaciones que se desenvuelven con velocidad.",
+      "growthAdvice": "Practicar la independencia, seguir el propio deseo con espontaneidad, tomar decisiones autónomas y animarse a nuevos desafíos.",
+      "keywords": ["Inicios", "Independencia", "Coraje", "Decisiones rápidas"]
+    },
+    "taurus": {
+      "title": "Ascendente Solar en Tauro",
+      "mood": "Ritmo más lento, aplomo, perseverancia y ganas de concretar y sostener lo existente, con cierta tenacidad frente a las temáticas del año.",
+      "themes": "El cuerpo físico, la alimentación, las finanzas personales (ahorros, gastos, orden económico) y la concreción de proyectos ya iniciados.",
+      "typicalEvents": "Posibles demoras económicas que invitan a ordenar las cuentas y ahorrar más que a hacer grandes inversiones apresuradas; mayor atención al cuerpo y la dieta.",
+      "growthAdvice": "Cultivar la paciencia, manejar la ansiedad, ordenar los gastos y disfrutar de los pequeños placeres, la naturaleza y la belleza.",
+      "keywords": ["Concreción", "Finanzas", "Paciencia", "Cuerpo y disfrute"]
+    },
+    "gemini": {
+      "title": "Ascendente Solar en Géminis",
+      "mood": "Fresco, curioso y abierto a novedades; ganas de estudiar, viajar, comunicar, escribir y socializar con mayor frecuencia.",
+      "themes": "Vínculos con hermanos, parientes y el entorno cotidiano cercano; circulación de ideas, aprendizajes y comunicación.",
+      "typicalEvents": "Viajes cortos, mayor movilidad diaria, contacto con gente diversa e inicio de cursos o estudios.",
+      "growthAdvice": "Desarrollar la flexibilidad mental, el diálogo y el rol de puente entre personas o ideas, saliendo de la rutina mediante nuevos aprendizajes.",
+      "keywords": ["Comunicación", "Movilidad", "Aprendizaje", "Flexibilidad"]
+    },
+    "cancer": {
+      "title": "Ascendente Solar en Cáncer",
+      "mood": "Emocional, perceptivo y fluctuante, con la mirada orientada hacia el pasado personal, familiar o ancestral.",
+      "themes": "La familia de origen y la propia, el hogar como refugio y como propiedad inmueble, y el trabajo consciente sobre las raíces.",
+      "typicalEvents": "Mejoras o cambios en el hogar (remodelaciones, mudanzas o renovaciones), reconexión con parientes o asuntos familiares destacados.",
+      "growthAdvice": "Reconocer el propio rol familiar, atender las raíces y la intuición, y aprender a nutrir, contener y crear hogar.",
+      "keywords": ["Hogar", "Familia", "Raíces", "Sensibilidad"]
+    },
+    "leo": {
+      "title": "Ascendente Solar en Leo",
+      "mood": "Deseo de mostrarse, expresar talentos y opiniones, o bien ser requerido por el entorno para ocupar un lugar de mayor visibilidad.",
+      "themes": "Autoafirmación, autoestima, creatividad, imagen personal, liderazgo y reconocimiento público.",
+      "typicalEvents": "Mayor exposición y resonancia con el entorno; momento propicio para dar a conocer obras, proyectos o talentos ya madurados.",
+      "growthAdvice": "Asumir el propio protagonismo con autenticidad, poner el corazón en los proyectos, valorar las propias capacidades y expresarse creativamente.",
+      "keywords": ["Visibilidad", "Autoafirmación", "Creatividad", "Liderazgo"]
+    },
+    "virgo": {
+      "title": "Ascendente Solar en Virgo",
+      "mood": "Realista, práctico y analítico; tendencia a buscar eficiencia, orden, perfeccionamiento e introspección.",
+      "themes": "Trabajo cotidiano, rutinas, servicio, organización de tiempos y recursos, y cuidado preventivo de la salud.",
+      "typicalEvents": "Atención a chequeos médicos, dietas o rutinas de ejercicio; cierre de trámites o materias pendientes y adaptación a demandas del entorno.",
+      "growthAdvice": "Ordenar espacios, rutinas y gastos; respetar los propios límites, cuidar el cuerpo y perfeccionar herramientas o habilidades concretas.",
+      "keywords": ["Orden", "Trabajo cotidiano", "Salud", "Eficiencia"]
+    },
+    "libra": {
+      "title": "Ascendente Solar en Libra",
+      "mood": "Búsqueda de armonía, equilibrio y bienestar compartido; predisposición para mediar, reconciliar y contemplar el punto de vista ajeno.",
+      "themes": "Pareja, sociedades, vínculos significativos, vida social, estética y relaciones públicas.",
+      "typicalEvents": "Reuniones sociales, acercamientos o acuerdos con otros, mayor aceptación del entorno y cuidado de la imagen personal.",
+      "growthAdvice": "Practicar la escucha y la complementariedad, sumar miradas sin perder el equilibrio propio y cultivar la estética y la empatía.",
+      "keywords": ["Vínculos", "Equilibrio", "Acuerdos", "Vida social"]
+    },
+    "scorpio": {
+      "title": "Ascendente Solar en Escorpio",
+      "mood": "Intenso y profundo; tendencia a vivir las temáticas del año con fuerte carga emocional y necesidad de depurar o soltar lo que ya pesaba.",
+      "themes": "Finales y renacimientos importantes, procesos terapéuticos o de transformación personal y asuntos vinculados al dinero compartido.",
+      "typicalEvents": "Año transformador que puede traer cierres de etapas largas, mudanzas profundas, depuración física o psicológica y movimientos en recursos compartidos.",
+      "growthAdvice": "Integrar la propia sombra, mirar más allá de la superficie de los conflictos, transitar cierres con conciencia y fortalecer la intimidad auténtica.",
+      "keywords": ["Transformación", "Depuración", "Profundidad", "Cierres y renacer"]
+    },
+    "sagittarius": {
+      "title": "Ascendente Solar en Sagitario",
+      "mood": "Expansivo, optimista y orientado hacia el futuro, con necesidad de libertad de movimiento y conexión con un sentido o fe personal.",
+      "themes": "Ampliación de horizontes, viajes, estudios superiores, contacto con el extranjero, filosofía personal y asuntos legales.",
+      "typicalEvents": "Viajes largos o vínculos con personas del exterior, inicio o cierre de estudios superiores y resolución de trámites o cuestiones jurídicas.",
+      "growthAdvice": "Darle un sentido más amplio a la experiencia cotidiana, abrirse a nuevas culturas y aprendizajes, y liberarse de ataduras innecesarias.",
+      "keywords": ["Expansión", "Horizontes", "Viajes y estudios", "Sentido vital"]
+    },
+    "capricorn": {
+      "title": "Ascendente Solar en Capricornio",
+      "mood": "Serio, responsable y enfocado en metas de largo plazo; ritmo más exigente que pide planificación, paciencia y constancia.",
+      "themes": "Carrera profesional, consolidación de estructuras, reputación social y administración madura del tiempo y los esfuerzos.",
+      "typicalEvents": "Aumento de responsabilidades y carga laboral con procesos que avanzan paso a paso y requieren insistencia sostenida.",
+      "growthAdvice": "Planificar cada etapa con prudencia, sostener la constancia sin desgastarse, administrar bien los recursos y construir bases duraderas.",
+      "keywords": ["Responsabilidad", "Estructura", "Metas", "Perseverancia"]
+    },
+    "aquarius": {
+      "title": "Ascendente Solar en Acuario",
+      "mood": "Deseo de renovación, originalidad, espacio propio y mayor libertad frente a estructuras que se sienten restrictivas.",
+      "themes": "Cambios imprevistos, amistades, grupos, comunidades, redes y proyectos innovadores o colectivos.",
+      "typicalEvents": "Modificaciones inesperadas o decisiones poco convencionales; planificación que requiere dejar margen para imponderables y novedades.",
+      "growthAdvice": "Cultivar el desapego y la creatividad, abrirse a grupos e ideas nuevas, aceptar lo imprevisto y soltar lo antiguo con flexibilidad.",
+      "keywords": ["Renovación", "Libertad", "Grupos y redes", "Imprevistos"]
+    },
+    "pisces": {
+      "title": "Ascendente Solar en Piscis",
+      "mood": "Sensible, introspectivo e imaginativo; menor apego por lo puramente material y mayor sintonía con el mundo interior y lo sutil.",
+      "themes": "Cierre de ciclos, sueños, espiritualidad, compasión, creatividad intuitiva y adaptación a circunstancias que no dependen solo de la voluntad.",
+      "typicalEvents": "Año propicio para concluir asuntos pendientes y depurar el pasado más que para forzar inicios apresurados desde cero.",
+      "growthAdvice": "Escuchar la intuición y los sueños, resolver desde la percepción y la compasión, y dedicar espacio al descanso, el arte o la contemplación.",
+      "keywords": ["Cierre de ciclo", "Intuición", "Sensibilidad", "Introspección"]
+    }
+  }
+}
+; })(); };
+  __mods["../knowledge/solar_return/asc_in_natal_houses.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Curso Revolución Solar · Alexandre Volguine · Fernando Roverano",
+    "title": "Superposición del Ascendente y Medio Cielo Solar sobre la Carta Natal",
+    "chapter": "Casa Natal del Ascendente Solar, Medio Cielo y Combinaciones Asc/MC"
+  },
+  "ascInNatalHouse": {
+    "1": {
+      "title": "Ascendente Solar en Casa 1 Natal",
+      "summary": "El foco principal del año recae sobre uno mismo: la identidad, el cuerpo, la imagen personal y los proyectos propios. Es un ciclo de mayor libertad de acción en el que se destraba una dirección personal y la iniciativa propia marca el tono del año.",
+      "keywords": ["Protagonismo personal", "Autonomía", "Nuevos proyectos", "Imagen"]
+    },
+    "2": {
+      "title": "Ascendente Solar en Casa 2 Natal",
+      "summary": "La atención del año se concentra en los recursos materiales, los valores personales y las necesidades concretas. Cobra importancia la economía —aumentar ingresos, ahorrar, invertir o reorganizar finanzas—, así como el cuidado del cuerpo y el fortalecimiento de la autoestima.",
+      "keywords": ["Recursos", "Economía", "Autoestima", "Valores propios"]
+    },
+    "3": {
+      "title": "Ascendente Solar en Casa 3 Natal",
+      "summary": "Año favorable para la actividad intelectual, el aprendizaje y la recepción de nuevas informaciones. Adquieren protagonismo el entorno cercano, los hermanos o parientes, los estudios, escritos, cursos, negocios locales y los desplazamientos frecuentes.",
+      "keywords": ["Estudios", "Comunicación", "Entorno cercano", "Movilidad"]
+    },
+    "4": {
+      "title": "Ascendente Solar en Casa 4 Natal",
+      "summary": "La energía del año se dirige hacia el hogar, la familia y los asuntos domésticos. Marca el cierre de una forma habitual de interactuar con el entorno y favorece la introspección, el trabajo terapéutico sobre las raíces y posibles mudanzas, convivencias o cambios de vivienda.",
+      "keywords": ["Hogar", "Familia", "Raíces", "Fin de ciclo"]
+    },
+    "5": {
+      "title": "Ascendente Solar en Casa 5 Natal",
+      "summary": "Los objetivos del año se orientan hacia la expresión creativa, el disfrute, los afectos y los hijos o proyectos creativos. Es un ciclo propicio para iniciar o profundizar vínculos sentimentales, dar a conocer obras propias y afirmar la identidad individual.",
+      "keywords": ["Creatividad", "Romance", "Hijos", "Autoexpresión"]
+    },
+    "6": {
+      "title": "Ascendente Solar en Casa 6 Natal",
+      "summary": "El foco anual está puesto en el trabajo cotidiano, la organización de tareas y el cuidado del cuerpo y la salud. Puede traer cambios de tareas, locación o equipo laboral, junto con la necesidad de atender hábitos, alimentación y bienestar físico (propio o de alguien cercano).",
+      "keywords": ["Trabajo diario", "Salud", "Rutinas", "Servicio"]
+    },
+    "7": {
+      "title": "Ascendente Solar en Casa 7 Natal",
+      "summary": "Año de gran relevancia vincular y social: la pareja, las sociedades, los acuerdos y el encuentro con los otros ocupan el centro de la escena. Invita a buscar equilibrio entre los opuestos, sabiendo que parte de las decisiones dependen de la cooperación con terceros.",
+      "keywords": ["Pareja", "Sociedades", "Acuerdos", "Equilibrio vincular"]
+    },
+    "8": {
+      "title": "Ascendente Solar en Casa 8 Natal",
+      "summary": "Ciclo de transformaciones personales profundas que puede generar mayor intensidad emocional o cambios en el nivel de vitalidad. Focaliza la atención en finanzas compartidas, deudas, herencias o recursos de terceros, así como en procesos psicológicos profundos y depuración interna.",
+      "keywords": ["Transformación", "Recursos compartidos", "Depuración", "Profundidad"]
+    },
+    "9": {
+      "title": "Ascendente Solar en Casa 9 Natal",
+      "summary": "Año propicio para ampliar horizontes mediante viajes largos, contacto con el extranjero o el inicio, avance y cierre de estudios superiores. También destacan asuntos ligados a publicaciones, exámenes, enseñanza, comercio exterior o cuestiones legales.",
+      "keywords": ["Viajes largos", "Estudios superiores", "Extranjero", "Expansión"]
+    },
+    "10": {
+      "title": "Ascendente Solar en Casa 10 Natal",
+      "summary": "La atención se orienta de lleno a la profesión, la vocación y el lugar ocupado en la sociedad. Es un período de impulso y ambición para definir metas, asumir responsabilidades o realizar cambios importantes en la trayectoria pública y laboral.",
+      "keywords": ["Profesión", "Proyección pública", "Logros", "Decisiones de carrera"]
+    },
+    "11": {
+      "title": "Ascendente Solar en Casa 11 Natal",
+      "summary": "Las amistades, los grupos y las redes de apoyo pasan a primer plano. Favorece el surgimiento de nuevas amistades, proyectos colectivos y la concreción de anhelos y metas que cuentan con el respaldo o la colaboración del entorno social.",
+      "keywords": ["Amistades", "Grupos", "Proyectos futuros", "Anhelos"]
+    },
+    "12": {
+      "title": "Ascendente Solar en Casa 12 Natal",
+      "summary": "Año de balance general, introspección y búsqueda interior. Favorece las actividades realizadas con recogimiento, la terapia o el estudio espiritual, y pide atención a la salud y al descanso para disolver viejas formas de ser y reconocer aspectos internos postergados.",
+      "keywords": ["Introspección", "Balance de ciclo", "Recogimiento", "Sanación"]
+    }
+  },
+  "mcInNatalHouseNote": "El Medio Cielo de la Revolución Solar señala las metas, el acontecimiento concreto y aquello que se vuelve más visible durante el año. La temática de la Casa Natal donde cae el MC Solar se exterioriza y participa directamente de los logros o cambios públicos del período.",
+  "ascMcModalityCombos": {
+    "cardinal_fixed": "Ascendente Cardinal con MC Fijo: comienzo de año activo y resolutivo que tiende a consolidarse con productividad; liderazgo rápido en lo personal y ritmo más pausado pero firme en lo profesional.",
+    "cardinal_mutable": "Ascendente Cardinal con MC Mutable: año dinámico y de mucho intercambio. La iniciativa es propia, aunque la resolución final requiere adaptabilidad y diálogo con el entorno.",
+    "fixed_mutable": "Ascendente Fijo con MC Mutable: tendencia a sostener y continuar procesos ya iniciados, con ritmo pausado para vincularse pero buena capacidad de adaptación en lo social o laboral.",
+    "fixed_cardinal": "Ascendente Fijo con MC Cardinal: procesos que comienzan con cautela pero luego cobran fuerte impulso; liderazgo claro cuando se trata de concretar en lo profesional, social o familiar.",
+    "mutable_fixed": "Ascendente Mutable con MC Fijo: gran sociabilidad, adaptabilidad y necesidad de variedad, combinadas con la exigencia de sostener paciencia y constancia para ver resultados concretos.",
+    "mutable_cardinal": "Ascendente Mutable con MC Cardinal: mucha actividad, diversidad de frentes y movimiento constante; conviene enfocar la dirección para evitar dispersión y convertir la energía en resultados."
+  }
+}
+; })(); };
+  __mods["../knowledge/solar_return/sun_in_houses.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Curso Revolución Solar · Alexandre Volguine",
+    "title": "El Sol en las Casas de la Revolución Solar",
+    "chapter": "Casa anual del Sol, mochila del año anterior y desafío del año próximo"
+  },
+  "leoCuspNote": "La Casa de la Revolución Solar que tiene a Leo en su cúspide indica el ámbito donde el Sol proyecta y concreta la energía de su casa anual, enlazando ambos sectores de vida durante el año.",
+  "houses": {
+    "1": {
+      "title": "Sol de Revolución Solar en Casa 1",
+      "summary": "El foco vital del año eres tú mismo: energía potente, actividad personal, renovación de hábitos y posibilidad de asumir un nuevo rol con mayor brillo, dignidad y visibilidad.",
+      "previousBackpack": "Viene de Casa 4: haber consolidado una base interior de autoconocimiento y un entorno familiar o físico que brinde contención.",
+      "nextChallenge": "Hacia Casa 10: trasladar la evolución personal lograda este año a decisiones y avances concretos en el plano profesional.",
+      "keywords": ["Nuevo rol", "Vitalidad", "Hábitos", "Brillo personal"]
+    },
+    "2": {
+      "title": "Sol de Revolución Solar en Casa 2",
+      "summary": "Los temas económicos, el desarrollo de talentos para generar ingresos y la organización financiera ocupan el centro del año. Puede traer compras, ventas o inversiones relevantes y un llamado a afirmar tu autovalor.",
+      "previousBackpack": "Viene de Casa 5: ideas creativas para iniciar proyectos productivos y un aumento de autovaloración tras expresar lo propio.",
+      "nextChallenge": "Hacia Casa 11: a partir de la estabilidad material lograda, proyectarse hacia nuevos objetivos y ampliar la vida social.",
+      "keywords": ["Ingresos", "Talentos", "Organización financiera", "Autovalor"]
+    },
+    "3": {
+      "title": "Sol de Revolución Solar en Casa 3",
+      "summary": "Año de creatividad intelectual, estudios, cursos, trámites o gestiones importantes y numerosos desplazamientos. También puede cobrar protagonismo el vínculo con hermanos o el entorno cotidiano.",
+      "previousBackpack": "Viene de Casa 6: una rutina ordenada y el cuidado del cuerpo que permiten a la mente funcionar con mayor lucidez.",
+      "nextChallenge": "Hacia Casa 12: utilizar la información y el aprendizaje acumulados para iniciar un proceso más profundo de investigación interior.",
+      "keywords": ["Estudios", "Creatividad mental", "Desplazamientos", "Entorno cercano"]
+    },
+    "4": {
+      "title": "Sol de Revolución Solar en Casa 4",
+      "summary": "El hogar, la familia y la necesidad de contención y protección toman protagonismo. Destaca tu rol dentro del núcleo familiar, las figuras protectoras y los asuntos vinculados a vivienda o bienes inmuebles.",
+      "previousBackpack": "Viene de Casa 7: haber construido vínculos más sólidos y mejorado la cooperación y el intercambio social.",
+      "nextChallenge": "Hacia Casa 1: apoyarse en una base emocional, familiar y física más firme para fijar metas propias y evolucionar personalmente.",
+      "keywords": ["Hogar", "Familia", "Contención", "Base interior"]
+    },
+    "5": {
+      "title": "Sol de Revolución Solar en Casa 5",
+      "summary": "Año de voluntad creadora, afirmación de la autoestima y deseo de concebir, fundar o impulsar algo propio. Destacan la expresión personal, el romance, el disfrute y el vínculo con hijos o creaciones.",
+      "previousBackpack": "Viene de Casa 8: liberación de ataduras tras procesos de cambio profundo que permite expresarse ahora con mayor soltura.",
+      "nextChallenge": "Hacia Casa 2: fortalecer el sentido del propio valor traduciendo la expresión creativa y afectiva en recursos concretos.",
+      "keywords": ["Creación", "Autoestima", "Afectos", "Proyectos propios"]
+    },
+    "6": {
+      "title": "Sol de Revolución Solar en Casa 6",
+      "summary": "La atención diaria se concentra en el trabajo, la organización laboral y el cuidado de la salud. Busca desplegar creatividad, eficiencia y confianza en tus tareas cotidianas, evitando el desgaste por decisiones apresuradas.",
+      "previousBackpack": "Viene de Casa 9: una visión más amplia de la vida que permite valorar el trabajo diario e integrar mente y cuerpo.",
+      "nextChallenge": "Hacia Casa 3: apoyarse en una rutina ordenada y una salud fortalecida para desplegar mayor actividad intelectual y comunicativa.",
+      "keywords": ["Organización laboral", "Rutina", "Salud", "Eficiencia"]
+    },
+    "7": {
+      "title": "Sol de Revolución Solar en Casa 7",
+      "summary": "El año gira en torno a la pareja, las sociedades, alianzas y negociaciones. Favorece la colaboración y los acuerdos con personas influyentes, así como el brillo social a través de vínculos y asociados.",
+      "previousBackpack": "Viene de Casa 10: decisiones profesionales relevantes que abren nuevas puertas sociales o impulsan la formación de sociedades.",
+      "nextChallenge": "Hacia Casa 4: llevar la armonía y cooperación alcanzadas en los vínculos hacia una mayor definición emocional y consolidación del hogar.",
+      "keywords": ["Alianzas", "Pareja", "Sociedades", "Acuerdos"]
+    },
+    "8": {
+      "title": "Sol de Revolución Solar en Casa 8",
+      "summary": "Año de transformación profunda, cierres necesarios y enfoque en finanzas compartidas, herencias, créditos o acuerdos económicos con otros. Pide lucidez y madurez para atravesar cambios y resolver litigios o deudas.",
+      "previousBackpack": "Viene de Casa 11: capacidad de cuestionar apariencias sociales en busca de una aproximación más sincera a la propia vida.",
+      "nextChallenge": "Hacia Casa 5: completar los cambios internos necesarios para expresarse luego con autenticidad y creatividad.",
+      "keywords": ["Transformación", "Finanzas compartidas", "Depuración", "Profundidad"]
+    },
+    "9": {
+      "title": "Sol de Revolución Solar en Casa 9",
+      "summary": "Año de expansión mental y vital: viajes largos, vínculos fructíferos con el extranjero, inicio o culminación de estudios superiores y ampliación de creencias, ambiciones o horizontes filosóficos.",
+      "previousBackpack": "Viene de Casa 12: autoconocimiento y sensibilidad espiritual que otorgan a las ideas y creencias un sentido más personal.",
+      "nextChallenge": "Hacia Casa 6: bajar a tierra las creencias y aprendizajes, ordenándolos en aplicaciones prácticas y cotidianas.",
+      "keywords": ["Viajes largos", "Estudios superiores", "Extranjero", "Expansión"]
+    },
+    "10": {
+      "title": "Sol de Revolución Solar en Casa 10",
+      "summary": "Ciclo clave de decisiones e impulso profesional: establecer tu lugar en la sociedad, asumir puestos de mayor responsabilidad y recibir reconocimiento o proyección pública por tu desempeño.",
+      "previousBackpack": "Viene de Casa 1: haber definido con claridad los objetivos y deseos personales que ahora buscan concretarse públicamente.",
+      "nextChallenge": "Hacia Casa 7: emplear la madurez y las herramientas ganadas en lo profesional para construir alianzas y vínculos constructivos.",
+      "keywords": ["Profesión", "Reconocimiento", "Responsabilidad", "Proyección social"]
+    },
+    "11": {
+      "title": "Sol de Revolución Solar en Casa 11",
+      "summary": "Renovación del círculo de amistades, grupos o clientes, con apoyo de personas influyentes o afines. Es un año propicio para concretar anhelos, proyectos a futuro y ampliar redes de pertenencia.",
+      "previousBackpack": "Viene de Casa 2: estabilidad y autovaloración consolidadas que habilitan amistades y proyectos colectivos más abiertos.",
+      "nextChallenge": "Hacia Casa 8: usar lo aprendido en el intercambio grupal y la apertura mental para profundizar en un cambio interno e intuitivo.",
+      "keywords": ["Amistades", "Proyectos", "Anhelos", "Redes y grupos"]
+    },
+    "12": {
+      "title": "Sol de Revolución Solar en Casa 12",
+      "summary": "Año de recogimiento, meditación, actividades tras bambalinas o asuntos reservados. El Sol ilumina procesos internos o cuestiones de salud que venían incubándose para que puedan ser atendidas, sanadas y cerradas conscientemente.",
+      "previousBackpack": "Viene de Casa 3: mayor comprensión de los propios mecanismos mentales para trascenderlos hacia una mirada espiritual más amplia.",
+      "nextChallenge": "Hacia Casa 9: sacar a la luz, publicar o proyectar hacia afuera los proyectos gestados en silencio durante este año.",
+      "keywords": ["Recogimiento", "Sanación", "Mundo interior", "Gestación silenciosa"]
+    }
+  }
+}
+; })(); };
+  __mods["../knowledge/solar_return/moon_in_sr.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Curso Revolución Solar · Alexandre Volguine",
+    "title": "La Luna en la Revolución Solar",
+    "chapter": "Signo lunar anual, Casa lunar anual y Fase Lunar"
+  },
+  "signs": {
+    "aries": {
+      "title": "Luna de Revolución Solar en Aries",
+      "summary": "Necesidad emocional de empezar algo nuevo y dejar atrás el pasado. Promete un año activo, entusiasta y enérgico, de renovada confianza personal, con decisiones más directas e impulsivas orientadas a seguir el propio deseo.",
+      "keywords": ["Impulso emocional", "Nuevos comienzos", "Asertividad", "Iniciativa"]
+    },
+    "taurus": {
+      "title": "Luna de Revolución Solar en Tauro",
+      "summary": "Fuerte necesidad de seguridad, estabilidad y echar raíces, especialmente en el hogar y el entorno doméstico. Aporta templanza emocional para sostener presiones, ritmo más sereno y un terreno fértil para concretar deseos.",
+      "keywords": ["Estabilidad", "Seguridad", "Hogar confortable", "Fuerza serena"]
+    },
+    "gemini": {
+      "title": "Luna de Revolución Solar en Géminis",
+      "summary": "Año de ajustes emocionales, curiosidad y múltiples actividades simultáneas. Impulsa a aprender, estudiar, conversar, conocer personas nuevas y mantenerse en movimiento.",
+      "keywords": ["Curiosidad", "Comunicación", "Ajustes emocionales", "Movimiento"]
+    },
+    "cancer": {
+      "title": "Luna de Revolución Solar en Cáncer",
+      "summary": "El corazón se vuelve hacia la familia, el hogar y el pasado buscando refugio y pertenencia. Suele priorizar los asuntos domésticos y se asocia a nacimientos familiares o al nacimiento de un proyecto muy sentido.",
+      "keywords": ["Familia", "Refugio", "Raíces", "Gestación"]
+    },
+    "leo": {
+      "title": "Luna de Revolución Solar en Leo",
+      "summary": "Proyecta calidez, seguridad y ganas de disfrutar, crear y abrir el corazón. Favorece la autoestima, el entusiasmo afectivo o romántico y una expresión emocional más apasionada y lúdica.",
+      "keywords": ["Calidez", "Creatividad", "Autoestima", "Romance"]
+    },
+    "virgo": {
+      "title": "Luna de Revolución Solar en Virgo",
+      "summary": "Llega con una clara necesidad de orden, organización y cuidado práctico en distintas áreas de vida. Favorece atender la alimentación, sostener hábitos de salud y asumir responsabilidades cotidianas con dedicación.",
+      "keywords": ["Organización", "Salud y nutrición", "Rutina", "Responsabilidad"]
+    },
+    "libra": {
+      "title": "Luna de Revolución Solar en Libra",
+      "summary": "Las emociones se orientan hacia las relaciones, la pareja, la cooperación y el equilibrio interior. Aumenta el magnetismo social y la sensibilidad respecto a cómo nuestras acciones generan armonía con los demás.",
+      "keywords": ["Relaciones", "Cooperación", "Armonía", "Vida social"]
+    },
+    "scorpio": {
+      "title": "Luna de Revolución Solar en Escorpio",
+      "summary": "Emociones intensas pero contenidas, con notable perspicacia para leer personas y situaciones. Brinda fortaleza emocional para esperar el momento justo y afrontar desafíos profundos sin precipitarse.",
+      "keywords": ["Intensidad", "Perspicacia", "Fortaleza interna", "Profundidad"]
+    },
+    "sagittarius": {
+      "title": "Luna de Revolución Solar en Sagitario",
+      "summary": "Inquietud emocional orientada a buscar nuevas experiencias, aventuras y horizontes más amplios, incluyendo posibles viajes. Conecta con la fe en un propósito mayor, cuidando de no dispersarse si surgen muchas propuestas.",
+      "keywords": ["Aventura", "Viajes", "Optimismo", "Propósito"]
+    },
+    "capricorn": {
+      "title": "Luna de Revolución Solar en Capricornio",
+      "summary": "La atención se concentra en el trabajo, las metas concretas y el cumplimiento de responsabilidades. Puede traer mayor reserva emocional o necesidad de soledad para consolidar logros duraderos.",
+      "keywords": ["Logros", "Reserva emocional", "Trabajo", "Consolidación"]
+    },
+    "aquarius": {
+      "title": "Luna de Revolución Solar en Acuario",
+      "summary": "Clara necesidad de espacio emocional, independencia y perspectiva. Favorece la curiosidad, las nuevas amistades y la conexión con grupos o comunidades distintas a lo habitual.",
+      "keywords": ["Espacio emocional", "Amistades", "Grupos", "Independencia"]
+    },
+    "pisces": {
+      "title": "Luna de Revolución Solar en Piscis",
+      "summary": "Año de cierres emocionales, disolución de rutinas que cumplieron su ciclo y mayor sensibilidad frente al entorno. Invita a atender lo sutil, la intuición y el descanso emocional.",
+      "keywords": ["Sensibilidad", "Disolución", "Intuición", "Cierre emocional"]
+    }
+  },
+  "houses": {
+    "1": "Mayor sensibilidad frente al entorno, estados de ánimo cambiantes e inclinación a iniciar cambios personales. Los asuntos familiares, el hogar, el contacto con el público y los vínculos con figuras femeninas cobran protagonismo.",
+    "2": "Fluctuaciones y mucho movimiento en las finanzas (ingresos y gastos). El bienestar y el estado de ánimo se ven estrechamente ligados a la sensación de seguridad material y a la administración de los recursos.",
+    "3": "Énfasis en la comunicación, el aprendizaje y los vínculos cotidianos. Facilita poner en palabras lo que se siente (o analizar las emociones) y trae movimiento a través de viajes cortos, visitas y contactos frecuentes.",
+    "4": "Cambios en el hogar y la vida familiar que requieren atención cotidiana: posibles mudanzas, remodelaciones, renovación de espacios domésticos o llegada de nuevos integrantes.",
+    "5": "Inspiración creativa, búsqueda de disfrute y cambios en la vida afectiva. Favorece la conexión con niños, la expresión lúdica y proyectos gestados desde el deseo.",
+    "6": "Año para cuidar conscientemente la salud —en especial la alimentación y el descanso— y acompañar cambios en el ámbito laboral, rutinas, compañeros o equipo de trabajo.",
+    "7": "Protagonismo de la pareja, las sociedades y las relaciones significativas. Puede marcar profundización de vínculos (convivencia, acuerdos o compromiso) y apoyo proveniente de personas cercanas.",
+    "8": "Movimientos y ajustes en finanzas compartidas, recursos de pareja o asuntos económicos pendientes (créditos, acuerdos, sucesiones). Invita a manejar con serenidad la sensibilidad emocional frente a cambios profundos.",
+    "9": "Favorece viajes familiares o al extranjero, posibles mudanzas a distancia y mayor búsqueda de seguridad emocional en estudios superiores, creencias o prácticas intuitivas.",
+    "10": "Aumento de la actividad pública y la relación con clientes o público en general. Los acontecimientos visibles del año suelen entrelazar la profesión con el hogar, la familia o cambios en el estado civil.",
+    "11": "Año fértil para sembrar proyectos de futuro y dar un lugar destacado a las amistades, los grupos y el sentido de pertenencia colectiva.",
+    "12": "Cierre de ciclo en una experiencia emocional o familiar, con necesidad de soledad, descanso y contemplación. Conviene proteger la energía emocional y soltar apegos antiguos."
+  },
+  "phases": {
+    "new_moon": {
+      "title": "Fase de Luna Nueva en la Revolución Solar",
+      "summary": "El Sol y la Luna se encuentran en conjunción al momento del retorno solar (ciclo que ocurre aproximadamente cada 19 años). Señala la siembra de una nueva etapa vital que se desplegará con especial fuerza en los temas de la Casa Solar donde cae la conjunción."
+    },
+    "full_moon": {
+      "title": "Fase de Luna Llena en la Revolución Solar",
+      "summary": "El Sol y la Luna se encuentran en oposición al momento del retorno solar. Indica culminación o visibilidad plena de un proceso importante y subraya el protagonismo de los vínculos (pareja, sociedades o amistades) durante el año."
+    },
+    "waxing": {
+      "title": "Fase Lunar Creciente en la Revolución Solar",
+      "summary": "La Luna avanza en fase creciente respecto al Sol anual, acompañando un clima de desarrollo, impulso progresivo y construcción activa de los proyectos sembrados en ciclos recientes."
+    },
+    "waning": {
+      "title": "Fase Lunar Menguante en la Revolución Solar",
+      "summary": "La Luna se encuentra en fase menguante respecto al Sol anual, favoreciendo la asimilación de experiencias, el ajuste de estrategias y el cierre consciente de etapas antes de un nuevo comienzo."
+    }
+  }
+}
+; })(); };
+  __mods["../knowledge/solar_return/planets_in_houses.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Alexandre Volguine · Curso Revolución Solar",
+    "title": "Revoluciones Solares",
+    "chapter": "El rol de los planetas en las casas anuales"
+  },
+  "planets": {
+    "mercury": {
+      "1": {
+        "keywords": [
+          "Vivacidad mental",
+          "Elocuencia",
+          "Comprensión",
+          "Sentido comercial"
+        ],
+        "light": [
+          "Aumenta la vivacidad de espíritu, la elocuencia y la facilidad de comprensión.",
+          "Es una posición favorable para estudiantes y actividades que exigen capacidades mentales o sentido comercial."
+        ],
+        "shadow": [],
+        "summary": "En la Casa 1 de Revolución Solar, Mercurio aumenta la vivacidad de espíritu, la elocuencia y la facilidad de comprensión durante el año. Resulta una buena posición para los estudiantes y para toda persona cuya actividad exija capacidades mentales o sentido comercial. Además, orienta la mente hacia este sector personal y refuerza su expresión cuando se encuentra junto al Sol."
+      },
+      "10": {
+        "keywords": [
+          "Habilidad profesional",
+          "Renombre",
+          "Reputación",
+          "Juicio práctico"
+        ],
+        "light": [],
+        "shadow": [
+          "Afligido por Marte, Urano o Plutón, provoca pérdidas o molestias por olvidos, errores de juicio o acciones precipitadas."
+        ],
+        "summary": "Mercurio en la Casa 10 permite juzgar la habilidad profesional, el renombre y la reputación del consultante durante el año venidero. Cuando recibe aflicciones de Marte, Urano o Plutón, provoca pérdidas o molestias derivadas de olvidos, errores de juicio o acciones precipitadas."
+      },
+      "11": {
+        "keywords": [
+          "Círculo social",
+          "Relaciones provechosas",
+          "Clientela",
+          "Vínculos"
+        ],
+        "light": [
+          "Con un aspecto benéfico o rigiendo las casas 2, 8 o 10, las relaciones se ven favorecidas y resultan provechosas.",
+          "Amplía el círculo de relaciones y puede indicar un aumento de la clientela en actividades comerciales o profesiones liberales."
+        ],
+        "shadow": [
+          "La oposición a un planeta situado en la Casa 5 suele traer decepciones y fastidios provenientes de niños."
+        ],
+        "summary": "En la Casa 11, Mercurio señala un aumento del círculo de relaciones en el correr del año, cuyo carácter favorable o no dependerá de sus vínculos planetarios. Si forma un aspecto benéfico o rige las casas 2, 8 o 10, las relaciones se ven favorecidas, resultan provechosas y pueden indicar un incremento de la clientela en comercios o profesiones liberales. En cambio, la oposición a un planeta en Casa 5 suele ocasionar decepciones y fastidios provenientes de niños."
+      },
+      "12": {
+        "keywords": [
+          "Trabajos abstractos",
+          "Cálculos reservados",
+          "Discreción",
+          "Reserva"
+        ],
+        "light": [
+          "Resulta más favorable para los trabajos abstractos que para la vida práctica.",
+          "En Virgo o bien aspectado, favorece los cálculos secretos y las combinaciones productivas que se mantienen ocultas."
+        ],
+        "shadow": [
+          "Ofrece condiciones menos propicias para los asuntos de la vida práctica."
+        ],
+        "summary": "Mercurio en la Casa 12 resulta más favorable para los trabajos abstractos que para el desenvolvimiento en la vida práctica. Cuando se encuentra en Virgo o bien aspectado, se asocia con cálculos secretos o combinaciones productivas que permanecen ocultas."
+      },
+      "2": {
+        "keywords": [
+          "Finanzas",
+          "Comercio",
+          "Transacciones",
+          "Intermediarios"
+        ],
+        "light": [],
+        "shadow": [],
+        "summary": "Mercurio en la Casa 2 indica que asuntos y figuras vinculadas al planeta —como el comercio, las transacciones, las colocaciones, periodistas o intermediarios— desempeñarán un papel en las cuestiones financieras del año. Su efecto concreto sobre las ganancias depende únicamente de los aspectos que reciba de otros planetas. Durante este período, la mente tiende a rondar de manera recurrente en torno a estos temas económicos."
+      },
+      "3": {
+        "keywords": [
+          "Desplazamientos",
+          "Negocios",
+          "Relaciones interesadas",
+          "Intercambios"
+        ],
+        "light": [],
+        "shadow": [],
+        "summary": "En la Casa 3 de Revolución Solar, Mercurio provoca desplazamientos vinculados a los negocios y favorece las relaciones interesadas. Durante el año, los pensamientos y la atención cotidiana giran en torno a estos contactos e intercambios, aunque su alcance real depende en gran medida de la regencia y los aspectos planetarios."
+      },
+      "4": {
+        "keywords": [
+          "Familia",
+          "Divergencias",
+          "Disputas domésticas"
+        ],
+        "light": [],
+        "shadow": [
+          "Anuncia divergencias de opiniones dentro del ámbito familiar.",
+          "Afligido, sobre todo por Marte y Urano, hace temer disputas domésticas o familiares."
+        ],
+        "summary": "Mercurio en la Casa 4 anuncia algunas divergencias de opiniones en el seno de la familia durante el año. Cuando se encuentra afligido, especialmente por Marte y Urano, esta posición hace temer disputas domésticas o familiares."
+      },
+      "5": {
+        "keywords": [
+          "Razón sobre sentimiento",
+          "Placeres mentales",
+          "Estudio",
+          "Instrucción técnica"
+        ],
+        "light": [
+          "Favorece con ventaja los placeres mentales por sobre los sensuales.",
+          "Si no está muy mal aspectado, resulta benéfico para los estudiantes y para la instrucción técnica en general."
+        ],
+        "shadow": [],
+        "summary": "En la Casa 5, Mercurio indica que durante el año todos los sentimientos serán controlados y analizados por la razón. Esta posición favorece con ventaja los placeres mentales por encima de los sensuales y concentra el pensamiento en los asuntos de este sector. Además, se anuncia benéfica para los estudiantes y la instrucción técnica en general siempre que Mercurio no reciba aspectos muy desfavorables."
+      },
+      "6": {
+        "keywords": [
+          "Surmenage",
+          "Esfuerzo mental",
+          "Dolores de cabeza",
+          "Fatiga nerviosa"
+        ],
+        "light": [],
+        "shadow": [
+          "Afligido, anuncia surmenage que puede provocar dolores de cabeza, sobre todo si ocupa Aries o se superpone a la Casa 1 natal.",
+          "Las aflicciones en esta casa vuelven muy penoso el esfuerzo mental."
+        ],
+        "summary": "Mercurio en la Casa 6, cuando está afligido, anuncia surmenage susceptible de provocar dolores de cabeza, especialmente si ocupa Aries o si esta casa anual se superpone a la Casa 1 natal. Asimismo, las aflicciones sobre Mercurio en este sector hacen que el esfuerzo mental resulte muy penoso durante el año."
+      },
+      "7": {
+        "keywords": [
+          "Cónyuge o asociado",
+          "Interés práctico",
+          "Propuestas sociales",
+          "Desavenencias"
+        ],
+        "light": [],
+        "shadow": [
+          "Suele marcar un cónyuge o asociado demasiado interesado.",
+          "Afligido, anuncia desavenencias sentimentales con el cónyuge o los asociados."
+        ],
+        "summary": "En la Casa 7, Mercurio marca generalmente un cónyuge o asociado demasiado interesado, y cuando está afligido anuncia desavenencias sentimentales con esas personas. Muy a menudo señala una proposición de orden social o colectivo, pudiendo asociarse también a propuestas de matrimonio. Durante el año, la mente se mantiene ocupada en los vínculos, acuerdos y personas de este sector."
+      },
+      "8": {
+        "keywords": [
+          "Colocaciones financieras",
+          "Cambios económicos",
+          "Desplazamiento por deceso"
+        ],
+        "light": [],
+        "shadow": [],
+        "summary": "Mercurio en la Casa 8 de Revolución Solar concierne ya sea a un cambio en las colocaciones financieras o bien a un desplazamiento motivado por un deceso. Como en cualquier casa anual, sus asuntos concentran la atención mental del año y su peso concreto depende de la regencia y los aspectos que reciba."
+      },
+      "9": {
+        "keywords": [
+          "Claridad mental",
+          "Productividad intelectual",
+          "Viajes de negocios",
+          "Ciencia y prensa"
+        ],
+        "light": [
+          "Posición netamente favorable desde el punto de vista mental, asociada a años muy productivos en la labor científica o periodística.",
+          "Significa casi siempre viajes de negocios durante el año."
+        ],
+        "shadow": [],
+        "summary": "Mercurio en la Casa 9 resulta netamente favorable en el plano mental y suele presentarse en años especialmente productivos para la labor intelectual, científica o periodística. Esta posición significa casi siempre la realización de viajes de negocios. Asimismo, orienta el interés y la actividad del pensamiento hacia los temas propios de este sector."
+      }
+    },
+    "venus": {
+      "1": {
+        "keywords": [
+          "Optimismo",
+          "Sociabilidad",
+          "Éxitos mundanos",
+          "Año fácil"
+        ],
+        "light": [
+          "Aumenta el optimismo y la sociabilidad, obrando psicológicamente de manera similar a Júpiter.",
+          "Sin malos aspectos, marca un año fácil y facilita los éxitos mundanos."
+        ],
+        "shadow": [],
+        "summary": "En la Casa 1 de Revolución Solar, Venus actúa psicológicamente de forma parecida a Júpiter, incrementando el optimismo y la sociabilidad. Aporta su influencia dulce y amable a la actitud personal del año, orientando al consultante hacia la búsqueda de armonía y bienestar. Cuando no recibe malos aspectos, señala un año fácil y facilita los éxitos mundanos."
+      },
+      "10": {
+        "keywords": [
+          "Renombre",
+          "Posición social",
+          "Negocios",
+          "Escándalo amoroso"
+        ],
+        "light": [
+          "Sin malos aspectos, favorece todas las significaciones de la casa: el renombre, los negocios y la posición social."
+        ],
+        "shadow": [
+          "Afligido por Saturno, Marte, Urano o Neptuno, denota peligro de escándalo, generalmente a consecuencia de relaciones amorosas."
+        ],
+        "summary": "Venus en la Casa 10, cuando carece de malos aspectos, favorece todas las significaciones vinculadas al renombre, los negocios y la posición social. Aporta un tono amable y el deseo de vivir armonía en el ámbito de la proyección pública. Sin embargo, si se encuentra afligido por Saturno, Marte, Urano o Neptuno, señala el peligro de un escándalo, por lo general como consecuencia de relaciones amorosas."
+      },
+      "11": {
+        "keywords": [
+          "Amistades",
+          "Realización de deseos",
+          "Éxitos mundanos",
+          "Sostén social"
+        ],
+        "light": [
+          "Facilita los éxitos mundanos, las esperanzas y la realización de los deseos.",
+          "Promete satisfacciones mediante amigos y relaciones, actuando como índice de sostén o empuje femenino."
+        ],
+        "shadow": [
+          "Puede manifestarse como una amistad lisonjera o aprovechada dentro del entorno cercano."
+        ],
+        "summary": "En la Casa 11, Venus facilita los éxitos mundanos, las esperanzas y la realización de los deseos durante el año. Promete ante todo satisfacciones a través de los amigos y las relaciones, indicando con frecuencia sostén o impulso proveniente de amistades femeninas. No obstante, en algunos casos puede señalar una amistad lisonjera o aprovechada."
+      },
+      "12": {
+        "keywords": [
+          "Deseos ocultos",
+          "Protección",
+          "Sensualidad insatisfecha",
+          "Promesas contrariadas"
+        ],
+        "light": [
+          "Bien ubicado, preserva de las malas significaciones asociadas a la Casa 12."
+        ],
+        "shadow": [
+          "Contraria las promesas de la casa que Venus ocupaba en el tema natal (resintiendo las finanzas si estaba en la Casa 2 o las relaciones cercanas si estaba en la Casa 3).",
+          "En Aries, Escorpio o en aspecto con Marte, denota sensualidad acrecentada e insatisfecha."
+        ],
+        "summary": "Venus en la Casa 12 revela los sentimientos y deseos ocultos y, si está bien ubicado, preserva de las influencias adversas propias de esta casa. Sin embargo, como todo planeta en este sector, contraría las promesas que Venus tenía en la carta natal, afectando el ámbito de su casa de nacimiento. Además, si se halla en Aries o Escorpio o recibe un aspecto de Marte, denota una sensualidad acrecida e insatisfecha."
+      },
+      "2": {
+        "keywords": [
+          "Finanzas",
+          "Suerte en negocios",
+          "Extravagancia",
+          "Desorden económico"
+        ],
+        "light": [
+          "Favorece las finanzas y aumenta la fortuna en los negocios, sobre todo bien aspectado o en Tauro, Libra y Piscis."
+        ],
+        "shadow": [
+          "Afligido por Marte, Júpiter o Urano, crea el peligro de extravagancia en los gustos y desorden en los negocios."
+        ],
+        "summary": "Venus en la Casa 2 favorece las finanzas y aumenta las oportunidades en los negocios, especialmente cuando está bien aspectado o ubicado en Tauro, Libra o Piscis. Orienta la búsqueda de placer y armonía hacia el plano material y los recursos del año. Por el contrario, si recibe aflicciones de Marte, Júpiter o Urano, advierte sobre el riesgo de extravagancia en los gustos y desorden en los negocios."
+      },
+      "3": {
+        "keywords": [
+          "Relaciones cercanas",
+          "Literatura imaginativa",
+          "Artes",
+          "Armonía cotidiana"
+        ],
+        "light": [
+          "Favorece las relaciones con el medio y adquiere especial relieve en la literatura imaginativa y las artes."
+        ],
+        "shadow": [],
+        "summary": "En la Casa 3, Venus favorece las relaciones con el medio y aporta una disposición amable a los vínculos del entorno. Cobra particular importancia en los años de personas vinculadas a la literatura imaginativa y a las artes. Asimismo, los intercambios y circunstancias de este sector se viven como una fuente de placer y armonía."
+      },
+      "4": {
+        "keywords": [
+          "Hogar",
+          "Parientes",
+          "Embellecimiento",
+          "Inmuebles y agricultura"
+        ],
+        "light": [
+          "Implica el embellecimiento del hogar y promete ayuda proveniente de los parientes.",
+          "Favorece a quienes trabajan en profesiones vinculadas a esta casa, como agricultores y propietarios de inmuebles o minas."
+        ],
+        "shadow": [],
+        "summary": "Venus en la Casa 4 implica generalmente el embellecimiento del hogar y la búsqueda de paz y armonía en el ámbito familiar. Promete la ayuda de los parientes durante el año. Además, resulta favorable para todas las profesiones relacionadas con esta casa, como agricultores y propietarios de inmuebles o minas."
+      },
+      "5": {
+        "keywords": [
+          "Sensualidad",
+          "Vida sentimental",
+          "Hijos",
+          "Especulación y juego"
+        ],
+        "light": [
+          "Aviva la sensualidad, favorece la vida sentimental y coincide frecuentemente con años de nacimiento de hijos.",
+          "Ligado con las casas financieras, promete éxitos en el juego o la especulación e induce a una ganancia en la lotería."
+        ],
+        "shadow": [],
+        "summary": "En la Casa 5 de Revolución Solar, Venus aviva la sensualidad y favorece la vida sentimental, orientando el año hacia el disfrute afectivo. Es una posición frecuente en los años en que nacen hijos. Cuando se vincula con las casas financieras, promete éxitos en el juego o la especulación e incluso puede favorecer ganancias en la lotería."
+      },
+      "6": {
+        "keywords": [
+          "Salud",
+          "Empleos",
+          "Subordinados",
+          "Órganos genitales"
+        ],
+        "light": [
+          "Sin aflicciones, protege la salud, los empleos y las relaciones cordiales con subordinados o personal a cargo."
+        ],
+        "shadow": [
+          "Mal aspectado por Marte y Urano, hace temer enfermedades en los órganos genitales o zonas vecinas."
+        ],
+        "summary": "Venus en la Casa 6, cuando no está afligido, protege la salud, los empleos y el buen entendimiento con los subordinados o el personal de servicio. Aporta una búsqueda de armonía en las condiciones de trabajo y cuidado personal del año. No obstante, mal aspectado por Marte y Urano, hace temer afecciones en los órganos genitales o zonas cercanas."
+      },
+      "7": {
+        "keywords": [
+          "Felicidad conyugal",
+          "Casamientos",
+          "Asociaciones",
+          "Demora por retrogradación"
+        ],
+        "light": [
+          "Es un buen índice para la felicidad conyugal y suele acompañar años de casamientos y asociaciones."
+        ],
+        "shadow": [
+          "Si está retrógrado en el aniversario, impide concretar el matrimonio durante el año o, aun bien aspectado, lo posterga mucho más de lo deseado."
+        ],
+        "summary": "En la Casa 7, Venus constituye un buen índice para la felicidad conyugal y se observa con frecuencia en Revoluciones Solares de casamientos y asociaciones. Refleja el deseo de experimentar paz y armonía en la vida de pareja o en las alianzas. Sin embargo, si Venus se halla retrógrado en el momento del aniversario, no permite concretar el matrimonio ese año o, si cuenta con buenos aspectos, lo retrasa mucho más allá de lo deseado."
+      },
+      "8": {
+        "keywords": [
+          "Procesos",
+          "Colocaciones financieras",
+          "Escorpio",
+          "Conciliación"
+        ],
+        "light": [
+          "Favorece los procesos y las colocaciones financieras (cuando no se encuentra en Escorpio)."
+        ],
+        "shadow": [
+          "En Escorpio, pierde su influencia favorable en este sector y tiende a provocar celos."
+        ],
+        "summary": "Venus en la Casa 8 favorece la marcha de los procesos y las colocaciones financieras durante el año. Aporta un influjo amable y el deseo de armonía en los asuntos propios de este sector. Esta condición favorable deja de cumplirse si el planeta se encuentra en Escorpio, signo en el que además tiende a despertar celos."
+      },
+      "9": {
+        "keywords": [
+          "Viajes de placer",
+          "Deseo de viajar",
+          "Armonía"
+        ],
+        "light": [
+          "Presagia viajes de placer o el vivo deseo de realizarlos durante el año."
+        ],
+        "shadow": [],
+        "summary": "En la Casa 9 de Revolución Solar, Venus presagia viajes de placer o el deseo de emprenderlos. Asimismo, indica que el consultante buscará experimentar placer, armonía y paz a través de las experiencias y circunstancias asociadas a este sector."
+      }
+    },
+    "jupiter": {
+      "1": {
+        "keywords": [
+          "optimismo",
+          "generosidad",
+          "expansión",
+          "año favorable"
+        ],
+        "light": [
+          "Aumenta el optimismo, la generosidad y el impulso expansivo en los proyectos.",
+          "Sin aflicciones graves, promete un año favorable o relativamente fluido."
+        ],
+        "shadow": [],
+        "summary": "Júpiter en la casa 1 incrementa el optimismo y la generosidad, despertando el deseo de expansión en las empresas o en el área correspondiente a la casa natal superpuesta. Mientras no reciba aflicciones excesivas, augura un año favorable o, cuando menos, relativamente fácil y llevadero."
+      },
+      "10": {
+        "keywords": [
+          "ascenso",
+          "negocios",
+          "fortuna",
+          "imprudencia"
+        ],
+        "light": [
+          "Trae hechos felices vinculados a la mejora económica o la elevación de vida.",
+          "Sin malas aspectaciones graves, asegura un buen año para los negocios."
+        ],
+        "shadow": [
+          "Muy afligido, genera conflictos y tropiezos por imprudencias, ambiciones desmedidas o proyectos excesivos."
+        ],
+        "summary": "Júpiter en la casa 10 suele acompañar años con hechos felices que traen mejora de la fortuna o ascenso social, marcando siempre un buen período para los negocios si no está muy mal aspectado. Cuando se encuentra muy afligido, anuncia dificultades y conflictos originados por imprudencias, metas desmedidas y proyectos demasiado vastos."
+      },
+      "11": {
+        "keywords": [
+          "expansión social",
+          "amistades",
+          "relaciones",
+          "interés"
+        ],
+        "light": [
+          "Impulsa la expansión social o material y favorece el ámbito de las amistades."
+        ],
+        "shadow": [
+          "Muy mal aspectado, las amistades decepcionan o solo brindan apoyo por cálculo e interés."
+        ],
+        "summary": "Esta posición en la casa 11 despierta la necesidad de expansión material, social o mundana acorde con el conjunto de la carta. En principio es favorable para las relaciones y amistades, pero si Júpiter está muy mal aspectado estas no responderán a lo esperado y cualquier ayuda recibida vendrá por cálculo o interés antes que por afecto."
+      },
+      "12": {
+        "keywords": [
+          "enemigos secretos",
+          "protección",
+          "circulación",
+          "hígado"
+        ],
+        "light": [
+          "Permite descubrir y neutralizar las acciones de enemigos secretos y detractores.",
+          "Dignificado, favorece el avance dentro de sociedades reservadas o secretas."
+        ],
+        "shadow": [
+          "Afligido, indica malestares crónicos poco dolorosos relacionados con la circulación de la sangre o el hígado."
+        ],
+        "summary": "Júpiter en la casa 12 permite descubrir y frenar las maniobras de los enemigos secretos y detractores. Cuando está dignificado, favorece también el progreso en sociedades o ámbitos reservados. En cambio, si se halla afligido, señala malestares crónicos generalmente poco dolorosos ligados a la circulación sanguínea o al hígado."
+      },
+      "2": {
+        "keywords": [
+          "finanzas",
+          "ganancias",
+          "gastos",
+          "expansión"
+        ],
+        "light": [
+          "Favorece las ganancias y aporta suerte en todo lo vinculado con las finanzas."
+        ],
+        "shadow": [
+          "Incrementa el volumen de gastos junto con los ingresos.",
+          "Si está retrógrado, impide materializar beneficios y deja insatisfacción frente a la expansión."
+        ],
+        "summary": "En la casa 2, Júpiter amplía tanto las ganancias como los gastos y favorece la buena fortuna en los asuntos financieros. No obstante, si el planeta se encuentra retrógrado, aunque no impide la expansión económica, dificulta la obtención de beneficios concretos y genera insatisfacción respecto a los logros."
+      },
+      "3": {
+        "keywords": [
+          "contratos",
+          "entorno",
+          "comunicación",
+          "protección"
+        ],
+        "light": [
+          "Aporta contratos ventajosos, propuestas interesantes y beneficios provenientes del entorno.",
+          "En buen aspecto con Urano, Neptuno o Plutón, brinda protección providencial frente a accidentes."
+        ],
+        "shadow": [],
+        "summary": "Júpiter en la casa 3 cobra especial relevancia en actividades editoriales, literarias y profesiones afines, ya que aporta contratos ventajosos, propuestas interesantes y beneficios provenientes del entorno cercano. Además, cuando forma un buen aspecto con Urano, Neptuno o Plutón, suele indicar una protección providencial que permite escapar milagrosamente de un accidente."
+      },
+      "4": {
+        "keywords": [
+          "hogar",
+          "mejoría gradual",
+          "último trimestre",
+          "bienestar"
+        ],
+        "light": [
+          "Favorece todas las cuestiones vinculadas con el hogar y la vida familiar.",
+          "Anuncia un cierre de año mejor que el inicio y un suceso positivo en el último trimestre."
+        ],
+        "shadow": [],
+        "summary": "Esta ubicación en la casa 4 favorece todos los asuntos ligados al hogar y las raíces familiares. Siempre que no esté demasiado afligido, indica que el final del año solar será mejor que su comienzo y promete con frecuencia un acontecimiento feliz durante el último trimestre posterior al aniversario."
+      },
+      "5": {
+        "keywords": [
+          "empresas",
+          "audacia razonada",
+          "sentimientos",
+          "riesgo"
+        ],
+        "light": [
+          "En sus signos, favorece el éxito empresarial con optimismo y audacia razonada.",
+          "Aporta sanas satisfacciones en el plano sentimental."
+        ],
+        "shadow": [
+          "Afligido, débil o peregrino, aumenta la tendencia al riesgo con posibles pérdidas en empresas aventuradas.",
+          "Puede ocasionar desavenencias de índole sentimental cuando recibe tensiones."
+        ],
+        "summary": "Ubicado en sus propios signos dentro de la casa 5, Júpiter promete un buen año para el progreso de las empresas guiadas por el optimismo y una audacia razonada, así como sanas satisfacciones sentimentales. En cambio, si está afligido, débil o peregrino, acentúa la propensión al riesgo, lo que puede traducirse en pérdidas económicas o desavenencias afectivas."
+      },
+      "6": {
+        "keywords": [
+          "trabajo",
+          "subordinados",
+          "salud",
+          "excesos"
+        ],
+        "light": [
+          "Propicia buenas relaciones con subordinados y un desempeño laboral más fluido."
+        ],
+        "shadow": [
+          "Afligido, predispone a excesos y recomienda cuidar y purificar la sangre.",
+          "Si rige las casas 1 o 5, alerta sobre trastornos de salud por abuso de placeres o distracciones."
+        ],
+        "summary": "Júpiter en la casa 6 anuncia un año armónico en el trato con subordinados o una labor cotidiana más fluida y llevadera. Sin embargo, si se encuentra afligido, aconseja depurar la sangre y moderar la tendencia a los excesos. Cuando rige la casa 1 o la 5, advierte además sobre el riesgo de desarreglos de salud derivados del abuso de placeres o distracciones."
+      },
+      "7": {
+        "keywords": [
+          "pareja",
+          "socios",
+          "asuntos legales",
+          "confianza"
+        ],
+        "light": [
+          "Fuerte y bien aspectado, favorece la armonía conyugal y el buen entendimiento con asociados.",
+          "Promete éxito en gestiones, acuerdos y asuntos legales."
+        ],
+        "shadow": [
+          "Afligido, exige mayor cautela para evitar abusos de confianza por parte de terceros."
+        ],
+        "summary": "Fuerte y bien aspectado en la casa 7, Júpiter señala felicidad conyugal —o al menos un año de vida en pareja tranquila—, buen entendimiento con los socios y éxito en los asuntos legales. Por el contrario, cuando está afligido aconseja ser menos confiado, ya que esta posición suele asociarse con abusos de confianza hacia el consultante."
+      },
+      "8": {
+        "keywords": [
+          "procesos",
+          "regalos",
+          "apoyo financiero",
+          "deudas"
+        ],
+        "light": [
+          "Favorece los procesos legales y aporta regalos o concursos financieros valiosos."
+        ],
+        "shadow": [
+          "Afligido, tiende a aumentar las deudas o acarrear contratiempos materiales."
+        ],
+        "summary": "Júpiter en la casa 8 favorece la resolución de procesos legales y suele prometer regalos o apoyos financieros apreciables durante el año. No obstante, cuando está afligido tiende a incrementar las deudas o a provocar diversas molestias económicas."
+      },
+      "9": {
+        "keywords": [
+          "reputación",
+          "viajes",
+          "altos estudios",
+          "extranjero"
+        ],
+        "light": [
+          "Aumenta la estima general, la reputación y la generosidad de espíritu.",
+          "Favorece viajes, estudios superiores y vínculos con el extranjero."
+        ],
+        "shadow": [
+          "Si está afligido, exige cautela con los créditos y compromisos financieros."
+        ],
+        "summary": "En la casa 9, Júpiter eleva la reputación, la estima general y la generosidad de espíritu. Favorece ampliamente todo lo propio de esta casa, como los viajes, los altos estudios filosóficos, científicos o morales y las relaciones con países extranjeros. Si recibe aflicciones, requiere prudencia respecto a los créditos y las obligaciones financieras."
+      }
+    },
+    "mars": {
+      "1": {
+        "keywords": [
+          "actividad",
+          "iniciativa",
+          "ambición",
+          "irritabilidad"
+        ],
+        "light": [
+          "Impulsa el despliegue de energía, iniciativa y ambición a lo largo del año.",
+          "Activa el deseo y la vitalidad afectiva, en especial en vínculo con Venus."
+        ],
+        "shadow": [
+          "Si está afligido, genera irritabilidad, sobreexcitación e incluso reacciones bruscas.",
+          "Riesgo de provocar conflictos y disputas por palabras o actos impremeditados."
+        ],
+        "summary": "Durante este año, Marte en la casa 1 produce un marcado recrudecimiento de la actividad, la iniciativa y la ambición personal. También tiende a activar el instinto sexual, especialmente cuando se vincula con Venus. Si recibe aflicciones, aumenta la irritabilidad y la sobreexcitación, con riesgo de actos o palabras imprudentes que provoquen disputas."
+      },
+      "10": {
+        "keywords": [
+          "profesión",
+          "descrédito",
+          "riesgo",
+          "negligencia"
+        ],
+        "light": [],
+        "shadow": [
+          "Dificultades profesionales y, con fuertes aflicciones, peligro de descrédito.",
+          "Propensión a decisiones arriesgadas o peligrosas, o bien a la negligencia en los negocios."
+        ],
+        "summary": "Marte en la casa 10 anuncia molestias y dificultades en el ámbito profesional, y cuando está muy afligido advierte sobre un malestar serio o peligro de descrédito. Desde el punto de vista psicológico, predispone tanto a realizar acciones arriesgadas y peligrosas, sobre todo en signos de Fuego, como a caer en cierta negligencia en los negocios."
+      },
+      "11": {
+        "keywords": [
+          "proyectos",
+          "amistades",
+          "disputas",
+          "obstáculos"
+        ],
+        "light": [],
+        "shadow": [
+          "Proyectos desmedidos frente a los recursos reales y discusiones con amigos.",
+          "Mal aspectado, provoca querellas inevitables y oposición tanto de las circunstancias como de las amistades."
+        ],
+        "summary": "En la casa 11, Marte suele señalar grandes proyectos que superan las posibilidades del consultante, acompañados de discusiones con las amistades. Si se encuentra mal aspectado, las querellas, vejaciones y choques resultan inevitables, y tanto las circunstancias como los propios amigos tenderán a oponerse a la realización de sus esperanzas."
+      },
+      "12": {
+        "keywords": [
+          "enemistades",
+          "accidentes",
+          "enfermedades",
+          "excesos"
+        ],
+        "light": [],
+        "shadow": [
+          "Riesgo de enfermedades, accidentes, persecuciones, molestias y emboscadas.",
+          "Afligido en signos de Agua, predispone a excesos sexuales y conductas amorales o peligrosas."
+        ],
+        "summary": "Marte en la casa 12 representa la posición más adversa de este planeta en Revolución Solar, pues anuncia enfermedades, accidentes, enemistades, persecuciones y emboscadas de todo tipo. Cuando además se halla afligido y en signos de Agua, se vincula con excesos sexuales e impulsos amorales o incluso delictivos."
+      },
+      "2": {
+        "keywords": [
+          "gastos excesivos",
+          "imprudencia",
+          "negocios",
+          "finanzas"
+        ],
+        "light": [],
+        "shadow": [
+          "Tendencia a la imprudencia en los negocios y a gastar por encima de los recursos reales.",
+          "Si está mal aspectado, acarrea inevitablemente apuros y dificultades financieras."
+        ],
+        "summary": "Marte en la casa 2 inclina a las imprudencias en los negocios y a realizar gastos exagerados, con frecuencia por encima de los medios disponibles. Cuando se encuentra mal aspectado, las molestias y dificultades económicas se vuelven prácticamente inevitables."
+      },
+      "3": {
+        "keywords": [
+          "comunicación",
+          "desacuerdos",
+          "actividad mental",
+          "desplazamientos"
+        ],
+        "light": [
+          "En signos de Aire o de Fuego indica una intensa actividad mental."
+        ],
+        "shadow": [
+          "Posibles malas noticias o imprudencias verbales y escritas que causan disputas en el entorno.",
+          "Con aspectos maléficos, requiere precaución en los viajes y desplazamientos, especialmente en auto."
+        ],
+        "summary": "En la casa 3, Marte hace temer la llegada de malas noticias o imprudencias verbales y escritas que originen desacuerdos con el entorno cercano. En signos de Aire o de Fuego señala, no obstante, un período de gran actividad mental. Si recibe aspectos maléficos, exige prudencia en los desplazamientos, sobre todo al viajar en automóvil."
+      },
+      "4": {
+        "keywords": [
+          "hogar",
+          "conflictos familiares",
+          "digestión",
+          "tensión doméstica"
+        ],
+        "light": [],
+        "shadow": [
+          "Discusiones y enfrentamientos en el ámbito familiar o falta de armonía en el hogar.",
+          "Si está afligido, riesgo de trastornos digestivos o malestares serios que afecten al hogar o la familia."
+        ],
+        "summary": "Marte en la casa 4 suele mostrar un ambiente doméstico poco acorde con los gustos y aspiraciones personales, propiciando discusiones y choques con parientes o luchas por asuntos vitales. Si está afligido y ligado a puntos sensibles del tema, puede señalar trastornos digestivos o afecciones del estómago, los intestinos o los órganos genitales. En una Revolución Solar muy desfavorable, anuncia contratiempos graves en el hogar o entre los familiares y propietarios."
+      },
+      "5": {
+        "keywords": [
+          "especulación",
+          "prudencia",
+          "vida sentimental",
+          "conflictos afectivos"
+        ],
+        "light": [
+          "Solo cuando recibe exclusivamente aspectos benéficos deja de desaconsejarse el riesgo en juegos o especulaciones."
+        ],
+        "shadow": [
+          "Desaconseja el azar y las especulaciones bursátiles ante el riesgo de pérdidas.",
+          "Con configuraciones tensas, perjudica los vínculos sentimentales y expone a incorrecciones afectivas."
+        ],
+        "summary": "Esta ubicación aconseja evitar los juegos de azar y las especulaciones bursátiles, salvo que Marte reciba únicamente aspectos benéficos. Con configuraciones inarmónicas, el año resulta claramente desfavorable para la vida sentimental y suele propiciar incorrecciones o conflictos en los vínculos afectivos, sobre todo si el planeta tiene gran fuerza."
+      },
+      "6": {
+        "keywords": [
+          "salud",
+          "accidente fisiológico",
+          "independencia laboral",
+          "iniciativas"
+        ],
+        "light": [
+          "En Capricornio, libre de aflicciones y superposiciones amenazantes, señala buena salud."
+        ],
+        "shadow": [
+          "Posibilidad de algún accidente o percance fisiológico en el curso del año.",
+          "En el trabajo dependiente, el afán de independencia puede provocar iniciativas desmedidas y contratiempos."
+        ],
+        "summary": "Marte en la casa 6 advierte sobre la posibilidad de sufrir algún accidente fisiológico durante el año. Sin embargo, ubicado en Capricornio, sin aflicciones ni superposiciones amenazantes, se convierte en indicio de buena salud. Aun dignificado, puede resultar conflictivo en el ámbito laboral dependiente al exaltar el deseo de independencia y motivar iniciativas superiores a las posibilidades reales."
+      },
+      "7": {
+        "keywords": [
+          "cónyuge",
+          "socios",
+          "procesos",
+          "acciones arriesgadas"
+        ],
+        "light": [
+          "Bien aspectado, permite que las acciones sociales audaces o arriesgadas culminen con éxito."
+        ],
+        "shadow": [
+          "Discusiones con la pareja o los socios, con riesgo de enfrentamientos y litigios.",
+          "Inclinación a acciones sociales arriesgadas o bruscas que fracasan si el planeta no recibe buenos aspectos."
+        ],
+        "summary": "En la casa 7, Marte presagia discusiones y disputas con el cónyuge o los socios, además de advertir peligro de choques y procesos legales. Asimismo, especialmente en conjunción con la cúspide de la casa 7, inclina a emprender acciones sociales arriesgadas e incluso violentas, las cuales solo alcanzan el éxito si Marte está bien aspectado."
+      },
+      "8": {
+        "keywords": [
+          "gastos",
+          "extravagancias",
+          "procesos",
+          "duelo"
+        ],
+        "light": [],
+        "shadow": [
+          "Aumento notable de los gastos por encima de las posibilidades reales y extravagancias de pareja o socios.",
+          "Posición desfavorable para juicios y, según ciertas regencias, posible anuncio de un deceso en el entorno."
+        ],
+        "summary": "Marte en la casa 8 predispone a extravagancias por parte del cónyuge o de los socios y marca con frecuencia un aumento considerable de los gastos, llevando un nivel de vida por encima de los medios disponibles. Tampoco resulta una posición favorable para afrontar procesos legales. Además, si Marte rige las casas 3, 4 u 11, puede anunciar un fallecimiento en el entorno cercano."
+      },
+      "9": {
+        "keywords": [
+          "viajes peligrosos",
+          "accidentes",
+          "escepticismo",
+          "diálogo"
+        ],
+        "light": [],
+        "shadow": [
+          "Riesgo en los viajes y marcada predisposición a accidentes automovilísticos.",
+          "Tendencia psicológica a la duda y al escepticismo."
+        ],
+        "summary": "Esta posición en la casa 9 señala viajes peligrosos y predispone especialmente a accidentes de automóvil durante el año. En el plano psicológico, inclina hacia la duda y el escepticismo o, por el contrario, hacia las conversaciones espontáneas."
+      }
+    },
+    "saturn": {
+      "1": {
+        "keywords": [
+          "fatiga",
+          "retrasos",
+          "sobreesfuerzo",
+          "luchas"
+        ],
+        "light": [],
+        "shadow": [
+          "Tendencia al debilitamiento de la salud, inquietud, desánimo y agotamiento físico y moral.",
+          "Retrasos persistentes en las tareas y exigencias por encima de las fuerzas disponibles, incluso bajo buenos aspectos."
+        ],
+        "summary": "Saturno en la casa 1 genera un año de inquietud, desánimo, saturación y retrasos constantes en las tareas, a menudo vinculados a una tendencia al debilitamiento de la salud. Incluso si está dignificado y bien aspectado, exige esfuerzos por encima de las propias fuerzas y refleja fatiga física y moral. Suele señalar un año de luchas cuyo éxito o fracaso dependerá del conjunto de la Revolución Solar."
+      },
+      "10": {
+        "keywords": [
+          "estancamiento",
+          "estabilidad difícil",
+          "negocios",
+          "salud materna"
+        ],
+        "light": [
+          "Bien aspectado y dignificado, permite estabilizar la situación profesional pese a ciertas inquietudes."
+        ],
+        "shadow": [
+          "Afligido, trae trabas en los negocios, riesgo de grandes pérdidas y duro esfuerzo para mantener la posición.",
+          "Posible acontecimiento desafortunado con impacto en la situación o enfermedad de la madre."
+        ],
+        "summary": "Saturno en la casa 10 frena el progreso: si está bien aspectado y dignificado consolida una situación estable, aunque no exenta de inquietudes. Cuando está afligido, provoca contratiempos en los negocios, grandes esfuerzos solo para sostener la posición alcanzada, riesgo de fuertes pérdidas o algún hecho desafortunado que repercute en el estatus. Asimismo, suele señalar la posibilidad de enfermedad de la madre."
+      },
+      "11": {
+        "keywords": [
+          "proyectos demorados",
+          "obstáculos",
+          "soledad",
+          "círculo reducido"
+        ],
+        "light": [],
+        "shadow": [
+          "Retrasos en el cumplimiento de proyectos y esperanzas por obstáculos de toda índole.",
+          "Restricción del círculo amistoso, tendencia a una vida más solitaria y preocupaciones en las relaciones."
+        ],
+        "summary": "Saturno en la casa 11 anuncia demoras en la concreción de proyectos y esperanzas a causa de obstáculos de todo tipo. También señala preocupaciones en los vínculos y, en ocasiones, una existencia más retirada y solitaria. Tiende a restringir el círculo social o a reducir la frecuencia de los contactos con amistades."
+      },
+      "12": {
+        "keywords": [
+          "reposo necesario",
+          "cuidados metódicos",
+          "secuelas duraderas",
+          "cronicidad"
+        ],
+        "light": [],
+        "shadow": [
+          "Necesidad de descanso completo o cuidados metódicos ante enfermedades propensas a volverse crónicas o dejar secuelas de por vida.",
+          "En cartas anuales muy afligidas, riesgo de atravesar alguna fatalidad o circunstancia adversa."
+        ],
+        "summary": "Saturno en la casa 12 indica por lo general que la salud requiere reposo completo o cuidados metódicos. Una enfermedad que se manifieste bajo esta configuración tiende a dejar secuelas profundas, volverse crónica o arrastrar consecuencias duraderas. En Revoluciones Solares muy afligidas, puede anunciar algún suceso adverso de carácter inevitable."
+      },
+      "2": {
+        "keywords": [
+          "preocupación financiera",
+          "demoras en ingresos",
+          "inmuebles",
+          "pérdidas"
+        ],
+        "light": [],
+        "shadow": [
+          "Entorpecimiento de los negocios, retrasos en las entradas de dinero y trabas en proyectos financieros.",
+          "Año desfavorable para operaciones inmobiliarias y riesgo de grandes pérdidas si está afligido."
+        ],
+        "summary": "Saturno en la casa 2 anuncia inquietudes y preocupaciones económicas, ya que entorpece los negocios, demora los ingresos y dificulta la concreción de proyectos financieros. Resulta un mal año para gestionar asuntos inmobiliarios. Cuando recibe aflicciones, presagia pérdidas de consideración."
+      },
+      "3": {
+        "keywords": [
+          "pesimismo",
+          "entorno cercano",
+          "retrasos en viajes",
+          "afecciones pulmonares"
+        ],
+        "light": [],
+        "shadow": [
+          "Tensiones o molestias en el trato con el entorno, especialmente con personas mayores, y demoras en desplazamientos.",
+          "Mayor vulnerabilidad para estudiantes, escritores y editores, además de riesgo pulmonar si aflige al Ascendente repitiendo aspectos natales."
+        ],
+        "summary": "Saturno en la casa 3 inclina al pesimismo y anuncia relaciones tensas o molestas con el entorno cercano, especialmente con personas de mayor edad, así como retrasos en viajes y asuntos cotidianos de esta casa. Sus aflicciones resultan particularmente desfavorables para estudiantes, escritores y editores. Si aflige al Ascendente anual o natal y repite malos aspectos natales con las luminarias, señala riesgo de afecciones pulmonares."
+      },
+      "4": {
+        "keywords": [
+          "hogar",
+          "familia",
+          "inmuebles y herencias",
+          "fin de año"
+        ],
+        "light": [],
+        "shadow": [
+          "Cargas e inquietudes por asuntos familiares, domésticos, inmobiliarios o sucesorios.",
+          "Ambiente familiar asfixiante si está afligido y retrógrado, con tendencia a que las dificultades crezcan hacia el cierre del año."
+        ],
+        "summary": "Saturno en la casa 4 anuncia obligaciones e inquietudes relacionadas con el hogar, los bienes inmobiliarios, los parientes y las herencias. Si se encuentra afligido y retrógrado, puede generar un ambiente familiar asfixiante o de grandes molestias. Con frecuencia indica un aumento progresivo de las dificultades hacia el final del año."
+      },
+      "5": {
+        "keywords": [
+          "insatisfacción afectiva",
+          "especulación",
+          "prudencia",
+          "restricción"
+        ],
+        "light": [],
+        "shadow": [
+          "Insatisfacción sentimental, disminución del impulso físico y afectivo o bloqueos para alcanzar plenitud amorosa.",
+          "Posición adversa para juegos de azar y especulaciones financieras, incluso bajo buenos aspectos."
+        ],
+        "summary": "Saturno en la casa 5 suele expresar insatisfacción en el plano afectivo, ya sea reduciendo el impulso físico y sentimental u oponiendo obstáculos a la plenitud amorosa. Es una posición desfavorable para el juego y las especulaciones, incluso cuando está bien aspectado. No obstante, estas indicaciones a menudo se anulan si Saturno rige el Ascendente anual en Capricornio, caso en el que acentúa los asuntos de esta casa según el conjunto del tema."
+      },
+      "6": {
+        "keywords": [
+          "salud frágil",
+          "recuperación lenta",
+          "resistencia",
+          "disgusto laboral"
+        ],
+        "light": [],
+        "shadow": [
+          "Salud desfalleciente o preocupaciones físicas constantes con mejoría lenta y difícil.",
+          "Desgano o disgusto frente a las tareas y ocupaciones laborales cotidianas."
+        ],
+        "summary": "Saturno en la casa 6 señala una salud debilitada, ya sea por enfermedad o por inquietudes más o menos constantes. La recuperación física tiende a ser lenta y difícil, salvo que Saturno se encuentre en Libra, Capricornio o Acuario, signos que aumentan la resistencia del organismo. En el plano laboral, suele provocar disgusto o fastidio hacia las ocupaciones habituales."
+      },
+      "7": {
+        "keywords": [
+          "pareja y socios",
+          "desacuerdo",
+          "demoras en boda",
+          "litigios sin cierre"
+        ],
+        "light": [],
+        "shadow": [
+          "Poco entendimiento con el cónyuge o socio y retrasos en compromisos matrimoniales previstos.",
+          "Si está retrógrado y afligido impide que el casamiento tenga lugar, y prolonga sin resolución los procesos legales durante el año."
+        ],
+        "summary": "Saturno en la casa 7 indica falta de entendimiento con la pareja o con los socios. Si existen planes de matrimonio durante el año de la Revolución Solar, tiende a demorar la boda más de lo previsto, y si está retrógrado y afligido impide que se concrete. También es una posición adversa para litigios o procesos legales, que no concluirán en este período."
+      },
+      "8": {
+        "keywords": [
+          "deudas",
+          "baja de rentas",
+          "temor a pérdida",
+          "inversiones adversas"
+        ],
+        "light": [],
+        "shadow": [
+          "Temor ante posibles decesos y presión por deudas que vuelven desconfiada a la persona.",
+          "Caída de rentas o valores; año desfavorable para especular o comprar acciones y títulos."
+        ],
+        "summary": "Saturno en la casa 8 suele corresponder a años en los que se teme un fallecimiento o se viven preocupaciones por deudas que generan recelo. Con frecuencia señala una baja en las rentas o en el valor de los bienes. En general, anuncia un mal año para especulaciones y para la compra de títulos, acciones o valores."
+      },
+      "9": {
+        "keywords": [
+          "juicio profundo",
+          "filosofía",
+          "demoras en viajes",
+          "familia política"
+        ],
+        "light": [
+          "Dignificado, fortalece la capacidad de juicio y vuelve más profundos los conceptos filosóficos."
+        ],
+        "shadow": [
+          "Afligido, resulta desfavorable para los viajes al provocar retrasos y obstáculos.",
+          "Suele anunciar contratiempos o molestias provenientes de cuñados y cuñadas."
+        ],
+        "summary": "Saturno en la casa 9, cuando está dignificado, favorece la capacidad de juicio y profundiza las ideas y conceptos filosóficos. Cuando se encuentra afligido, resulta desfavorable para los viajes, provocando demoras y obstáculos. Además, con mucha frecuencia anuncia molestias o roces provenientes de cuñados y cuñadas."
+      }
+    },
+    "uranus": {
+      "1": {
+        "keywords": [
+          "imprevistos",
+          "giro mental",
+          "riesgo de accidente",
+          "nuevos intereses"
+        ],
+        "light": [
+          "Si en el tema natal ocupa una casa personal (1, 3 o 9) o rige el Ascendente, despierta nuevos intereses, inspiración o afinidad por disciplinas como el ocultismo."
+        ],
+        "shadow": [
+          "Afligido, señala peligro de accidente, del cual la propia persona puede ser causante si se halla conjunto al Ascendente."
+        ],
+        "summary": "Urano en la casa 1 presagia un acontecimiento imprevisto y brusco en la vida del consultante. Si está afligido, advierte peligro de accidente, del cual la propia persona puede ser causante si se halla conjunto al Ascendente. Cuando en la carta natal ocupaba la casa 1, 3 o 9, o regía el Ascendente, despierta intereses nuevos —como el estudio de una ciencia desconocida o el ocultismo— o una inspiración que reorienta el pensamiento de modo duradero."
+      },
+      "10": {
+        "keywords": [
+          "giro profesional",
+          "intuición",
+          "sucesos colectivos",
+          "éxito extraordinario"
+        ],
+        "light": [
+          "Bien aspectado, abre la probabilidad de un éxito repentino que llega de manera extraordinaria, con exaltación de la intuición."
+        ],
+        "shadow": [
+          "Modificaciones imprevistas en la situación profesional por hechos colectivos ajenos a la voluntad personal.",
+          "Afligido, advierte peligro de una crisis moral o física grave —o incluso la muerte— para la madre."
+        ],
+        "summary": "Urano en la casa 10 anuncia modificaciones imprevistas en la posición o las actividades profesionales, ya sea por cambios propios, por una exaltación de la intuición o por hechos colectivos externos ajenos a la voluntad personal. Bien aspectado brinda la probabilidad de un éxito que llega de modo extraordinario. Si está afligido, advierte riesgo de una crisis moral o física grave para la madre."
+      },
+      "11": {
+        "keywords": [
+          "cambio de proyectos",
+          "nuevas amistades",
+          "prudencia social",
+          "cambio de médico"
+        ],
+        "light": [
+          "Dignificado, presagia una nueva amistad o un conocimiento importante desde algún punto de vista."
+        ],
+        "shadow": [
+          "Afligido, trae disgustos complicados provenientes de amigos y aconseja suma prudencia ante nuevos conocidos.",
+          "Si se atraviesa una enfermedad durante el año, resulta prudente cambiar de médico."
+        ],
+        "summary": "Urano en la casa 11 implica siempre una modificación en los proyectos, relaciones o amistades, muchas veces impulsada por personas recién conocidas. Dignificado presagia una nueva amistad o contacto relevante. Afligido anuncia disgustos complejos con amigos, recomienda suma prudencia frente a nuevos conocidos y, en caso de enfermedad, sugiere cambiar de médico."
+      },
+      "12": {
+        "keywords": [
+          "enemigos ocultos",
+          "intrigas",
+          "rivalidades",
+          "luchas imprevistas"
+        ],
+        "light": [],
+        "shadow": [
+          "Molestias vinculadas a la casa regida por Urano y luchas inesperadas por enemigos, rivalidades, intrigas o complots.",
+          "Fastidios imprevistos cuya gravedad depende de la configuración general de la Revolución Solar."
+        ],
+        "summary": "Urano en la casa 12 anuncia molestias y complicaciones ligadas con frecuencia a los asuntos de la casa que rige en la carta. Trae además luchas y fastidios inesperados originados por enemigos, rivalidades, intrigas o complots. La gravedad real de estas dificultades dependerá del conjunto de la Revolución Solar."
+      },
+      "2": {
+        "keywords": [
+          "fluctuación financiera",
+          "sorpresas económicas",
+          "inestabilidad",
+          "contrastes"
+        ],
+        "light": [],
+        "shadow": [
+          "Pérdidas imprevistas y fuertes oscilaciones o inestabilidad financiera durante todo el año.",
+          "Con malos aspectos, exige especial atención respecto a las colocaciones financieras."
+        ],
+        "summary": "Urano en la casa 2 anuncia ganancias o pérdidas inesperadas y señala fluctuaciones financieras mucho más intensas que las producidas por la Luna en esta posición. Como astro de sorpresas y contrastes, suele marcar un cambio importante en la economía personal o inestabilidad financiera a lo largo del año."
+      },
+      "3": {
+        "keywords": [
+          "contratos y escritos",
+          "desplazamientos",
+          "estudios uranianos",
+          "complicaciones"
+        ],
+        "light": [
+          "Bien aspectado, facilita estudios de astrología, ocultismo, historia antigua, arqueología, física o electricidad, y puede traer un descubrimiento personal."
+        ],
+        "shadow": [
+          "Molestias en contratos, escritos, arreglos de cuentas o desplazamientos, y complicaciones inesperadas con el entorno si está afligido."
+        ],
+        "summary": "Urano en la casa 3 advierte posibles contratiempos en la firma de contratos, escritos, arreglos de cuentas o desplazamientos. Cuando está bien aspectado, favorece el estudio de disciplinas afines al planeta —como astrología, ocultismo, arqueología, historia antigua, ciencias físicas o electricidad— y puede propiciar un descubrimiento personal. Si recibe aflicciones, hace temer complicaciones imprevistas con el entorno."
+      },
+      "4": {
+        "keywords": [
+          "cambio de domicilio",
+          "vida doméstica",
+          "choques familiares",
+          "separación"
+        ],
+        "light": [],
+        "shadow": [
+          "Alteraciones bruscas en el hogar y posibles conflictos con parientes, en especial con el padre.",
+          "Posibilidad de distanciamiento, separación familiar o fallecimiento de algún pariente."
+        ],
+        "summary": "Urano en la casa 4 provoca cambios súbitos e imprevistos en la vida doméstica e inclina a mudanzas o cambios de domicilio. Puede traer choques con parientes —especialmente con el padre— o algún acontecimiento relevante que los involucre. Con frecuencia coincide con años de separación respecto a familiares o de fallecimiento de algún pariente."
+      },
+      "5": {
+        "keywords": [
+          "vida sentimental",
+          "vínculos precipitados",
+          "especulaciones",
+          "imprevistos íntimos"
+        ],
+        "light": [
+          "Dignificado y bien aspectado, promete ganancias inesperadas, regalos apreciables y éxito en el juego o las especulaciones."
+        ],
+        "shadow": [
+          "Amores pasajeros, rupturas súbitas, complicaciones íntimas o reproductivas, y molestias por una relación pasada si está afligido y retrógrado.",
+          "Basta un solo aspecto maléfico para aportar mala suerte en especulaciones o juegos de azar."
+        ],
+        "summary": "Urano en la casa 5 exalta los impulsos sexuales y anuncia cambios sentimentales, amores pasajeros, vínculos precipitados o rupturas, además de posibles complicaciones en el plano íntimo o reproductivo. Si está afligido y retrógrado suele reactivar molestias por una antigua relación, y en etapa escolar se vincula con sucesos en los estudios. Dignificado y bien aspectado promete ganancias imprevistas, obsequios valiosos y éxito en especulaciones o juegos, pero basta un solo aspecto maléfico para traer mala suerte."
+      },
+      "6": {
+        "keywords": [
+          "diagnóstico complejo",
+          "terapias alternativas",
+          "roces laborales",
+          "malestares"
+        ],
+        "light": [
+          "Bien aspectado, las dolencias pueden curarse con facilidad mediante métodos modernos o heterodoxos como electricidad, masajes o magnetismo."
+        ],
+        "shadow": [
+          "Riesgo de afecciones poco conocidas, difícilmente diagnosticables y propensas a errores de diagnóstico o tratamiento.",
+          "Complicaciones casi constantes en la relación entre empleados y empleadores."
+        ],
+        "summary": "Urano en la casa 6 señala malestares o afecciones complejas, poco comunes y difíciles de diagnosticar, con riesgo de errores en el diagnóstico o en el tratamiento. Si está bien aspectado, estas dolencias responden favorablemente a terapias modernas o poco convencionales, como electricidad, masajes o magnetismo. En el ámbito laboral, casi siempre provoca complicaciones entre empleados y empleadores."
+      },
+      "7": {
+        "keywords": [
+          "pareja y socios",
+          "complicación brusca",
+          "riesgo de ruptura",
+          "desenlace legal"
+        ],
+        "light": [
+          "Un proceso legal puede tener un desenlace rápido e inesperadamente favorable según los aspectos del conjunto del tema."
+        ],
+        "shadow": [
+          "Complicaciones súbitas provenientes del cónyuge o socio y peligro de separación o ruptura si está afligido.",
+          "Resolución imprevista y potencialmente nefasta en litigios cuando predominan malos aspectos en el tema."
+        ],
+        "summary": "Urano en la casa 7 hace temer complicaciones repentinas provenientes de la pareja o de un socio. Si se encuentra afligido, existe riesgo de ruptura o separación. En caso de existir un proceso legal, su desenlace será inesperado y resultará favorable o adverso según los aspectos generales de la carta."
+      },
+      "8": {
+        "keywords": [
+          "noticias de deceso",
+          "bienes bloqueados",
+          "inversiones",
+          "crisis súbita"
+        ],
+        "light": [],
+        "shadow": [
+          "Complicaciones en colocaciones financieras e imposibilidad absoluta de entrar en posesión de ciertos haberes.",
+          "Noticias inesperadas sobre fallecimientos y, si está afligido, peligro de muerte."
+        ],
+        "summary": "Urano en la casa 8 anuncia en general noticias inesperadas sobre fallecimientos, complicaciones en inversiones o colocaciones y la imposibilidad absoluta de acceder a ciertos bienes propios. Cuando se halla afligido, puede señalar en ocasiones peligro de muerte."
+      },
+      "9": {
+        "keywords": [
+          "cambio de ideas",
+          "viajes aéreos",
+          "familia política",
+          "disputas"
+        ],
+        "light": [],
+        "shadow": [
+          "Peligro en viajes, sobre todo aéreos, cuando Urano está afligido.",
+          "Mal aspectado, propicia riñas o conflictos con parientes a raíz de alianzas."
+        ],
+        "summary": "Urano en la casa 9 provoca con frecuencia cambios de opinión y señala viajes, especialmente por vía aérea, así como cambios en la familia de la pareja o del socio. Cuando está afligido o mal aspectado, los traslados aéreos resultan peligrosos y suelen surgir disputas con parientes a causa de alianzas."
+      }
+    },
+    "neptune": {
+      "1": {
+        "keywords": [
+          "Ilusiones",
+          "Vida interior",
+          "Proyectos inciertos",
+          "Decepciones"
+        ],
+        "light": [],
+        "shadow": [
+          "Decepciones derivadas de esperanzas o proyectos difíciles de concretar cuando recibe malos aspectos.",
+          "Inquietudes y temores más o menos ocultos si el planeta está afligido."
+        ],
+        "summary": "Neptuno en la casa 1 señala ilusiones alimentadas durante el año o proyectos difícilmente realizables, cuyo ámbito se precisa observando las casas que este planeta rige u ocupa en las cartas natal y anual. Casi siempre es indicio de una vida interior intensa. Si recibe malos aspectos o está afligido, dichas esperanzas derivan en decepciones, inquietudes y temores más o menos ocultos."
+      },
+      "10": {
+        "keywords": [
+          "Situación inestable",
+          "Ascenso circunstancial",
+          "Derrumbe",
+          "Escándalo"
+        ],
+        "light": [
+          "Si el tema es favorable, permite elevar la situación por la fuerza de las circunstancias."
+        ],
+        "shadow": [
+          "Situación general inestable que amenaza con mayor frecuencia con derrumbarse.",
+          "Riesgo de verse envuelto en un escándalo si el planeta se encuentra afligido."
+        ],
+        "summary": "Neptuno en la casa 10 marca generalmente una situación inestable durante el año. Si el tema es favorable, la posición puede elevarse por la fuerza de las circunstancias, aunque lo más frecuente es que amenace con derrumbarse. Además, si Neptuno está afligido, esta ubicación conlleva riesgo de escándalo."
+      },
+      "11": {
+        "keywords": [
+          "Amistades",
+          "Decepciones",
+          "Tercera persona",
+          "Proyectos frustrados"
+        ],
+        "light": [
+          "Cuando está muy bien aspectado, se atenúa o evita la falta de fiabilidad en las amistades."
+        ],
+        "shadow": [
+          "Amistades sobre las que no se puede contar y decepciones provenientes de las relaciones si está mal aspectado.",
+          "Posible choque a causa de una tercera persona e incumplimiento de las esperanzas y proyectos."
+        ],
+        "summary": "Neptuno en la casa 11 señala por lo general amistades sobre las que no se puede contar, a menos que el planeta esté muy bien aspectado. Cuando recibe malos aspectos, presagia decepciones provenientes de las relaciones y, en ocasiones, un conflicto a causa de una tercera persona. Asimismo, anuncia que las esperanzas y los proyectos del año no llegarán a realizarse."
+      },
+      "12": {
+        "keywords": [
+          "Secretos",
+          "Introversión",
+          "Depresión nerviosa",
+          "Psiquismo"
+        ],
+        "light": [
+          "Si está muy bien influenciado, resulta favorable para todo lo relacionado con el psiquismo o el espiritismo."
+        ],
+        "shadow": [
+          "Tendencia a debilitar interiormente la salud a causa de inquietudes o depresión nerviosa."
+        ],
+        "summary": "Neptuno en la casa 12 anuncia generalmente algunos secretos o períodos de introversión durante el año. Esta posición tiende a debilitar interiormente la salud debido a las inquietudes o a la depresión nerviosa. No obstante, si está muy bien influenciado, resulta favorable para todo lo concerniente al espiritismo o al psiquismo."
+      },
+      "2": {
+        "keywords": [
+          "Ilusiones económicas",
+          "Inestabilidad financiera",
+          "Estafas",
+          "Abuso de confianza"
+        ],
+        "light": [],
+        "shadow": [
+          "Inestabilidad o inseguridad pecuniaria y previsiones financieras que resultan desmentidas.",
+          "Si está muy afligido, riesgo de pérdidas por deshonestidad mediante estafas, abusos de confianza o fraudes."
+        ],
+        "summary": "Neptuno en la casa 2 crea ilusiones de ganancias y hace que las previsiones financieras del año sean desmentidas. Representa uno de los indicios de inestabilidad o inseguridad pecuniaria. Cuando se encuentra muy afligido, hace temer pérdidas debidas a la deshonestidad, más por estafas, abusos de confianza o fraude que por robo violento."
+      },
+      "3": {
+        "keywords": [
+          "Entorno cercano",
+          "Trabajos de precisión",
+          "Correspondencia",
+          "Desplazamientos"
+        ],
+        "light": [
+          "Si está bien aspectado, se evitan o atenúan las decepciones en relación con los desplazamientos."
+        ],
+        "shadow": [
+          "Los malos aspectos acentúan la necesidad de desconfiar de mujeres cercanas, generando molestias, apuros o equivocaciones.",
+          "Desfavorece los estudios y trabajos de precisión, con riesgo de cartas perdidas o erróneas y decepciones en viajes."
+        ],
+        "summary": "Neptuno en la casa 3 aconseja desconfiar de las mujeres cercanas, pues los malos aspectos acentúan esa amenaza y pueden originar molestias, apuros o equivocaciones. Desde el punto de vista mental, esta posición no favorece los estudios ni los trabajos de precisión. En cuanto a la correspondencia y los viajes, hace temer mensajes perdidos o equivocados y decepciones en los desplazamientos, salvo que esté bien aspectado."
+      },
+      "4": {
+        "keywords": [
+          "Inestabilidad familiar",
+          "Hogar",
+          "Inmuebles",
+          "Complicaciones"
+        ],
+        "light": [],
+        "shadow": [
+          "Inestabilidad e inquietudes familiares, con proyectos del hogar o inmuebles que no se realizan según lo previsto.",
+          "Si está afligido, riesgo de complicaciones inverosímiles, incluido el robo en la vivienda o una traición femenina."
+        ],
+        "summary": "Neptuno en la casa 4 anuncia inestabilidad e inquietudes familiares, o bien proyectos vinculados con el hogar, la familia o los inmuebles que no se concretan de acuerdo con las previsiones. Si el planeta está afligido, advierte sobre la necesidad de prever las complicaciones más inverosímiles. Entre estas se incluyen el robo en la vivienda o una traición por parte de una mujer."
+      },
+      "5": {
+        "keywords": [
+          "Vida sentimental",
+          "Plano psíquico",
+          "Hijos",
+          "Especulaciones"
+        ],
+        "light": [],
+        "shadow": [
+          "Inquietudes acerca de los hijos y peligro de desilusiones en la vida sentimental.",
+          "Especulaciones decepcionantes cuando recibe aspectos tensos o maléficos."
+        ],
+        "summary": "Neptuno en la casa 5 marca generalmente inquietudes respecto de los hijos y una vida sentimental que transcurre más en el plano psíquico que en el físico. Existe además el peligro de sufrir desilusiones sentimentales durante el año. Las especulaciones tienden a resultar decepcionantes, a menos que Neptuno no reciba ningún aspecto maléfico."
+      },
+      "6": {
+        "keywords": [
+          "Alimentación",
+          "Salud nerviosa",
+          "Desorden laboral",
+          "Subordinados"
+        ],
+        "light": [],
+        "shadow": [
+          "Régimen alimenticio inapropiado con peligro de envenenamiento y enfermedades de origen más psíquico y nervioso que físico.",
+          "Desorden o complicaciones en el trabajo, junto con deshonestidad o torpezas perjudiciales de subordinados si está muy afligido."
+        ],
+        "summary": "Neptuno en la casa 6 indica un régimen alimenticio inapropiado para la naturaleza del consultante, con peligro de envenenamiento, o enfermedades cuyo origen es más psíquico y nervioso que físico. Cuando esta posición se encuentra muy afligida, tiende a generar desorden o complicaciones en el trabajo. También señala en ese caso deshonestidad o torpezas perjudiciales por parte de los subordinados."
+      },
+      "7": {
+        "keywords": [
+          "Vida conyugal",
+          "Falta de armonía",
+          "Asociados",
+          "Traición"
+        ],
+        "light": [],
+        "shadow": [
+          "Vida conyugal poco armónica durante el año.",
+          "Si está afligido, riesgo de engaño o traición por parte del cónyuge o de personas asociadas bajo cualquier título."
+        ],
+        "summary": "Neptuno en la casa 7 vuelve la vida conyugal poco armónica durante el período anual. Si el planeta se encuentra afligido, hace temer el engaño o la traición por parte del cónyuge. Esta advertencia se aplica igualmente a las personas que puedan considerarse asociadas bajo cualquier título."
+      },
+      "8": {
+        "keywords": [
+          "Intereses pecuniarios",
+          "Estafa",
+          "Asunto turbio",
+          "Cónyuge o socio"
+        ],
+        "light": [],
+        "shadow": [
+          "Amenaza sobre los intereses económicos por una estafa o asunto turbio, con frecuencia por culpa del cónyuge o de un socio."
+        ],
+        "summary": "Neptuno en la casa 8 amenaza ante todo los intereses pecuniarios a raíz de una estafa o de un asunto turbio y tenebroso. Con frecuencia, este perjuicio se produce por culpa del cónyuge o de un socio."
+      },
+      "9": {
+        "keywords": [
+          "Viajes por agua",
+          "Misticismo",
+          "Complicaciones legales",
+          "Angustias"
+        ],
+        "light": [],
+        "shadow": [
+          "Muy afligido, predispone a complicaciones legales, ansiedad, credulidad y angustias confundidas con presentimientos.",
+          "Señala peligro de ahogo en relación con el agua."
+        ],
+        "summary": "Neptuno en la casa 9 indica viajes por agua o cerca del agua, como un descanso en un balneario, o bien un aumento de las tendencias místicas. Cuando está muy afligido, predispone a complicaciones legales, ansiedad, credulidad y angustias que el consultante interpreta como presentimientos. Asimismo, existe peligro de ahogo."
+      }
+    },
+    "pluto": {
+      "1": {
+        "keywords": [
+          "Punto de giro",
+          "Nueva vía",
+          "Rebrote de actividad"
+        ],
+        "light": [],
+        "shadow": [],
+        "summary": "En la Revolución Solar, Plutón en la casa 1 caracteriza un punto de giro en el curso de la existencia. Se manifiesta a través del deseo de buscar una nueva vía o dirección vital. Bajo esta posición se observa también un marcado rebrote de actividad."
+      },
+      "10": {
+        "keywords": [
+          "Gran actividad",
+          "Negocios",
+          "Ambición",
+          "Desorden"
+        ],
+        "light": [
+          "Implica cambios favorables en los negocios y un aumento de la ambición."
+        ],
+        "shadow": [
+          "Predispone a una gran actividad algo desordenada y dispersa en múltiples dominios, sobre todo si recibe un aspecto maléfico."
+        ],
+        "summary": "Plutón en la casa 10 predispone a una gran actividad ejercida en muchos dominios, aunque generalmente algo desordenada, sobre todo si recibe algún aspecto maléfico. Al mismo tiempo, implica cambios favorables en el ámbito de los negocios. Esta posición parece además aumentar la ambición durante el año."
+      },
+      "11": {
+        "keywords": [
+          "Realización de proyectos",
+          "Esfuerzo personal",
+          "Circunstancias felices"
+        ],
+        "light": [
+          "La realización de los proyectos cuenta con el concurso de circunstancias felices además del esfuerzo personal."
+        ],
+        "shadow": [],
+        "summary": "Plutón en la casa 11 anuncia que la realización de los proyectos del año no depende exclusivamente de los esfuerzos personales. Para concretarlos interviene también el concurso de circunstancias felices."
+      },
+      "12": {
+        "keywords": [
+          "Inquietudes ocultas",
+          "Esquemas ocultos",
+          "Preocupación"
+        ],
+        "light": [],
+        "shadow": [
+          "Intensa preocupación por esquemas e inquietudes ocultas durante el año."
+        ],
+        "summary": "Plutón en la casa 12 indica que los esquemas y las inquietudes ocultas preocupan mucho al consultante durante el año. La atención anual se ve absorbida por estas preocupaciones reservadas."
+      },
+      "2": {
+        "keywords": [
+          "Ganancias",
+          "Posibilidades nuevas",
+          "Exageración financiera",
+          "Sorpresas"
+        ],
+        "light": [
+          "Posición favorable para las ganancias y promesa de nuevas posibilidades económicas."
+        ],
+        "shadow": [
+          "Induce a exagerar las posibilidades financieras y genera sorpresas de todo tipo en los asuntos monetarios."
+        ],
+        "summary": "Plutón en la casa 2 parece resultar favorable para las ganancias y trae la promesa de nuevas posibilidades. Sin embargo, hace exagerar las posibilidades financieras reales durante el año. Además, crea sorpresas de todo tipo en los asuntos económicos."
+      },
+      "3": {
+        "keywords": [
+          "Compromisos",
+          "Cambio",
+          "Obligaciones irregulares",
+          "Rebeldía"
+        ],
+        "light": [],
+        "shadow": [
+          "En malos aspectos con el Sol o Marte, señala obligaciones morales o materiales irregulares y predispone a rebelarse contra ellas."
+        ],
+        "summary": "Plutón en la casa 3 subraya la importancia de los compromisos asumidos o conduce hacia un cambio en ellos. Cuando forma malos aspectos con Marte o con el Sol, indica obligaciones morales o materiales irregulares. Bajo esas tensiones, parece predisponer a una actitud de rebeldía frente a dichas obligaciones."
+      },
+      "4": {
+        "keywords": [
+          "Disentimientos familiares",
+          "Aislamiento",
+          "Reserva",
+          "Residencia"
+        ],
+        "light": [],
+        "shadow": [
+          "Anuncia desacuerdos o disentimientos en el ámbito familiar.",
+          "Tendencia a encerrarse, aislarse y no revelar pensamientos, ambiciones ni preocupaciones."
+        ],
+        "summary": "Plutón en la casa 4 anuncia disentimientos con la familia durante el año. Quien atraviesa esta posición puede tender a encerrarse, vivir en soledad o aislamiento y ocultar sus pensamientos, ambiciones y preocupaciones. Es también indicio de iniciativas distintas respecto de la residencia."
+      },
+      "5": {
+        "keywords": [
+          "Incertidumbre sentimental",
+          "Inestabilidad",
+          "Ganancias arriesgadas",
+          "Hijos"
+        ],
+        "light": [],
+        "shadow": [
+          "Circunstancias poco comunes que quebrantan la estabilidad afectiva e inclinación al adulterio o a la unión doble.",
+          "Aunque atemoriza más de lo que daña, causa estragos reales cuando se encuentra pesadamente afligido."
+        ],
+        "summary": "Plutón en la casa 5 aporta incertidumbre o un cambio en la vida sentimental y, aunque no se opone a las satisfacciones afectivas ni a las ganancias arriesgadas, genera circunstancias poco comunes que quebrantan la estabilidad e inclinan al romance intenso, al adulterio o a la unión doble. Si bien suele atemorizar, solo causa estragos reales cuando está pesadamente afligido. También anuncia con frecuencia hechos imprevistos provenientes de los hijos, que no son necesariamente malos."
+      },
+      "6": {
+        "keywords": [
+          "Temores de salud",
+          "Plano psíquico",
+          "Enfermedades inusuales",
+          "Mejoría"
+        ],
+        "light": [
+          "Con buenos aspectos, promete una mejoría espectacular de la salud."
+        ],
+        "shadow": [
+          "Temores exagerados en la salud, más vinculados con afecciones mentales, psíquicas y nerviosas que físicas.",
+          "En personas ya enfermas, puede marcar una forma inhabitual de una dolencia conocida o una enfermedad rara."
+        ],
+        "summary": "Plutón en la casa 6 suele indicar temores exagerados respecto de la salud, ya que guarda mayor relación con afecciones mentales, psíquicas y nerviosas que físicas. En la Revolución Solar de una persona enferma, señala una forma inhabitual de una dolencia conocida o una enfermedad rara. Con buenos aspectos, en cambio, promete una mejoría espectacular de la salud."
+      },
+      "7": {
+        "keywords": [
+          "Vida social",
+          "Complicaciones imprevisibles",
+          "Proceso desagradable",
+          "Entorno cercano"
+        ],
+        "light": [],
+        "shadow": [
+          "Acercamientos inesperados y bruscos en la vida social.",
+          "Si está muy afligido, complicaciones imprevisibles e inquietantes aunque breves, o riesgo de un proceso muy desagradable ajeno a la propia voluntad."
+        ],
+        "summary": "Plutón en la casa 7 presagia acercamientos bruscos e inesperados en la vida social. Si se halla muy afligido, anuncia complicaciones imprevisibles e inquietantes —que no parecen ser de larga duración— o un proceso en perspectiva muy desagradable que no depende de la voluntad del consultante. En general, estas complicaciones se resuelven en su propio entorno."
+      },
+      "8": {
+        "keywords": [
+          "Patrimonio",
+          "Obligaciones",
+          "Ingresos inesperados",
+          "Temor"
+        ],
+        "light": [
+          "Con otros buenos índices financieros, anuncia una mejora de la situación o buenas entradas de dinero ajenas a la voluntad propia."
+        ],
+        "shadow": [
+          "Esperanzas vanas o exageradas de aumentar el haber y molestias en la liquidación de ciertas obligaciones.",
+          "En ocasiones, temor inútil por la vida de una persona cercana."
+        ],
+        "summary": "Plutón en la casa 8 señala una esperanza vana o exagerada de aumentar el patrimonio, así como molestias en la liquidación de ciertas obligaciones. No obstante, acompañado de otros buenos índices financieros, anuncia a menudo una mejora de la situación o buenas entradas de dinero independientes de la voluntad propia. Alguna vez refleja también un temor infundado por la vida de un prójimo."
+      },
+      "9": {
+        "keywords": [
+          "Esfuerzo mental",
+          "Grandes viajes",
+          "Evasión"
+        ],
+        "light": [
+          "Favorece todo esfuerzo mental durante el año."
+        ],
+        "shadow": [],
+        "summary": "Plutón en la casa 9 favorece todo esfuerzo mental durante el año y despierta el deseo de viajar. Con frecuencia, esos viajes aparecen como un medio para evadirse de una existencia que no satisface plenamente. Habitualmente, esta posición corresponde a la realización de grandes viajes."
+      }
+    }
+  }
+}; })(); };
+  __mods["../knowledge/solar_return/annual_patterns.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Curso Revolución Solar (Módulos 3, 4, 5, 7 y 8) · Fernando Roverano · Alexandre Volguine",
+    "title": "Patrones Dinámicos y Comparación Revolución Solar vs. Carta Natal",
+    "chapter": "Ángulos, Retrógrados, Grados 0° y 29°, Repeticiones y Superposición"
+  },
+  "angularPlanets": {
+    "title": "Planetas Protagonistas en Ángulos de la Revolución Solar",
+    "summary": "Los planetas situados en Casas Angulares (1, 4, 7 y 10) o a 5° o menos de un ángulo desde casas cadentes se vuelven altamente visibles y protagonistas del año. Cuantos más planetas ocupen posiciones angulares, más trascendente y dinámico será el período.",
+    "emptySummary": "Al no haber planetas próximos a los ángulos de la Revolución Solar, el año tiende a desarrollarse de manera más serena o enfocada en procesos internos y de transición."
+  },
+  "degree29": {
+    "title": "Grado 29° (Cierre de etapa)",
+    "summary": "Un planeta o cúspide en el grado 29° de la Revolución Solar marca la culminación de un proceso o el final de una etapa prolongada. Indica transición, cambio intenso o la conclusión de un largo período de esfuerzo."
+  },
+  "degree0": {
+    "title": "Grado 0° (Inicio de ciclo)",
+    "summary": "Un planeta o cúspide en el grado 0° de la Revolución Solar señala el inicio de una etapa completamente nueva. Establece el clima inicial de un proceso o proyecto que comenzará a desplegarse a lo largo del año."
+  },
+  "retrogradePersonal": {
+    "mercury": "Mercurio retrógrado en la Revolución Solar (ocurre aproximadamente cada 5 o 6 años): favorece un año de introspección, revisión y organización de información ya adquirida, con menor dependencia de ideas ajenas. En los asuntos de su Casa anual pueden presentarse demoras, revisiones o negociaciones con idas y vueltas.",
+    "venus": "Venus retrógrada en la Revolución Solar: invita a revisar deseos, vínculos y prioridades económicas, pudiendo postergar definiciones afectivas o acuerdos hasta que maduren internamente.",
+    "mars": "Marte retrógrado en la Revolución Solar: señala demoras, replanteos o necesidad de recalibrar la forma de accionar en los asuntos de la Casa donde se ubica, retomando a menudo iniciativas que ya habían comenzado en el año previo."
+  },
+  "mercuryRelationToSun": {
+    "same_sign": "Mercurio en el mismo signo que el Sol: la voluntad, las decisiones y el foco del año están alineados con el pensamiento, brindando coherencia mental.",
+    "previous_sign": "Mercurio en el signo anterior al Sol: año más reflexivo en el que primero se explora y recopila información antes de tomar decisiones.",
+    "next_sign": "Mercurio en el signo siguiente al Sol: tendencia a actuar y decidir primero con la voluntad, sacando luego las conclusiones y reflexiones a partir de la experiencia."
+  },
+  "repetitions": {
+    "ascendantSign": "Repetición del signo del Ascendente natal en la Revolución Solar: es una de las repeticiones más significativas. Señala un año bisagra en el que se reactiva con claridad la promesa natal y el camino personal.",
+    "moonSign": "Repetición del signo de la Luna natal en la Revolución Solar: subraya un año emocionalmente significativo donde vuelven a cobrar fuerza temáticas profundas del mundo afectivo y familiar.",
+    "planetSign": "Repetición de signo planetario respecto a la Carta Natal: reactiva la promesa natal de ese planeta, ofreciéndole durante este año una oportunidad concreta para expresarse en su cualidad de signo.",
+    "planetHouse": "Repetición de casa planetaria respecto a la Carta Natal: vuelve a poner en escena el ámbito natal de ese planeta, facilitando que se concreten experiencias largamente gestadas en esa área."
+  },
+  "superpositionRules": {
+    "houseOverlay": "En la superposición de casas, la Casa Natal donde cae una cúspide anual muestra las circunstancias, ámbitos o personas a través de las cuales se desarrollarán los asuntos de esa Casa Solar.",
+    "planetToNatalPlanet": "Un planeta de la Revolución Solar en aspecto estrecho (orbe hasta 4°) con un planeta natal actúa como un tránsito clave del cumpleaños que permanece activo durante todo el año, especialmente cuando involucra planetas personales o aspectos exactos de planetas lentos.",
+    "cuspToNatalPlanet": "Una cúspide de la Revolución Solar en conjunción estrecha (orbe hasta 2°) con un planeta natal le da salida concreta a esa energía natal a través de las circunstancias de la casa anual correspondiente."
+  }
+}
+; })(); };
+  __mods["../knowledge/synastry/elements_compatibility.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Stephen Arroyo · Liz Greene",
+    "title": "Person-to-Person Astrology & Relationships and How to Survive Them",
+    "chapter": "Compatibilidad de Elementos y Ascendente en Sinastría"
+  },
+  "ascendantSynastryNote": "Cuando se conoce la hora exacta de nacimiento, el elemento del Ascendente señala otra energía vital con la que cada persona está dinámicamente sintonizada, sumándose al Sol, la Luna, Venus y Marte en el intercambio energético entre ambas cartas.",
+  "missingElementNote": "Cuando una persona carece de un elemento suele sentirse atraída por alguien que lo encarna con fuerza, ya que representa una cualidad complementaria de la cual aprender. Sin embargo, esperar que la pareja supla por sí sola lo que falta en uno puede generar distancia con el tiempo: ese elemento débil suele reflejar un aspecto propio aún no vivido que se proyecta en el otro —oscilando entre idealizarlo o criticarlo— hasta que se integra conscientemente.",
+  "pairs": {
+    "air_air": {
+      "harmony": "natural",
+      "light": [
+        "Comunicación ágil, estímulo intelectual constante y placer compartido al moverse en el plano de las ideas.",
+        "Comprensión mutua y sin fricciones de la necesidad de libertad mental, espacio y afinidad intelectual."
+      ],
+      "shadow": [
+        "Riesgo de «tormentas eléctricas» cuando chocan corrientes mentales opuestas, como aire frío frente a aire cálido.",
+        "Exceso de desapego o desconexión de lo emocional y lo concreto si el vínculo queda suspendido solo en lo abstracto."
+      ],
+      "summary": "Para el elemento Aire, las ideas y los conceptos constituyen la realidad más tangible, por lo que dos personas de Aire conectan de inmediato mediante el diálogo, la afinidad mental y el intercambio de perspectivas. Juntos fluyen con ligereza y disfrutan de encontrarse con alguien que comprende su forma de pensar y expresarse. Sin embargo, incluso dentro del mismo elemento pueden surgir choques bruscos de ideas o una falta de anclaje en la vida práctica y afectiva.",
+      "title": "Aire y Aire"
+    },
+    "air_water": {
+      "harmony": "challenging",
+      "light": [
+        "En dosis equilibradas, el Aire oxigena al Agua para evitar que se estanque y el Agua refresca, calma y purifica al Aire."
+      ],
+      "shadow": [
+        "Un Aire demasiado fuerte o desapegado agita la superficie del Agua y la saca de su cauce; demasiada Agua forma nubes que nublan la claridad del Aire.",
+        "Brecha comunicativa entre la necesidad del Aire de hablar y analizar con desapego y la preferencia del Agua por una fusión empática y silenciosa."
+      ],
+      "summary": "El Aire y el Agua perciben la experiencia desde planos muy distintos: el Aire prioriza la mente, los conceptos y el intercambio verbal, mientras el Agua se guía por sentimientos privados, intuiciones y una unión silenciosa que prescinde de las palabras. Aunque en la medida justa el Aire airea al Agua y el Agua limpia y refresca al Aire, en la convivencia cercana suelen chocar por su forma opuesta de procesar la intimidad. Quien habita el Agua puede sentir poca cercanía o respeto hacia quien vive solo en su cabeza, mientras que el Aire puede sentirse desbordado por la intensidad afectiva.",
+      "title": "Aire y Agua"
+    },
+    "earth_air": {
+      "harmony": "complementary",
+      "light": [
+        "La Tierra ofrece gravedad y sostén para que el Aire no se disperse en el vacío, mientras el Aire oxigena y renueva el suelo práctico de la Tierra.",
+        "Aprendizaje complementario cuando uno aporta estabilidad concreta y el otro abre perspectivas mentales más amplias."
+      ],
+      "shadow": [
+        "Un exceso de gravedad terrestre vuelve pesado y lento al Aire, mientras un Aire demasiado intenso o frío reseca la Tierra y erosiona su superficie.",
+        "Falta de sensibilidad compartida frente a las necesidades emocionales o de cuidado si ambos permanecen centrados únicamente en lo mental o en los hechos objetivos."
+      ],
+      "summary": "La Tierra y el Aire pueden complementarse de manera funcional cuando logran dosificar sus diferencias: el Aire aporta circulación e ideas que evitan que la Tierra se vuelva estéril, y la Tierra brinda el anclaje necesario para que el Aire no se disuelva sin dirección. Ambos tienden a relacionarse sin dejarse arrastrar por la turbulencia emocional, lo que facilita acuerdos prácticos o intelectuales. Sin embargo, la relación se vuelve árida o pesada si la rigidez material frena al Aire o si la frialdad mental desconecta a la Tierra.",
+      "title": "Tierra y Aire"
+    },
+    "earth_earth": {
+      "harmony": "natural",
+      "light": [
+        "Compromiso profundo, constancia y disfrute sensual de lo concreto una vez que deciden apostar por la relación.",
+        "Enriquecimiento mutuo cuando se combinan cualidades distintas de Tierra —como arena que aligera la arcilla—, construyendo una base sólida y productiva."
+      ],
+      "shadow": [
+        "Riesgo de estancamiento si «se mezcla arcilla con arcilla»: rigidez, tradicionalismo excesivo, deseo de control o rutina aburrida.",
+        "Dificultad para expresar afecto espontáneo, lo que puede generar dudas sobre si el vínculo nace del cariño genuino o de la búsqueda de seguridad práctica."
+      ],
+      "summary": "Dos naturalezas de Tierra comparten una sintonía espontánea con el mundo físico, los ritmos pacientes y la búsqueda de estabilidad y compromiso duradero. Al combinar distintos matices de Tierra, construyen una relación confiable, sensual y productiva que resiste el paso del tiempo. El mayor riesgo aparece cuando la cautela y la necesidad de control se vuelven excesivas y privan al vínculo de frescura y espontaneidad.",
+      "title": "Tierra y Tierra"
+    },
+    "earth_water": {
+      "harmony": "natural",
+      "light": [
+        "Contención y fertilidad mutua: la Tierra da cauce y soporte al Agua, mientras el Agua humedece y vuelve fértil a la Tierra para que produzca en abundancia.",
+        "Clima de refugio afectivo y constancia donde el cuidado receptivo del Agua y la presencia firme de la Tierra se complementan sin esfuerzo."
+      ],
+      "shadow": [
+        "Si el Agua desborda sus límites o es excesiva, convierte la Tierra en barro o pantano e inunda la estabilidad de ambos.",
+        "La cautela, el control y el apego a las formas externas propios de la Tierra pueden chocar con la necesidad del Agua de una entrega emocional íntima y profunda."
+      ],
+      "summary": "La Tierra y el Agua son elementos tradicionalmente compatibles que descansan con naturalidad el uno en el otro, reflejando la polaridad complementaria de los signos opuestos. El Agua encuentra en la Tierra el sostén que necesita para no fluir sin rumbo, y la Tierra recibe del Agua la sensibilidad necesaria para no endurecerse ni volverse estéril. En equilibrio, conforman una pareja nutritiva, estable y profundamente acogedora.",
+      "title": "Tierra y Agua"
+    },
+    "fire_air": {
+      "harmony": "natural",
+      "light": [
+        "Estimulación recíproca: el Aire da oxígeno para que el Fuego arda y el Fuego aporta el calor que pone en movimiento al Aire.",
+        "Polaridad naturalmente compatible y vivificante que despierta entusiasmo, creatividad compartida y dinamismo en la pareja."
+      ],
+      "shadow": [
+        "Demasiado Aire hace que el Fuego se queme demasiado rápido, mientras que un exceso de Fuego termina consumiendo al Aire.",
+        "El desapego mental del Aire puede frustrar al Fuego si este siente que su pareja no se suma con pasión a su gran visión de la vida."
+      ],
+      "summary": "El Fuego y el Aire forman una de las combinaciones más estimulantes y naturalmente compatibles: el Fuego necesita del Aire para mantenerse vivo y el Aire se estanca sin el calor del Fuego que lo impulse hacia nuevas alturas. Al representar signos opuestos en el zodíaco, suelen activar una polaridad creativa que mantiene viva la energía y el interés mutuo. Solo necesitan cuidar el equilibrio para que la intensidad o la dispersión no terminen consumiendo el intercambio.",
+      "title": "Fuego y Aire"
+    },
+    "fire_earth": {
+      "harmony": "challenging",
+      "light": [
+        "La Tierra aporta combustible para que el Fuego siga ardiendo, y un Fuego ocasional puede despejar la maleza y fertilizar la Tierra para un nuevo crecimiento."
+      ],
+      "shadow": [
+        "La cautela, lentitud y necesidad de control de la Tierra pueden sofocar al Fuego, mientras que demasiado Fuego calcina a la Tierra y la deja estéril.",
+        "Fricción cotidiana entre un Fuego movido por la inspiración e impaciente ante la rutina y una Tierra enfocada en la seguridad, el deber y lo práctico."
+      ],
+      "summary": "El Fuego y la Tierra perciben la realidad desde polos muy distintos: mientras el Fuego vive de inspiraciones y se aburre mortalmente con la rutina cotidiana, la Tierra valora lo concreto, la utilidad práctica, la paciencia y el control. En dosis breves pueden beneficiarse mutuamente, pues la Tierra alimenta al Fuego y el Fuego despeja y renueva a una Tierra estancada. Sin embargo, en la convivencia diaria sus ritmos suelen chocar con fuerza y generan el riesgo de asfixia o desgaste mutuo.",
+      "title": "Fuego y Tierra"
+    },
+    "fire_fire": {
+      "harmony": "natural",
+      "light": [
+        "Flujo espontáneo de entusiasmo, alegría compartida y una visión vibrante y apasionada de la vida.",
+        "Vitalización intensa y creativa cuando comparten metas y actividades dinámicas, especialmente si pertenecen a signos de Fuego distintos."
+      ],
+      "shadow": [
+        "Riesgo de «combustión inversa» cuando chocan dos egos fuertes, impacientes, centrados en sí mismos o acostumbrados a dirigir al otro.",
+        "Si comparten el mismo signo solar sin otros contactos estimulantes, el intercambio puede volverse neutro y no recargarse entre sí."
+      ],
+      "summary": "Dos energías de Fuego se reconocen y se funden con facilidad, ya que comparten el mismo impulso vital, la franqueza y el deseo de vivir guiados por el entusiasmo y las grandes aspiraciones. Cuando se encuentran, suelen encenderse mutuamente y compartir una dinámica intensa, alegre y apasionada, sobre todo si pertenecen a signos distintos dentro del elemento. Aun así, necesitan moderar el ego y la impaciencia para que su propia intensidad no se vuelva en contra de la pareja.",
+      "title": "Fuego y Fuego"
+    },
+    "fire_water": {
+      "harmony": "challenging",
+      "light": [
+        "En dosis medidas y breves, el Fuego aporta calor y purificación al Agua, mientras que el Agua ayuda a mantener al Fuego bajo control."
+      ],
+      "shadow": [
+        "Incompatibilidad energética que puede agotar el campo magnético de ambos: demasiada Agua ahoga al Fuego y la cercanía prolongada al Fuego hace hervir y evaporar al Agua.",
+        "Choque entre la expresión extrovertida, directa y egocéntrica del Fuego y la sensibilidad privada, pasiva y fácilmente herida del Agua."
+      ],
+      "summary": "El Fuego y el Agua son elementos señalados como incompatibles porque sus energías operan en sentidos opuestos: el Fuego proyecta emociones extrovertidas, impetuosas y centradas en reafirmar su identidad, mientras el Agua vive sentimientos profundos, receptivos y silenciosos. Aunque en momentos puntuales pueden equilibrarse, la cercanía sostenida suele provocar desgaste en ambos planos. Sin mucha conciencia y espacio mutuo, uno termina apagando al otro o consumiendo sus reservas emocionales.",
+      "title": "Fuego y Agua"
+    },
+    "water_water": {
+      "harmony": "natural",
+      "light": [
+        "Fusión emocional profunda, empatía inmediata y cuidado mutuo que nutre a ambos más allá de las palabras.",
+        "Capacidad natural de consolar, sanar y crear un refugio afectivo cálido, receptivo y comprensivo."
+      ],
+      "shadow": [
+        "Choque de «dos grandes olas» en direcciones contrarias, o pasividad mutua al esperar ambos que el otro dé el primer paso por temor a mostrarse vulnerables.",
+        "Riesgo de encerrarse en una coraza defensiva, escatimar afecto o caer en dinámicas donde uno absorbe energía del otro sin aportar en igual medida."
+      ],
+      "summary": "Dos personas de Agua se comprenden sin esfuerzo mediante una sensibilidad receptiva, silenciosa y empática que disuelve las barreras entre ambos. Juntas suelen crear un vínculo sanador y protector en el que disfrutan tanto de nutrir al otro como de sentirse emocionalmente sostenidas. No obstante, al compartir un elemento pasivo e hipersensible, pueden quedar atrapadas en silencios defensivos, dependencias o marejadas emocionales encontradas.",
+      "title": "Agua y Agua"
+    }
+  }
+}; })(); };
+  __mods["../knowledge/synastry/moon_relationship.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Person-to-Person Astrology",
+    "chapter": "La Luna en los vínculos y la convivencia"
+  },
+  "signs": {
+    "aquarius": {
+      "keywords": [
+        "Independencia",
+        "Amistad leal",
+        "Desapego emocional",
+        "Anticonvencionalismo"
+      ],
+      "light": [
+        "Lealtad incondicional y aceptación genuina del otro sin presionarlo para que cambie",
+        "Claridad objetiva y serenidad para acompañar crisis emocionales sin perder la perspectiva"
+      ],
+      "needs": "Necesita libertad personal plena, espacio mental y ausencia de rutinas rígidas o intentos de control por parte de su pareja. Se siente seguro cuando el vínculo se apoya en una amistad honesta, trato directo y apertura a ideas o estilos de vida poco convencionales.",
+      "shadow": [
+        "Distancia afectiva, desconexión ante los detalles emocionales cotidianos y retirada súbita frente a los conflictos",
+        "Contradicción o cambios repentinos y radicales cuando la presión emocional acumulada estalla"
+      ],
+      "summary": "Vive los vínculos desde la independencia, la franqueza directa y una cercanía casi fraternal, evitando las ataduras convencionales y las escenas emocionales turbulentas. Aunque en lo cotidiano puede parecer distante, frío o difícil de descifrar cuando se repliega ante las tensiones, es un compañero sumamente leal que acepta a las personas tal como son. En la convivencia rechaza la rutina asfixiante y necesita mantener su propio margen de autonomía e intereses originales."
+    },
+    "aries": {
+      "keywords": [
+        "Franqueza directa",
+        "Independencia",
+        "Impaciencia",
+        "Desafío constante"
+      ],
+      "light": [
+        "Autenticidad emocional sin rodeos y capacidad de pasar página rápido sin guardar rencor",
+        "Energía entusiasta que impulsa proyectos y respeta o facilita la independencia del otro"
+      ],
+      "needs": "Necesita espacio para actuar con libertad, nuevos desafíos que alejen el aburrimiento y una pareja que respete su autonomía sin intentar controlarlo ni frenarlo. Se siente cómodo cuando la relación es directa y libre de dramas prolongados o exigencias emocionales constantes.",
+      "shadow": [
+        "Impaciencia, egocentrismo y poca escucha o empatía ante las necesidades afectivas de su pareja",
+        "Reacciones impulsivas o bruscas cuando se siente limitado, aburrido o cuestionado en su independencia"
+      ],
+      "summary": "Vive los vínculos con una honestidad directa, espontánea y sin filtros, volcando toda su atención en aquello que lo entusiasma en cada momento. Su carácter independiente y competitivo lo lleva a proteger su libertad de acción y a olvidar pronto los roces, salvo cuando percibe que alguien intenta controlarlo o restringirlo. En la convivencia mantiene un ritmo inquieto y activo, y suele impacientarse ante la lentitud, las vueltas emocionales o los reclamos de atención."
+    },
+    "cancer": {
+      "keywords": [
+        "Sensibilidad",
+        "Refugio hogareño",
+        "Cuidado mutuo",
+        "Autoprotección"
+      ],
+      "light": [
+        "Escucha empática excepcional y sintonía intuitiva con el otro cuando está tranquilo y centrado",
+        "Calidez protectora, lealtad hacia los suyos y entrega en el cuidado del hogar y la familia"
+      ],
+      "needs": "Necesita sentirse cuidado, protegido y emocionalmente a salvo dentro de un entorno doméstico familiar, tranquilo y sin influencias perturbadoras. Para abrirse con confianza requiere delicadeza en el trato, lealtad y gestos claros de cercanía y pertenencia.",
+      "shadow": [
+        "Susceptibilidad extrema a desaires mínimos, que puede hacer sentir a su pareja que camina sobre cáscaras de huevo",
+        "Tendencia a encerrarse en su caparazón, aferrarse por miedo al cambio o provocar culpa en el otro"
+      ],
+      "summary": "Vive los vínculos con una sensibilidad profunda y receptiva, buscando en la pareja y en el hogar un refugio íntimo donde sentirse a salvo. Se siente seguro cuando puede cuidar y proteger a los suyos, aunque su fuerte instinto de autodefensa lo vuelve muy vulnerable a cualquier cambio en el clima afectivo o a la mínima desatención. En la convivencia valora la familiaridad, las tradiciones y la cercanía cotidiana, pero tiende a replegarse si se siente herido."
+    },
+    "capricorn": {
+      "keywords": [
+        "Responsabilidad",
+        "Cautela afectiva",
+        "Estabilidad material",
+        "Autocontrol"
+      ],
+      "light": [
+        "Compromiso serio, constancia y disposición firme a sostener, organizar y proteger la vida en común",
+        "Lealtad duradera y sentido práctico que aporta seguridad concreta a largo plazo"
+      ],
+      "needs": "Necesita estabilidad material, respeto, reconocimiento por su esfuerzo y una estructura clara donde su papel de sostén sea valorado. Para bajar la guardia y relajarse requiere tiempo, ausencia de frivolidad y una pareja leal que aprecie su entrega sin exigirle efusividad constante.",
+      "shadow": [
+        "Frialdad aparente o tendencia a cuidar dando órdenes de modo seco en lugar de ofrecer ternura emocional",
+        "Autocontrol defensivo y afán de autoridad que pueden bloquear la intimidad y despertar desconfianza"
+      ],
+      "summary": "Vive los vínculos con seriedad, cautela y un profundo sentido del deber, prefiriendo pocas relaciones estables y duraderas antes que el coqueteo o la charla superficial. Como le cuesta mostrar vulnerabilidad o pedir ayuda, suele expresar su afecto haciéndose cargo de las responsabilidades y cuidando la seguridad material del hogar. En la convivencia es confiable y constante, aunque su reserva y necesidad de control pueden hacer que parezca distante o duro."
+    },
+    "gemini": {
+      "keywords": [
+        "Verbalización emocional",
+        "Curiosidad",
+        "Inconstancia",
+        "Agilidad mental"
+      ],
+      "light": [
+        "Comunicación viva, ingeniosa y adaptable que aporta frescura y variedad al día a día",
+        "Rapidez para conectar ideas y mantener un intercambio mental dinámico con todo tipo de personas"
+      ],
+      "needs": "Necesita estímulo intelectual continuo, variedad y libertad para hablar sobre lo que siente sin que pongan en duda su inteligencia. Se siente cómodo en un vínculo ágil, conversado y sin presiones afectivas pesadas que lo hagan sentir encerrado.",
+      "shadow": [
+        "Inconsistencia afectiva, superficialidad y fuerte aversión al compromiso estable",
+        "Exceso de racionalización que lo desconecta de sus sentimientos profundos o lo lleva a hablar sin notar realmente al otro"
+      ],
+      "summary": "Vive los vínculos desde la curiosidad mental, el ingenio y la necesidad constante de poner en palabras sus emociones para poder entenderlas. Su mundo afectivo es cambiante y algo desconcertante para él mismo, lo que a menudo lo lleva a experimentar con lo que siente y a enviar señales contradictorias que frustran a su pareja. En la convivencia aporta dinamismo y conversación, pero tiende a dispersarse y a evitar los compromisos firmes."
+    },
+    "leo": {
+      "keywords": [
+        "Calidez expresiva",
+        "Orgullo sensible",
+        "Lealtad",
+        "Necesidad de reconocimiento"
+      ],
+      "light": [
+        "Generosidad de corazón y capacidad de alentar y sostener con firmeza a su pareja en momentos de crisis",
+        "Entusiasmo afectivo, sentido del humor y lealtad profunda hacia quienes ama"
+      ],
+      "needs": "Necesita admiración sincera, reconocimiento explícito y muestras de afecto cálidas y demostrativas que confirmen su lugar especial. Para sentirse seguro requiere además cuidado frente a su orgullo y no ser expuesto a críticas que hieran su autoestima.",
+      "shadow": [
+        "Susceptibilidad ante la falta de atención y tendencia al melodrama o a monopolizar el centro emocional",
+        "Orgullo que dificulta escuchar comentarios honestos sobre sí mismo o notar el efecto de sus excesos en los demás"
+      ],
+      "summary": "Vive los vínculos con calidez, generosidad y una intensidad expresiva algo teatral, buscando que el cariño se note y se celebre abiertamente. Su orgullo sensible lo vuelve muy vulnerable cuando siente que su entrega pasa inadvertida o que no recibe suficiente atención y afecto demostrativo. En la convivencia es leal y protector, aunque puede dramatizar sus emociones para captar la atención total de su pareja."
+    },
+    "libra": {
+      "keywords": [
+        "Armonía",
+        "Empatía relacional",
+        "Complacencia",
+        "Compañerismo"
+      ],
+      "light": [
+        "Capacidad notable de ponerse en el lugar del otro y buscar acuerdos con justicia y suavidad",
+        "Vocación por equilibrar las distintas áreas de la vida compartida con trato amable y considerado"
+      ],
+      "needs": "Necesita compañerismo activo, intercambio de ideas e ideales en común y un clima de trato respetuoso y armonioso. Sin esa complicidad dialogada y sin un balance sano entre trabajo, ocio, vida social y hogar, no se siente seguro ni pleno.",
+      "shadow": [
+        "Tendencia a ceder en exceso para evitar conflictos, disimular lo que piensa o perderse en el estado de ánimo ajeno",
+        "Miedo profundo a la intimidad que puede inhibir su espontaneidad o volverlo rígido y distante en sus posturas"
+      ],
+      "summary": "Vive los vínculos con seriedad y tacto, evaluando cada situación para preservar el equilibrio y la armonía con su pareja. Su enorme capacidad para ponerse en el lugar del otro puede llevarlo a postergar sus propios intereses con tal de agradar, modificando sus reacciones según el ánimo de quien tiene enfrente. En la convivencia busca un trato justo y agradable, aunque si teme abrirse de verdad puede caer en la complacencia superficial o encerrarse en posturas inflexibles."
+    },
+    "pisces": {
+      "keywords": [
+        "Empatía ilimitada",
+        "Evasión",
+        "Límites difusos",
+        "Idealismo afectivo"
+      ],
+      "light": [
+        "Compasión profunda, ternura y capacidad natural para escuchar y consolar sin juzgar",
+        "Sensibilidad imaginativa e idealismo que aportan calidez, poesía y comprensión al vínculo"
+      ],
+      "needs": "Necesita comprensión suave, afecto tierno y momentos de retiro, música o ensueño para despejarse de las cargas emocionales que absorbe del entorno. Se siente más cómodo junto a una pareja paciente que respete su vulnerabilidad sin exigirle confrontaciones duras.",
+      "shadow": [
+        "Ambivalencia frente al compromiso, mensajes vagos y tendencia a victimizarse o manipular pasivamente para que el otro decida",
+        "Falta de límites claros que confunde sus propios sentimientos con los de su pareja o hace que el otro no se sienta especial"
+      ],
+      "summary": "Vive los vínculos con una empatía profunda, ternura e idealismo, absorbiendo con facilidad las emociones y tensiones de quienes lo rodean. Sin embargo, su naturaleza dual y cambiante lo vuelve ambiguo ante los compromisos concretos: oscila entre la necesidad afectiva o la dependencia y el impulso de evadirse hacia su mundo interior. En la convivencia resulta compasivo y cálido, aunque a veces confuso, evasivo o difícil de descifrar."
+    },
+    "sagittarius": {
+      "keywords": [
+        "Optimismo",
+        "Libertad mental",
+        "Idealismo",
+        "Franqueza brusca"
+      ],
+      "light": [
+        "Actitud entusiasta, tolerante y generosa que aporta humor y aliento en la vida en común",
+        "Mirada amplia y optimista que ayuda a relativizar tropiezos mirando hacia adelante"
+      ],
+      "needs": "Necesita libertad mental y espacial para explorar ideas o horizontes nuevos, y una pareja con amplitud de miras que no lo encierre en exigencias rutinarias. Se siente cómodo en un ambiente alegre y abierto donde pueda compartir ideales sin que ataquen sus convicciones.",
+      "shadow": [
+        "Falta de tacto al decir su verdad, orgullo oculto frente a las críticas y cierta superioridad moral o intelectual",
+        "Incomodidad ante la densidad emocional cotidiana y tendencia a prometer más de lo que luego cumple en los detalles diarios"
+      ],
+      "summary": "Vive los vínculos con entusiasmo, amplitud de miras y una actitud optimista que prefiere mirar hacia el futuro antes que atascarse en los tropiezos del pasado. Suele mantener una marcada independencia emocional y tiende a esquivar la pesadez de los problemas cotidianos, prometiendo a veces más de lo que luego logra sostener en lo práctico. En la convivencia aporta alegría e ideales compartidos, aunque su franqueza sin filtro puede resultar hiriente."
+    },
+    "scorpio": {
+      "keywords": [
+        "Intensidad emocional",
+        "Reserva",
+        "Control y vulnerabilidad",
+        "Intimidad profunda"
+      ],
+      "light": [
+        "Gran temple en las crisis y capacidad de entrega intensa y leal cuando logra confiar",
+        "Intuición penetrante y fuerza emocional para sostener un vínculo profundo y transformador"
+      ],
+      "needs": "Necesita intimidad emocional verdadera, honestidad sin máscaras y una pareja paciente, firme y valiente que no tema a sus sentimientos profundos. Solo logra sentirse seguro cuando descubre que puede mostrar su vulnerabilidad sin ser traicionado ni dominado.",
+      "shadow": [
+        "Hermetismo, desconfianza automática y acumulación silenciosa de rencor que puede estallar con dureza",
+        "Extremismo emocional que oscila entre el control rígido y el impulso inconsciente de provocar crisis para sentir intensidad"
+      ],
+      "summary": "Vive los vínculos con una intensidad apasionada y una necesidad profunda de entrega, aunque suele debatirse entre el deseo de controlar sus emociones y la urgencia de expresarlas. Tiende a mantener una vida afectiva reservada y a rumiar en silencio lo que lo afecta, por lo que le cuesta confiar y mostrarse vulnerable sin temor a salir herido. Cuando supera la sospecha defensiva, convierte la convivencia en un lazo profundo, leal y muy comprometido."
+    },
+    "taurus": {
+      "keywords": [
+        "Estabilidad afectiva",
+        "Sensualidad",
+        "Ritmo propio",
+        "Resistencia al cambio"
+      ],
+      "light": [
+        "Presencia serena, confiable y muy estable que transmite calma y apoyo sólido en el día a día",
+        "Calidez sensual, buena escucha y talento para crear un hogar confortable y placentero"
+      ],
+      "needs": "Necesita estabilidad, calma, afecto físico cotidiano —como los abrazos y el contacto cercano— y tiempo para disfrutar los placeres sencillos de la vida sin apuros. Para sentirse seguro requiere compromiso firme, un hogar agradable y respeto por su ritmo propio.",
+      "shadow": [
+        "Terquedad y resistencia a los cambios bruscos, a la espontaneidad imprevista o a los vaivenes anímicos de su pareja",
+        "Tendencia a cerrarse a lo que ocurre bajo la superficie o a caer en una comodidad pasiva y autoindulgente"
+      ],
+      "summary": "Vive los vínculos con una estabilidad serena, afectuosa y muy arraigada en el contacto físico y los placeres cotidianos del hogar. Aunque no suele ser efusivo para expresar lo que siente, ofrece una escucha atenta, apoyo constante y acepta a su pareja con pocas exigencias. En la convivencia prioriza el compromiso y la comodidad, pero insiste en hacer todo a su propio ritmo y se resiste con fuerza a los cambios inesperados."
+    },
+    "virgo": {
+      "keywords": [
+        "Vocación de servicio",
+        "Orden",
+        "Perfeccionismo",
+        "Reserva emocional"
+      ],
+      "light": [
+        "Disposición genuina a ayudar, cuidar la vida cotidiana y resolver lo práctico con esmero",
+        "Modestia, atención al detalle y constancia en los gestos concretos de cuidado hacia su pareja"
+      ],
+      "needs": "Necesita orden en el entorno, claridad práctica y un clima tranquilo que calme su nerviosismo y su tendencia a preocuparse. Se siente seguro cuando su pareja valora su ayuda cotidiana con afecto y no alimenta sus inseguridades ni su autocrítica.",
+      "shadow": [
+        "Tendencia a corregir o señalar imperfecciones en su pareja con poca delicadeza",
+        "Inhibición emocional que lleva a contener los sentimientos, refugiarse en el trabajo y dudar en exceso"
+      ],
+      "summary": "Vive los vínculos desde la reserva afectiva, el análisis constante y el deseo sincero de ser útil y mejorar el bienestar práctico de su pareja. Como los sentimientos desordenados lo inquietan, suele contener sus reacciones emocionales y buscar calma a través de la rutina, el orden y las tareas concretas. En la convivencia es atento y servicial, aunque su nerviosismo y perfeccionismo pueden generar tensión si se vuelve hipercrítico."
+    }
+  }
+}; })(); };
+  __mods["../knowledge/synastry/venus_relationship.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Person-to-Person Astrology",
+    "chapter": "Venus en los 12 Signos en pareja"
+  },
+  "signs": {
+    "aries": {
+      "keywords": [
+        "afecto directo",
+        "impulsividad",
+        "independencia",
+        "entusiasmo inicial"
+      ],
+      "light": [
+        "Expresión afectiva franca, espontánea y entusiasta que responde con mucha energía al impulso de los demás.",
+        "Valoración firme de la autonomía, la iniciativa personal y el coraje para defender lo que importa."
+      ],
+      "needs": "Busca y valora la independencia, la iniciativa y la individualidad tanto en sí mismo como en su pareja, sintiéndose atraído por personas enérgicas, decididas y con empuje propio. Necesita estímulos constantes, admiración y experiencias o desafíos nuevos para no caer en el aburrimiento.",
+      "shadow": [
+        "Adicción a la novedad e idealización extrema que hacen perder el interés apenas pasan la emoción inicial o aparecen imperfecciones.",
+        "Actitud competitiva, impaciente o centrada en sí mismo que dificulta ceder, recibir afecto y lograr una intimidad equilibrada."
+      ],
+      "summary": "Expresa el afecto de manera directa, impulsiva y entusiasta, con una franqueza acompañada a menudo de un humor atrevido y mucha vitalidad al comienzo de las relaciones. Necesita sentir que dirige la acción y que conquista nuevos retos, por lo que disfruta especialmente las primeras etapas del vínculo. Su idealización de la pareja y su fuerte autoafirmación suelen dificultar el intercambio sensible y la estabilidad a largo plazo."
+    },
+    "taurus": {
+      "keywords": [
+        "sensualidad",
+        "estabilidad",
+        "afecto físico",
+        "posesividad"
+      ],
+      "light": [
+        "Ternura física, paciencia y lealtad firme que sostienen y nutren el bienestar cotidiano de la relación.",
+        "Apreciación profunda de los sentidos, la naturaleza, el arte y el confort compartido sin apuros."
+      ],
+      "needs": "Busca seguridad material, estabilidad, calma sin prisas y un entorno armonioso y confortable donde disfrutar del contacto físico y la sensualidad. Aprecia una pareja confiable, sólida y atenta, así como las muestras tangibles de cuidado, el buen gusto y la continuidad en el vínculo.",
+      "shadow": [
+        "Posesividad, terquedad y apego excesivo a lo material o a la rutina que frenan la espontaneidad.",
+        "Resistencia a mostrar vulnerabilidad emocional, pudiendo volverse cerrado, mezquino o irritable si no obtiene lo que desea."
+      ],
+      "summary": "Expresa el cariño de forma física, cálida, paciente y constante, disfrutando profundamente de los cinco sentidos, la belleza y los placeres simples del presente. No es amigo de las sorpresas ni de los cambios bruscos: una vez que se compromete, se aferra con tenacidad, cuida lo práctico y construye rutinas serenas junto a su pareja. Aunque resulta afectuoso y protector en los hechos, suele ser reservado para abrir lo que siente por miedo a exponerse o perder el control."
+    },
+    "gemini": {
+      "keywords": [
+        "afecto verbal",
+        "sintonía mental",
+        "curiosidad",
+        "libertad"
+      ],
+      "light": [
+        "Trato ameno, ingenioso, diplomático y genuinamente curioso hacia las personas",
+        "Capacidad de sostener vínculos amistosos y diálogos estimulantes más allá de la pasión inicial"
+      ],
+      "needs": "Busca una verdadera sintonía mental, humor ágil y conversaciones constantes donde hablar de sus ideas y percepciones para sentirse cerca. Aprecia la libertad para relacionarse con distintas personas y necesita alguien que valore su intelecto, además de cierto cable a tierra que estabilice sus vaivenes emocionales.",
+      "shadow": [
+        "Aburrimiento rápido, inconstancia y temor al compromiso profundo que pueden llevar a racionalizar la falta de lealtad",
+        "Exceso de análisis mental que desconecta de los sentimientos reales y genera confusión afectiva o indiscreción"
+      ],
+      "summary": "Expresa el afecto de forma verbal, ingeniosa, ligera y juguetona, filtrando sus emociones a través de la mente y el diálogo. Tiene una curiosidad insaciable, encanto social y un gusto agudo por los detalles creativos, y suele coquetear con naturalidad o explorar los vínculos de manera abierta y experimental. Su energía afectiva es cambiante y puede vivir el amor con poca profundidad emocional o sentirse confundida respecto a lo que realmente siente y desea."
+    },
+    "cancer": {
+      "keywords": [
+        "ternura",
+        "protección",
+        "hogar",
+        "sensibilidad"
+      ],
+      "light": [
+        "Capacidad genuina de nutrir, consolar y sintonizar empáticamente con las necesidades ajenas",
+        "Lealtad afectiva y talento para crear un ambiente cálido, cercano y acogedor"
+      ],
+      "needs": "Busca cuidar y sentirse cuidada, construir un refugio afectivo o sentido de familia y compartir placeres cotidianos y sencillos en casa. Aprecia los abrazos, la ternura y una aceptación segura que le dé confianza para abrirse sin temor al rechazo o la burla.",
+      "shadow": [
+        "Encierro defensivo, cambios de humor, apego excesivo o tacañería emocional por miedo a ser herida",
+        "Ambivalencia, evasión o proyección de roles familiares dependientes que restan estabilidad al compromiso"
+      ],
+      "summary": "Expresa el afecto de manera tierna, protectora, reconfortante y perseverante, con una sensibilidad muy atenta al clima emocional de quienes la rodean. Vive el amor con un tono tradicional y hogareño, más compasivo que ardiente, donde el contacto físico y la intimidad son una forma de compartir sentimientos y confirmar la seguridad del lazo. Sus emociones oscilan con su estado de ánimo, alternando una gran entrega cálida con momentos de repliegue defensivo."
+    },
+    "leo": {
+      "keywords": [
+        "generosidad",
+        "dramatismo",
+        "orgullo",
+        "lealtad"
+      ],
+      "light": [
+        "Afecto cálido, lúdico, leal y muy generoso que inspira, alienta y llena de vitalidad a la pareja.",
+        "Capacidad de entregarse con creatividad y recibir con gracia cuando trasciende el ego para amar con nobleza de corazón."
+      ],
+      "needs": "Busca respeto profundo, reconocimiento constante, elogios y muestras visibles de devoción, además de poder sentirse orgulloso de su pareja ante los demás. Aprecia el romance grandioso, el entusiasmo compartido y a alguien que valore su generosidad con calidez y fidelidad.",
+      "shadow": [
+        "Necesidad continua de halagos y de ser el centro de atención que vuelve manipulable o dominante la vida afectiva.",
+        "Orgullo susceptible ante el menor desaire, actitudes condescendientes o una lealtad ciega que nubla el sentido común."
+      ],
+      "summary": "Ama con calidez, entrega teatral, juego y entusiasmo, sin hacer nada a medias cuando demuestra su cariño. Es capaz de una lealtad y generosidad notables, y tiene el don de dar ánimo y vitalidad a quienes quiere creyendo en ellos. Sin embargo, su orgullo vulnerable y su necesidad de recibir admiración o ocupar el centro de la escena pueden volver calculada su expresión y dificultar un intercambio afectivo sencillo."
+    },
+    "virgo": {
+      "keywords": [
+        "servicio práctico",
+        "análisis",
+        "modestia",
+        "perfeccionismo"
+      ],
+      "light": [
+        "Honestidad, fidelidad y vocación de servicio que se traducen en apoyo práctico, atento y verdaderamente reparador.",
+        "Sensibilidad hacia los pequeños detalles y capacidad de sostener un vínculo disciplinado y confiable."
+      ],
+      "needs": "Busca una relación sana, honesta y ordenada que combine entendimiento mental y comunicación fluida antes que impulsos meramente físicos. Aprecia el buen gusto, la delicadeza en los pequeños gestos, la pulcritud y una pareja coherente, confiable o dedicada a su labor.",
+      "shadow": [
+        "Crítica minuciosa hacia uno mismo y hacia la pareja, acompañada de exigencias perfeccionistas que generan frialdad o culpa.",
+        "Exceso de reserva, pudor o análisis mental que bloquean la pasión, la soltura y el disfrute físico."
+      ],
+      "summary": "Demuestra el afecto de manera práctica, modesta, servicial y discreta, encontrando verdadera satisfacción al cuidar los detalles y brindar apoyo útil y concreto a quien quiere. Es muy cauteloso y analítico al comienzo de un vínculo, y solo se entrega con disciplina y fidelidad cuando la otra persona supera sus exigentes criterios. Sin embargo, su tendencia a analizarlo todo y a dudar de sí mismo suele restar espontaneidad y dificultar que se relaje en la intimidad."
+    },
+    "libra": {
+      "keywords": [
+        "armonía",
+        "reciprocidad",
+        "romanticismo",
+        "estética"
+      ],
+      "light": [
+        "Trato justo, considerado y encantador que facilita la convivencia y el entendimiento mutuo",
+        "Fidelidad genuina y fe constante en la belleza y el compañerismo dentro de la pareja"
+      ],
+      "needs": "Busca una relación equilibrada basada en la cooperación, el intercambio mutuo igualitario, la honestidad y la confianza. Aprecia un ambiente cotidiano de paz, respeto y armonía estética, y le atrae una pareja amable, digna y alejada de la brusquedad o las escenas exageradas.",
+      "shadow": [
+        "Evitación de conflictos o conversaciones incómodas que limita la intimidad real y lleva a ceder en exceso",
+        "Idealización distante, vanidad o hipersensibilidad extrema ante el rechazo y cualquier acusación injusta"
+      ],
+      "summary": "Expresa el cariño con sinceridad, consideración, encanto y un trato dulce y armonioso, buscando siempre ver el punto de vista del otro. Aunque puede mostrarse algo serena o poco apasionada en lo físico, es profundamente romántica, fiel y orientada al vínculo de pareja, con una visión idealista y más bien tradicional del amor. Valora enormemente la belleza, el buen gusto y las formas refinadas tanto en la convivencia como en la intimidad."
+    },
+    "scorpio": {
+      "keywords": [
+        "intensidad",
+        "pasión",
+        "lealtad",
+        "transformación"
+      ],
+      "light": [
+        "Compromiso inquebrantable y entrega apasionada capaz de generar un vínculo sanador y enriquecedor",
+        "Intuición profunda y respeto por la autenticidad emocional lejos de toda frivolidad"
+      ],
+      "needs": "Busca una conexión profunda y transformadora, con entrega total, privacidad absoluta y hechos concretos que demuestren lealtad constante. Aprecia a una pareja comprensiva que no tema su intensidad y que transmita autenticidad, profundidad y magnetismo sutil.",
+      "shadow": [
+        "Celos, paranoia, secretismo y deseo de control o dominio que pueden asfixiar a la pareja",
+        "Desconfianza defensiva, manipulación o reacciones vengativas cuando se siente herida o traicionada"
+      ],
+      "summary": "Ama de manera intensa, apasionada, absorbente y sin términos medios, entregándose por completo cuando confía. Percibe las emociones ocultas con una intuición aguda, rechaza los coqueteos superficiales y vive el amor y la sexualidad como fuerzas profundas capaces de sanar y transformar. Su compromiso es firme y leal, aunque suele ocultar la magnitud de lo que siente tras una actitud reservada y cautelosa."
+    },
+    "sagittarius": {
+      "keywords": [
+        "libertad",
+        "idealismo",
+        "honestidad",
+        "espíritu aventurero"
+      ],
+      "light": [
+        "Afecto espontáneo, generoso, optimista y tolerante que aporta alegría, frescura y entusiasmo al vínculo.",
+        "Valoración genuina de la sinceridad, el sentido del humor y la sintonía filosófica o espiritual."
+      ],
+      "needs": "Busca libertad personal, espacio físico y mental para explorar y aprender, y una pareja honesta, positiva y con sentido del humor que no sea posesiva ni sombría. Aprecia por encima de todo la afinidad filosófica, el intercambio de ideas y compartir principios éticos o aspiraciones inspiradoras.",
+      "shadow": [
+        "Inquietud constante y expectativa de que siempre hay algo mejor más allá, lo que dificulta echar raíces y sostener relaciones duraderas.",
+        "Franqueza brusca e insensible que hiere los sentimientos ajenos mientras justifica sus propios fallos o evade el compromiso."
+      ],
+      "summary": "Vive el afecto de manera libre, entusiasta, generosa e idealista, con una fe optimista en la vida y un espíritu alegre que ve el amor como una aventura. Necesita movimiento, sorpresas y horizontes abiertos, por lo que suele costarle lidiar con la rutina, los límites prácticos y el presente cotidiano. Aunque es tolerante y de mente abierta, su trato tiende a ser más ligero y amistoso que íntimamente profundo."
+    },
+    "capricorn": {
+      "keywords": [
+        "autocontrol",
+        "compromiso sólido",
+        "cautela",
+        "lealtad"
+      ],
+      "light": [
+        "Perseverancia, fidelidad y compromiso genuino capaces de sostener, fortalecer e impulsar el crecimiento de la pareja.",
+        "Pasión terrenal profunda y sentimientos físicos sinceros que se entregan con constancia una vez establecida la confianza."
+      ],
+      "needs": "Busca una relación fiel, duradera y con una estructura clara que le brinde respaldo emocional, respeto mutuo y seguridad material. Suele sentirse atraído por personas maduras, exitosas, serias o con autoridad a las que admire, y valora la discreción, la lealtad y la belleza práctica con propósito.",
+      "shadow": [
+        "Frialdad defensiva, distancia emocional y necesidad de control que dificultan el encuentro espontáneo de igual a igual.",
+        "Rigidez conservadora, preocupación excesiva por la imagen o lo material y tendencia a soportar vínculos insatisfactorios por sentido del deber."
+      ],
+      "summary": "Vive el afecto con seriedad, cautela y un gran autocontrol, prefiriendo demostrar lo que siente mediante hechos, deberes cumplidos y apoyo firme antes que con palabras. Aunque su trato inicial parezca distante o formal para protegerse, guarda una pasión profunda y una entrega sincera que solo libera cuando percibe seguridad y compromiso real. Sostiene con perseverancia el trabajo que implica una relación estable, aunque le cuesta soltar el control y mostrarse vulnerable."
+    },
+    "aquarius": {
+      "keywords": [
+        "libertad",
+        "independencia",
+        "originalidad",
+        "desapego"
+      ],
+      "light": [
+        "Mentalidad abierta, tolerante y libre de posesividad que fomenta amistades y vínculos estimulantes",
+        "Trato amable, carismático y auténtico, sin juegos falsos ni prejuicios hacia lo diferente"
+      ],
+      "needs": "Busca libertad individual y social, intercambio constante de ideas y una pareja inteligente, original o fuera de lo común con quien pueda reír y conversar sin presiones. Aprecia el romance espontáneo e inesperado, sin demandas posesivas ni obligaciones convencionales.",
+      "shadow": [
+        "Frialdad, distancia afectiva y rechazo a hablar de lo personal que dificultan la intimidad profunda",
+        "Actitud rebelde, llevada a la contra o excesivamente desconectada del cuerpo y de las necesidades emocionales de la pareja"
+      ],
+      "summary": "Ama de forma libre, abierta, poco convencional y muchas veces con humor, coqueteo y espíritu experimental. Se siente incómoda con la intensidad emocional desbordada y suele vivir el afecto desde la mente, mostrando cariño al dar espacio y respetar la independencia del otro. Aunque rechaza los celos y las ataduras, paradójicamente le gusta mantener cierto control y puede mostrarse sorprendentemente distante en el plano físico o íntimo."
+    },
+    "pisces": {
+      "keywords": [
+        "compasión",
+        "idealismo",
+        "entrega",
+        "sensibilidad"
+      ],
+      "light": [
+        "Empatía sanadora, bondad genuina y apoyo incondicional que infunde calma y valor a los demás",
+        "Amor desinteresado y sensibilidad artística o espiritual capaz de trascender el egoísmo"
+      ],
+      "needs": "Busca una armonía mágica y romántica basada en ideales compartidos —espirituales, artísticos o humanitarios— donde se valore su inmensa capacidad de dar afecto. Aprecia a personas sensibles, emotivas, devotas o con sensibilidad artística, ya que los perfiles duros o excesivamente autosuficientes no la conmueven.",
+      "shadow": [
+        "Evasión, confusión afectiva y falta de discernimiento que llevan a idealizar vínculos dañinos o no correspondidos",
+        "Autocompasión, sacrificio excesivo o relaciones sostenidas por lástima, miedo u obligación"
+      ],
+      "summary": "Ama de forma soñadora, compasiva, amable y romántica, con una enorme capacidad de entrega desinteresada y adaptación a las emociones ajenas. Tiende a idealizar al ser amado y al amor mismo, usando la cercanía afectiva y física como un canal espiritual, artístico o sanador que alivia las tensiones del otro. Sin embargo, suele tardar años y experiencias en definir qué tipo de relación concreta desea realmente."
+    }
+  }
+}; })(); };
+  __mods["../knowledge/synastry/mars_relationship.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Person-to-Person Astrology",
+    "chapter": "Marte en los 12 Signos en pareja"
+  },
+  "signs": {
+    "aries": {
+      "keywords": [
+        "Iniciativa impulsiva",
+        "Franqueza directa",
+        "Competitividad",
+        "Hambre de novedad"
+      ],
+      "light": [
+        "Transparencia total en sus intenciones: lo que se ve es lo que hay, sin dobles discursos ni rodeos.",
+        "Entusiasmo intrépido, rápida captación de lo esencial y capacidad para rebotar pronto tras un tropiezo."
+      ],
+      "needs": "Se enciende con la novedad, los desafíos constantes, la espontaneidad de la conquista y una pareja independiente y directa que no frene su ritmo. Necesita estímulo físico o proyectos apasionantes para evitar la rutina y el aburrimiento, que apagan rápidamente su interés.",
+      "shadow": [
+        "Impaciencia extrema, terquedad para escuchar la mirada ajena y tendencia a arrollar por querer imponerse.",
+        "Pérdida rápida de interés cuando desaparece la novedad o la conquista, y estallidos bruscos si se siente restringido o aburrido."
+      ],
+      "summary": "Expresa el deseo y la iniciativa de forma directa, impulsiva y visceral, buscando acción rápida, conquista y resultados inmediatos sin ocultar sus motivaciones. Su energía erótica es intensa y física, más orientada a la descarga y la vitalidad del momento que a la fusión emocional prolongada. En el conflicto se irrita con facilidad ante las demoras o la sensación de límite, estalla rápido para descargar presión —sin rencores largos— y tiende a imponer su voluntad sin escuchar el punto de vista del otro."
+    },
+    "taurus": {
+      "keywords": [
+        "Sensualidad persistente",
+        "Cautela y seguridad",
+        "Resistencia pasiva",
+        "Posesividad terca"
+      ],
+      "light": [
+        "Constancia inquebrantable, paciencia y capacidad para construir estabilidad, disfrute y bienestar material en la pareja.",
+        "Profunda presencia física y sensibilidad táctil y estética que vuelve el encuentro cálido y reparador."
+      ],
+      "needs": "Se enciende a través de los sentidos, el contacto físico constante, el placer sin apuros y las muestras tangibles de deseo, confort y estabilidad. Necesita seguridad afectiva y material para bajar la guardia y entregarse por completo.",
+      "shadow": [
+        "Terquedad extrema, agresión pasiva y tendencia a la rutina predecible o a la complacencia cómoda.",
+        "Celos, posesividad, dificultad para verbalizar necesidades y actitud exigente más enfocada en recibir que en dar."
+      ],
+      "summary": "Avanza en el deseo y la iniciativa con paso lento, cauteloso y sumamente tenaz, evitando exponerse al ridículo hasta sentirse seguro del terreno. Una vez que despierta su pasión, despliega una sensualidad intensa, física y prolongada, aunque apegada a lo tradicional, rutinario y a veces centrada en recibir placer. En el conflicto rara vez busca el choque frontal: ejerce una resistencia pasiva inamovible hasta salirse con la suya, aunque puede volverse ferozmente terco, celoso o posesivo si siente amenazado lo que considera suyo."
+    },
+    "gemini": {
+      "keywords": [
+        "curiosidad mental",
+        "agilidad verbal",
+        "versatilidad",
+        "coqueteo lúdico"
+      ],
+      "light": [
+        "Mente despierta, ingeniosa y abierta que mantiene vivo el vínculo mediante el humor, la variedad y la comunicación fluida.",
+        "Gran capacidad para tender puentes, adaptarse con flexibilidad y conectar ideas, personas y experiencias nuevas."
+      ],
+      "needs": "Para encender su deseo necesita estímulos mentales y verbales constantes: una pareja ingeniosa, curiosa, ocurrente y con intereses variados que aporte ideas nuevas y un intercambio comunicativo vivo. También lo motiva la libertad de aprender, explorar experiencias distintas y mantener una conexión dinámica donde la mente y el diálogo sigan activos.",
+      "shadow": [
+        "Dispersión, inconstancia en el deseo y coqueteo habitual que dificultan el compromiso claro y el arraigo corporal en la intimidad.",
+        "Tendencia a discutir, adoptar una actitud de sabelotodo, hablar sin filtro o quedarse atrapado en el plano mental evitando la profundidad emocional."
+      ],
+      "summary": "Canaliza su energía e iniciativa a través de la palabra, el ingenio y la curiosidad constante, aunque el foco de su deseo cambia con rapidez y suele dispersarse o confundirse respecto a lo que realmente quiere en pareja. Su impulso sexual es más mental, verbal y lúdico que puramente físico, por lo que a menudo prefiere el coqueteo, los juegos de palabras o una charla estimulante antes que un encuentro corporal intenso. En el plano del conflicto, tiende a afirmarse de manera verbal e incisiva —disfrutando el debate y la discusión intelectual—, lo que puede derivar en un tono argumentativo, sabelotodo o en comentarios imprudentes."
+    },
+    "cancer": {
+      "keywords": [
+        "cautela emocional",
+        "protección y hogar",
+        "acción indirecta",
+        "contención afectiva"
+      ],
+      "light": [
+        "Calidez, amabilidad genuina y percepción instintiva de las necesidades emocionales de la pareja.",
+        "Tenacidad y valentía protectora para cuidar, sostener y resguardar a sus seres queridos y al hogar."
+      ],
+      "needs": "Lo enciende sentirse cuidado, protegido, querido y necesitado en un clima de empatía, calidez hogareña y cercanía emocional. Se siente atraído por personas gentiles, sensibles y afectuosas con las que pueda construir un refugio seguro y un cuidado mutuo.",
+      "shadow": [
+        "Susceptibilidad, cambios de humor y evasión de sus propios deseos que generan confusión, retraimiento rencoroso o juegos indirectos.",
+        "Apego asfixiante, dinámicas de sobreprotección o atracción por vínculos excesivamente dependientes y demandantes."
+      ],
+      "summary": "Su deseo y su iniciativa están ligados a la seguridad afectiva y fluyen como las mareas según su estado de ánimo, combinando una profunda sensualidad receptiva con un modo de actuar indirecto, tímido y cauteloso. Aunque por fuera parezca reservado, en la intimidad busca el contacto cálido, el abrigo y la contención emocional para entregarse, mostrando gran tenacidad protectora hacia quienes ama. Ante la herida, el miedo al rechazo o el conflicto, evita confrontar de frente: oculta lo que realmente quiere, se vuelve evasivo o se repliega en un silencio prolongado del que puede tardar años en salir."
+    },
+    "leo": {
+      "keywords": [
+        "Generosidad teatral",
+        "Orgullo y liderazgo",
+        "Necesidad de admiración",
+        "Pasión de corazón"
+      ],
+      "light": [
+        "Lealtad cálida, corazón generoso y capacidad de alentar y hacer brillar a su pareja con entusiasmo.",
+        "Dignidad, franqueza y un magnetismo vital que aporta juego, romance y disfrute a la relación."
+      ],
+      "needs": "Se enciende con la atención genuina, los elogios sinceros a su destreza física, creativa o sexual y una entrega demostrativa y entusiasta. Necesita admiración mutua, vitalidad compartida y sentirse orgulloso de la persona que tiene al lado.",
+      "shadow": [
+        "Egocentrismo, actitud dominante o avasallante y necesidad excesiva de atención cuando aflora la inseguridad.",
+        "Hipersensibilidad a la humillación o la crítica al ego, que desata estallidos de rabia indignada y rigidez."
+      ],
+      "summary": "Vive el deseo y la iniciativa con calidez, teatralidad y gran magnetismo, buscando impresionar y desplegar gestos románticos generosos y apasionados. En la intimidad combina un fuerte impulso vital con el rol de liderazgo, queriendo ser quien dirige la escena y mantiene el control. Frente al conflicto suele conservar la dignidad, pero si hieren su orgullo o se siente humillado reacciona con una ira indignada y vehemente, o intenta imponer lo que cree mejor para ambos."
+    },
+    "virgo": {
+      "keywords": [
+        "Mente analítica",
+        "Servicio práctico",
+        "Perfeccionismo crítico",
+        "Sensualidad contenida"
+      ],
+      "light": [
+        "Disposición humilde y servicial, sin arrogancia, que demuestra afecto mediante ayuda práctica, atención al detalle y cuidado real.",
+        "Inteligencia práctica, constancia artesanal y capacidad para combinar buena conversación con un contacto corporal atento."
+      ],
+      "needs": "Se enciende cuando hay buena comunicación verbal, orden, limpieza, autodisciplina y un contacto físico cálido y relajante —como los abrazos o las caricias sin presión— que lo ayude a bajar a tierra. Lo motiva sentirse útil, valorado por su cuidado práctico y seguro para dejar de evaluarse.",
+      "shadow": [
+        "Crítica minuciosa y tendencia a evaluar o querer reformar a la pareja, lo que enfría la intimidad y pone al otro a la defensiva.",
+        "Exceso de análisis, ansiedad y perfeccionismo que bloquean el deseo espontáneo o canalizan toda la energía hacia el trabajo."
+      ],
+      "summary": "Aborda el deseo y la iniciativa desde la modestia, el espíritu de servicio y una mente hiperanalítica que suele frenar la espontaneidad por exceso de detalle o autocrítica. Su impulso sexual tiende a ser moderado, cuidadoso y muy mental —a veces casi clínico o centrado en la técnica—, aunque es capaz de una sensualidad genuina y entregada si logra salir de la cabeza y habitar el cuerpo. Ante el conflicto o el rechazo, puede pasar de la humildad servicial a una defensiva punzante, mordaz y sumamente crítica con los defectos propios o de su pareja."
+    },
+    "libra": {
+      "keywords": [
+        "búsqueda de equilibrio",
+        "encanto diplomático",
+        "vacilación",
+        "juego visual"
+      ],
+      "light": [
+        "Trato considerado, refinado y cooperativo que sabe conciliar, impulsar a la pareja y sostener un clima agradable y justo.",
+        "Sensibilidad estética y ligereza afectiva que favorecen una intimidad delicada, personal y respetuosa de la libertad mutua."
+      ],
+      "needs": "Lo enciende el intercambio romántico y estético en un vínculo paritario (cincuenta y cincuenta) que respete su espacio social e intelectual propio. Se siente atraído por personas cultas, inteligentes, sofisticadas o con sensibilidad artística y presencia atractiva, cuya compañía despierte su energía vital y creativa.",
+      "shadow": [
+        "Indecisión crónica, análisis interminable y comparación constante con un ideal que impiden valorar el vínculo presente o actuar con firmeza.",
+        "Oscilación entre complacer anulando sus propias necesidades, provocar discusiones para estimularse o volverse frío cuando se le exige mayor profundidad."
+      ],
+      "summary": "Su deseo y su iniciativa nacen de la interacción uno a uno, buscando el equilibrio, la belleza y la armonía, aunque la tensión entre el empuje de Marte y la búsqueda de acuerdo de Libra genera vacilación e indecisión sobre lo que realmente quiere. En el sexo y el afecto prefiere un trato refinado, considerado, visual y lúdico —con un vaivén ligero de cercanía y espacio— antes que una intensidad posesiva o brusca. Frente al conflicto oscila entre evitar la histeria emocional siendo conciliador o complaciente y disfrutar del debate intelectual, pudiendo acumular frustración hasta pasar de golpe del encanto diplomático a una franqueza cortante o a la frialdad distante."
+    },
+    "scorpio": {
+      "keywords": [
+        "intensidad pasional",
+        "magnetismo",
+        "autocontrol y reserva",
+        "lealtad extrema"
+      ],
+      "light": [
+        "Pasión, lealtad inquebrantable, aguante y gran capacidad de entrega para atravesar crisis y transformar el vínculo.",
+        "Intuición penetrante, ingenio y determinación firme para sostener compromisos profundos y proteger a los suyos."
+      ],
+      "needs": "Lo enciende la intensidad emocional profunda, el desafío y la certeza de ser deseado y necesitado sin reservas. Busca una pareja fuerte, segura, apasionada y resistente que no se intimide ante su magnetismo y esté dispuesta a explorar vínculos transformadores y leales.",
+      "shadow": [
+        "Celos, posesividad, suspicacia crónica y necesidad de control total que ahogan la espontaneidad en la pareja.",
+        "Rencor persistente, terquedad, explosiones destructivas o sarcásticas y obsesión ante heridas o rechazos."
+      ],
+      "summary": "Vive el deseo, la iniciativa y la sexualidad con una intensidad magnética, apasionada y tenaz, entregándose por completo a metas y vínculos profundos que vive a todo o nada. Aunque valora el autocontrol y suele ocultar sus estrategias tras una coraza reservada, la intimidad despierta en él una fuerza emocional transformadora en la que busca fusión y entrega total. En los conflictos es susceptible, desconfiado y lento para perdonar: puede contener la rabia hasta estallar con sarcasmo o furia, replegarse mientras planea su respuesta, o caer en los celos, la posesividad y el impulso de venganza cuando se siente traicionado."
+    },
+    "sagittarius": {
+      "keywords": [
+        "Espíritu aventurero",
+        "Franqueza sin tacto",
+        "Idealismo moral",
+        "Independencia inquieta"
+      ],
+      "light": [
+        "Optimismo contagioso, sentido del humor y apertura mental que inspiran y fomentan el crecimiento mutuo.",
+        "Honestidad directa sin dobleces y genuino interés por que el vínculo sea alegre, libre y estimulante."
+      ],
+      "needs": "Se enciende con las experiencias aventureras, el aire libre, la complicidad intelectual y una pareja optimista que comparta sus ideales y su impulso de crecimiento. Necesita libertad de movimiento, honestidad directa y un propósito o visión de futuro que mantenga viva la inspiración.",
+      "shadow": [
+        "Insensibilidad o brusquedad emocional, falta de discreción y descuido de los detalles cotidianos del vínculo.",
+        "Doble vara moral: juzga con dureza y predica verdades hirientes, pero tolera mal la crítica hacia sí mismo."
+      ],
+      "summary": "Canaliza el deseo y la iniciativa desde el entusiasmo, la franqueza sin filtros y una búsqueda inquieta de aventura, libertad y horizontes amplios. Su sexualidad es directa, enérgica, abierta y poco sentimental, vivida con humor y espíritu explorador aunque a veces desconectada de los matices emocionales del otro. En el conflicto tiende a ser tajante, falto de tacto o moralista para señalar verdades ajenas, pero reacciona con ira indignada cuando le marcan sus propias fallas o se siente limitado."
+    },
+    "capricorn": {
+      "keywords": [
+        "Autocontrol férreo",
+        "Ambición paciente",
+        "Pasión contenida",
+        "Necesidad de control"
+      ],
+      "light": [
+        "Responsabilidad ejemplar, lealtad duradera y fortaleza serena que sostiene y fortalece a la pareja en momentos difíciles.",
+        "Resistencia física notable y capacidad de entrega intensa cuando siente aceptación, respeto y compromiso real."
+      ],
+      "needs": "Se enciende cuando percibe respeto, compromiso serio a largo plazo y un escenario seguro donde soltar sus inhibiciones sin temor a ser juzgado. Lo motiva asumir responsabilidades concretas, proyectar solidez material y sentirse admirado por su capacidad, estatus y fortaleza.",
+      "shadow": [
+        "Frialdad emocional, rigidez y resistencia a mostrar vulnerabilidad, tratando la intimidad de manera demasiado calculada o impersonal.",
+        "Obsesión por el control, la autoridad y la imagen social, junto con una retirada brusca ante la mínima señal de rechazo o burla."
+      ],
+      "summary": "Despliega el deseo y la iniciativa con cautela, autodisciplina y paciencia estratégica, manteniendo un férreo autocontrol sobre sus impulsos hasta encontrar el momento y el vínculo adecuados. Detrás de su apariencia sobria o reservada esconde una pasión terrenal profunda, autoritaria y de gran resistencia física, aunque suele vivir el sexo de forma práctica y con poco despliegue emocional vulnerable. En el conflicto evita exponerse al ridículo o al rechazo: si se siente desvalorizado se repliega de inmediato, y tiende a refugiarse en la frialdad, la seriedad o el control absoluto."
+    },
+    "aquarius": {
+      "keywords": [
+        "independencia radical",
+        "desapego mental",
+        "imprevisibilidad",
+        "lealtad idealista"
+      ],
+      "light": [
+        "Originalidad creativa, objetividad y fidelidad genuina a sus principios, causas compartidas y vínculos elegidos sin rigidez.",
+        "Mente brillante y abierta a la innovación que aporta humor agudo, estímulo intelectual y respeto por la autonomía."
+      ],
+      "needs": "Lo enciende la libertad sin ataduras, la experimentación y la emoción de explorar ideas y posibilidades inéditas junto a alguien inteligente que no siga la corriente. También lo motiva profundamente compartir una visión de futuro, causas humanitarias o proyectos intelectuales estimulantes que respeten su autonomía.",
+      "shadow": [
+        "Desconexión del cuerpo y las emociones que se traduce en frialdad, impaciencia sexual, trato impersonal o miedo a la intimidad profunda.",
+        "Terquedad, orgullo, actitud sabelotodo o rebeldía contraria e impredecible que hiere a los demás y levanta barreras."
+      ],
+      "summary": "Afirma su deseo de forma independiente, original e impredecible, con una energía intermitente que alterna ráfagas de gran entusiasmo mental con períodos de desapego o pasividad corporal. Aunque es capaz de una lealtad duradera hacia personas e ideales, suele quedar atrapado en la cabeza observando la experiencia desde afuera, lo que puede volverlo torpe, impaciente o errático en el contacto físico e incluso temeroso de la entrega emocional profunda. En los desacuerdos disfruta conceptualizar y debatir con humor agudo, pero puede mostrarse terco, dominante respecto a lo que cree saber o distante y hostil frente a las expectativas convencionales."
+    },
+    "pisces": {
+      "keywords": [
+        "empatía compasiva",
+        "romanticismo soñador",
+        "cautela sutil",
+        "energía fluctuante"
+      ],
+      "light": [
+        "Dulzura, compasión genuina y sensibilidad intuitiva que aportan delicadeza, entrega y capacidad sanadora al vínculo.",
+        "Rica imaginación romántica y artística capaz de conectar el amor con ideales elevados y gestos desinteresados."
+      ],
+      "needs": "Lo enciende un clima de ternura, devoción, misterio e inspiración romántica donde se sienta profundamente apreciado y cuidado en su sensibilidad. Se siente atraído por personas artísticas, espirituales, soñadoras o enigmáticas, y a menudo por quienes puedan contenerlo emocionalmente u ocuparse de lo práctico en el día a día.",
+      "shadow": [
+        "Pasividad, inseguridad y mensajes ambiguos que llevan a ceder sin querer y luego guardar resentimiento por no ser comprendido.",
+        "Tendencia a la evasión, al autoengaño en fantasías idealizadas, a la dispersión de energía o a desconectarse de la presencia cotidiana."
+      ],
+      "summary": "Su energía fluctúa como mareas y su deseo es más sensual, romántico y soñador que frontal o puramente físico, por lo que suele tantear el terreno con cautela e intuición antes de exponerse. Al ser el signo menos asertivo de Marte, le cuesta definir lo que quiere y tiende a insinuar sus necesidades de forma sutil —esperando que la pareja las adivine— o a ceder para complacer. Cuando estalla el malestar, suele reprimir el conflicto por miedo a herir o ser herido, acumulando resentimiento silencioso, dispersión o evasión en la fantasía."
+    }
+  }
+}; })(); };
+  __mods["../knowledge/synastry/synastry_aspects.json"] = function(exports, module, require) { module.exports = (function(){ return {
+  "source": {
+    "author": "Stephen Arroyo · Liz Greene",
+    "title": "Person-to-Person Astrology & Relationships and How to Survive Them",
+    "chapter": "Aspectos Inter-Carta y Dinámicas Psicológicas del Vínculo"
+  },
+  "aspectNatures": {
+    "conjunction": "Es el aspecto más potente de la sinastría y señala la fusión e interacción más intensa entre dos energías, creando un foco dinámico que ambas personas perciben de inmediato. Su vivencia depende por completo de los planetas y signos implicados, del grado de exactitud del contacto y de cómo dialoga con el resto de ambas cartas.",
+    "opposition": "Segundo en intensidad, une puntos opuestos del zodíaco que comparten mucho en común pero abordan la vida desde polos muy distintos, combinando a menudo atracción y conflicto. Aunque algunas oposiciones reflejan posturas difíciles de conciliar, muchas —sobre todo con el Ascendente, la Luna o Venus— aportan una complementariedad estimulante y una grata sensación de reciprocidad y plenitud.",
+    "sextile": "Aunque su intensidad energética resulta menos obvia a primera vista, constituye un sólido factor de compatibilidad al tejer un intercambio de fondo amable, alentador y constructivo. Al enlazar por lo general elementos afines (Tierra con Agua o Fuego con Aire), facilita una mezcla fluida de energías mediante el aprendizaje mutuo, la apertura y un dar y recibir constante.",
+    "square": "Suele vincular elementos dispares y exige a ambas personas un esfuerzo consciente para ajustarse a enfoques divergentes en las áreas señaladas por los planetas implicados. Si bien algunas cuadraturas se sienten como fricción, estática o bloqueo, otras actúan como retos creativos que invitan a contener la tensión para abrir paso a una nueva perspectiva y forma de relacionarse.",
+    "trine": "Representa un flujo energético natural entre signos del mismo elemento, favoreciendo la comprensión espontánea, el estímulo mutuo y una cooperación disfrutable hacia metas compartidas. Cuando incluye planetas personales o el Ascendente de al menos una persona, ayuda en gran medida a suavizar las tensiones que aparezcan en otros puntos de la comparación."
+  },
+  "bondThemes": {
+    "enduring_saturn": "Saturno actúa como un principio realista y un pegamento tenaz que ayuda a la pareja a sostenerse a través de las dificultades prácticas y del paso del tiempo mediante la responsabilidad y la lealtad compartidas. Lejos de prometer un éxtasis romántico sin esfuerzo, pide dejar de exigir un amor perfecto y aceptar los límites humanos para construir una base emocional sólida ladrillo a ladrillo. Cuando se enfrenta con honestidad en lugar de miedo o frialdad, esa contención se vuelve un compromiso duradero y maduro.",
+    "freedom_uranus": "Urano resiste las estructuras rígidas, los roles convencionales y cualquier forma de posesividad o dependencia emocional que resulte asfixiante, porque necesita aire, espacio y un horizonte compartido de ideales. Una impronta uraniana no condena el vínculo a la ruptura, sino que pide evitar la exigencia de una fusión emocional constante e intolerable para esta energía. La relación respira y se mantiene viva cuando ambos respetan la libertad individual y canalizan esa inquietud en amistades o proyectos creativos, intelectuales o sociales.",
+    "hard_aspects_growth": "Los aspectos tensos —en especial las cuadraturas— representan un choque entre dos principios igualmente válidos que se disputan el mando y generan una incomodidad imposible de ignorar. En su sentido más profundo, esa fricción es el crisol de la creatividad, pues impulsa que de la lucha emerja una tercera vía, una forma nueva de ver y de vincularse. Si la pareja evita proyectar el conflicto hacia afuera o reprimir un polo y logra sostener la tensión con conciencia, el aspecto duro se transforma en un motor genuino de cambio y crecimiento.",
+    "healing_chiron": "Quirón toca heridas tempranas, hipersensibilidad y un trasfondo de desconfianza que pueden activar defensas emocionales o la expectativa inconsciente de volver a ser lastimado o rechazado. Sin embargo, junto con Saturno, Quirón es uno de los grandes realistas del vínculo: al sacar el dolor a la luz del diálogo en lugar de ocultarlo, ayuda a soltar las ilusiones juveniles del amor idealizado. Desde esa conciencia, enseña compasión y tolerancia ante los límites humanos para amar a una pareja real e imperfecta.",
+    "idealization_neptune": "Neptuno anhela una unidad sin fronteras, un amor perfecto y un estado de fusión y éxtasis que trascienda la soledad humana, impregnando el inicio del vínculo de magia, romanticismo y profunda empatía. Como ninguna pareja de carne y hueso puede sostener de forma permanente ese ideal absoluto, conviene cuidar el riesgo de evadir conflictos, confundir límites o caer en la desilusión cuando aflora lo cotidiano. El vínculo se cuida al aceptar los límites reales del otro y dar a Neptuno salidas imaginativas —como el arte, la espiritualidad o la compasión— sin cargar a la pareja con expectativas imposibles.",
+    "intensity_pluto": "Plutón y los contactos Venus-Plutón viven el apego con enorme lealtad y una intensidad de vida o muerte, donde amar se entrelaza con la sensación de supervivencia psíquica. Cuando el miedo al abandono o a la humillación vuelve intolerable la vulnerabilidad, pueden aparecer juegos psicológicos, celos, secretismo o intentos de mantener el control emocional. Reconocer esa profundidad con conciencia permite atravesar las crisis sin caer en luchas de poder, convirtiendo la pasión en un vínculo honesto y profundamente transformador."
+  },
+  "pairDynamics": {
+    "ascendant_any": {
+      "conjunction": "Despierta una resonancia inmediata y magnética entre la presencia vital de una persona y la energía planetaria de la otra, marcando un encuentro muy significativo en el día a día.",
+      "core": "El Ascendente expresa el temperamento y el modo directo de abordar la vida, por lo que sus contactos estrechos con planetas de la otra persona figuran entre los lazos más importantes y duraderos de una sinastría. Además, cualquier planeta opuesto al Ascendente cae en conjunción con el Descendente, activando un polo vincular de enorme peso en la calidad de la relación.",
+      "harmonious": "Brinda afinidad natural en el temperamento y en la forma de moverse por la vida, facilitando la convivencia cotidiana, el entendimiento espontáneo y la compatibilidad a largo plazo.",
+      "keywords": [
+        "temperamento",
+        "presencia mutua",
+        "Descendente",
+        "vínculo significativo"
+      ],
+      "tense": "Si es una oposición, activa directamente el Descendente generando un fuerte imán vincular de atracción y complementariedad; si es una cuadratura, marca contrastes de temperamento que piden respeto por ritmos distintos.",
+      "title": "Ascendente y planeta del otro"
+    },
+    "chiron_any": {
+      "conjunction": "Toca de forma directa fibras sensibles y heridas antiguas, sacando el dolor oculto a la superficie donde puede despertar cautela defensiva o, mediante el diálogo honesto, una profunda compasión mutua.",
+      "core": "Quirón señala lugares de hipersensibilidad, desconfianza o temor a ser herido donde suelen movilizarse defensas emocionales para no quedar vulnerable. Al mismo tiempo, aporta una mirada realista y compasiva que invita a dejar atrás el amor idealizado para aceptar al otro con sus límites y heridas humanas.",
+      "harmonious": "Aporta paciencia filosófica, realismo y empatía para acompañar las fragilidades mutuas, favoreciendo un amor más inclusivo y tolerante frente a las imperfecciones cotidianas.",
+      "keywords": [
+        "vulnerabilidad",
+        "defensas",
+        "realismo compasivo",
+        "aceptación humana"
+      ],
+      "tense": "Puede activar susceptibilidad, miedo al rechazo o reacciones defensivas que ponen a prueba la confianza, obligando a mirar de frente las heridas no resueltas para construir un trato más honesto y humano.",
+      "title": "Quirón y planeta del otro"
+    },
+    "jupiter_any": {
+      "conjunction": "Inyecta optimismo, confianza y generosidad compartida en los temas del planeta tocado, elevando el ánimo del vínculo y suavizando las pequeñas fricciones cotidianas.",
+      "core": "Júpiter expande, impulsa a mejorar y aporta fe en el futuro, entusiasmo y amplitud de miras a cualquier planeta que toca. Según Stephen Arroyo, sus aspectos estrechos tienen el poder de mejorar el tono general de toda la relación al aligerar muchas dificultades menores.",
+      "harmonious": "Fomenta una aceptación amplia, buen humor y aspiraciones compartidas, facilitando el apoyo mutuo y el crecimiento conjunto tanto en lo afectivo como en la visión de vida.",
+      "keywords": [
+        "expansión",
+        "optimismo",
+        "confianza mutua",
+        "visión compartida"
+      ],
+      "tense": "Mantiene el estímulo y el entusiasmo, pero puede reflejar diferencias en creencias, ideales o en el grado de prudencia frente al riesgo y los excesos, pidiendo sentido de la proporción.",
+      "title": "Júpiter y planeta del otro"
+    },
+    "mars_mars": {
+      "conjunction": "Favorece un entendimiento físico y sexual muy directo junto con metas unificadas y una forma de actuar armoniosa en la vida diaria, siendo uno de los contactos más frecuentes en parejas estables según el estudio de Carl Jung.",
+      "core": "Marte refleja la energía física y sexual, la iniciativa y el modo habitual de actuar para conseguir lo que uno desea en la vida cotidiana. Cuando los Martes de dos personas interactúan, muestran cómo se coordinan sus impulsos, su empuje y su ritmo de acción compartida.",
+      "harmonious": "Combina los niveles de energía e iniciativa de manera cooperativa y estimulante, facilitando tanto la sintonía erótica como el trabajo en equipo para tomar decisiones y avanzar juntos.",
+      "keywords": [
+        "iniciativa",
+        "energía física",
+        "ritmo de acción",
+        "sintonía sexual"
+      ],
+      "tense": "Chocan los estilos de decisión, la impaciencia y las formas de expresar la fuerza o el enojo, por lo que hace falta diálogo y espacio para no caer en competencias innecesarias.",
+      "title": "Marte y Marte"
+    },
+    "mercury_any": {
+      "conjunction": "Produce un encuentro mental inmediato que aviva la conversación, la curiosidad mutua y el intercambio directo de ideas sobre los temas del planeta implicado.",
+      "core": "Mercurio activa las percepciones, la comunicación y el intercambio de conceptos e ideas entre ambas personas. Sus contactos estrechos estimulan un diálogo vivo y permiten comprender con mayor claridad la forma de pensar y las actitudes de la otra persona.",
+      "harmonious": "Facilita una comunicación fluida, escucha atenta y afinidad de intereses, ayudando a conversar sobre las diferencias con respeto y buena disposición.",
+      "keywords": [
+        "comunicación",
+        "percepción",
+        "afinidad mental",
+        "intercambio de ideas"
+      ],
+      "tense": "Pueden surgir malentendidos o maneras opuestas de interpretar las cosas, aunque si hay respeto mutuo esas diferencias mentales resultan muy estimulantes y amplían la mirada de ambos.",
+      "title": "Mercurio y planeta del otro"
+    },
+    "moon_mars": {
+      "conjunction": "Enciende una respuesta física y emocional inmediata, uniendo pasión, calor e impulso con una sensibilidad que reacciona rápido ante la intensidad del otro.",
+      "core": "Este contacto enlaza la sensibilidad emocional y la búsqueda de seguridad de la Luna con la iniciativa directa, el deseo y la urgencia de Marte. Puede generar una fuerte vitalidad y cercanía física, al tiempo que acelera las reacciones afectivas cotidianas.",
+      "harmonious": "Aporta comodidad física y emocional junto con aceptación mutua, haciendo que el cuidado cotidiano se sienta activo, cálido y espontáneo.",
+      "keywords": [
+        "reacción emocional",
+        "impulso y deseo",
+        "espontaneidad",
+        "cuidado activo"
+      ],
+      "tense": "La impaciencia o el empuje directo de Marte pueden inquietar o herir la susceptibilidad lunar, provocando roces rápidos o apasionados si no se cuida el tono y el ritmo emocional del otro.",
+      "title": "Luna y Marte"
+    },
+    "moon_moon": {
+      "conjunction": "Crea una sintonía emocional instintiva y hábitos compartidos que dan una rápida sensación de familiaridad en la convivencia, siendo el contacto inter-carta más frecuente en el estudio de matrimonios de Carl Jung.",
+      "core": "La Luna responde emocionalmente, recibe y busca seguridad, por lo que el diálogo entre ambas Lunas resulta clave para la tranquilidad doméstica y la comodidad en el trato diario. Arroyo propone imaginar un viaje largo juntos: este contacto muestra cuán relajados y en sintonía se sienten en lo cotidiano.",
+      "harmonious": "Los estados de ánimo, las rutinas y las necesidades afectivas fluyen con naturalidad, nutriendo la paz del hogar, el apoyo constante y el bienestar mutuo a largo plazo.",
+      "keywords": [
+        "convivencia diaria",
+        "seguridad emocional",
+        "hábitos compartidos",
+        "calma doméstica"
+      ],
+      "tense": "Las diferencias en los humores, la sensibilidad y la manera de buscar contención pueden generar incomodidad cotidiana, invitando a comprender qué necesita cada uno para sentirse en casa.",
+      "title": "Luna y Luna"
+    },
+    "moon_venus": {
+      "conjunction": "Funde la ternura y el deseo de agradar con la sensibilidad íntima, generando un lazo afectuoso, acogedor y lleno de aceptación mutua.",
+      "core": "Une la necesidad lunar de respuesta emocional y refugio con el impulso venusino hacia la armonía, el afecto y el placer compartido. Según Arroyo, esta sintonía aporta un alto grado de confort físico y emocional en la cercanía cotidiana.",
+      "harmonious": "El cariño, la dulzura y el cuidado mutuo fluyen sin esfuerzo, suavizando asperezas diarias y haciendo muy grata la convivencia afectiva.",
+      "keywords": [
+        "ternura",
+        "confort emocional",
+        "aceptación afectiva",
+        "calidez cotidiana"
+      ],
+      "tense": "Aunque el afecto sigue presente, pueden darse desajustes entre lo que uno necesita para sentirse seguro y la forma en que el otro expresa placer o cariño; en oposición suele vivirse como un dar y recibir muy complementario.",
+      "title": "Luna y Venus"
+    },
+    "neptune_any": {
+      "conjunction": "Envuelve el encuentro en un halo romántico, intuitivo y casi mágico que sensibiliza profundamente a ambos, aunque exige cuidar los límites para no confundir fantasía con realidad.",
+      "core": "Neptuno inspira, sensibiliza, idealiza y romantiza, aportando un aura de ensueño, compasión y sensación de unidad al contacto que toca. Liz Greene recuerda que también despierta el anhelo de un amor perfecto que puede llevar a la evasión o la desilusión si se proyecta por completo en un ser humano real.",
+      "harmonious": "Estimula la empatía sutil, la sensibilidad artística o espiritual y una ternura idealista que embellece la relación y fomenta la comprensión compasiva.",
+      "keywords": [
+        "idealización",
+        "aura romántica",
+        "empatía sutil",
+        "límites reales"
+      ],
+      "tense": "Aumenta la propensión a las expectativas irreales, los malos entendidos o la decepción al chocar el ideal con la vida cotidiana, pidiendo comunicación clara y honestidad para no evadir los problemas.",
+      "title": "Neptuno y planeta del otro"
+    },
+    "pluto_any": {
+      "conjunction": "Desata una atracción visceral y transformadora que elimina lo superficial, despertando gran lealtad e intensidad junto con la necesidad de vigilar impulsos de control o posesividad.",
+      "core": "Plutón transforma de raíz, desafía a soltar lo viejo y despierta una atracción sexual y emocional sumamente intensa, a veces posesiva o implacable. En clave de Liz Greene, toca fibras ligadas a la supervivencia psíquica donde la entrega profunda convive con el temor a la vulnerabilidad.",
+      "harmonious": "Aporta fortaleza regenerativa, honestidad profunda y capacidad para atravesar crisis juntos sin destruir el vínculo, profundizando la confianza con el tiempo.",
+      "keywords": [
+        "intensidad profunda",
+        "transformación",
+        "atracción magnética",
+        "poder y entrega"
+      ],
+      "tense": "Pueden emerger luchas de poder, celos o desconfianza cuando el miedo a perder el control domina la escena, ofreciendo a cambio un potente catalizador para soltar viejas corazas emocionales.",
+      "title": "Plutón y planeta del otro"
+    },
+    "saturn_any": {
+      "conjunction": "Aporta un anclaje serio, realista y tenaz que consolida el compromiso y el sentido de deber mutuo, aunque puede enfriar o frenar la espontaneidad si se vuelve rígido.",
+      "core": "Saturno concentra, frena y exige una evaluación realista y responsable, actuando como factor estabilizador de compromisos duraderos. Liz Greene subraya que invita a aceptar los límites humanos y construir seguridad real paso a paso, sin quedar atrapados en el miedo al rechazo o la desconfianza.",
+      "harmonious": "Sostiene la lealtad, la constancia y la capacidad de atravesar épocas difíciles juntos, convirtiendo el esfuerzo compartido en una base sólida y confiable.",
+      "keywords": [
+        "compromiso duradero",
+        "responsabilidad",
+        "realismo",
+        "límites y solidez"
+      ],
+      "tense": "Puede experimentarse como restricción, peso de obligaciones, frialdad o temor a ser desaprobado, desafiando a ambos a sostener el afecto con madurez y sin rigidez defensiva.",
+      "title": "Saturno y planeta del otro"
+    },
+    "sun_mars": {
+      "conjunction": "Combina identidad y empuje en una corriente intensa de vitalidad, deseo e iniciativa compartida, aunque requiere canalizar bien la fuerza para evitar choques de voluntad.",
+      "core": "El Sol ilumina, vitaliza y alienta la expresión personal, mientras que Marte dinamiza, impulsa decisiones y empuja con impaciencia hacia la acción. Juntos crean un intercambio energético muy activo que moviliza proyectos, deseos y determinación.",
+      "harmonious": "Genera un respaldo mutuo muy alentador donde la claridad vital del Sol orienta la fuerza y el entusiasmo de Marte hacia metas constructivas y compartidas.",
+      "keywords": [
+        "vitalidad activa",
+        "iniciativa conjunta",
+        "voluntad y empuje",
+        "franqueza directa"
+      ],
+      "tense": "Despierta gran estimulación pero también impaciencia, espíritu competitivo o choques de ego, pidiendo respeto mutuo para que la fricción se vuelva impulso y no desgaste.",
+      "title": "Sol y Marte"
+    },
+    "sun_moon": {
+      "conjunction": "Fusiona la identidad esencial de uno con el mundo emocional del otro, produciendo un reconocimiento inmediato y una de las uniones más frecuentes en parejas duraderas según el estudio de Carl Jung.",
+      "core": "Representa la polaridad central de la sinastría: el Sol ilumina, vitaliza y alienta, mientras que la Luna responde, resuena emocionalmente y busca seguridad. Cuando ambos dialogan bien, crean una forma profunda de amor, aceptación mutua y vitalización compartida.",
+      "harmonious": "El calor solar fortalece y anima la sensibilidad lunar, generando una comprensión natural, bienestar cotidiano y una atmósfera de apoyo y pertenencia.",
+      "keywords": [
+        "polaridad vital",
+        "aceptación mutua",
+        "cuidado y estímulo",
+        "sintonía profunda"
+      ],
+      "tense": "En oposición suele vivirse como una polaridad magnética y complementaria muy presente en matrimonios; en cuadratura muestra desencuentros entre la autoexpresión de uno y la necesidad de resguardo emocional del otro.",
+      "title": "Sol y Luna"
+    },
+    "sun_sun": {
+      "conjunction": "Une ambas identidades bajo un mismo tono vital y facilita reconocerse de inmediato, aunque si faltan otros contrastes dinámicos en las cartas puede disminuir el estímulo mutuo con el tiempo.",
+      "core": "El contacto entre ambos Soles habla de cómo interactúan dos identidades centrales, sus propósitos de vida y su nivel de vitalidad y confianza al estar juntos. Refleja cuánto se alientan mutuamente o cuánto compiten por expresar su centro propio.",
+      "harmonious": "Las energías vitales fluyen en armonía, brindando estímulo espontáneo, respeto por la individualidad del otro y facilidad para compartir objetivos de vida.",
+      "keywords": [
+        "identidad central",
+        "vitalidad compartida",
+        "confianza mutua",
+        "propósito vital"
+      ],
+      "tense": "Pone en evidencia rumbos o formas distintas de afirmar la propia voluntad, invitando a reconocer el valor de la diferencia (especialmente en oposición) sin caer en luchas por el protagonismo.",
+      "title": "Sol y Sol"
+    },
+    "sun_venus": {
+      "conjunction": "Irradia calidez, simpatía y disfrute mutuo, haciendo que la presencia del Sol ilumine y celebre los afectos, el encanto y los valores de Venus.",
+      "core": "Combina el centro vital y alentador del Sol con la capacidad de Venus para armonizar, disfrutar y estimular la respuesta afectiva y romántica. Es un contacto amable que suele suavizar las asperezas del trato diario.",
+      "harmonious": "Aporta ternura, consideración y alegría compartida, reforzando la autoestima de ambos y haciendo que expresar cariño resulte fácil y grato.",
+      "keywords": [
+        "calidez afectiva",
+        "disfrute mutuo",
+        "aprecio y encanto",
+        "armonía cotidiana"
+      ],
+      "tense": "La atracción y el aprecio permanecen, pero pueden surgir desacuerdos en prioridades personales, gustos o formas de buscar placer y reconocimiento que requieren equilibrio.",
+      "title": "Sol y Venus"
+    },
+    "uranus_any": {
+      "conjunction": "Electriza el vínculo con frescura, originalidad y un despertar mental repentino que rompe inercias, aunque se resiste a cualquier rutina rígida.",
+      "core": "Urano acelera el ritmo de vida, electriza las percepciones, revoluciona actitudes y aporta una sacudida de aventura y novedad al planeta con el que se enlaza. Como señala Liz Greene, requiere espacio, autenticidad e ideales compartidos para no sentirse atrapado en moldes convencionales.",
+      "harmonious": "Favorece una complicidad fresca, creativa y respetuosa de la independencia mutua, manteniendo vivo el interés mediante ideas nuevas y proyectos originales.",
+      "keywords": [
+        "libertad y espacio",
+        "estímulo eléctrico",
+        "originalidad",
+        "cambio de patrones"
+      ],
+      "tense": "Provoca sacudidas, impaciencia o choque entre el deseo de cercanía constante y la necesidad de autonomía, funcionando mejor cuando ambos dejan margen para lo imprevisto y la vida propia.",
+      "title": "Urano y planeta del otro"
+    },
+    "venus_mars": {
+      "conjunction": "Enciende una atracción erótica y romántica inmediata donde la ternura y el deseo se funden con fuerza, generando intenso magnetismo físico.",
+      "core": "Es la polaridad clásica del intercambio amoroso y erótico: Venus atrae mediante el afecto, el encanto y el placer, mientras Marte impulsa el deseo con fuerza y decisión. Aunque aporta gran química inicial, Arroyo recuerda que para sostenerse a largo plazo necesita el respaldo de sintonías lunares más estables.",
+      "harmonious": "Une deseo y ternura en un ritmo fluido y placentero, favoreciendo una sexualidad entusiasta, complicidad romántica y disfrute mutuo en la vida social y afectiva.",
+      "keywords": [
+        "química erótica",
+        "atracción magnética",
+        "ternura y pasión",
+        "estímulo romántico"
+      ],
+      "tense": "Genera una chispa intensa mezclada con roces entre el ritmo afectivo de Venus y la impaciencia o empuje de Marte, alternando fascinación con choques en la forma de desear y seducir.",
+      "title": "Venus y Marte"
+    },
+    "venus_venus": {
+      "conjunction": "Revela una coincidencia directa en gustos, sensibilidad estética, gestos de cariño y manera de disfrutar la vida o administrar recursos cotidianos.",
+      "core": "El diálogo entre ambas Venus muestra cómo coinciden o contrastan las preferencias afectivas, los valores estéticos, la búsqueda de placer y hasta las actitudes hacia el dinero y el estilo de vida. Define cuánto se disfruta naturalmente de las mismas cosas al compartir el tiempo juntos.",
+      "harmonious": "Crea una armonía amable en la forma de dar y recibir afecto, compartir placeres y acordar hábitos cotidianos, suavizando posibles diferencias en otras áreas.",
+      "keywords": [
+        "gustos compartidos",
+        "valores y placer",
+        "estilo afectivo",
+        "armonía estética"
+      ],
+      "tense": "Marca diferencias en lo que cada uno valora, disfruta o espera en el plano afectivo y económico, pidiendo flexibilidad para apreciar el estilo del otro sin intentar cambiarlo.",
+      "title": "Venus y Venus"
+    }
+  }
+}; })(); };
 
   function __req(id) {
     if (__cache[id]) return __cache[id].exports;
@@ -11299,6 +15681,10 @@ function buildOfflineCuratedAnalysis(rawChart, cuspRuleMode = "bridge_3", cuspOr
     searchOfflineCities: loc.searchOfflineCities,
     formatCoordDms: loc.formatCoordDms,
     calculateOfflineRawChart: eph.calculateOfflineRawChart,
+    calculateOfflineSolarReturnChart: eph.calculateOfflineSolarReturnChart,
+    calculateOfflineSynastryChart: eph.calculateOfflineSynastryChart,
     buildOfflineCuratedAnalysis: intp.buildOfflineCuratedAnalysis,
+    buildOfflineSolarReturnAnalysis: intp.buildOfflineSolarReturnAnalysis,
+    buildOfflineSynastryAnalysis: intp.buildOfflineSynastryAnalysis,
   };
 })();

@@ -1,0 +1,94 @@
+{
+  "source": {
+    "author": "Curso Revolución Solar · Alexandre Volguine",
+    "title": "El Sol en las Casas de la Revolución Solar",
+    "chapter": "Casa anual del Sol, mochila del año anterior y desafío del año próximo"
+  },
+  "leoCuspNote": "La Casa de la Revolución Solar que tiene a Leo en su cúspide indica el ámbito donde el Sol proyecta y concreta la energía de su casa anual, enlazando ambos sectores de vida durante el año.",
+  "houses": {
+    "1": {
+      "title": "Sol de Revolución Solar en Casa 1",
+      "summary": "El foco vital del año eres tú mismo: energía potente, actividad personal, renovación de hábitos y posibilidad de asumir un nuevo rol con mayor brillo, dignidad y visibilidad.",
+      "previousBackpack": "Viene de Casa 4: haber consolidado una base interior de autoconocimiento y un entorno familiar o físico que brinde contención.",
+      "nextChallenge": "Hacia Casa 10: trasladar la evolución personal lograda este año a decisiones y avances concretos en el plano profesional.",
+      "keywords": ["Nuevo rol", "Vitalidad", "Hábitos", "Brillo personal"]
+    },
+    "2": {
+      "title": "Sol de Revolución Solar en Casa 2",
+      "summary": "Los temas económicos, el desarrollo de talentos para generar ingresos y la organización financiera ocupan el centro del año. Puede traer compras, ventas o inversiones relevantes y un llamado a afirmar tu autovalor.",
+      "previousBackpack": "Viene de Casa 5: ideas creativas para iniciar proyectos productivos y un aumento de autovaloración tras expresar lo propio.",
+      "nextChallenge": "Hacia Casa 11: a partir de la estabilidad material lograda, proyectarse hacia nuevos objetivos y ampliar la vida social.",
+      "keywords": ["Ingresos", "Talentos", "Organización financiera", "Autovalor"]
+    },
+    "3": {
+      "title": "Sol de Revolución Solar en Casa 3",
+      "summary": "Año de creatividad intelectual, estudios, cursos, trámites o gestiones importantes y numerosos desplazamientos. También puede cobrar protagonismo el vínculo con hermanos o el entorno cotidiano.",
+      "previousBackpack": "Viene de Casa 6: una rutina ordenada y el cuidado del cuerpo que permiten a la mente funcionar con mayor lucidez.",
+      "nextChallenge": "Hacia Casa 12: utilizar la información y el aprendizaje acumulados para iniciar un proceso más profundo de investigación interior.",
+      "keywords": ["Estudios", "Creatividad mental", "Desplazamientos", "Entorno cercano"]
+    },
+    "4": {
+      "title": "Sol de Revolución Solar en Casa 4",
+      "summary": "El hogar, la familia y la necesidad de contención y protección toman protagonismo. Destaca tu rol dentro del núcleo familiar, las figuras protectoras y los asuntos vinculados a vivienda o bienes inmuebles.",
+      "previousBackpack": "Viene de Casa 7: haber construido vínculos más sólidos y mejorado la cooperación y el intercambio social.",
+      "nextChallenge": "Hacia Casa 1: apoyarse en una base emocional, familiar y física más firme para fijar metas propias y evolucionar personalmente.",
+      "keywords": ["Hogar", "Familia", "Contención", "Base interior"]
+    },
+    "5": {
+      "title": "Sol de Revolución Solar en Casa 5",
+      "summary": "Año de voluntad creadora, afirmación de la autoestima y deseo de concebir, fundar o impulsar algo propio. Destacan la expresión personal, el romance, el disfrute y el vínculo con hijos o creaciones.",
+      "previousBackpack": "Viene de Casa 8: liberación de ataduras tras procesos de cambio profundo que permite expresarse ahora con mayor soltura.",
+      "nextChallenge": "Hacia Casa 2: fortalecer el sentido del propio valor traduciendo la expresión creativa y afectiva en recursos concretos.",
+      "keywords": ["Creación", "Autoestima", "Afectos", "Proyectos propios"]
+    },
+    "6": {
+      "title": "Sol de Revolución Solar en Casa 6",
+      "summary": "La atención diaria se concentra en el trabajo, la organización laboral y el cuidado de la salud. Busca desplegar creatividad, eficiencia y confianza en tus tareas cotidianas, evitando el desgaste por decisiones apresuradas.",
+      "previousBackpack": "Viene de Casa 9: una visión más amplia de la vida que permite valorar el trabajo diario e integrar mente y cuerpo.",
+      "nextChallenge": "Hacia Casa 3: apoyarse en una rutina ordenada y una salud fortalecida para desplegar mayor actividad intelectual y comunicativa.",
+      "keywords": ["Organización laboral", "Rutina", "Salud", "Eficiencia"]
+    },
+    "7": {
+      "title": "Sol de Revolución Solar en Casa 7",
+      "summary": "El año gira en torno a la pareja, las sociedades, alianzas y negociaciones. Favorece la colaboración y los acuerdos con personas influyentes, así como el brillo social a través de vínculos y asociados.",
+      "previousBackpack": "Viene de Casa 10: decisiones profesionales relevantes que abren nuevas puertas sociales o impulsan la formación de sociedades.",
+      "nextChallenge": "Hacia Casa 4: llevar la armonía y cooperación alcanzadas en los vínculos hacia una mayor definición emocional y consolidación del hogar.",
+      "keywords": ["Alianzas", "Pareja", "Sociedades", "Acuerdos"]
+    },
+    "8": {
+      "title": "Sol de Revolución Solar en Casa 8",
+      "summary": "Año de transformación profunda, cierres necesarios y enfoque en finanzas compartidas, herencias, créditos o acuerdos económicos con otros. Pide lucidez y madurez para atravesar cambios y resolver litigios o deudas.",
+      "previousBackpack": "Viene de Casa 11: capacidad de cuestionar apariencias sociales en busca de una aproximación más sincera a la propia vida.",
+      "nextChallenge": "Hacia Casa 5: completar los cambios internos necesarios para expresarse luego con autenticidad y creatividad.",
+      "keywords": ["Transformación", "Finanzas compartidas", "Depuración", "Profundidad"]
+    },
+    "9": {
+      "title": "Sol de Revolución Solar en Casa 9",
+      "summary": "Año de expansión mental y vital: viajes largos, vínculos fructíferos con el extranjero, inicio o culminación de estudios superiores y ampliación de creencias, ambiciones o horizontes filosóficos.",
+      "previousBackpack": "Viene de Casa 12: autoconocimiento y sensibilidad espiritual que otorgan a las ideas y creencias un sentido más personal.",
+      "nextChallenge": "Hacia Casa 6: bajar a tierra las creencias y aprendizajes, ordenándolos en aplicaciones prácticas y cotidianas.",
+      "keywords": ["Viajes largos", "Estudios superiores", "Extranjero", "Expansión"]
+    },
+    "10": {
+      "title": "Sol de Revolución Solar en Casa 10",
+      "summary": "Ciclo clave de decisiones e impulso profesional: establecer tu lugar en la sociedad, asumir puestos de mayor responsabilidad y recibir reconocimiento o proyección pública por tu desempeño.",
+      "previousBackpack": "Viene de Casa 1: haber definido con claridad los objetivos y deseos personales que ahora buscan concretarse públicamente.",
+      "nextChallenge": "Hacia Casa 7: emplear la madurez y las herramientas ganadas en lo profesional para construir alianzas y vínculos constructivos.",
+      "keywords": ["Profesión", "Reconocimiento", "Responsabilidad", "Proyección social"]
+    },
+    "11": {
+      "title": "Sol de Revolución Solar en Casa 11",
+      "summary": "Renovación del círculo de amistades, grupos o clientes, con apoyo de personas influyentes o afines. Es un año propicio para concretar anhelos, proyectos a futuro y ampliar redes de pertenencia.",
+      "previousBackpack": "Viene de Casa 2: estabilidad y autovaloración consolidadas que habilitan amistades y proyectos colectivos más abiertos.",
+      "nextChallenge": "Hacia Casa 8: usar lo aprendido en el intercambio grupal y la apertura mental para profundizar en un cambio interno e intuitivo.",
+      "keywords": ["Amistades", "Proyectos", "Anhelos", "Redes y grupos"]
+    },
+    "12": {
+      "title": "Sol de Revolución Solar en Casa 12",
+      "summary": "Año de recogimiento, meditación, actividades tras bambalinas o asuntos reservados. El Sol ilumina procesos internos o cuestiones de salud que venían incubándose para que puedan ser atendidas, sanadas y cerradas conscientemente.",
+      "previousBackpack": "Viene de Casa 3: mayor comprensión de los propios mecanismos mentales para trascenderlos hacia una mirada espiritual más amplia.",
+      "nextChallenge": "Hacia Casa 9: sacar a la luz, publicar o proyectar hacia afuera los proyectos gestados en silencio durante este año.",
+      "keywords": ["Recogimiento", "Sanación", "Mundo interior", "Gestación silenciosa"]
+    }
+  }
+}

@@ -176,9 +176,12 @@
     const R_ASPECT = 117;
     const R_CORE = 38;
 
+    const isSynastry = rawChart.chartType === "synastry" && Boolean(rawChart.synastry);
+    const syn = rawChart.synastry;
     const hasHouses = !rawChart.metadata.unknownTime && rawChart.houses.length === 12;
     const refLeftLon = hasHouses ? rawChart.houses[0].longitude : 0;
-    const selPlanet = rawChart.planets.find((p) => p.key === selectedKey) || null;
+    const selPlanet = !isSynastry ? rawChart.planets.find((p) => p.key === selectedKey) || null : null;
+    const rAspectEff = isSynastry ? 96 : R_ASPECT;
 
     const svg = el("svg", { viewBox: `0 0 ${size} ${size}`, class: "natal-wheel-svg", role: "img" });
     const defs = el("defs");
@@ -258,8 +261,13 @@
     }
 
     svg.appendChild(el("circle", { cx, cy, r: R_ZODIAC_IN, fill: "none", stroke: "#C9A25B", "stroke-width": 1.15, "stroke-opacity": 0.65 }));
-    svg.appendChild(el("circle", { cx, cy, r: R_PLANET, fill: "none", stroke: "rgba(217,183,116,0.1)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
-    svg.appendChild(el("circle", { cx, cy, r: R_ASPECT, fill: "rgba(7,5,15,0.72)", stroke: "rgba(217,183,116,0.34)", "stroke-width": 1.1 }));
+    if (isSynastry) {
+      svg.appendChild(el("circle", { cx, cy, r: 151, fill: "none", stroke: "rgba(185,157,246,0.24)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
+      svg.appendChild(el("circle", { cx, cy, r: 122, fill: "none", stroke: "rgba(217,183,116,0.24)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
+    } else {
+      svg.appendChild(el("circle", { cx, cy, r: R_PLANET, fill: "none", stroke: "rgba(217,183,116,0.1)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
+    }
+    svg.appendChild(el("circle", { cx, cy, r: rAspectEff, fill: "rgba(7,5,15,0.72)", stroke: "rgba(217,183,116,0.34)", "stroke-width": 1.1 }));
 
     // 2. Casas y Ejes
     if (hasHouses) {
@@ -299,27 +307,53 @@
     }
 
     // 3. Cuerdas de Aspectos: TODAS SIEMPRE VISIBLES + capa brillante para el planeta seleccionado
-    const bodyLonMap = {};
-    rawChart.planets.forEach((p) => {
-      bodyLonMap[p.key] = p.longitude;
-    });
-
-    const chords = rawChart.aspects
-      .filter((asp) => asp.point2Key !== "ac" && asp.point2Key !== "mc" && (showMinor || asp.major))
-      .map((asp) => {
-        const lon1 = bodyLonMap[asp.point1Key];
-        const lon2 = bodyLonMap[asp.point2Key];
-        if (lon1 === undefined || lon2 === undefined) return null;
-        const p1 = polar(cx, cy, R_ASPECT - 3, lonToSvgDeg(lon1, refLeftLon));
-        const p2 = polar(cx, cy, R_ASPECT - 3, lonToSvgDeg(lon2, refLeftLon));
-        let stroke = "#6D9AD8";
-        if (asp.nature === "tense") stroke = "#D96B52";
-        else if (asp.nature === "conjunction") stroke = "#F4E0B5";
-        else if (asp.nature === "minor") stroke = "#6EA687";
-        const isSel = Boolean(selectedKey && (asp.point1Key === selectedKey || asp.point2Key === selectedKey));
-        return { asp, p1, p2, stroke, isSel };
-      })
-      .filter(Boolean);
+    let chords = [];
+    if (isSynastry && syn) {
+      const lonA = {};
+      const lonB = {};
+      syn.personA.planets.forEach((p) => { lonA[p.key] = p.longitude; });
+      syn.personB.planets.forEach((p) => { lonB[p.key] = p.longitude; });
+      if (syn.personA.houses.length === 12) lonA.ac = syn.personA.houses[0].longitude;
+      if (syn.personB.houses.length === 12) lonB.ac = syn.personB.houses[0].longitude;
+      chords = syn.interAspects
+        .slice(0, 40)
+        .map((asp) => {
+          const l1 = lonA[asp.person1PointKey];
+          const l2 = lonB[asp.person2PointKey];
+          if (l1 === undefined || l2 === undefined) return null;
+          const p1 = polar(cx, cy, rAspectEff - 3, lonToSvgDeg(l1, refLeftLon));
+          const p2 = polar(cx, cy, rAspectEff - 3, lonToSvgDeg(l2, refLeftLon));
+          let stroke = "#6D9AD8";
+          if (asp.nature === "tense") stroke = "#D96B52";
+          else if (asp.nature === "conjunction") stroke = "#F4E0B5";
+          const isSel = Boolean(
+            selectedKey && (selectedKey === `A:${asp.person1PointKey}` || selectedKey === `B:${asp.person2PointKey}`)
+          );
+          return { asp: { nature: asp.nature, timeSensitive: false }, p1, p2, stroke, isSel };
+        })
+        .filter(Boolean);
+    } else {
+      const bodyLonMap = {};
+      rawChart.planets.forEach((p) => {
+        bodyLonMap[p.key] = p.longitude;
+      });
+      chords = rawChart.aspects
+        .filter((asp) => asp.point2Key !== "ac" && asp.point2Key !== "mc" && (showMinor || asp.major))
+        .map((asp) => {
+          const lon1 = bodyLonMap[asp.point1Key];
+          const lon2 = bodyLonMap[asp.point2Key];
+          if (lon1 === undefined || lon2 === undefined) return null;
+          const p1 = polar(cx, cy, rAspectEff - 3, lonToSvgDeg(lon1, refLeftLon));
+          const p2 = polar(cx, cy, rAspectEff - 3, lonToSvgDeg(lon2, refLeftLon));
+          let stroke = "#6D9AD8";
+          if (asp.nature === "tense") stroke = "#D96B52";
+          else if (asp.nature === "conjunction") stroke = "#F4E0B5";
+          else if (asp.nature === "minor") stroke = "#6EA687";
+          const isSel = Boolean(selectedKey && (asp.point1Key === selectedKey || asp.point2Key === selectedKey));
+          return { asp, p1, p2, stroke, isSel };
+        })
+        .filter(Boolean);
+    }
 
     const gAspBase = el("g");
     chords.forEach(({ asp, p1, p2, stroke, isSel }) => {
@@ -394,55 +428,98 @@
       );
     }
 
-    // 4. Medallones Planetarios
-    const spreadPlanets = resolvePlanetAngles(rawChart.planets, 8.0);
+    // 4. Medallones Planetarios (Bi-Rueda en Sinastría o Anillo Único en Natal/RS)
     const gPlanets = el("g");
-    spreadPlanets.forEach((p) => {
-      const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
-      const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
-      const pRim = polar(cx, cy, R_ZODIAC_IN, trueSvg);
-      const pTick = polar(cx, cy, R_HOUSE_TICK - 2, trueSvg);
-      const pGuideEnd = polar(cx, cy, R_PLANET + 15, dispSvg);
-      const pGlyph = polar(cx, cy, R_PLANET, dispSvg);
-      const pDeg = polar(cx, cy, R_DEG_LABEL, dispSvg);
-      const pDot = polar(cx, cy, R_ASPECT - 3, trueSvg);
-      const isSel = selectedKey === p.key;
+    if (isSynastry && syn) {
+      const spreadB = resolvePlanetAngles(syn.personB.planets.filter((p) => p.key !== "true_node"), 8.5);
+      spreadB.forEach((p) => {
+        const keyB = `B:${p.key}`;
+        const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
+        const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
+        const pRim = polar(cx, cy, R_ZODIAC_IN, trueSvg);
+        const pGlyph = polar(cx, cy, 151, dispSvg);
+        const pDot = polar(cx, cy, rAspectEff - 3, trueSvg);
+        const isSel = selectedKey === keyB;
 
-      gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.8 : 2.3, fill: isSel ? "#F4E0B5" : EL_COLOR[p.element] }));
-      gPlanets.appendChild(
-        el("path", {
-          d: `M ${pRim.x.toFixed(1)} ${pRim.y.toFixed(1)} L ${pTick.x.toFixed(1)} ${pTick.y.toFixed(1)} L ${pGuideEnd.x.toFixed(1)} ${pGuideEnd.y.toFixed(1)}`,
-          fill: "none",
-          stroke: isSel ? "#F4E0B5" : EL_COLOR[p.element],
-          "stroke-width": isSel ? 1.8 : 0.9,
-          "stroke-opacity": isSel ? 1 : 0.72,
-        })
-      );
-
-      const gNode = el("g", { style: "cursor:pointer;" });
-      if (isSel) gNode.appendChild(el("circle", { cx: pGlyph.x, cy: pGlyph.y, r: 24, fill: "url(#planetHalo)" }));
-      gNode.appendChild(
-        el("circle", {
-          cx: pGlyph.x,
-          cy: pGlyph.y,
-          r: 15,
-          fill: isSel ? "#291D4A" : "#110C21",
-          stroke: isSel ? "#F4E0B5" : "rgba(217,183,116,0.42)",
-          "stroke-width": isSel ? 2 : 1.05,
-        })
-      );
-      appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 16.5, isSel ? "#F4E0B5" : "#F2EBD9", 1.75);
-      if (p.displayRetrograde) {
-        gNode.appendChild(el("text", { x: pGlyph.x + 12, y: pGlyph.y + 11, fill: "#D96B52", "font-size": 9, "font-weight": 700, "font-family": "Cinzel, serif", "text-anchor": "middle" }, "Rx"));
-      }
-      gNode.appendChild(
-        el("text", { x: pDeg.x, y: pDeg.y, fill: isSel ? "#F4E0B5" : "#B5A8CA", "font-size": 8.5, "font-weight": isSel ? 700 : 500, "font-family": "Cinzel, serif", "text-anchor": "middle", "dominant-baseline": "central" }, `${p.degree}°${String(p.minute).padStart(2, "0")}'`)
-      );
-      gNode.addEventListener("click", () => {
-        if (typeof onSelectPlanet === "function") onSelectPlanet(isSel ? null : p.key);
+        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.6 : 2.1, fill: isSel ? "#E5D5FF" : "#B99DF6" }));
+        gPlanets.appendChild(el("line", { x1: pRim.x, y1: pRim.y, x2: pGlyph.x, y2: pGlyph.y, stroke: isSel ? "#E5D5FF" : "rgba(185,157,246,0.5)", "stroke-width": isSel ? 1.5 : 0.75 }));
+        const gNode = el("g", { style: "cursor:pointer;" });
+        gNode.appendChild(el("circle", { cx: pGlyph.x, cy: pGlyph.y, r: 12.5, fill: isSel ? "#35225F" : "#150F2B", stroke: isSel ? "#E5D5FF" : "#B99DF6", "stroke-width": isSel ? 2 : 1.15 }));
+        appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 13.5, isSel ? "#FFFFFF" : "#DECFFF", 1.7);
+        gNode.addEventListener("click", () => {
+          if (typeof onSelectPlanet === "function") onSelectPlanet(isSel ? null : keyB);
+        });
+        gPlanets.appendChild(gNode);
       });
-      gPlanets.appendChild(gNode);
-    });
+
+      const spreadA = resolvePlanetAngles(syn.personA.planets.filter((p) => p.key !== "true_node"), 9.5);
+      spreadA.forEach((p) => {
+        const keyA = `A:${p.key}`;
+        const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
+        const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
+        const pGlyph = polar(cx, cy, 122, dispSvg);
+        const pDot = polar(cx, cy, rAspectEff - 3, trueSvg);
+        const isSel = selectedKey === keyA;
+
+        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.6 : 2.1, fill: isSel ? "#F4E0B5" : "#D9B774" }));
+        gPlanets.appendChild(el("line", { x1: pDot.x, y1: pDot.y, x2: pGlyph.x, y2: pGlyph.y, stroke: isSel ? "#F4E0B5" : "rgba(217,183,116,0.5)", "stroke-width": isSel ? 1.5 : 0.75 }));
+        const gNode = el("g", { style: "cursor:pointer;" });
+        gNode.appendChild(el("circle", { cx: pGlyph.x, cy: pGlyph.y, r: 12.5, fill: isSel ? "#2C1F4A" : "#110C21", stroke: isSel ? "#F4E0B5" : "#D9B774", "stroke-width": isSel ? 2 : 1.15 }));
+        appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 13.5, isSel ? "#F4E0B5" : "#F2EBD9", 1.7);
+        gNode.addEventListener("click", () => {
+          if (typeof onSelectPlanet === "function") onSelectPlanet(isSel ? null : keyA);
+        });
+        gPlanets.appendChild(gNode);
+      });
+    } else {
+      const spreadPlanets = resolvePlanetAngles(rawChart.planets, 8.0);
+      spreadPlanets.forEach((p) => {
+        const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
+        const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
+        const pRim = polar(cx, cy, R_ZODIAC_IN, trueSvg);
+        const pTick = polar(cx, cy, R_HOUSE_TICK - 2, trueSvg);
+        const pGuideEnd = polar(cx, cy, R_PLANET + 15, dispSvg);
+        const pGlyph = polar(cx, cy, R_PLANET, dispSvg);
+        const pDeg = polar(cx, cy, R_DEG_LABEL, dispSvg);
+        const pDot = polar(cx, cy, R_ASPECT - 3, trueSvg);
+        const isSel = selectedKey === p.key;
+
+        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.8 : 2.3, fill: isSel ? "#F4E0B5" : EL_COLOR[p.element] }));
+        gPlanets.appendChild(
+          el("path", {
+            d: `M ${pRim.x.toFixed(1)} ${pRim.y.toFixed(1)} L ${pTick.x.toFixed(1)} ${pTick.y.toFixed(1)} L ${pGuideEnd.x.toFixed(1)} ${pGuideEnd.y.toFixed(1)}`,
+            fill: "none",
+            stroke: isSel ? "#F4E0B5" : EL_COLOR[p.element],
+            "stroke-width": isSel ? 1.8 : 0.9,
+            "stroke-opacity": isSel ? 1 : 0.72,
+          })
+        );
+
+        const gNode = el("g", { style: "cursor:pointer;" });
+        if (isSel) gNode.appendChild(el("circle", { cx: pGlyph.x, cy: pGlyph.y, r: 24, fill: "url(#planetHalo)" }));
+        gNode.appendChild(
+          el("circle", {
+            cx: pGlyph.x,
+            cy: pGlyph.y,
+            r: 15,
+            fill: isSel ? "#291D4A" : "#110C21",
+            stroke: isSel ? "#F4E0B5" : "rgba(217,183,116,0.42)",
+            "stroke-width": isSel ? 2 : 1.05,
+          })
+        );
+        appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 16.5, isSel ? "#F4E0B5" : "#F2EBD9", 1.75);
+        if (p.displayRetrograde) {
+          gNode.appendChild(el("text", { x: pGlyph.x + 12, y: pGlyph.y + 11, fill: "#D96B52", "font-size": 9, "font-weight": 700, "font-family": "Cinzel, serif", "text-anchor": "middle" }, "Rx"));
+        }
+        gNode.appendChild(
+          el("text", { x: pDeg.x, y: pDeg.y, fill: isSel ? "#F4E0B5" : "#B5A8CA", "font-size": 8.5, "font-weight": isSel ? 700 : 500, "font-family": "Cinzel, serif", "text-anchor": "middle", "dominant-baseline": "central" }, `${p.degree}°${String(p.minute).padStart(2, "0")}'`)
+        );
+        gNode.addEventListener("click", () => {
+          if (typeof onSelectPlanet === "function") onSelectPlanet(isSel ? null : p.key);
+        });
+        gPlanets.appendChild(gNode);
+      });
+    }
     svg.appendChild(gPlanets);
     container.appendChild(svg);
   };

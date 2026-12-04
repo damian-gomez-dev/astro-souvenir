@@ -63,12 +63,25 @@ export async function loadSavedProfiles(): Promise<SavedBirthProfile[]> {
   }
 }
 
+function isSamePersonSignature(a: BirthProfileInput, b: BirthProfileInput): boolean {
+  return (
+    a.fullName.trim().toLowerCase() === b.fullName.trim().toLowerCase() &&
+    a.birthDate.trim() === b.birthDate.trim() &&
+    Boolean(a.unknownTime) === Boolean(b.unknownTime) &&
+    (a.unknownTime || a.birthTime.trim() === b.birthTime.trim()) &&
+    a.locationName.trim().toLowerCase() === b.locationName.trim().toLowerCase()
+  );
+}
+
 export async function saveBirthProfile(
   input: BirthProfileInput
 ): Promise<{ profiles: SavedBirthProfile[]; saved: SavedBirthProfile }> {
   const current = await loadSavedProfiles();
-  const existing = input.id ? current.find((p) => p.id === input.id) : undefined;
-  const id = existing?.id || input.id || `profile-${Date.now()}`;
+  // Solo sobrescribimos si viene un id explícito de edición o si es exactamente la misma persona/datos
+  const existingById = input.id ? current.find((p) => p.id === input.id) : undefined;
+  const existingDuplicate = !existingById ? current.find((p) => isSamePersonSignature(p, input)) : undefined;
+  const existing = existingById || existingDuplicate;
+  const id = existing?.id || `profile-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   const shouldBeFavorite =
     current.length === 0 ? true : input.isFavorite !== undefined ? Boolean(input.isFavorite) : Boolean(existing?.isFavorite);
 

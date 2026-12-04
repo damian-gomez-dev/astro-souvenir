@@ -18,7 +18,7 @@ import {
   IconStarSeal,
 } from "./src/components/AstroGlyphs";
 import { StarfieldBackdrop } from "./src/components/MysticChrome";
-import { calculateOfflineRawChart } from "./src/core/ephemeris";
+import { calculateOfflineRawChart, calculateOfflineSolarReturnChart, calculateOfflineSynastryChart } from "./src/core/ephemeris";
 import { buildOfflineCuratedAnalysis } from "./src/core/interpreter";
 import {
   deleteSavedProfile,
@@ -31,12 +31,27 @@ import { AnalysisScreen } from "./src/screens/AnalysisScreen";
 import { BirthFormScreen } from "./src/screens/BirthFormScreen";
 import { RawChartScreen } from "./src/screens/RawChartScreen";
 import { COLORS, FONTS, RADIUS } from "./src/theme/colors";
-import { BirthProfileInput, SavedBirthProfile } from "./src/types/astrology";
+import { BirthProfileInput, ChartTypeKey, SavedBirthProfile, SolarReturnOptions } from "./src/types/astrology";
 
 type MainTab = "form" | "raw" | "analysis";
 
+const CHART_TYPE_LABELS: Record<ChartTypeKey, string> = {
+  natal: "Carta natal",
+  solar_return: "Revolución Solar",
+  solar_progressed: "Rev. Solar Progresada",
+  synastry: "Sinastría de Parejas",
+};
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<MainTab>("form");
+  const [chartType, setChartType] = useState<ChartTypeKey>("natal");
+  const [solarReturnOptions, setSolarReturnOptions] = useState<SolarReturnOptions>({
+    targetYear: new Date().getFullYear(),
+  });
+  const [synastryIds, setSynastryIds] = useState<{ aId: string | null; bId: string | null }>({
+    aId: null,
+    bId: null,
+  });
   const [profileInput, setProfileInput] = useState<BirthProfileInput | null>(null);
   const [savedProfiles, setSavedProfiles] = useState<SavedBirthProfile[]>([]);
   const [navGuardNotice, setNavGuardNotice] = useState<string | null>(null);
@@ -61,10 +76,22 @@ export default function App() {
   const favoriteProfile = useMemo(() => getFavoriteProfile(savedProfiles), [savedProfiles]);
   const hasSavedCharts = savedProfiles.length > 0 && profileInput !== null;
 
-  const rawChart = useMemo(
-    () => (profileInput ? calculateOfflineRawChart(profileInput) : null),
-    [profileInput]
-  );
+  const rawChart = useMemo(() => {
+    if (chartType === "synastry") {
+      if (savedProfiles.length < 2) return null;
+      const profA = savedProfiles.find((p) => p.id === synastryIds.aId) || savedProfiles[0];
+      const profB =
+        savedProfiles.find((p) => p.id === synastryIds.bId && p.id !== profA.id) ||
+        savedProfiles.find((p) => p.id !== profA.id);
+      if (!profA || !profB) return null;
+      return calculateOfflineSynastryChart(profA, profB);
+    }
+    if (!profileInput) return null;
+    if (chartType === "solar_return") {
+      return calculateOfflineSolarReturnChart(profileInput, solarReturnOptions).solarReturnChart;
+    }
+    return calculateOfflineRawChart(profileInput);
+  }, [profileInput, chartType, solarReturnOptions, savedProfiles, synastryIds]);
   // Regla fija de 3° (Dual / Puente silencioso)
   const analysis = useMemo(
     () => (rawChart ? buildOfflineCuratedAnalysis(rawChart, "bridge_3", 3.0) : null),
@@ -83,10 +110,24 @@ export default function App() {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
 
-  const handleCalculate = async (nextInput: BirthProfileInput) => {
+  const handleCalculate = async (
+    nextInput: BirthProfileInput,
+    selectedChartType: ChartTypeKey,
+    srOpts: SolarReturnOptions
+  ) => {
     const { profiles, saved } = await saveBirthProfile(nextInput);
     setSavedProfiles(profiles);
     setProfileInput(saved);
+    setChartType(selectedChartType);
+    setSolarReturnOptions(srOpts);
+    setNavGuardNotice(null);
+    setActiveTab("raw");
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
+
+  const handleCalculateSynastry = (aId: string, bId: string) => {
+    setSynastryIds({ aId, bId });
+    setChartType("synastry");
     setNavGuardNotice(null);
     setActiveTab("raw");
     scrollRef.current?.scrollTo({ y: 0, animated: false });
@@ -176,14 +217,20 @@ export default function App() {
         {activeTab === "form" && (
           <BirthFormScreen
             initialInput={profileInput}
+            initialChartType={chartType}
+            initialSolarReturnOptions={solarReturnOptions}
+            initialSynastryIds={synastryIds}
             savedProfiles={savedProfiles}
             guardNotice={navGuardNotice}
             onCalculate={handleCalculate}
+            onCalculateSynastry={handleCalculateSynastry}
+            onChartTypeChange={setChartType}
             onSaveProfile={handleSaveProfile}
             onSetFavorite={handleSetFavorite}
             onDeleteProfile={handleDeleteProfile}
             onSelectSavedProfile={(p) => {
               setProfileInput(p);
+              if (chartType === "synastry") setChartType("natal");
               setNavGuardNotice(null);
               setActiveTab("raw");
               scrollRef.current?.scrollTo({ y: 0, animated: false });
@@ -224,7 +271,9 @@ export default function App() {
         >
           {activeTab === "raw" && <View style={styles.tabIndicator} />}
           <IconAstrolabeTab size={18} color={activeTab === "raw" ? COLORS.goldBright : COLORS.textMuted} />
-          <Text style={[styles.tabLabel, activeTab === "raw" && styles.tabTxtActive]}>Carta natal</Text>
+          <Text style={[styles.tabLabel, activeTab === "raw" && styles.tabTxtActive]} numberOfLines={1}>
+            {CHART_TYPE_LABELS[chartType]}
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity

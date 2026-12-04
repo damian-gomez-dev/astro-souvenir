@@ -1,0 +1,258 @@
+{
+  "source": {
+    "author": "Stephen Arroyo · Liz Greene",
+    "title": "Person-to-Person Astrology & Relationships and How to Survive Them",
+    "chapter": "Aspectos Inter-Carta y Dinámicas Psicológicas del Vínculo"
+  },
+  "aspectNatures": {
+    "conjunction": "Es el aspecto más potente de la sinastría y señala la fusión e interacción más intensa entre dos energías, creando un foco dinámico que ambas personas perciben de inmediato. Su vivencia depende por completo de los planetas y signos implicados, del grado de exactitud del contacto y de cómo dialoga con el resto de ambas cartas.",
+    "opposition": "Segundo en intensidad, une puntos opuestos del zodíaco que comparten mucho en común pero abordan la vida desde polos muy distintos, combinando a menudo atracción y conflicto. Aunque algunas oposiciones reflejan posturas difíciles de conciliar, muchas —sobre todo con el Ascendente, la Luna o Venus— aportan una complementariedad estimulante y una grata sensación de reciprocidad y plenitud.",
+    "sextile": "Aunque su intensidad energética resulta menos obvia a primera vista, constituye un sólido factor de compatibilidad al tejer un intercambio de fondo amable, alentador y constructivo. Al enlazar por lo general elementos afines (Tierra con Agua o Fuego con Aire), facilita una mezcla fluida de energías mediante el aprendizaje mutuo, la apertura y un dar y recibir constante.",
+    "square": "Suele vincular elementos dispares y exige a ambas personas un esfuerzo consciente para ajustarse a enfoques divergentes en las áreas señaladas por los planetas implicados. Si bien algunas cuadraturas se sienten como fricción, estática o bloqueo, otras actúan como retos creativos que invitan a contener la tensión para abrir paso a una nueva perspectiva y forma de relacionarse.",
+    "trine": "Representa un flujo energético natural entre signos del mismo elemento, favoreciendo la comprensión espontánea, el estímulo mutuo y una cooperación disfrutable hacia metas compartidas. Cuando incluye planetas personales o el Ascendente de al menos una persona, ayuda en gran medida a suavizar las tensiones que aparezcan en otros puntos de la comparación."
+  },
+  "bondThemes": {
+    "enduring_saturn": "Saturno actúa como un principio realista y un pegamento tenaz que ayuda a la pareja a sostenerse a través de las dificultades prácticas y del paso del tiempo mediante la responsabilidad y la lealtad compartidas. Lejos de prometer un éxtasis romántico sin esfuerzo, pide dejar de exigir un amor perfecto y aceptar los límites humanos para construir una base emocional sólida ladrillo a ladrillo. Cuando se enfrenta con honestidad en lugar de miedo o frialdad, esa contención se vuelve un compromiso duradero y maduro.",
+    "freedom_uranus": "Urano resiste las estructuras rígidas, los roles convencionales y cualquier forma de posesividad o dependencia emocional que resulte asfixiante, porque necesita aire, espacio y un horizonte compartido de ideales. Una impronta uraniana no condena el vínculo a la ruptura, sino que pide evitar la exigencia de una fusión emocional constante e intolerable para esta energía. La relación respira y se mantiene viva cuando ambos respetan la libertad individual y canalizan esa inquietud en amistades o proyectos creativos, intelectuales o sociales.",
+    "hard_aspects_growth": "Los aspectos tensos —en especial las cuadraturas— representan un choque entre dos principios igualmente válidos que se disputan el mando y generan una incomodidad imposible de ignorar. En su sentido más profundo, esa fricción es el crisol de la creatividad, pues impulsa que de la lucha emerja una tercera vía, una forma nueva de ver y de vincularse. Si la pareja evita proyectar el conflicto hacia afuera o reprimir un polo y logra sostener la tensión con conciencia, el aspecto duro se transforma en un motor genuino de cambio y crecimiento.",
+    "healing_chiron": "Quirón toca heridas tempranas, hipersensibilidad y un trasfondo de desconfianza que pueden activar defensas emocionales o la expectativa inconsciente de volver a ser lastimado o rechazado. Sin embargo, junto con Saturno, Quirón es uno de los grandes realistas del vínculo: al sacar el dolor a la luz del diálogo en lugar de ocultarlo, ayuda a soltar las ilusiones juveniles del amor idealizado. Desde esa conciencia, enseña compasión y tolerancia ante los límites humanos para amar a una pareja real e imperfecta.",
+    "idealization_neptune": "Neptuno anhela una unidad sin fronteras, un amor perfecto y un estado de fusión y éxtasis que trascienda la soledad humana, impregnando el inicio del vínculo de magia, romanticismo y profunda empatía. Como ninguna pareja de carne y hueso puede sostener de forma permanente ese ideal absoluto, conviene cuidar el riesgo de evadir conflictos, confundir límites o caer en la desilusión cuando aflora lo cotidiano. El vínculo se cuida al aceptar los límites reales del otro y dar a Neptuno salidas imaginativas —como el arte, la espiritualidad o la compasión— sin cargar a la pareja con expectativas imposibles.",
+    "intensity_pluto": "Plutón y los contactos Venus-Plutón viven el apego con enorme lealtad y una intensidad de vida o muerte, donde amar se entrelaza con la sensación de supervivencia psíquica. Cuando el miedo al abandono o a la humillación vuelve intolerable la vulnerabilidad, pueden aparecer juegos psicológicos, celos, secretismo o intentos de mantener el control emocional. Reconocer esa profundidad con conciencia permite atravesar las crisis sin caer en luchas de poder, convirtiendo la pasión en un vínculo honesto y profundamente transformador."
+  },
+  "pairDynamics": {
+    "ascendant_any": {
+      "conjunction": "Despierta una resonancia inmediata y magnética entre la presencia vital de una persona y la energía planetaria de la otra, marcando un encuentro muy significativo en el día a día.",
+      "core": "El Ascendente expresa el temperamento y el modo directo de abordar la vida, por lo que sus contactos estrechos con planetas de la otra persona figuran entre los lazos más importantes y duraderos de una sinastría. Además, cualquier planeta opuesto al Ascendente cae en conjunción con el Descendente, activando un polo vincular de enorme peso en la calidad de la relación.",
+      "harmonious": "Brinda afinidad natural en el temperamento y en la forma de moverse por la vida, facilitando la convivencia cotidiana, el entendimiento espontáneo y la compatibilidad a largo plazo.",
+      "keywords": [
+        "temperamento",
+        "presencia mutua",
+        "Descendente",
+        "vínculo significativo"
+      ],
+      "tense": "Si es una oposición, activa directamente el Descendente generando un fuerte imán vincular de atracción y complementariedad; si es una cuadratura, marca contrastes de temperamento que piden respeto por ritmos distintos.",
+      "title": "Ascendente y planeta del otro"
+    },
+    "chiron_any": {
+      "conjunction": "Toca de forma directa fibras sensibles y heridas antiguas, sacando el dolor oculto a la superficie donde puede despertar cautela defensiva o, mediante el diálogo honesto, una profunda compasión mutua.",
+      "core": "Quirón señala lugares de hipersensibilidad, desconfianza o temor a ser herido donde suelen movilizarse defensas emocionales para no quedar vulnerable. Al mismo tiempo, aporta una mirada realista y compasiva que invita a dejar atrás el amor idealizado para aceptar al otro con sus límites y heridas humanas.",
+      "harmonious": "Aporta paciencia filosófica, realismo y empatía para acompañar las fragilidades mutuas, favoreciendo un amor más inclusivo y tolerante frente a las imperfecciones cotidianas.",
+      "keywords": [
+        "vulnerabilidad",
+        "defensas",
+        "realismo compasivo",
+        "aceptación humana"
+      ],
+      "tense": "Puede activar susceptibilidad, miedo al rechazo o reacciones defensivas que ponen a prueba la confianza, obligando a mirar de frente las heridas no resueltas para construir un trato más honesto y humano.",
+      "title": "Quirón y planeta del otro"
+    },
+    "jupiter_any": {
+      "conjunction": "Inyecta optimismo, confianza y generosidad compartida en los temas del planeta tocado, elevando el ánimo del vínculo y suavizando las pequeñas fricciones cotidianas.",
+      "core": "Júpiter expande, impulsa a mejorar y aporta fe en el futuro, entusiasmo y amplitud de miras a cualquier planeta que toca. Según Stephen Arroyo, sus aspectos estrechos tienen el poder de mejorar el tono general de toda la relación al aligerar muchas dificultades menores.",
+      "harmonious": "Fomenta una aceptación amplia, buen humor y aspiraciones compartidas, facilitando el apoyo mutuo y el crecimiento conjunto tanto en lo afectivo como en la visión de vida.",
+      "keywords": [
+        "expansión",
+        "optimismo",
+        "confianza mutua",
+        "visión compartida"
+      ],
+      "tense": "Mantiene el estímulo y el entusiasmo, pero puede reflejar diferencias en creencias, ideales o en el grado de prudencia frente al riesgo y los excesos, pidiendo sentido de la proporción.",
+      "title": "Júpiter y planeta del otro"
+    },
+    "mars_mars": {
+      "conjunction": "Favorece un entendimiento físico y sexual muy directo junto con metas unificadas y una forma de actuar armoniosa en la vida diaria, siendo uno de los contactos más frecuentes en parejas estables según el estudio de Carl Jung.",
+      "core": "Marte refleja la energía física y sexual, la iniciativa y el modo habitual de actuar para conseguir lo que uno desea en la vida cotidiana. Cuando los Martes de dos personas interactúan, muestran cómo se coordinan sus impulsos, su empuje y su ritmo de acción compartida.",
+      "harmonious": "Combina los niveles de energía e iniciativa de manera cooperativa y estimulante, facilitando tanto la sintonía erótica como el trabajo en equipo para tomar decisiones y avanzar juntos.",
+      "keywords": [
+        "iniciativa",
+        "energía física",
+        "ritmo de acción",
+        "sintonía sexual"
+      ],
+      "tense": "Chocan los estilos de decisión, la impaciencia y las formas de expresar la fuerza o el enojo, por lo que hace falta diálogo y espacio para no caer en competencias innecesarias.",
+      "title": "Marte y Marte"
+    },
+    "mercury_any": {
+      "conjunction": "Produce un encuentro mental inmediato que aviva la conversación, la curiosidad mutua y el intercambio directo de ideas sobre los temas del planeta implicado.",
+      "core": "Mercurio activa las percepciones, la comunicación y el intercambio de conceptos e ideas entre ambas personas. Sus contactos estrechos estimulan un diálogo vivo y permiten comprender con mayor claridad la forma de pensar y las actitudes de la otra persona.",
+      "harmonious": "Facilita una comunicación fluida, escucha atenta y afinidad de intereses, ayudando a conversar sobre las diferencias con respeto y buena disposición.",
+      "keywords": [
+        "comunicación",
+        "percepción",
+        "afinidad mental",
+        "intercambio de ideas"
+      ],
+      "tense": "Pueden surgir malentendidos o maneras opuestas de interpretar las cosas, aunque si hay respeto mutuo esas diferencias mentales resultan muy estimulantes y amplían la mirada de ambos.",
+      "title": "Mercurio y planeta del otro"
+    },
+    "moon_mars": {
+      "conjunction": "Enciende una respuesta física y emocional inmediata, uniendo pasión, calor e impulso con una sensibilidad que reacciona rápido ante la intensidad del otro.",
+      "core": "Este contacto enlaza la sensibilidad emocional y la búsqueda de seguridad de la Luna con la iniciativa directa, el deseo y la urgencia de Marte. Puede generar una fuerte vitalidad y cercanía física, al tiempo que acelera las reacciones afectivas cotidianas.",
+      "harmonious": "Aporta comodidad física y emocional junto con aceptación mutua, haciendo que el cuidado cotidiano se sienta activo, cálido y espontáneo.",
+      "keywords": [
+        "reacción emocional",
+        "impulso y deseo",
+        "espontaneidad",
+        "cuidado activo"
+      ],
+      "tense": "La impaciencia o el empuje directo de Marte pueden inquietar o herir la susceptibilidad lunar, provocando roces rápidos o apasionados si no se cuida el tono y el ritmo emocional del otro.",
+      "title": "Luna y Marte"
+    },
+    "moon_moon": {
+      "conjunction": "Crea una sintonía emocional instintiva y hábitos compartidos que dan una rápida sensación de familiaridad en la convivencia, siendo el contacto inter-carta más frecuente en el estudio de matrimonios de Carl Jung.",
+      "core": "La Luna responde emocionalmente, recibe y busca seguridad, por lo que el diálogo entre ambas Lunas resulta clave para la tranquilidad doméstica y la comodidad en el trato diario. Arroyo propone imaginar un viaje largo juntos: este contacto muestra cuán relajados y en sintonía se sienten en lo cotidiano.",
+      "harmonious": "Los estados de ánimo, las rutinas y las necesidades afectivas fluyen con naturalidad, nutriendo la paz del hogar, el apoyo constante y el bienestar mutuo a largo plazo.",
+      "keywords": [
+        "convivencia diaria",
+        "seguridad emocional",
+        "hábitos compartidos",
+        "calma doméstica"
+      ],
+      "tense": "Las diferencias en los humores, la sensibilidad y la manera de buscar contención pueden generar incomodidad cotidiana, invitando a comprender qué necesita cada uno para sentirse en casa.",
+      "title": "Luna y Luna"
+    },
+    "moon_venus": {
+      "conjunction": "Funde la ternura y el deseo de agradar con la sensibilidad íntima, generando un lazo afectuoso, acogedor y lleno de aceptación mutua.",
+      "core": "Une la necesidad lunar de respuesta emocional y refugio con el impulso venusino hacia la armonía, el afecto y el placer compartido. Según Arroyo, esta sintonía aporta un alto grado de confort físico y emocional en la cercanía cotidiana.",
+      "harmonious": "El cariño, la dulzura y el cuidado mutuo fluyen sin esfuerzo, suavizando asperezas diarias y haciendo muy grata la convivencia afectiva.",
+      "keywords": [
+        "ternura",
+        "confort emocional",
+        "aceptación afectiva",
+        "calidez cotidiana"
+      ],
+      "tense": "Aunque el afecto sigue presente, pueden darse desajustes entre lo que uno necesita para sentirse seguro y la forma en que el otro expresa placer o cariño; en oposición suele vivirse como un dar y recibir muy complementario.",
+      "title": "Luna y Venus"
+    },
+    "neptune_any": {
+      "conjunction": "Envuelve el encuentro en un halo romántico, intuitivo y casi mágico que sensibiliza profundamente a ambos, aunque exige cuidar los límites para no confundir fantasía con realidad.",
+      "core": "Neptuno inspira, sensibiliza, idealiza y romantiza, aportando un aura de ensueño, compasión y sensación de unidad al contacto que toca. Liz Greene recuerda que también despierta el anhelo de un amor perfecto que puede llevar a la evasión o la desilusión si se proyecta por completo en un ser humano real.",
+      "harmonious": "Estimula la empatía sutil, la sensibilidad artística o espiritual y una ternura idealista que embellece la relación y fomenta la comprensión compasiva.",
+      "keywords": [
+        "idealización",
+        "aura romántica",
+        "empatía sutil",
+        "límites reales"
+      ],
+      "tense": "Aumenta la propensión a las expectativas irreales, los malos entendidos o la decepción al chocar el ideal con la vida cotidiana, pidiendo comunicación clara y honestidad para no evadir los problemas.",
+      "title": "Neptuno y planeta del otro"
+    },
+    "pluto_any": {
+      "conjunction": "Desata una atracción visceral y transformadora que elimina lo superficial, despertando gran lealtad e intensidad junto con la necesidad de vigilar impulsos de control o posesividad.",
+      "core": "Plutón transforma de raíz, desafía a soltar lo viejo y despierta una atracción sexual y emocional sumamente intensa, a veces posesiva o implacable. En clave de Liz Greene, toca fibras ligadas a la supervivencia psíquica donde la entrega profunda convive con el temor a la vulnerabilidad.",
+      "harmonious": "Aporta fortaleza regenerativa, honestidad profunda y capacidad para atravesar crisis juntos sin destruir el vínculo, profundizando la confianza con el tiempo.",
+      "keywords": [
+        "intensidad profunda",
+        "transformación",
+        "atracción magnética",
+        "poder y entrega"
+      ],
+      "tense": "Pueden emerger luchas de poder, celos o desconfianza cuando el miedo a perder el control domina la escena, ofreciendo a cambio un potente catalizador para soltar viejas corazas emocionales.",
+      "title": "Plutón y planeta del otro"
+    },
+    "saturn_any": {
+      "conjunction": "Aporta un anclaje serio, realista y tenaz que consolida el compromiso y el sentido de deber mutuo, aunque puede enfriar o frenar la espontaneidad si se vuelve rígido.",
+      "core": "Saturno concentra, frena y exige una evaluación realista y responsable, actuando como factor estabilizador de compromisos duraderos. Liz Greene subraya que invita a aceptar los límites humanos y construir seguridad real paso a paso, sin quedar atrapados en el miedo al rechazo o la desconfianza.",
+      "harmonious": "Sostiene la lealtad, la constancia y la capacidad de atravesar épocas difíciles juntos, convirtiendo el esfuerzo compartido en una base sólida y confiable.",
+      "keywords": [
+        "compromiso duradero",
+        "responsabilidad",
+        "realismo",
+        "límites y solidez"
+      ],
+      "tense": "Puede experimentarse como restricción, peso de obligaciones, frialdad o temor a ser desaprobado, desafiando a ambos a sostener el afecto con madurez y sin rigidez defensiva.",
+      "title": "Saturno y planeta del otro"
+    },
+    "sun_mars": {
+      "conjunction": "Combina identidad y empuje en una corriente intensa de vitalidad, deseo e iniciativa compartida, aunque requiere canalizar bien la fuerza para evitar choques de voluntad.",
+      "core": "El Sol ilumina, vitaliza y alienta la expresión personal, mientras que Marte dinamiza, impulsa decisiones y empuja con impaciencia hacia la acción. Juntos crean un intercambio energético muy activo que moviliza proyectos, deseos y determinación.",
+      "harmonious": "Genera un respaldo mutuo muy alentador donde la claridad vital del Sol orienta la fuerza y el entusiasmo de Marte hacia metas constructivas y compartidas.",
+      "keywords": [
+        "vitalidad activa",
+        "iniciativa conjunta",
+        "voluntad y empuje",
+        "franqueza directa"
+      ],
+      "tense": "Despierta gran estimulación pero también impaciencia, espíritu competitivo o choques de ego, pidiendo respeto mutuo para que la fricción se vuelva impulso y no desgaste.",
+      "title": "Sol y Marte"
+    },
+    "sun_moon": {
+      "conjunction": "Fusiona la identidad esencial de uno con el mundo emocional del otro, produciendo un reconocimiento inmediato y una de las uniones más frecuentes en parejas duraderas según el estudio de Carl Jung.",
+      "core": "Representa la polaridad central de la sinastría: el Sol ilumina, vitaliza y alienta, mientras que la Luna responde, resuena emocionalmente y busca seguridad. Cuando ambos dialogan bien, crean una forma profunda de amor, aceptación mutua y vitalización compartida.",
+      "harmonious": "El calor solar fortalece y anima la sensibilidad lunar, generando una comprensión natural, bienestar cotidiano y una atmósfera de apoyo y pertenencia.",
+      "keywords": [
+        "polaridad vital",
+        "aceptación mutua",
+        "cuidado y estímulo",
+        "sintonía profunda"
+      ],
+      "tense": "En oposición suele vivirse como una polaridad magnética y complementaria muy presente en matrimonios; en cuadratura muestra desencuentros entre la autoexpresión de uno y la necesidad de resguardo emocional del otro.",
+      "title": "Sol y Luna"
+    },
+    "sun_sun": {
+      "conjunction": "Une ambas identidades bajo un mismo tono vital y facilita reconocerse de inmediato, aunque si faltan otros contrastes dinámicos en las cartas puede disminuir el estímulo mutuo con el tiempo.",
+      "core": "El contacto entre ambos Soles habla de cómo interactúan dos identidades centrales, sus propósitos de vida y su nivel de vitalidad y confianza al estar juntos. Refleja cuánto se alientan mutuamente o cuánto compiten por expresar su centro propio.",
+      "harmonious": "Las energías vitales fluyen en armonía, brindando estímulo espontáneo, respeto por la individualidad del otro y facilidad para compartir objetivos de vida.",
+      "keywords": [
+        "identidad central",
+        "vitalidad compartida",
+        "confianza mutua",
+        "propósito vital"
+      ],
+      "tense": "Pone en evidencia rumbos o formas distintas de afirmar la propia voluntad, invitando a reconocer el valor de la diferencia (especialmente en oposición) sin caer en luchas por el protagonismo.",
+      "title": "Sol y Sol"
+    },
+    "sun_venus": {
+      "conjunction": "Irradia calidez, simpatía y disfrute mutuo, haciendo que la presencia del Sol ilumine y celebre los afectos, el encanto y los valores de Venus.",
+      "core": "Combina el centro vital y alentador del Sol con la capacidad de Venus para armonizar, disfrutar y estimular la respuesta afectiva y romántica. Es un contacto amable que suele suavizar las asperezas del trato diario.",
+      "harmonious": "Aporta ternura, consideración y alegría compartida, reforzando la autoestima de ambos y haciendo que expresar cariño resulte fácil y grato.",
+      "keywords": [
+        "calidez afectiva",
+        "disfrute mutuo",
+        "aprecio y encanto",
+        "armonía cotidiana"
+      ],
+      "tense": "La atracción y el aprecio permanecen, pero pueden surgir desacuerdos en prioridades personales, gustos o formas de buscar placer y reconocimiento que requieren equilibrio.",
+      "title": "Sol y Venus"
+    },
+    "uranus_any": {
+      "conjunction": "Electriza el vínculo con frescura, originalidad y un despertar mental repentino que rompe inercias, aunque se resiste a cualquier rutina rígida.",
+      "core": "Urano acelera el ritmo de vida, electriza las percepciones, revoluciona actitudes y aporta una sacudida de aventura y novedad al planeta con el que se enlaza. Como señala Liz Greene, requiere espacio, autenticidad e ideales compartidos para no sentirse atrapado en moldes convencionales.",
+      "harmonious": "Favorece una complicidad fresca, creativa y respetuosa de la independencia mutua, manteniendo vivo el interés mediante ideas nuevas y proyectos originales.",
+      "keywords": [
+        "libertad y espacio",
+        "estímulo eléctrico",
+        "originalidad",
+        "cambio de patrones"
+      ],
+      "tense": "Provoca sacudidas, impaciencia o choque entre el deseo de cercanía constante y la necesidad de autonomía, funcionando mejor cuando ambos dejan margen para lo imprevisto y la vida propia.",
+      "title": "Urano y planeta del otro"
+    },
+    "venus_mars": {
+      "conjunction": "Enciende una atracción erótica y romántica inmediata donde la ternura y el deseo se funden con fuerza, generando intenso magnetismo físico.",
+      "core": "Es la polaridad clásica del intercambio amoroso y erótico: Venus atrae mediante el afecto, el encanto y el placer, mientras Marte impulsa el deseo con fuerza y decisión. Aunque aporta gran química inicial, Arroyo recuerda que para sostenerse a largo plazo necesita el respaldo de sintonías lunares más estables.",
+      "harmonious": "Une deseo y ternura en un ritmo fluido y placentero, favoreciendo una sexualidad entusiasta, complicidad romántica y disfrute mutuo en la vida social y afectiva.",
+      "keywords": [
+        "química erótica",
+        "atracción magnética",
+        "ternura y pasión",
+        "estímulo romántico"
+      ],
+      "tense": "Genera una chispa intensa mezclada con roces entre el ritmo afectivo de Venus y la impaciencia o empuje de Marte, alternando fascinación con choques en la forma de desear y seducir.",
+      "title": "Venus y Marte"
+    },
+    "venus_venus": {
+      "conjunction": "Revela una coincidencia directa en gustos, sensibilidad estética, gestos de cariño y manera de disfrutar la vida o administrar recursos cotidianos.",
+      "core": "El diálogo entre ambas Venus muestra cómo coinciden o contrastan las preferencias afectivas, los valores estéticos, la búsqueda de placer y hasta las actitudes hacia el dinero y el estilo de vida. Define cuánto se disfruta naturalmente de las mismas cosas al compartir el tiempo juntos.",
+      "harmonious": "Crea una armonía amable en la forma de dar y recibir afecto, compartir placeres y acordar hábitos cotidianos, suavizando posibles diferencias en otras áreas.",
+      "keywords": [
+        "gustos compartidos",
+        "valores y placer",
+        "estilo afectivo",
+        "armonía estética"
+      ],
+      "tense": "Marca diferencias en lo que cada uno valora, disfruta o espera en el plano afectivo y económico, pidiendo flexibilidad para apreciar el estilo del otro sin intentar cambiarlo.",
+      "title": "Venus y Venus"
+    }
+  }
+}

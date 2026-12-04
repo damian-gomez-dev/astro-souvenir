@@ -45,6 +45,42 @@
       "covers": ["Los 6 ejes de signos interceptados (solo visibles si existen en la carta)"]
     }
   ],
+  "active_solar_return_sources": [
+    {
+      "id": "volguine_revoluciones_solares",
+      "file": "Bibliografia/Revoluciones Solares Volguine.pdf",
+      "author": "Alexandre Volguine",
+      "title": "Revoluciones Solares",
+      "module": "solar_return",
+      "covers": ["Planetas en las 12 Casas anuales", "Superposición de casas solares sobre natales", "Ascendente y MC anuales"]
+    },
+    {
+      "id": "curso_revolucion_solar",
+      "file": "Bibliografia/Revolución Solar 2..8.pdf",
+      "author": "Curso Revolución Solar · Mary Shea · Fernando Roverano",
+      "title": "Revolución Solar (Sol, Luna, Mercurio, Venus, Ángulos, Ascendente y Comparación)",
+      "module": "solar_return",
+      "covers": ["Ascendente Solar por Signo y Casa Natal", "Sol anual (mochila y desafío)", "Luna anual y Fase Lunar", "Planetas angulares, retrógrados, grado 0°/29°, repeticiones y contactos SR→Natal"]
+    }
+  ],
+  "active_synastry_sources": [
+    {
+      "id": "arroyo_person_to_person",
+      "file": "Bibliografia/Sinastria/Person-to-Person-Astrology-_Stephen-Arroyo_-_z-library.sk_-1lib.sk_-z-lib.sk_.pdf",
+      "author": "Stephen Arroyo",
+      "title": "Person-to-Person Astrology",
+      "module": "synastry",
+      "covers": ["Compatibilidad de Elementos", "Luna, Venus y Marte en los 12 signos en pareja", "Aspectos inter-carta de sinastría"]
+    },
+    {
+      "id": "greene_relationships_survive",
+      "file": "Bibliografia/Sinastria/Relationships-and-How-to-Survive-Them-_Liz-Greene_-_z-library.sk_-1lib.sk_-z-lib.sk_.pdf",
+      "author": "Liz Greene",
+      "title": "Relationships and How to Survive Them",
+      "module": "synastry",
+      "covers": ["Dinámicas psicológicas de Saturno, Plutón, Neptuno, Urano y Quirón", "Elementos faltantes y proyección", "Aspectos tensos como crecimiento"]
+    }
+  ],
   "cataloged_for_future_instances": {
     "transits": [
       "Clase 1 - Introducción a Técnicas dinámicas.pdf",

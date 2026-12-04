@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 
 import { AstroGlyph, IconSearchArcane } from "../components/AstroGlyphs";
 import { ArcaneCard, OrnamentalDivider } from "../components/MysticChrome";
 import { COLORS, FONTS, RADIUS } from "../theme/colors";
-import { BibliographicBlock, ChartAnalysisData, RawChartData } from "../types/astrology";
+import { BibliographicBlock, ChartAnalysisData, RawChartData, SolarReturnCard } from "../types/astrology";
 
 interface Props {
   rawChart: RawChartData;
@@ -14,6 +14,82 @@ interface Props {
 
 // Orden solicitado: Signos (con Ascendente) - Casas - Aspectos - Cúspides
 type AnaTab = "signs" | "houses" | "aspects" | "cusps";
+type SrAnaTab = "overview" | "planets" | "comparison";
+type SynAnaTab = "affinity" | "aspects" | "styles";
+
+const SolarReturnCardView: React.FC<{
+  card: SolarReturnCard;
+  isOpen: boolean;
+  onToggle: () => void;
+}> = ({ card, isOpen, onToggle }) => (
+  <ArcaneCard highlighted={isOpen} style={styles.card}>
+    <TouchableOpacity style={styles.cardHeader} onPress={onToggle} activeOpacity={0.75}>
+      <View style={[styles.glyphSeal, isOpen && styles.glyphSealOpen]}>
+        <AstroGlyph name={card.iconKey} size={17} color={COLORS.goldBright} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.cardTitle}>{card.title}</Text>
+        <Text style={styles.cardSub}>{card.subtitle}</Text>
+      </View>
+      <Text style={styles.chevron}>{isOpen ? "▴" : "▾"}</Text>
+    </TouchableOpacity>
+
+    {isOpen && (
+      <View style={styles.cardContent}>
+        {card.keywords.length > 0 && (
+          <View style={styles.kwWrap}>
+            {card.keywords.map((kw, i) => (
+              <View key={i} style={styles.kwChip}>
+                <Text style={styles.kwTxt}>{kw}</Text>
+              </View>
+            ))}
+          </View>
+        )}
+        <Text style={styles.summaryTxt}>{card.summary}</Text>
+
+        {card.extraNotes && card.extraNotes.length > 0 && (
+          <View style={styles.condStack}>
+            {card.extraNotes.map((note, idx) => (
+              <View key={idx} style={styles.condBox}>
+                <Text style={styles.condBadge}>{note.badge}</Text>
+                <Text style={styles.condTxt}>{note.text}</Text>
+              </View>
+            ))}
+          </View>
+        )}
+
+        {card.light.length > 0 && (
+          <View style={[styles.polarityBox, styles.lightBox]}>
+            <Text style={[styles.polarityTitle, { color: COLORS.earth }]}>Expresión favorable</Text>
+            {card.light.map((item, i) => (
+              <Text key={i} style={styles.bulletTxt}>
+                • {item}
+              </Text>
+            ))}
+          </View>
+        )}
+
+        {card.shadow.length > 0 && (
+          <View style={[styles.polarityBox, styles.shadowBox]}>
+            <Text style={[styles.polarityTitle, { color: COLORS.fire }]}>Recaudos y desafíos</Text>
+            {card.shadow.map((item, i) => (
+              <Text key={i} style={styles.bulletTxt}>
+                • {item}
+              </Text>
+            ))}
+          </View>
+        )}
+
+        {Boolean(card.growthAdvice) && (
+          <View style={styles.adviceBox}>
+            <Text style={styles.adviceTitle}>Aprendizaje del año</Text>
+            <Text style={styles.adviceTxt}>{card.growthAdvice}</Text>
+          </View>
+        )}
+      </View>
+    )}
+  </ArcaneCard>
+);
 
 const CuratedBlockView: React.FC<{ block: BibliographicBlock; isBridge?: boolean }> = ({ block, isBridge }) => (
   <View style={[styles.blockBody, isBridge && styles.bridgeContainer]}>
@@ -82,11 +158,28 @@ const CuratedBlockView: React.FC<{ block: BibliographicBlock; isBridge?: boolean
 
 export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPlanetKey, focusedTab }) => {
   const [anaTab, setAnaTab] = useState<AnaTab>("signs");
+  const [srTab, setSrTab] = useState<SrAnaTab>("overview");
+  const [synTab, setSynTab] = useState<SynAnaTab>("affinity");
+  const [openSrCardId, setOpenSrCardId] = useState<string | null>("sr_asc");
   const [openSignKey, setOpenSignKey] = useState<string | null>("__asc__");
   const [openHouseKey, setOpenHouseKey] = useState<string | null>(focusedPlanetKey || "sun");
   const [openAspectId, setOpenAspectId] = useState<string | null>(analysis.aspectsAnalysis[0]?.id || null);
   const [openCuspHouse, setOpenCuspHouse] = useState<number | null>(1);
   const [topicQuery, setTopicQuery] = useState("");
+
+  useEffect(() => {
+    if (analysis.chartType === "solar_return" && analysis.solarReturnAnalysis) {
+      const firstId =
+        analysis.solarReturnAnalysis.overviewCards[0]?.id ||
+        analysis.solarReturnAnalysis.planetsCards[0]?.id ||
+        null;
+      setOpenSrCardId(firstId);
+      setSrTab("overview");
+    } else if (analysis.chartType === "synastry" && analysis.synastryAnalysis) {
+      setOpenSrCardId(analysis.synastryAnalysis.affinityCards[0]?.id || null);
+      setSynTab("affinity");
+    }
+  }, [analysis]);
 
   useEffect(() => {
     if (focusedTab) {
@@ -96,8 +189,17 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
       setOpenHouseKey(focusedPlanetKey);
       setOpenSignKey(focusedPlanetKey);
       setTopicQuery("");
+      if (analysis.chartType === "solar_return") {
+        if (focusedPlanetKey === "sun" || focusedPlanetKey === "moon") {
+          setSrTab("overview");
+          setOpenSrCardId(`sr_${focusedPlanetKey}`);
+        } else {
+          setSrTab("planets");
+          setOpenSrCardId(`sr_planet_${focusedPlanetKey}`);
+        }
+      }
     }
-  }, [focusedPlanetKey, focusedTab, analysis.housesAvailable]);
+  }, [focusedPlanetKey, focusedTab, analysis.housesAvailable, analysis.chartType]);
 
   const filteredHousePlacements = useMemo(() => {
     const q = topicQuery.trim().toLowerCase();
@@ -116,6 +218,140 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
       return hay.includes(q);
     });
   }, [analysis.planetsInHouses, topicQuery]);
+
+  if (analysis.chartType === "synastry" && analysis.synastryAnalysis) {
+    const synAna = analysis.synastryAnalysis;
+    const activeSynCards =
+      synTab === "affinity"
+        ? synAna.affinityCards
+        : synTab === "aspects"
+        ? synAna.aspectCards
+        : synAna.stylesAndDynamicsCards;
+
+    return (
+      <View style={styles.container}>
+        <View style={styles.titleBlock}>
+          <Text style={styles.kicker}>LECTURA DE SINASTRÍA DE PAREJAS</Text>
+          <Text style={styles.heading}>
+            {synAna.personAName} ✦ {synAna.personBName}
+          </Text>
+        </View>
+
+        <View style={styles.tabsRow}>
+          {(
+            [
+              ["affinity", "Afinidad"],
+              ["aspects", "Aspectos"],
+              ["styles", "Estilos y Vínculo"],
+            ] as const
+          ).map(([k, label]) => (
+            <TouchableOpacity
+              key={k}
+              onPress={() => {
+                setSynTab(k);
+                const list =
+                  k === "affinity"
+                    ? synAna.affinityCards
+                    : k === "aspects"
+                    ? synAna.aspectCards
+                    : synAna.stylesAndDynamicsCards;
+                setOpenSrCardId(list[0]?.id || null);
+              }}
+              style={[styles.tabPill, synTab === k && styles.tabPillActive]}
+            >
+              <Text style={[styles.tabPillTxt, synTab === k && styles.tabPillTxtActive]}>{label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        <View style={{ gap: 10 }}>
+          {activeSynCards.map((card) => (
+            <SolarReturnCardView
+              key={card.id}
+              card={card}
+              isOpen={openSrCardId === card.id}
+              onToggle={() => setOpenSrCardId(openSrCardId === card.id ? null : card.id)}
+            />
+          ))}
+        </View>
+      </View>
+    );
+  }
+
+  if (analysis.chartType === "solar_return" && analysis.solarReturnAnalysis) {
+    const srAna = analysis.solarReturnAnalysis;
+    const activeSrCards =
+      srTab === "overview"
+        ? srAna.overviewCards
+        : srTab === "planets"
+        ? srAna.planetsCards
+        : srAna.comparisonCards;
+
+    return (
+      <View style={styles.container}>
+        <View style={styles.titleBlock}>
+          <Text style={styles.kicker}>LECTURA DE REVOLUCIÓN SOLAR {srAna.targetYear}</Text>
+          <Text style={styles.heading}>{rawChart.metadata.fullName}</Text>
+          <Text style={styles.cardSub}>
+            {srAna.exactMomentLabel} · {srAna.locationName}
+          </Text>
+        </View>
+
+        {srAna.unknownTimeNotice && (
+          <View style={styles.noTimeCard}>
+            <Text style={styles.noTimeTitle}>Revolución Solar sin hora natal exacta</Text>
+            <Text style={styles.noTimeDesc}>{srAna.unknownTimeNotice}</Text>
+          </View>
+        )}
+
+        <View style={styles.tabsRow}>
+          {(
+            [
+              ["overview", "Claves del Año"],
+              ["planets", "Planetas"],
+              ["comparison", "Comparación"],
+            ] as const
+          ).map(([k, label]) => (
+            <TouchableOpacity
+              key={k}
+              onPress={() => {
+                setSrTab(k);
+                const list =
+                  k === "overview"
+                    ? srAna.overviewCards
+                    : k === "planets"
+                    ? srAna.planetsCards
+                    : srAna.comparisonCards;
+                setOpenSrCardId(list[0]?.id || null);
+              }}
+              style={[styles.tabPill, srTab === k && styles.tabPillActive]}
+            >
+              <Text style={[styles.tabPillTxt, srTab === k && styles.tabPillTxtActive]}>{label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        <View style={{ gap: 10 }}>
+          {activeSrCards.length > 0 ? (
+            activeSrCards.map((card) => (
+              <SolarReturnCardView
+                key={card.id}
+                card={card}
+                isOpen={openSrCardId === card.id}
+                onToggle={() => setOpenSrCardId(openSrCardId === card.id ? null : card.id)}
+              />
+            ))
+          ) : (
+            <ArcaneCard style={styles.noTimeCard}>
+              <Text style={styles.noTimeDesc}>
+                No hay elementos habilitados en esta sección sin hora de nacimiento exacta.
+              </Text>
+            </ArcaneCard>
+          )}
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
