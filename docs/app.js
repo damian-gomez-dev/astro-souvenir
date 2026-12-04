@@ -594,7 +594,6 @@
             <div class="interp-title-wrap">
               <div class="interp-seal">${window.astroGlyphHtml(a.signKey, 18, "#F6E5BF")}</div>
               <div>
-                <div class="kicker" style="font-size:8.5px;">ASCENDENTE</div>
                 <div class="interp-title">${a.title}</div>
                 <div class="interp-sub">${a.formattedAc}</div>
               </div>

@@ -122,6 +122,27 @@
             </select>
           </div>
 
+          <div class="field-group">
+            <label>Tipo de carta</label>
+            <div class="chart-type-grid" role="group" aria-label="Tipo de carta">
+              <button type="button" class="chart-type-pill active" aria-pressed="true">
+                <span>Carta Natal</span>
+              </button>
+              <button type="button" class="chart-type-pill" disabled>
+                <span>Revolución Solar</span>
+                <small class="soon-tag">Próximamente</small>
+              </button>
+              <button type="button" class="chart-type-pill" disabled>
+                <span>Revolución Solar Progresada</span>
+                <small class="soon-tag">Próximamente</small>
+              </button>
+              <button type="button" class="chart-type-pill" disabled>
+                <span>Sinastría de Parejas</span>
+                <small class="soon-tag">Próximamente</small>
+              </button>
+            </div>
+          </div>
+
           <div id="formErrorMsg" class="form-error-msg" style="display:none;"></div>
 
           <button type="submit" class="primary-cta">Crear Carta Natal</button>
@@ -130,8 +151,33 @@
       </div>
     </section>
 
-    <!-- ==================== PANTALLA 2: CARTA NATAL (Adaptativa 1 col móvil / 2 col PC) ==================== -->
+    <!-- ==================== PANTALLA 2: CARTA NATAL (Datos arriba, opciones debajo, vista adaptativa) ==================== -->
     <section id="screen-raw" class="screen-view">
+      <!-- Datos del usuario SIEMPRE arriba de la rueda astrológica -->
+      <div class="natal-top-header">
+        <div class="arcane-card chart-summary-banner">
+          <div class="chart-summary-meta">
+            <div class="chart-summary-top">
+              <div class="kicker">CARTA NATAL</div>
+              <h2 id="rawPersonName"></h2>
+            </div>
+            <div id="rawMetaLine" class="chart-meta-line"></div>
+            <div id="rawLocLine" class="chart-loc-line"></div>
+          </div>
+          <div id="triadMount" class="triad-row"></div>
+        </div>
+
+        <div id="rawUnknownWarnBanner" class="warn-inline" style="display:none;"></div>
+
+        <!-- Opciones debajo de los datos del usuario -->
+        <div class="segmented-tabs raw-tabs-bar">
+          <button type="button" class="seg-btn active mobile-only-tab" data-rawtab="wheel">Rueda</button>
+          <button type="button" class="seg-btn" data-rawtab="planets">Planetas</button>
+          <button type="button" class="seg-btn" data-rawtab="houses">Casas</button>
+          <button type="button" class="seg-btn" data-rawtab="matrix">Elementos</button>
+        </div>
+      </div>
+
       <div class="natal-layout">
         <!-- Columna Izquierda (Rueda Astrolabio — siempre visible en PC; tab Rueda en móvil) -->
         <div class="natal-wheel-column">
@@ -148,26 +194,8 @@
           </div>
         </div>
 
-        <!-- Columna Derecha (Resumen + Tablas + CTA) -->
+        <!-- Columna Derecha (Tablas + CTA) -->
         <div class="natal-data-column">
-          <div class="arcane-card chart-summary-banner">
-            <div class="chart-summary-top">
-              <div class="kicker">CARTA NATAL</div>
-              <h2 id="rawPersonName"></h2>
-            </div>
-            <div id="rawMetaLine" class="chart-meta-line"></div>
-            <div id="rawLocLine" class="chart-loc-line"></div>
-            <div id="triadMount" class="triad-row"></div>
-          </div>
-
-          <div id="rawUnknownWarnBanner" class="warn-inline" style="display:none;"></div>
-
-          <div class="segmented-tabs raw-tabs-bar">
-            <button type="button" class="seg-btn active mobile-only-tab" data-rawtab="wheel">Rueda</button>
-            <button type="button" class="seg-btn" data-rawtab="planets">Planetas</button>
-            <button type="button" class="seg-btn" data-rawtab="houses">Casas</button>
-            <button type="button" class="seg-btn" data-rawtab="matrix">Elementos</button>
-          </div>
 
           <div id="rawpane-planets" class="raw-subpane">
             <div class="arcane-card">

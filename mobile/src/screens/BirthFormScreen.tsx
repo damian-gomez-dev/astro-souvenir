@@ -436,6 +436,36 @@ export const BirthFormScreen: React.FC<Props> = ({
           </View>
         </View>
 
+        {/* Tipo de carta (solo Carta Natal habilitada por ahora) */}
+        <View style={styles.field}>
+          <Text style={styles.label}>TIPO DE CARTA</Text>
+          <View style={styles.chartTypeGrid}>
+            {(
+              [
+                ["natal", "Carta Natal", true],
+                ["solar_return", "Revolución Solar", false],
+                ["solar_progressed", "Revolución Solar Progresada", false],
+                ["synastry", "Sinastría de Parejas", false],
+              ] as const
+            ).map(([key, label, enabled]) => (
+              <TouchableOpacity
+                key={key}
+                disabled={!enabled}
+                activeOpacity={enabled ? 0.85 : 1}
+                style={[styles.chartTypePill, enabled ? styles.chartTypePillActive : styles.chartTypePillDisabled]}
+              >
+                <Text
+                  style={[styles.chartTypeTxt, enabled ? styles.chartTypeTxtActive : styles.chartTypeTxtDisabled]}
+                  numberOfLines={2}
+                >
+                  {label}
+                </Text>
+                {!enabled && <Text style={styles.soonTag}>Próximamente</Text>}
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+
         {formError && <Text style={styles.errorTxt}>{formError}</Text>}
 
         <TouchableOpacity style={styles.primaryBtn} onPress={handleCalcPress} activeOpacity={0.86}>
@@ -694,6 +724,33 @@ const styles = StyleSheet.create({
   housePillActive: { borderColor: COLORS.goldAccent, backgroundColor: COLORS.goldSoft },
   housePillTxt: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12, fontWeight: "600" },
   housePillTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
+  chartTypeGrid: { flexDirection: "row", flexWrap: "wrap", gap: 7 },
+  chartTypePill: {
+    width: "48.6%",
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderRadius: RADIUS.xs,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 50,
+  },
+  chartTypePillActive: { borderColor: COLORS.goldAccent, backgroundColor: COLORS.goldSoft },
+  chartTypePillDisabled: {
+    borderColor: COLORS.borderSubtle,
+    backgroundColor: COLORS.bgInput,
+    opacity: 0.44,
+  },
+  chartTypeTxt: { fontFamily: FONTS.body, fontSize: 12, textAlign: "center", lineHeight: 15 },
+  chartTypeTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
+  chartTypeTxtDisabled: { color: COLORS.textSecondary, fontWeight: "600" },
+  soonTag: {
+    color: COLORS.textMuted,
+    fontFamily: FONTS.body,
+    fontSize: 9.5,
+    marginTop: 3,
+    letterSpacing: 0.4,
+  },
   errorTxt: { color: COLORS.fire, fontFamily: FONTS.body, fontSize: 12, fontWeight: "600" },
   primaryBtn: {
     backgroundColor: COLORS.goldAccent,

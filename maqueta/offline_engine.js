@@ -2096,7 +2096,7 @@ function buildPlanetsInSigns(rawChart) {
                 signEs: p.signEs,
                 signGlyph: p.signGlyph,
                 formattedPosition: p.formatted,
-                title: `${p.nameEs} en ${p.signEs} (Planeta generacional)`,
+                title: `${p.nameEs} en ${p.signEs}`,
                 summary: `${oInfo.summary}\n\n${outerData.general_note}`,
                 keywords: oInfo.keywords || [],
                 light: [],

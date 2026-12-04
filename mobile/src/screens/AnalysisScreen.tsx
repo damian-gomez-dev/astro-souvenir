@@ -159,7 +159,6 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
                   <AstroGlyph name={analysis.ascendantCard.signKey} size={18} color={COLORS.goldBright} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.ascTag}>ASCENDENTE</Text>
                   <Text style={styles.cardTitle}>{analysis.ascendantCard.title}</Text>
                   <Text style={styles.cardSub}>{analysis.ascendantCard.formattedAc}</Text>
                 </View>
