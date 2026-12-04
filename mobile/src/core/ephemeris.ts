@@ -5,6 +5,7 @@ import {
   BalanceCell,
   BirthProfileInput,
   ChartTypeKey,
+  CompositeSolarReturnData,
   ElementKey,
   HouseCusp,
   HouseSystemCode,
@@ -18,6 +19,9 @@ import {
   SolarReturnRepeatedAspect,
   SynastryAspectItem,
   SynastryData,
+  TransitAspectItem,
+  TransitHouseItem,
+  TransitsData,
 } from "../types/astrology";
 import { formatCoordDms } from "./locations";
 import { detectInterceptedAxes } from "./relevance";
@@ -1248,16 +1252,7 @@ function synastryPairPriority(k1: string, k2: string): number {
   return 50;
 }
 
-/**
- * Calcula la Sinastría de Parejas entre las Cartas Natales exactas de dos personas guardadas.
- */
-export function calculateOfflineSynastryChart(
-  inputA: BirthProfileInput,
-  inputB: BirthProfileInput
-): RawChartData {
-  const personA = calculateOfflineRawChart(inputA);
-  const personB = calculateOfflineRawChart(inputB);
-
+function computeInterChartSynastry(personA: RawChartData, personB: RawChartData): SynastryData {
   const buildPoints = (chart: RawChartData) => {
     const pts = chart.planets
       .filter((p) => p.key !== "true_node")
@@ -1357,7 +1352,36 @@ export function calculateOfflineSynastryChart(
     tense: interAspects.filter((a) => a.nature === "tense").length,
   };
 
-  const synastryData: SynastryData = {
+  // Superposición de planetas personales en las casas del otro
+  const overlayKeys = new Set(["sun", "moon", "venus", "mars", "jupiter", "saturn"]);
+  const houseOverlaysAInB: SynastryData["houseOverlaysAInB"] = [];
+  const houseOverlaysBInA: SynastryData["houseOverlaysBInA"] = [];
+
+  if (!personB.metadata.unknownTime && personB.houses.length === 12) {
+    const cuspsB = personB.houses.map((h) => h.longitude);
+    for (const p of personA.planets) {
+      if (!overlayKeys.has(p.key)) continue;
+      houseOverlaysAInB.push({
+        planetKey: p.key,
+        planetEs: p.nameEs,
+        targetHouse: findHouseForLongitude(p.longitude, cuspsB).house,
+      });
+    }
+  }
+
+  if (!personA.metadata.unknownTime && personA.houses.length === 12) {
+    const cuspsA = personA.houses.map((h) => h.longitude);
+    for (const p of personB.planets) {
+      if (!overlayKeys.has(p.key)) continue;
+      houseOverlaysBInA.push({
+        planetKey: p.key,
+        planetEs: p.nameEs,
+        targetHouse: findHouseForLongitude(p.longitude, cuspsA).house,
+      });
+    }
+  }
+
+  return {
     personA,
     personB,
     interAspects,
@@ -1367,7 +1391,21 @@ export function calculateOfflineSynastryChart(
     missingElementsB,
     complementaryElements,
     harmonyCounts,
+    houseOverlaysAInB,
+    houseOverlaysBInA,
   };
+}
+
+/**
+ * Calcula la Sinastría de Parejas entre las Cartas Natales exactas de dos personas guardadas.
+ */
+export function calculateOfflineSynastryChart(
+  inputA: BirthProfileInput,
+  inputB: BirthProfileInput
+): RawChartData {
+  const personA = calculateOfflineRawChart(inputA);
+  const personB = calculateOfflineRawChart(inputB);
+  const synastryData = computeInterChartSynastry(personA, personB);
 
   return {
     ...personA,
@@ -1378,5 +1416,211 @@ export function calculateOfflineSynastryChart(
     chartType: "synastry",
     solarReturn: null,
     synastry: synastryData,
+  };
+}
+
+function getTransitTier(planetKey: string): "transpersonal" | "social" | "personal" {
+  if (["pluto", "neptune", "uranus"].includes(planetKey)) return "transpersonal";
+  if (["saturn", "jupiter", "chiron"].includes(planetKey)) return "social";
+  return "personal";
+}
+
+function getTransitPriority(transitKey: string, natalKey: string): number {
+  const tier = getTransitTier(transitKey);
+  let base = tier === "transpersonal" ? 95 : tier === "social" ? 82 : 60;
+  if (["sun", "moon", "ac", "mc"].includes(natalKey)) base += 12;
+  else if (["venus", "mars", "mercury"].includes(natalKey)) base += 6;
+  if (transitKey === "moon") base -= 15;
+  return base;
+}
+
+/**
+ * Calcula los Tránsitos Astrológicos del cielo en una fecha dada (por defecto hoy)
+ * cruzados sobre las posiciones fijas de la Carta Natal del usuario.
+ */
+export function calculateOfflineTransitsChart(
+  natalInput: BirthProfileInput,
+  targetDateIso?: string
+): RawChartData {
+  const natalChart = calculateOfflineRawChart(natalInput);
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const safeDate =
+    targetDateIso && /^\d{4}-\d{2}-\d{2}$/.test(targetDateIso) ? targetDateIso : todayIso;
+
+  const skyInput: BirthProfileInput = {
+    fullName: `Tránsitos (${safeDate})`,
+    birthDate: safeDate,
+    birthTime: "12:00",
+    unknownTime: true,
+    locationName: natalInput.locationName,
+    latitude: natalInput.latitude,
+    longitude: natalInput.longitude,
+    timezone: natalInput.timezone,
+    houseSystem: natalInput.houseSystem,
+  };
+  const skyChart = calculateOfflineRawChart(skyInput);
+
+  const natalCuspsRaw = natalChart.houses.map((h) => h.longitude);
+  const hasNatalHouses = !natalChart.metadata.unknownTime && natalCuspsRaw.length === 12;
+
+  const transitsInHouses: TransitHouseItem[] = skyChart.planets
+    .filter((p) => p.key !== "true_node")
+    .map((p) => ({
+      planetKey: p.key,
+      planetEs: p.nameEs,
+      planetGlyph: p.glyph,
+      signKey: p.signKey,
+      signEs: p.signEs,
+      formatted: p.formatted,
+      retrograde: p.displayRetrograde,
+      tier: getTransitTier(p.key),
+      natalHouse: hasNatalHouses ? findHouseForLongitude(p.longitude, natalCuspsRaw).house : null,
+    }));
+
+  const natalPoints: {
+    key: string;
+    es: string;
+    glyph: string;
+    lon: number;
+    house: number | null;
+  }[] = natalChart.planets
+    .filter((p) => p.key !== "true_node" && p.key !== "chiron")
+    .map((p) => ({
+      key: p.key,
+      es: p.nameEs,
+      glyph: p.glyph,
+      lon: p.longitude,
+      house: p.mathematicalHouse,
+    }));
+
+  if (hasNatalHouses) {
+    natalPoints.push(
+      { key: "ac", es: "Ascendente", glyph: "AC", lon: natalChart.houses[0].longitude, house: 1 },
+      { key: "mc", es: "Medio Cielo", glyph: "MC", lon: natalChart.houses[9].longitude, house: 10 }
+    );
+  }
+
+  const majorDefs = ASPECT_DEFS.filter((d) => d.major);
+  const transitAspects: TransitAspectItem[] = [];
+
+  for (const trP of skyChart.planets) {
+    if (trP.key === "true_node") continue;
+    const tier = getTransitTier(trP.key);
+    const maxOrb =
+      tier === "transpersonal"
+        ? 2.5
+        : tier === "social"
+        ? 3.0
+        : trP.key === "moon"
+        ? 3.5
+        : 2.5;
+    const trHouse = hasNatalHouses ? findHouseForLongitude(trP.longitude, natalCuspsRaw).house : null;
+
+    for (const natP of natalPoints) {
+      // Omitimos tránsitos de un transpersonal a otro transpersonal distinto salvo que sea muy partil
+      const bothOuter =
+        tier === "transpersonal" &&
+        ["uranus", "neptune", "pluto"].includes(natP.key) &&
+        trP.key !== natP.key;
+      const effectiveOrb = bothOuter ? 1.5 : maxOrb;
+
+      const ang = shortestAngle(trP.longitude, natP.lon);
+      for (const def of majorDefs) {
+        const orb = Math.abs(ang - def.exact);
+        if (orb <= effectiveOrb) {
+          // Determinar si es aplicativo (A) o separativo (S) avanzando +0.25 día según la velocidad del planeta transitante
+          const futureLon = norm360(trP.longitude + trP.speed * 0.25);
+          const futureOrb = Math.abs(shortestAngle(futureLon, natP.lon) - def.exact);
+          const movement: "A" | "S" = futureOrb < orb ? "A" : "S";
+
+          transitAspects.push({
+            id: `tr_${trP.key}_${def.key}_${natP.key}`,
+            transitPointKey: trP.key,
+            transitPointEs: trP.nameEs,
+            transitPointGlyph: trP.glyph,
+            transitSignEs: trP.signEs,
+            transitRetrograde: trP.displayRetrograde,
+            transitTier: tier,
+            transitInNatalHouse: trHouse,
+            natalPointKey: natP.key,
+            natalPointEs: natP.es,
+            natalPointGlyph: natP.glyph,
+            natalHouse: natP.house,
+            aspectKey: def.key,
+            aspectEs: def.es,
+            aspectGlyph: def.glyph,
+            exactAngle: def.exact,
+            orb: Number(orb.toFixed(2)),
+            movement,
+            nature: def.nature as "harmonious" | "tense" | "conjunction",
+            priority: getTransitPriority(trP.key, natP.key),
+          });
+        }
+      }
+    }
+  }
+
+  transitAspects.sort((x, y) => {
+    const sx = x.priority - x.orb * 6 + (x.movement === "A" ? 3 : 0);
+    const sy = y.priority - y.orb * 6 + (y.movement === "A" ? 3 : 0);
+    return sy - sx;
+  });
+
+  const harmonyCounts = {
+    conjunction: transitAspects.filter((a) => a.nature === "conjunction").length,
+    harmonious: transitAspects.filter((a) => a.nature === "harmonious").length,
+    tense: transitAspects.filter((a) => a.nature === "tense").length,
+  };
+
+  const transitsData: TransitsData = {
+    targetDate: safeDate,
+    natalChart,
+    skyChart,
+    transitAspects,
+    transitsInHouses,
+    harmonyCounts,
+  };
+
+  return {
+    ...natalChart,
+    chartType: "transits",
+    solarReturn: null,
+    synastry: null,
+    transits: transitsData,
+  };
+}
+
+/**
+ * Calcula la Revolución Solar Compuesta entre dos personas guardadas:
+ * primero calcula la Revolución Solar de cada persona (con su respectivo cruce con su propia Carta Natal)
+ * y luego vincula ambas Revoluciones Solares como una sinastría del ciclo anual compartido.
+ */
+export function calculateOfflineCompositeSolarReturnChart(
+  inputA: BirthProfileInput,
+  inputB: BirthProfileInput,
+  options: SolarReturnOptions
+): RawChartData {
+  const { solarReturnChart: srA } = calculateOfflineSolarReturnChart(inputA, options);
+  const { solarReturnChart: srB } = calculateOfflineSolarReturnChart(inputB, options);
+  const interSynastry = computeInterChartSynastry(srA, srB);
+  const targetYear = srA.solarReturn?.targetYear ?? options.targetYear;
+
+  const compData: CompositeSolarReturnData = {
+    targetYear,
+    srA,
+    srB,
+    interSynastry,
+  };
+
+  return {
+    ...srA,
+    metadata: {
+      ...srA.metadata,
+      fullName: `${srA.metadata.fullName} ✦ ${srB.metadata.fullName}`,
+    },
+    chartType: "solar_return_composite",
+    solarReturn: null,
+    synastry: interSynastry,
+    compositeSolarReturn: compData,
   };
 }

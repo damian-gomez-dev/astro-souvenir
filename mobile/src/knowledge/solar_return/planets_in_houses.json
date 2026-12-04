@@ -7,6 +7,9 @@
   "planets": {
     "mercury": {
       "1": {
+        "summary": "En la Casa 1 de Revolución Solar, Mercurio aumenta la vivacidad de espíritu, la elocuencia y la facilidad de comprensión durante el año. Resulta una buena posición para los estudiantes y para toda persona cuya actividad exija capacidades mentales o sentido comercial. Además, orienta la mente hacia este sector personal y refuerza su expresión junto al Sol.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Vivacidad mental",
           "Elocuencia",
@@ -15,57 +18,14 @@
         ],
         "light": [
           "Aumenta la vivacidad de espíritu, la elocuencia y la facilidad de comprensión.",
-          "Es una posición favorable para estudiantes y actividades que exigen capacidades mentales o sentido comercial."
+          "Posición favorable para estudiantes y actividades que exigen capacidades mentales o sentido comercial."
         ],
-        "shadow": [],
-        "summary": "En la Casa 1 de Revolución Solar, Mercurio aumenta la vivacidad de espíritu, la elocuencia y la facilidad de comprensión durante el año. Resulta una buena posición para los estudiantes y para toda persona cuya actividad exija capacidades mentales o sentido comercial. Además, orienta la mente hacia este sector personal y refuerza su expresión cuando se encuentra junto al Sol."
-      },
-      "10": {
-        "keywords": [
-          "Habilidad profesional",
-          "Renombre",
-          "Reputación",
-          "Juicio práctico"
-        ],
-        "light": [],
-        "shadow": [
-          "Afligido por Marte, Urano o Plutón, provoca pérdidas o molestias por olvidos, errores de juicio o acciones precipitadas."
-        ],
-        "summary": "Mercurio en la Casa 10 permite juzgar la habilidad profesional, el renombre y la reputación del consultante durante el año venidero. Cuando recibe aflicciones de Marte, Urano o Plutón, provoca pérdidas o molestias derivadas de olvidos, errores de juicio o acciones precipitadas."
-      },
-      "11": {
-        "keywords": [
-          "Círculo social",
-          "Relaciones provechosas",
-          "Clientela",
-          "Vínculos"
-        ],
-        "light": [
-          "Con un aspecto benéfico o rigiendo las casas 2, 8 o 10, las relaciones se ven favorecidas y resultan provechosas.",
-          "Amplía el círculo de relaciones y puede indicar un aumento de la clientela en actividades comerciales o profesiones liberales."
-        ],
-        "shadow": [
-          "La oposición a un planeta situado en la Casa 5 suele traer decepciones y fastidios provenientes de niños."
-        ],
-        "summary": "En la Casa 11, Mercurio señala un aumento del círculo de relaciones en el correr del año, cuyo carácter favorable o no dependerá de sus vínculos planetarios. Si forma un aspecto benéfico o rige las casas 2, 8 o 10, las relaciones se ven favorecidas, resultan provechosas y pueden indicar un incremento de la clientela en comercios o profesiones liberales. En cambio, la oposición a un planeta en Casa 5 suele ocasionar decepciones y fastidios provenientes de niños."
-      },
-      "12": {
-        "keywords": [
-          "Trabajos abstractos",
-          "Cálculos reservados",
-          "Discreción",
-          "Reserva"
-        ],
-        "light": [
-          "Resulta más favorable para los trabajos abstractos que para la vida práctica.",
-          "En Virgo o bien aspectado, favorece los cálculos secretos y las combinaciones productivas que se mantienen ocultas."
-        ],
-        "shadow": [
-          "Ofrece condiciones menos propicias para los asuntos de la vida práctica."
-        ],
-        "summary": "Mercurio en la Casa 12 resulta más favorable para los trabajos abstractos que para el desenvolvimiento en la vida práctica. Cuando se encuentra en Virgo o bien aspectado, se asocia con cálculos secretos o combinaciones productivas que permanecen ocultas."
+        "shadow": []
       },
       "2": {
+        "summary": "Mercurio en la Casa 2 indica que asuntos y figuras vinculadas al planeta —como el comercio, las transacciones, las colocaciones, periodistas o intermediarios— desempeñan un papel central en las cuestiones financieras del año. Durante este período, la mente tiende a rondar de manera recurrente en torno a estos temas económicos.",
+        "harmoniousOutcome": "Favorece las ganancias a través del comercio, las transacciones, las colocaciones o la gestión de intermediarios.",
+        "tenseOutcome": "Genera inquietud o contratiempos financieros ligados a transacciones, colocaciones comerciales o intermediarios.",
         "keywords": [
           "Finanzas",
           "Comercio",
@@ -73,10 +33,12 @@
           "Intermediarios"
         ],
         "light": [],
-        "shadow": [],
-        "summary": "Mercurio en la Casa 2 indica que asuntos y figuras vinculadas al planeta —como el comercio, las transacciones, las colocaciones, periodistas o intermediarios— desempeñarán un papel en las cuestiones financieras del año. Su efecto concreto sobre las ganancias depende únicamente de los aspectos que reciba de otros planetas. Durante este período, la mente tiende a rondar de manera recurrente en torno a estos temas económicos."
+        "shadow": []
       },
       "3": {
+        "summary": "En la Casa 3 de Revolución Solar, Mercurio provoca desplazamientos vinculados a los negocios y favorece las relaciones interesadas. Durante el año, los pensamientos y la atención cotidiana giran en torno a estos contactos e intercambios.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Desplazamientos",
           "Negocios",
@@ -84,10 +46,12 @@
           "Intercambios"
         ],
         "light": [],
-        "shadow": [],
-        "summary": "En la Casa 3 de Revolución Solar, Mercurio provoca desplazamientos vinculados a los negocios y favorece las relaciones interesadas. Durante el año, los pensamientos y la atención cotidiana giran en torno a estos contactos e intercambios, aunque su alcance real depende en gran medida de la regencia y los aspectos planetarios."
+        "shadow": []
       },
       "4": {
+        "summary": "Mercurio en la Casa 4 anuncia divergencias de opiniones en el seno de la familia durante el año y concentra la atención mental en los asuntos domésticos.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Hace temer disputas domésticas o familiares, especialmente en vínculo tenso con Marte o Urano.",
         "keywords": [
           "Familia",
           "Divergencias",
@@ -96,11 +60,13 @@
         "light": [],
         "shadow": [
           "Anuncia divergencias de opiniones dentro del ámbito familiar.",
-          "Afligido, sobre todo por Marte y Urano, hace temer disputas domésticas o familiares."
-        ],
-        "summary": "Mercurio en la Casa 4 anuncia algunas divergencias de opiniones en el seno de la familia durante el año. Cuando se encuentra afligido, especialmente por Marte y Urano, esta posición hace temer disputas domésticas o familiares."
+          "Riesgo de disputas domésticas o familiares, especialmente en vínculo con Marte y Urano."
+        ]
       },
       "5": {
+        "summary": "En la Casa 5, Mercurio indica que durante el año los sentimientos son controlados y analizados por la razón. Esta posición favorece los placeres mentales por encima de los sensuales y concentra el pensamiento en los asuntos de este sector.",
+        "harmoniousOutcome": "Resulta propicio para los estudiantes y para la instrucción técnica en general.",
+        "tenseOutcome": "",
         "keywords": [
           "Razón sobre sentimiento",
           "Placeres mentales",
@@ -109,12 +75,14 @@
         ],
         "light": [
           "Favorece con ventaja los placeres mentales por sobre los sensuales.",
-          "Si no está muy mal aspectado, resulta benéfico para los estudiantes y para la instrucción técnica en general."
+          "Propicia el desempeño de los estudiantes y la instrucción técnica en general."
         ],
-        "shadow": [],
-        "summary": "En la Casa 5, Mercurio indica que durante el año todos los sentimientos serán controlados y analizados por la razón. Esta posición favorece con ventaja los placeres mentales por encima de los sensuales y concentra el pensamiento en los asuntos de este sector. Además, se anuncia benéfica para los estudiantes y la instrucción técnica en general siempre que Mercurio no reciba aspectos muy desfavorables."
+        "shadow": []
       },
       "6": {
+        "summary": "Mercurio en la Casa 6 concentra la actividad intelectual en el trabajo cotidiano y el cuidado de la salud, poniendo a prueba la resistencia nerviosa y la carga mental del año.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Anuncia surmenage susceptible de provocar dolores de cabeza —especialmente en Aries o cuando esta casa anual se superpone a la Casa 1 natal— y vuelve muy penoso el esfuerzo mental durante el año.",
         "keywords": [
           "Surmenage",
           "Esfuerzo mental",
@@ -123,12 +91,14 @@
         ],
         "light": [],
         "shadow": [
-          "Afligido, anuncia surmenage que puede provocar dolores de cabeza, sobre todo si ocupa Aries o se superpone a la Casa 1 natal.",
-          "Las aflicciones en esta casa vuelven muy penoso el esfuerzo mental."
-        ],
-        "summary": "Mercurio en la Casa 6, cuando está afligido, anuncia surmenage susceptible de provocar dolores de cabeza, especialmente si ocupa Aries o si esta casa anual se superpone a la Casa 1 natal. Asimismo, las aflicciones sobre Mercurio en este sector hacen que el esfuerzo mental resulte muy penoso durante el año."
+          "Riesgo de surmenage con dolores de cabeza, sobre todo en Aries o con superposición a la Casa 1 natal.",
+          "El esfuerzo mental puede resultar agotador y muy penoso."
+        ]
       },
       "7": {
+        "summary": "En la Casa 7, Mercurio suele señalar un cónyuge o asociado demasiado interesado, y muy a menudo marca una proposición de orden social o colectivo, pudiendo asociarse también a propuestas de matrimonio. Durante el año, la mente se mantiene ocupada en los vínculos, acuerdos y personas de este sector.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Anuncia desavenencias sentimentales con el cónyuge o los asociados.",
         "keywords": [
           "Cónyuge o asociado",
           "Interés práctico",
@@ -138,21 +108,25 @@
         "light": [],
         "shadow": [
           "Suele marcar un cónyuge o asociado demasiado interesado.",
-          "Afligido, anuncia desavenencias sentimentales con el cónyuge o los asociados."
-        ],
-        "summary": "En la Casa 7, Mercurio marca generalmente un cónyuge o asociado demasiado interesado, y cuando está afligido anuncia desavenencias sentimentales con esas personas. Muy a menudo señala una proposición de orden social o colectivo, pudiendo asociarse también a propuestas de matrimonio. Durante el año, la mente se mantiene ocupada en los vínculos, acuerdos y personas de este sector."
+          "Desavenencias sentimentales con el cónyuge o los asociados."
+        ]
       },
       "8": {
+        "summary": "Mercurio en la Casa 8 de Revolución Solar concierne a un cambio en las colocaciones financieras o bien a un desplazamiento motivado por un deceso. Sus asuntos concentran la atención mental del consultante a lo largo del año.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Colocaciones financieras",
           "Cambios económicos",
           "Desplazamiento por deceso"
         ],
         "light": [],
-        "shadow": [],
-        "summary": "Mercurio en la Casa 8 de Revolución Solar concierne ya sea a un cambio en las colocaciones financieras o bien a un desplazamiento motivado por un deceso. Como en cualquier casa anual, sus asuntos concentran la atención mental del año y su peso concreto depende de la regencia y los aspectos que reciba."
+        "shadow": []
       },
       "9": {
+        "summary": "Mercurio en la Casa 9 resulta netamente favorable en el plano mental y suele presentarse en años especialmente productivos para la labor intelectual, científica o periodística. Esta posición significa casi siempre la realización de viajes de negocios y orienta el pensamiento hacia los temas propios de este sector.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Claridad mental",
           "Productividad intelectual",
@@ -163,12 +137,65 @@
           "Posición netamente favorable desde el punto de vista mental, asociada a años muy productivos en la labor científica o periodística.",
           "Significa casi siempre viajes de negocios durante el año."
         ],
-        "shadow": [],
-        "summary": "Mercurio en la Casa 9 resulta netamente favorable en el plano mental y suele presentarse en años especialmente productivos para la labor intelectual, científica o periodística. Esta posición significa casi siempre la realización de viajes de negocios. Asimismo, orienta el interés y la actividad del pensamiento hacia los temas propios de este sector."
+        "shadow": []
+      },
+      "10": {
+        "summary": "Mercurio en la Casa 10 permite juzgar la habilidad profesional, el renombre y la reputación del consultante durante el año venidero.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Provoca pérdidas o molestias derivadas de olvidos, errores de juicio o acciones precipitadas, especialmente en relación con Marte, Urano o Plutón.",
+        "keywords": [
+          "Habilidad profesional",
+          "Renombre",
+          "Reputación",
+          "Juicio práctico"
+        ],
+        "light": [],
+        "shadow": [
+          "Pérdidas o molestias derivadas de olvidos, errores de juicio o acciones precipitadas."
+        ]
+      },
+      "11": {
+        "summary": "En la Casa 11, Mercurio señala una ampliación del círculo de relaciones y contactos en el correr del año, con repercusión en proyectos y vínculos sociales.",
+        "harmoniousOutcome": "Las relaciones se ven favorecidas, resultan provechosas y pueden indicar un incremento de la clientela en actividades comerciales o profesiones liberales (en especial si rige las casas 2, 8 o 10).",
+        "tenseOutcome": "Ocasiona decepciones y fastidios en los vínculos sociales o provenientes de niños (especialmente en oposición a un planeta situado en la Casa 5).",
+        "keywords": [
+          "Círculo social",
+          "Relaciones provechosas",
+          "Clientela",
+          "Vínculos"
+        ],
+        "light": [
+          "Las relaciones se ven favorecidas y resultan provechosas.",
+          "Amplía el círculo de relaciones y puede indicar un aumento de la clientela en actividades comerciales o profesiones liberales."
+        ],
+        "shadow": [
+          "Decepciones y fastidios en los vínculos o provenientes de niños."
+        ]
+      },
+      "12": {
+        "summary": "Mercurio en la Casa 12 resulta más favorable para los trabajos abstractos que para el desenvolvimiento en la vida práctica, orientando la mente hacia asuntos reservados.",
+        "harmoniousOutcome": "Favorece los cálculos secretos y las combinaciones productivas que permanecen ocultas, rasgo acentuado si Mercurio ocupa Virgo.",
+        "tenseOutcome": "",
+        "keywords": [
+          "Trabajos abstractos",
+          "Cálculos reservados",
+          "Discreción",
+          "Reserva"
+        ],
+        "light": [
+          "Resulta favorable para los trabajos abstractos y la reflexión reservada.",
+          "Favorece los cálculos secretos y las combinaciones productivas que se mantienen ocultas."
+        ],
+        "shadow": [
+          "Ofrece condiciones menos propicias para los asuntos de la vida práctica."
+        ]
       }
     },
     "venus": {
       "1": {
+        "summary": "En la Casa 1 de Revolución Solar, Venus actúa psicológicamente de forma parecida a Júpiter, incrementando el optimismo y la sociabilidad. Aporta su influencia dulce y amable a la actitud personal del año, orientando al consultante hacia la búsqueda de armonía y bienestar.",
+        "harmoniousOutcome": "Señala un año fácil y facilita los éxitos mundanos.",
+        "tenseOutcome": "",
         "keywords": [
           "Optimismo",
           "Sociabilidad",
@@ -177,12 +204,143 @@
         ],
         "light": [
           "Aumenta el optimismo y la sociabilidad, obrando psicológicamente de manera similar a Júpiter.",
-          "Sin malos aspectos, marca un año fácil y facilita los éxitos mundanos."
+          "Marca un año fluido y facilita los éxitos mundanos."
         ],
-        "shadow": [],
-        "summary": "En la Casa 1 de Revolución Solar, Venus actúa psicológicamente de forma parecida a Júpiter, incrementando el optimismo y la sociabilidad. Aporta su influencia dulce y amable a la actitud personal del año, orientando al consultante hacia la búsqueda de armonía y bienestar. Cuando no recibe malos aspectos, señala un año fácil y facilita los éxitos mundanos."
+        "shadow": []
+      },
+      "2": {
+        "summary": "Venus en la Casa 2 orienta la búsqueda de placer y armonía hacia el plano material y los recursos del año, favoreciendo en principio las finanzas y las oportunidades en los negocios (en especial en Tauro, Libra o Piscis).",
+        "harmoniousOutcome": "Favorece las finanzas y aumenta la fortuna y las oportunidades en los negocios.",
+        "tenseOutcome": "Advierte sobre el riesgo de extravagancia en los gustos y desorden en los negocios, especialmente en relación con Marte, Júpiter o Urano.",
+        "keywords": [
+          "Finanzas",
+          "Suerte en negocios",
+          "Extravagancia",
+          "Desorden económico"
+        ],
+        "light": [
+          "Favorece las finanzas y aumenta la fortuna en los negocios, en especial en Tauro, Libra o Piscis."
+        ],
+        "shadow": [
+          "Riesgo de extravagancia en los gustos y desorden en los negocios."
+        ]
+      },
+      "3": {
+        "summary": "En la Casa 3, Venus favorece las relaciones con el medio y aporta una disposición amable a los vínculos del entorno. Cobra particular importancia en los años de personas vinculadas a la literatura imaginativa y a las artes, y hace que los intercambios cotidianos se vivan como una fuente de placer y armonía.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "Relaciones cercanas",
+          "Literatura imaginativa",
+          "Artes",
+          "Armonía cotidiana"
+        ],
+        "light": [
+          "Favorece las relaciones con el medio y adquiere especial relieve en la literatura imaginativa y las artes."
+        ],
+        "shadow": []
+      },
+      "4": {
+        "summary": "Venus en la Casa 4 implica generalmente el embellecimiento del hogar y la búsqueda de paz y armonía en el ámbito familiar. Promete la ayuda de los parientes durante el año y resulta favorable para todas las profesiones relacionadas con esta casa, como agricultores y propietarios de inmuebles o minas.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "Hogar",
+          "Parientes",
+          "Embellecimiento",
+          "Inmuebles y agricultura"
+        ],
+        "light": [
+          "Implica el embellecimiento del hogar y promete ayuda proveniente de los parientes.",
+          "Favorece a quienes trabajan en profesiones vinculadas a esta casa, como agricultores y propietarios de inmuebles o minas."
+        ],
+        "shadow": []
+      },
+      "5": {
+        "summary": "En la Casa 5 de Revolución Solar, Venus aviva la sensualidad y favorece la vida sentimental, orientando el año hacia el disfrute afectivo. Es una posición frecuente en los años en que nacen hijos, y en conexión con las casas financieras promete éxitos en el juego o la especulación.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "Sensualidad",
+          "Vida sentimental",
+          "Hijos",
+          "Especulación y juego"
+        ],
+        "light": [
+          "Aviva la sensualidad, favorece la vida sentimental y coincide frecuentemente con años de nacimiento de hijos.",
+          "En vínculo con las casas financieras, promete éxitos en el juego o la especulación e induce ganancias en la lotería."
+        ],
+        "shadow": []
+      },
+      "6": {
+        "summary": "Venus en la Casa 6 aporta una búsqueda de armonía en las condiciones de trabajo, el trato laboral y el cuidado personal durante el año.",
+        "harmoniousOutcome": "Protege la salud, los empleos y el buen entendimiento con los subordinados o el personal a cargo.",
+        "tenseOutcome": "Hace temer afecciones en los órganos genitales o zonas cercanas, especialmente en vínculo tenso con Marte y Urano.",
+        "keywords": [
+          "Salud",
+          "Empleos",
+          "Subordinados",
+          "Órganos genitales"
+        ],
+        "light": [
+          "Protege la salud, los empleos y las relaciones cordiales con subordinados o personal a cargo."
+        ],
+        "shadow": [
+          "Riesgo de afecciones en los órganos genitales o zonas vecinas."
+        ]
+      },
+      "7": {
+        "summary": "En la Casa 7, Venus constituye un buen índice para la felicidad conyugal y se observa con frecuencia en Revoluciones Solares de casamientos y asociaciones. Refleja el deseo de experimentar paz y armonía en la vida de pareja o en las alianzas. Si se halla retrógrado en el momento del aniversario, dificulta o posterga la concreción del matrimonio durante el año.",
+        "harmoniousOutcome": "Favorece la felicidad conyugal, los casamientos y las asociaciones armoniosas; en caso de retrogradación en el aniversario, el matrimonio se retrasa más allá de lo previsto en lugar de frustrarse por completo.",
+        "tenseOutcome": "",
+        "keywords": [
+          "Felicidad conyugal",
+          "Casamientos",
+          "Asociaciones",
+          "Demora por retrogradación"
+        ],
+        "light": [
+          "Es un buen índice para la felicidad conyugal y suele acompañar años de casamientos y asociaciones."
+        ],
+        "shadow": [
+          "En movimiento retrógrado durante el aniversario, impide concretar el matrimonio ese año o lo posterga mucho más de lo deseado."
+        ]
+      },
+      "8": {
+        "summary": "Venus en la Casa 8 favorece la marcha de los procesos y las colocaciones financieras durante el año, aportando un influjo amable y deseo de armonía en los asuntos propios de este sector. Esta condición favorable se pierde si el planeta se encuentra en Escorpio, signo en el que además tiende a despertar celos.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "Procesos",
+          "Colocaciones financieras",
+          "Escorpio",
+          "Conciliación"
+        ],
+        "light": [
+          "Favorece los procesos y las colocaciones financieras (fuera de Escorpio)."
+        ],
+        "shadow": [
+          "En Escorpio, pierde su influencia favorable en este sector y tiende a provocar celos."
+        ]
+      },
+      "9": {
+        "summary": "En la Casa 9 de Revolución Solar, Venus presagia viajes de placer o el deseo de emprenderlos. Asimismo, indica que el consultante busca experimentar placer, armonía y paz a través de las experiencias y circunstancias asociadas a este sector.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "Viajes de placer",
+          "Deseo de viajar",
+          "Armonía"
+        ],
+        "light": [
+          "Presagia viajes de placer o el vivo deseo de realizarlos durante el año."
+        ],
+        "shadow": []
       },
       "10": {
+        "summary": "Venus en la Casa 10 aporta un tono amable y el deseo de vivir armonía en el ámbito de la proyección pública, el renombre y los negocios durante el año.",
+        "harmoniousOutcome": "Favorece todas las significaciones de la casa: el renombre, los negocios y la posición social.",
+        "tenseOutcome": "Señala el peligro de un escándalo, por lo general como consecuencia de relaciones amorosas, especialmente en relación con Saturno, Marte, Urano o Neptuno.",
         "keywords": [
           "Renombre",
           "Posición social",
@@ -190,14 +348,16 @@
           "Escándalo amoroso"
         ],
         "light": [
-          "Sin malos aspectos, favorece todas las significaciones de la casa: el renombre, los negocios y la posición social."
+          "Favorece el renombre, los negocios y la posición social."
         ],
         "shadow": [
-          "Afligido por Saturno, Marte, Urano o Neptuno, denota peligro de escándalo, generalmente a consecuencia de relaciones amorosas."
-        ],
-        "summary": "Venus en la Casa 10, cuando carece de malos aspectos, favorece todas las significaciones vinculadas al renombre, los negocios y la posición social. Aporta un tono amable y el deseo de vivir armonía en el ámbito de la proyección pública. Sin embargo, si se encuentra afligido por Saturno, Marte, Urano o Neptuno, señala el peligro de un escándalo, por lo general como consecuencia de relaciones amorosas."
+          "Peligro de escándalo, generalmente a consecuencia de relaciones amorosas."
+        ]
       },
       "11": {
+        "summary": "En la Casa 11, Venus facilita los éxitos mundanos, las esperanzas y la realización de los deseos durante el año. Promete ante todo satisfacciones a través de los amigos y las relaciones, indicando con frecuencia sostén o impulso proveniente de amistades femeninas, aunque en ciertos casos puede señalar una amistad lisonjera o aprovechada.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Amistades",
           "Realización de deseos",
@@ -210,10 +370,12 @@
         ],
         "shadow": [
           "Puede manifestarse como una amistad lisonjera o aprovechada dentro del entorno cercano."
-        ],
-        "summary": "En la Casa 11, Venus facilita los éxitos mundanos, las esperanzas y la realización de los deseos durante el año. Promete ante todo satisfacciones a través de los amigos y las relaciones, indicando con frecuencia sostén o impulso proveniente de amistades femeninas. No obstante, en algunos casos puede señalar una amistad lisonjera o aprovechada."
+        ]
       },
       "12": {
+        "summary": "Venus en la Casa 12 revela los sentimientos y deseos ocultos. Como todo planeta en este sector, contraría las promesas que Venus tenía en la carta natal, afectando el ámbito de su casa de nacimiento; en Aries o Escorpio denota además una sensualidad acrecida e insatisfecha.",
+        "harmoniousOutcome": "Preserva de las influencias y significaciones adversas propias de la Casa 12.",
+        "tenseOutcome": "Denota una sensualidad acrecentada e insatisfecha, especialmente en relación con Marte o en los signos de Aries y Escorpio.",
         "keywords": [
           "Deseos ocultos",
           "Protección",
@@ -221,317 +383,19 @@
           "Promesas contrariadas"
         ],
         "light": [
-          "Bien ubicado, preserva de las malas significaciones asociadas a la Casa 12."
+          "Preserva de las influencias adversas asociadas a la Casa 12."
         ],
         "shadow": [
-          "Contraria las promesas de la casa que Venus ocupaba en el tema natal (resintiendo las finanzas si estaba en la Casa 2 o las relaciones cercanas si estaba en la Casa 3).",
-          "En Aries, Escorpio o en aspecto con Marte, denota sensualidad acrecentada e insatisfecha."
-        ],
-        "summary": "Venus en la Casa 12 revela los sentimientos y deseos ocultos y, si está bien ubicado, preserva de las influencias adversas propias de esta casa. Sin embargo, como todo planeta en este sector, contraría las promesas que Venus tenía en la carta natal, afectando el ámbito de su casa de nacimiento. Además, si se halla en Aries o Escorpio o recibe un aspecto de Marte, denota una sensualidad acrecida e insatisfecha."
-      },
-      "2": {
-        "keywords": [
-          "Finanzas",
-          "Suerte en negocios",
-          "Extravagancia",
-          "Desorden económico"
-        ],
-        "light": [
-          "Favorece las finanzas y aumenta la fortuna en los negocios, sobre todo bien aspectado o en Tauro, Libra y Piscis."
-        ],
-        "shadow": [
-          "Afligido por Marte, Júpiter o Urano, crea el peligro de extravagancia en los gustos y desorden en los negocios."
-        ],
-        "summary": "Venus en la Casa 2 favorece las finanzas y aumenta las oportunidades en los negocios, especialmente cuando está bien aspectado o ubicado en Tauro, Libra o Piscis. Orienta la búsqueda de placer y armonía hacia el plano material y los recursos del año. Por el contrario, si recibe aflicciones de Marte, Júpiter o Urano, advierte sobre el riesgo de extravagancia en los gustos y desorden en los negocios."
-      },
-      "3": {
-        "keywords": [
-          "Relaciones cercanas",
-          "Literatura imaginativa",
-          "Artes",
-          "Armonía cotidiana"
-        ],
-        "light": [
-          "Favorece las relaciones con el medio y adquiere especial relieve en la literatura imaginativa y las artes."
-        ],
-        "shadow": [],
-        "summary": "En la Casa 3, Venus favorece las relaciones con el medio y aporta una disposición amable a los vínculos del entorno. Cobra particular importancia en los años de personas vinculadas a la literatura imaginativa y a las artes. Asimismo, los intercambios y circunstancias de este sector se viven como una fuente de placer y armonía."
-      },
-      "4": {
-        "keywords": [
-          "Hogar",
-          "Parientes",
-          "Embellecimiento",
-          "Inmuebles y agricultura"
-        ],
-        "light": [
-          "Implica el embellecimiento del hogar y promete ayuda proveniente de los parientes.",
-          "Favorece a quienes trabajan en profesiones vinculadas a esta casa, como agricultores y propietarios de inmuebles o minas."
-        ],
-        "shadow": [],
-        "summary": "Venus en la Casa 4 implica generalmente el embellecimiento del hogar y la búsqueda de paz y armonía en el ámbito familiar. Promete la ayuda de los parientes durante el año. Además, resulta favorable para todas las profesiones relacionadas con esta casa, como agricultores y propietarios de inmuebles o minas."
-      },
-      "5": {
-        "keywords": [
-          "Sensualidad",
-          "Vida sentimental",
-          "Hijos",
-          "Especulación y juego"
-        ],
-        "light": [
-          "Aviva la sensualidad, favorece la vida sentimental y coincide frecuentemente con años de nacimiento de hijos.",
-          "Ligado con las casas financieras, promete éxitos en el juego o la especulación e induce a una ganancia en la lotería."
-        ],
-        "shadow": [],
-        "summary": "En la Casa 5 de Revolución Solar, Venus aviva la sensualidad y favorece la vida sentimental, orientando el año hacia el disfrute afectivo. Es una posición frecuente en los años en que nacen hijos. Cuando se vincula con las casas financieras, promete éxitos en el juego o la especulación e incluso puede favorecer ganancias en la lotería."
-      },
-      "6": {
-        "keywords": [
-          "Salud",
-          "Empleos",
-          "Subordinados",
-          "Órganos genitales"
-        ],
-        "light": [
-          "Sin aflicciones, protege la salud, los empleos y las relaciones cordiales con subordinados o personal a cargo."
-        ],
-        "shadow": [
-          "Mal aspectado por Marte y Urano, hace temer enfermedades en los órganos genitales o zonas vecinas."
-        ],
-        "summary": "Venus en la Casa 6, cuando no está afligido, protege la salud, los empleos y el buen entendimiento con los subordinados o el personal de servicio. Aporta una búsqueda de armonía en las condiciones de trabajo y cuidado personal del año. No obstante, mal aspectado por Marte y Urano, hace temer afecciones en los órganos genitales o zonas cercanas."
-      },
-      "7": {
-        "keywords": [
-          "Felicidad conyugal",
-          "Casamientos",
-          "Asociaciones",
-          "Demora por retrogradación"
-        ],
-        "light": [
-          "Es un buen índice para la felicidad conyugal y suele acompañar años de casamientos y asociaciones."
-        ],
-        "shadow": [
-          "Si está retrógrado en el aniversario, impide concretar el matrimonio durante el año o, aun bien aspectado, lo posterga mucho más de lo deseado."
-        ],
-        "summary": "En la Casa 7, Venus constituye un buen índice para la felicidad conyugal y se observa con frecuencia en Revoluciones Solares de casamientos y asociaciones. Refleja el deseo de experimentar paz y armonía en la vida de pareja o en las alianzas. Sin embargo, si Venus se halla retrógrado en el momento del aniversario, no permite concretar el matrimonio ese año o, si cuenta con buenos aspectos, lo retrasa mucho más allá de lo deseado."
-      },
-      "8": {
-        "keywords": [
-          "Procesos",
-          "Colocaciones financieras",
-          "Escorpio",
-          "Conciliación"
-        ],
-        "light": [
-          "Favorece los procesos y las colocaciones financieras (cuando no se encuentra en Escorpio)."
-        ],
-        "shadow": [
-          "En Escorpio, pierde su influencia favorable en este sector y tiende a provocar celos."
-        ],
-        "summary": "Venus en la Casa 8 favorece la marcha de los procesos y las colocaciones financieras durante el año. Aporta un influjo amable y el deseo de armonía en los asuntos propios de este sector. Esta condición favorable deja de cumplirse si el planeta se encuentra en Escorpio, signo en el que además tiende a despertar celos."
-      },
-      "9": {
-        "keywords": [
-          "Viajes de placer",
-          "Deseo de viajar",
-          "Armonía"
-        ],
-        "light": [
-          "Presagia viajes de placer o el vivo deseo de realizarlos durante el año."
-        ],
-        "shadow": [],
-        "summary": "En la Casa 9 de Revolución Solar, Venus presagia viajes de placer o el deseo de emprenderlos. Asimismo, indica que el consultante buscará experimentar placer, armonía y paz a través de las experiencias y circunstancias asociadas a este sector."
-      }
-    },
-    "jupiter": {
-      "1": {
-        "keywords": [
-          "optimismo",
-          "generosidad",
-          "expansión",
-          "año favorable"
-        ],
-        "light": [
-          "Aumenta el optimismo, la generosidad y el impulso expansivo en los proyectos.",
-          "Sin aflicciones graves, promete un año favorable o relativamente fluido."
-        ],
-        "shadow": [],
-        "summary": "Júpiter en la casa 1 incrementa el optimismo y la generosidad, despertando el deseo de expansión en las empresas o en el área correspondiente a la casa natal superpuesta. Mientras no reciba aflicciones excesivas, augura un año favorable o, cuando menos, relativamente fácil y llevadero."
-      },
-      "10": {
-        "keywords": [
-          "ascenso",
-          "negocios",
-          "fortuna",
-          "imprudencia"
-        ],
-        "light": [
-          "Trae hechos felices vinculados a la mejora económica o la elevación de vida.",
-          "Sin malas aspectaciones graves, asegura un buen año para los negocios."
-        ],
-        "shadow": [
-          "Muy afligido, genera conflictos y tropiezos por imprudencias, ambiciones desmedidas o proyectos excesivos."
-        ],
-        "summary": "Júpiter en la casa 10 suele acompañar años con hechos felices que traen mejora de la fortuna o ascenso social, marcando siempre un buen período para los negocios si no está muy mal aspectado. Cuando se encuentra muy afligido, anuncia dificultades y conflictos originados por imprudencias, metas desmedidas y proyectos demasiado vastos."
-      },
-      "11": {
-        "keywords": [
-          "expansión social",
-          "amistades",
-          "relaciones",
-          "interés"
-        ],
-        "light": [
-          "Impulsa la expansión social o material y favorece el ámbito de las amistades."
-        ],
-        "shadow": [
-          "Muy mal aspectado, las amistades decepcionan o solo brindan apoyo por cálculo e interés."
-        ],
-        "summary": "Esta posición en la casa 11 despierta la necesidad de expansión material, social o mundana acorde con el conjunto de la carta. En principio es favorable para las relaciones y amistades, pero si Júpiter está muy mal aspectado estas no responderán a lo esperado y cualquier ayuda recibida vendrá por cálculo o interés antes que por afecto."
-      },
-      "12": {
-        "keywords": [
-          "enemigos secretos",
-          "protección",
-          "circulación",
-          "hígado"
-        ],
-        "light": [
-          "Permite descubrir y neutralizar las acciones de enemigos secretos y detractores.",
-          "Dignificado, favorece el avance dentro de sociedades reservadas o secretas."
-        ],
-        "shadow": [
-          "Afligido, indica malestares crónicos poco dolorosos relacionados con la circulación de la sangre o el hígado."
-        ],
-        "summary": "Júpiter en la casa 12 permite descubrir y frenar las maniobras de los enemigos secretos y detractores. Cuando está dignificado, favorece también el progreso en sociedades o ámbitos reservados. En cambio, si se halla afligido, señala malestares crónicos generalmente poco dolorosos ligados a la circulación sanguínea o al hígado."
-      },
-      "2": {
-        "keywords": [
-          "finanzas",
-          "ganancias",
-          "gastos",
-          "expansión"
-        ],
-        "light": [
-          "Favorece las ganancias y aporta suerte en todo lo vinculado con las finanzas."
-        ],
-        "shadow": [
-          "Incrementa el volumen de gastos junto con los ingresos.",
-          "Si está retrógrado, impide materializar beneficios y deja insatisfacción frente a la expansión."
-        ],
-        "summary": "En la casa 2, Júpiter amplía tanto las ganancias como los gastos y favorece la buena fortuna en los asuntos financieros. No obstante, si el planeta se encuentra retrógrado, aunque no impide la expansión económica, dificulta la obtención de beneficios concretos y genera insatisfacción respecto a los logros."
-      },
-      "3": {
-        "keywords": [
-          "contratos",
-          "entorno",
-          "comunicación",
-          "protección"
-        ],
-        "light": [
-          "Aporta contratos ventajosos, propuestas interesantes y beneficios provenientes del entorno.",
-          "En buen aspecto con Urano, Neptuno o Plutón, brinda protección providencial frente a accidentes."
-        ],
-        "shadow": [],
-        "summary": "Júpiter en la casa 3 cobra especial relevancia en actividades editoriales, literarias y profesiones afines, ya que aporta contratos ventajosos, propuestas interesantes y beneficios provenientes del entorno cercano. Además, cuando forma un buen aspecto con Urano, Neptuno o Plutón, suele indicar una protección providencial que permite escapar milagrosamente de un accidente."
-      },
-      "4": {
-        "keywords": [
-          "hogar",
-          "mejoría gradual",
-          "último trimestre",
-          "bienestar"
-        ],
-        "light": [
-          "Favorece todas las cuestiones vinculadas con el hogar y la vida familiar.",
-          "Anuncia un cierre de año mejor que el inicio y un suceso positivo en el último trimestre."
-        ],
-        "shadow": [],
-        "summary": "Esta ubicación en la casa 4 favorece todos los asuntos ligados al hogar y las raíces familiares. Siempre que no esté demasiado afligido, indica que el final del año solar será mejor que su comienzo y promete con frecuencia un acontecimiento feliz durante el último trimestre posterior al aniversario."
-      },
-      "5": {
-        "keywords": [
-          "empresas",
-          "audacia razonada",
-          "sentimientos",
-          "riesgo"
-        ],
-        "light": [
-          "En sus signos, favorece el éxito empresarial con optimismo y audacia razonada.",
-          "Aporta sanas satisfacciones en el plano sentimental."
-        ],
-        "shadow": [
-          "Afligido, débil o peregrino, aumenta la tendencia al riesgo con posibles pérdidas en empresas aventuradas.",
-          "Puede ocasionar desavenencias de índole sentimental cuando recibe tensiones."
-        ],
-        "summary": "Ubicado en sus propios signos dentro de la casa 5, Júpiter promete un buen año para el progreso de las empresas guiadas por el optimismo y una audacia razonada, así como sanas satisfacciones sentimentales. En cambio, si está afligido, débil o peregrino, acentúa la propensión al riesgo, lo que puede traducirse en pérdidas económicas o desavenencias afectivas."
-      },
-      "6": {
-        "keywords": [
-          "trabajo",
-          "subordinados",
-          "salud",
-          "excesos"
-        ],
-        "light": [
-          "Propicia buenas relaciones con subordinados y un desempeño laboral más fluido."
-        ],
-        "shadow": [
-          "Afligido, predispone a excesos y recomienda cuidar y purificar la sangre.",
-          "Si rige las casas 1 o 5, alerta sobre trastornos de salud por abuso de placeres o distracciones."
-        ],
-        "summary": "Júpiter en la casa 6 anuncia un año armónico en el trato con subordinados o una labor cotidiana más fluida y llevadera. Sin embargo, si se encuentra afligido, aconseja depurar la sangre y moderar la tendencia a los excesos. Cuando rige la casa 1 o la 5, advierte además sobre el riesgo de desarreglos de salud derivados del abuso de placeres o distracciones."
-      },
-      "7": {
-        "keywords": [
-          "pareja",
-          "socios",
-          "asuntos legales",
-          "confianza"
-        ],
-        "light": [
-          "Fuerte y bien aspectado, favorece la armonía conyugal y el buen entendimiento con asociados.",
-          "Promete éxito en gestiones, acuerdos y asuntos legales."
-        ],
-        "shadow": [
-          "Afligido, exige mayor cautela para evitar abusos de confianza por parte de terceros."
-        ],
-        "summary": "Fuerte y bien aspectado en la casa 7, Júpiter señala felicidad conyugal —o al menos un año de vida en pareja tranquila—, buen entendimiento con los socios y éxito en los asuntos legales. Por el contrario, cuando está afligido aconseja ser menos confiado, ya que esta posición suele asociarse con abusos de confianza hacia el consultante."
-      },
-      "8": {
-        "keywords": [
-          "procesos",
-          "regalos",
-          "apoyo financiero",
-          "deudas"
-        ],
-        "light": [
-          "Favorece los procesos legales y aporta regalos o concursos financieros valiosos."
-        ],
-        "shadow": [
-          "Afligido, tiende a aumentar las deudas o acarrear contratiempos materiales."
-        ],
-        "summary": "Júpiter en la casa 8 favorece la resolución de procesos legales y suele prometer regalos o apoyos financieros apreciables durante el año. No obstante, cuando está afligido tiende a incrementar las deudas o a provocar diversas molestias económicas."
-      },
-      "9": {
-        "keywords": [
-          "reputación",
-          "viajes",
-          "altos estudios",
-          "extranjero"
-        ],
-        "light": [
-          "Aumenta la estima general, la reputación y la generosidad de espíritu.",
-          "Favorece viajes, estudios superiores y vínculos con el extranjero."
-        ],
-        "shadow": [
-          "Si está afligido, exige cautela con los créditos y compromisos financieros."
-        ],
-        "summary": "En la casa 9, Júpiter eleva la reputación, la estima general y la generosidad de espíritu. Favorece ampliamente todo lo propio de esta casa, como los viajes, los altos estudios filosóficos, científicos o morales y las relaciones con países extranjeros. Si recibe aflicciones, requiere prudencia respecto a los créditos y las obligaciones financieras."
+          "Contraría las promesas de la casa que Venus ocupaba en el tema natal (resintiendo las finanzas si estaba en la Casa 2 o las relaciones cercanas si estaba en la Casa 3).",
+          "Sensualidad acrecentada e insatisfecha, acentuada en Aries o Escorpio."
+        ]
       }
     },
     "mars": {
       "1": {
+        "summary": "Marte en la casa 1 produce un marcado recrudecimiento de la actividad, la iniciativa y la ambición personal durante el año. También tiende a activar el instinto sexual, especialmente en vínculo con Venus.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Aumenta la irritabilidad, la sobreexcitación y las reacciones bruscas, con riesgo de actos o palabras impremeditadas que provoquen conflictos y disputas.",
         "keywords": [
           "actividad",
           "iniciativa",
@@ -543,54 +407,14 @@
           "Activa el deseo y la vitalidad afectiva, en especial en vínculo con Venus."
         ],
         "shadow": [
-          "Si está afligido, genera irritabilidad, sobreexcitación e incluso reacciones bruscas.",
+          "Irritabilidad, sobreexcitación y reacciones bruscas.",
           "Riesgo de provocar conflictos y disputas por palabras o actos impremeditados."
-        ],
-        "summary": "Durante este año, Marte en la casa 1 produce un marcado recrudecimiento de la actividad, la iniciativa y la ambición personal. También tiende a activar el instinto sexual, especialmente cuando se vincula con Venus. Si recibe aflicciones, aumenta la irritabilidad y la sobreexcitación, con riesgo de actos o palabras imprudentes que provoquen disputas."
-      },
-      "10": {
-        "keywords": [
-          "profesión",
-          "descrédito",
-          "riesgo",
-          "negligencia"
-        ],
-        "light": [],
-        "shadow": [
-          "Dificultades profesionales y, con fuertes aflicciones, peligro de descrédito.",
-          "Propensión a decisiones arriesgadas o peligrosas, o bien a la negligencia en los negocios."
-        ],
-        "summary": "Marte en la casa 10 anuncia molestias y dificultades en el ámbito profesional, y cuando está muy afligido advierte sobre un malestar serio o peligro de descrédito. Desde el punto de vista psicológico, predispone tanto a realizar acciones arriesgadas y peligrosas, sobre todo en signos de Fuego, como a caer en cierta negligencia en los negocios."
-      },
-      "11": {
-        "keywords": [
-          "proyectos",
-          "amistades",
-          "disputas",
-          "obstáculos"
-        ],
-        "light": [],
-        "shadow": [
-          "Proyectos desmedidos frente a los recursos reales y discusiones con amigos.",
-          "Mal aspectado, provoca querellas inevitables y oposición tanto de las circunstancias como de las amistades."
-        ],
-        "summary": "En la casa 11, Marte suele señalar grandes proyectos que superan las posibilidades del consultante, acompañados de discusiones con las amistades. Si se encuentra mal aspectado, las querellas, vejaciones y choques resultan inevitables, y tanto las circunstancias como los propios amigos tenderán a oponerse a la realización de sus esperanzas."
-      },
-      "12": {
-        "keywords": [
-          "enemistades",
-          "accidentes",
-          "enfermedades",
-          "excesos"
-        ],
-        "light": [],
-        "shadow": [
-          "Riesgo de enfermedades, accidentes, persecuciones, molestias y emboscadas.",
-          "Afligido en signos de Agua, predispone a excesos sexuales y conductas amorales o peligrosas."
-        ],
-        "summary": "Marte en la casa 12 representa la posición más adversa de este planeta en Revolución Solar, pues anuncia enfermedades, accidentes, enemistades, persecuciones y emboscadas de todo tipo. Cuando además se halla afligido y en signos de Agua, se vincula con excesos sexuales e impulsos amorales o incluso delictivos."
+        ]
       },
       "2": {
+        "summary": "Marte en la casa 2 inclina a las imprudencias en los negocios y a realizar gastos exagerados, con frecuencia por encima de los medios disponibles.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Acarrea inevitablemente apuros, molestias y dificultades financieras.",
         "keywords": [
           "gastos excesivos",
           "imprudencia",
@@ -600,11 +424,13 @@
         "light": [],
         "shadow": [
           "Tendencia a la imprudencia en los negocios y a gastar por encima de los recursos reales.",
-          "Si está mal aspectado, acarrea inevitablemente apuros y dificultades financieras."
-        ],
-        "summary": "Marte en la casa 2 inclina a las imprudencias en los negocios y a realizar gastos exagerados, con frecuencia por encima de los medios disponibles. Cuando se encuentra mal aspectado, las molestias y dificultades económicas se vuelven prácticamente inevitables."
+          "Apuros y dificultades financieras."
+        ]
       },
       "3": {
+        "summary": "En la casa 3, Marte hace temer la llegada de malas noticias o imprudencias verbales y escritas que originen desacuerdos con el entorno cercano. En signos de Aire o de Fuego señala, no obstante, un período de gran actividad mental.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Exige especial precaución en los viajes y desplazamientos, sobre todo al viajar en automóvil.",
         "keywords": [
           "comunicación",
           "desacuerdos",
@@ -616,11 +442,13 @@
         ],
         "shadow": [
           "Posibles malas noticias o imprudencias verbales y escritas que causan disputas en el entorno.",
-          "Con aspectos maléficos, requiere precaución en los viajes y desplazamientos, especialmente en auto."
-        ],
-        "summary": "En la casa 3, Marte hace temer la llegada de malas noticias o imprudencias verbales y escritas que originen desacuerdos con el entorno cercano. En signos de Aire o de Fuego señala, no obstante, un período de gran actividad mental. Si recibe aspectos maléficos, exige prudencia en los desplazamientos, sobre todo al viajar en automóvil."
+          "Riesgo en viajes y desplazamientos, especialmente en automóvil."
+        ]
       },
       "4": {
+        "summary": "Marte en la casa 4 suele mostrar un ambiente doméstico poco acorde con los gustos y aspiraciones personales, propiciando discusiones y choques con parientes o luchas por asuntos vitales.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Puede señalar trastornos digestivos o afecciones del estómago, los intestinos o los órganos genitales, así como contratiempos graves en el hogar o entre los familiares y propietarios.",
         "keywords": [
           "hogar",
           "conflictos familiares",
@@ -630,11 +458,13 @@
         "light": [],
         "shadow": [
           "Discusiones y enfrentamientos en el ámbito familiar o falta de armonía en el hogar.",
-          "Si está afligido, riesgo de trastornos digestivos o malestares serios que afecten al hogar o la familia."
-        ],
-        "summary": "Marte en la casa 4 suele mostrar un ambiente doméstico poco acorde con los gustos y aspiraciones personales, propiciando discusiones y choques con parientes o luchas por asuntos vitales. Si está afligido y ligado a puntos sensibles del tema, puede señalar trastornos digestivos o afecciones del estómago, los intestinos o los órganos genitales. En una Revolución Solar muy desfavorable, anuncia contratiempos graves en el hogar o entre los familiares y propietarios."
+          "Riesgo de trastornos digestivos o contratiempos serios que afecten al hogar o la familia."
+        ]
       },
       "5": {
+        "summary": "Marte en la casa 5 aconseja prudencia frente a los juegos de azar y las especulaciones bursátiles por el riesgo de pérdidas, y dinamiza con intensidad el plano afectivo y creativo.",
+        "harmoniousOutcome": "Permite asumir riesgos calculados en juegos o especulaciones con menor exposición a pérdidas.",
+        "tenseOutcome": "El año resulta claramente desfavorable para la vida sentimental y suele propiciar incorrecciones o conflictos en los vínculos afectivos, sobre todo si el planeta tiene gran fuerza.",
         "keywords": [
           "especulación",
           "prudencia",
@@ -642,15 +472,17 @@
           "conflictos afectivos"
         ],
         "light": [
-          "Solo cuando recibe exclusivamente aspectos benéficos deja de desaconsejarse el riesgo en juegos o especulaciones."
+          "Energía activa en emprendimientos creativos y margen para asumir riesgos calculados en especulaciones."
         ],
         "shadow": [
           "Desaconseja el azar y las especulaciones bursátiles ante el riesgo de pérdidas.",
-          "Con configuraciones tensas, perjudica los vínculos sentimentales y expone a incorrecciones afectivas."
-        ],
-        "summary": "Esta ubicación aconseja evitar los juegos de azar y las especulaciones bursátiles, salvo que Marte reciba únicamente aspectos benéficos. Con configuraciones inarmónicas, el año resulta claramente desfavorable para la vida sentimental y suele propiciar incorrecciones o conflictos en los vínculos afectivos, sobre todo si el planeta tiene gran fuerza."
+          "Perjudica los vínculos sentimentales y expone a incorrecciones o conflictos afectivos."
+        ]
       },
       "6": {
+        "summary": "Marte en la casa 6 advierte sobre la posibilidad de sufrir algún accidente o percance fisiológico durante el año. En el ámbito laboral dependiente suele resultar conflictivo, pues exalta el deseo de independencia y motiva iniciativas superiores a las posibilidades reales.",
+        "harmoniousOutcome": "Ubicado en Capricornio y sin superposiciones amenazantes, se convierte en indicio de buena salud y vigor físico.",
+        "tenseOutcome": "",
         "keywords": [
           "salud",
           "accidente fisiológico",
@@ -658,15 +490,17 @@
           "iniciativas"
         ],
         "light": [
-          "En Capricornio, libre de aflicciones y superposiciones amenazantes, señala buena salud."
+          "En Capricornio, señala buena salud y resistencia física."
         ],
         "shadow": [
           "Posibilidad de algún accidente o percance fisiológico en el curso del año.",
           "En el trabajo dependiente, el afán de independencia puede provocar iniciativas desmedidas y contratiempos."
-        ],
-        "summary": "Marte en la casa 6 advierte sobre la posibilidad de sufrir algún accidente fisiológico durante el año. Sin embargo, ubicado en Capricornio, sin aflicciones ni superposiciones amenazantes, se convierte en indicio de buena salud. Aun dignificado, puede resultar conflictivo en el ámbito laboral dependiente al exaltar el deseo de independencia y motivar iniciativas superiores a las posibilidades reales."
+        ]
       },
       "7": {
+        "summary": "En la casa 7, Marte presagia discusiones y disputas con el cónyuge o los socios, además de advertir peligro de choques y procesos legales. Asimismo, especialmente junto a la cúspide de esta casa, inclina a emprender acciones sociales arriesgadas o bruscas.",
+        "harmoniousOutcome": "Permite que las acciones sociales audaces o arriesgadas culminen con éxito.",
+        "tenseOutcome": "Las acciones sociales arriesgadas o bruscas tienden al fracaso y acentúan los enfrentamientos y litigios.",
         "keywords": [
           "cónyuge",
           "socios",
@@ -674,15 +508,17 @@
           "acciones arriesgadas"
         ],
         "light": [
-          "Bien aspectado, permite que las acciones sociales audaces o arriesgadas culminen con éxito."
+          "Permite que las acciones sociales audaces o arriesgadas culminen con éxito."
         ],
         "shadow": [
           "Discusiones con la pareja o los socios, con riesgo de enfrentamientos y litigios.",
-          "Inclinación a acciones sociales arriesgadas o bruscas que fracasan si el planeta no recibe buenos aspectos."
-        ],
-        "summary": "En la casa 7, Marte presagia discusiones y disputas con el cónyuge o los socios, además de advertir peligro de choques y procesos legales. Asimismo, especialmente en conjunción con la cúspide de la casa 7, inclina a emprender acciones sociales arriesgadas e incluso violentas, las cuales solo alcanzan el éxito si Marte está bien aspectado."
+          "Inclinación a acciones sociales arriesgadas o bruscas con riesgo de fracaso."
+        ]
       },
       "8": {
+        "summary": "Marte en la casa 8 predispone a extravagancias por parte del cónyuge o de los socios y marca con frecuencia un aumento considerable de los gastos, llevando un nivel de vida por encima de los medios disponibles. Tampoco resulta favorable para afrontar procesos legales y, cuando rige las casas 3, 4 u 11, puede anunciar un fallecimiento en el entorno cercano.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "gastos",
           "extravagancias",
@@ -692,11 +528,13 @@
         "light": [],
         "shadow": [
           "Aumento notable de los gastos por encima de las posibilidades reales y extravagancias de pareja o socios.",
-          "Posición desfavorable para juicios y, según ciertas regencias, posible anuncio de un deceso en el entorno."
-        ],
-        "summary": "Marte en la casa 8 predispone a extravagancias por parte del cónyuge o de los socios y marca con frecuencia un aumento considerable de los gastos, llevando un nivel de vida por encima de los medios disponibles. Tampoco resulta una posición favorable para afrontar procesos legales. Además, si Marte rige las casas 3, 4 u 11, puede anunciar un fallecimiento en el entorno cercano."
+          "Posición desfavorable para juicios y posible anuncio de un deceso en el entorno según las regencias de la carta."
+        ]
       },
       "9": {
+        "summary": "Marte en la casa 9 señala viajes peligrosos y predispone especialmente a accidentes de automóvil durante el año. En el plano psicológico, inclina hacia la duda y el escepticismo o, en otro registro, hacia las conversaciones espontáneas.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "viajes peligrosos",
           "accidentes",
@@ -707,12 +545,273 @@
         "shadow": [
           "Riesgo en los viajes y marcada predisposición a accidentes automovilísticos.",
           "Tendencia psicológica a la duda y al escepticismo."
+        ]
+      },
+      "10": {
+        "summary": "Marte en la casa 10 anuncia molestias y dificultades en el ámbito profesional. Psicológicamente, predispone tanto a realizar acciones arriesgadas y peligrosas —sobre todo en signos de Fuego— como a caer en cierta negligencia en los negocios.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Advierte sobre un malestar profesional serio o peligro de descrédito.",
+        "keywords": [
+          "profesión",
+          "descrédito",
+          "riesgo",
+          "negligencia"
         ],
-        "summary": "Esta posición en la casa 9 señala viajes peligrosos y predispone especialmente a accidentes de automóvil durante el año. En el plano psicológico, inclina hacia la duda y el escepticismo o, por el contrario, hacia las conversaciones espontáneas."
+        "light": [],
+        "shadow": [
+          "Dificultades profesionales y peligro de descrédito.",
+          "Propensión a decisiones arriesgadas o peligrosas, o bien a la negligencia en los negocios."
+        ]
+      },
+      "11": {
+        "summary": "En la casa 11, Marte suele señalar grandes proyectos que superan las posibilidades reales del consultante, acompañados de discusiones con las amistades.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Provoca querellas, vejaciones y choques inevitables; tanto las circunstancias como los propios amigos tienden a oponerse a la realización de las esperanzas.",
+        "keywords": [
+          "proyectos",
+          "amistades",
+          "disputas",
+          "obstáculos"
+        ],
+        "light": [],
+        "shadow": [
+          "Proyectos desmedidos frente a los recursos reales y discusiones con amigos.",
+          "Querellas, vejaciones y oposición tanto de las circunstancias como de las amistades."
+        ]
+      },
+      "12": {
+        "summary": "Marte en la casa 12 representa la posición más adversa de este planeta en Revolución Solar, pues anuncia enfermedades, accidentes, enemistades, persecuciones y emboscadas de todo tipo.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "En signos de Agua, se vincula con excesos sexuales e impulsos amorales o peligrosos.",
+        "keywords": [
+          "enemistades",
+          "accidentes",
+          "enfermedades",
+          "excesos"
+        ],
+        "light": [],
+        "shadow": [
+          "Riesgo de enfermedades, accidentes, persecuciones, molestias y emboscadas.",
+          "En signos de Agua, predisposición a excesos sexuales y conductas amorales o peligrosas."
+        ]
+      }
+    },
+    "jupiter": {
+      "1": {
+        "summary": "Júpiter en la casa 1 incrementa el optimismo y la generosidad, despertando el deseo de expansión en las empresas o en el área correspondiente a la casa natal superpuesta.",
+        "harmoniousOutcome": "Augura un año favorable o, cuando menos, relativamente fácil y llevadero.",
+        "tenseOutcome": "",
+        "keywords": [
+          "optimismo",
+          "generosidad",
+          "expansión",
+          "año favorable"
+        ],
+        "light": [
+          "Aumenta el optimismo, la generosidad y el impulso expansivo en los proyectos.",
+          "Promete un año favorable y relativamente fluido."
+        ],
+        "shadow": []
+      },
+      "2": {
+        "summary": "En la casa 2, Júpiter amplía tanto las ganancias como los gastos y favorece la buena fortuna en los asuntos financieros. Si se encuentra retrógrado, aunque no impide la expansión económica, dificulta la obtención de beneficios concretos y genera insatisfacción respecto a los logros.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "finanzas",
+          "ganancias",
+          "gastos",
+          "expansión"
+        ],
+        "light": [
+          "Favorece las ganancias y aporta suerte en todo lo vinculado con las finanzas."
+        ],
+        "shadow": [
+          "Incrementa el volumen de gastos junto con los ingresos.",
+          "En movimiento retrógrado, dificulta materializar beneficios y deja insatisfacción frente a la expansión."
+        ]
+      },
+      "3": {
+        "summary": "Júpiter en la casa 3 cobra especial relevancia en actividades editoriales, literarias y profesiones afines, aportando contratos ventajosos, propuestas interesantes y beneficios provenientes del entorno cercano.",
+        "harmoniousOutcome": "Brinda una protección providencial que permite escapar milagrosamente de un accidente, especialmente en relación con Urano, Neptuno o Plutón.",
+        "tenseOutcome": "",
+        "keywords": [
+          "contratos",
+          "entorno",
+          "comunicación",
+          "protección"
+        ],
+        "light": [
+          "Aporta contratos ventajosos, propuestas interesantes y beneficios provenientes del entorno.",
+          "Brinda protección providencial frente a accidentes."
+        ],
+        "shadow": []
+      },
+      "4": {
+        "summary": "Júpiter en la casa 4 favorece todos los asuntos ligados al hogar y las raíces familiares, aportando bienestar y expansión en el ámbito doméstico.",
+        "harmoniousOutcome": "Indica que el final del año solar será mejor que su comienzo y promete con frecuencia un acontecimiento feliz durante el último trimestre posterior al aniversario.",
+        "tenseOutcome": "",
+        "keywords": [
+          "hogar",
+          "mejoría gradual",
+          "último trimestre",
+          "bienestar"
+        ],
+        "light": [
+          "Favorece todas las cuestiones vinculadas con el hogar y la vida familiar.",
+          "Anuncia un cierre de año mejor que el inicio y un suceso positivo en el último trimestre."
+        ],
+        "shadow": []
+      },
+      "5": {
+        "summary": "Júpiter en la casa 5 impulsa el progreso de las empresas con optimismo y audacia razonada —en especial en sus propios signos— y aporta sanas satisfacciones en el plano sentimental.",
+        "harmoniousOutcome": "Favorece el éxito empresarial guiado por el optimismo y la audacia razonada, junto con sanas satisfacciones sentimentales.",
+        "tenseOutcome": "Acentúa la propensión al riesgo (especialmente si está débil o peregrino), con posibles pérdidas económicas en empresas aventuradas o desavenencias de índole sentimental.",
+        "keywords": [
+          "empresas",
+          "audacia razonada",
+          "sentimientos",
+          "riesgo"
+        ],
+        "light": [
+          "Favorece el éxito empresarial con optimismo y audacia razonada, especialmente en sus signos.",
+          "Aporta sanas satisfacciones en el plano sentimental."
+        ],
+        "shadow": [
+          "Aumenta la tendencia al riesgo con posibles pérdidas en empresas aventuradas.",
+          "Puede ocasionar desavenencias de índole sentimental."
+        ]
+      },
+      "6": {
+        "summary": "Júpiter en la casa 6 anuncia un año armónico en el trato con subordinados y una labor cotidiana más fluida y llevadera. Cuando rige la casa 1 o la 5, advierte además sobre el riesgo de desarreglos de salud derivados del abuso de placeres o distracciones.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Predispone a los excesos y aconseja cuidar y purificar la sangre.",
+        "keywords": [
+          "trabajo",
+          "subordinados",
+          "salud",
+          "excesos"
+        ],
+        "light": [
+          "Propicia buenas relaciones con subordinados y un desempeño laboral más fluido."
+        ],
+        "shadow": [
+          "Predispone a excesos y recomienda cuidar y purificar la sangre.",
+          "Cuando rige las casas 1 o 5, alerta sobre trastornos de salud por abuso de placeres o distracciones."
+        ]
+      },
+      "7": {
+        "summary": "Júpiter en la casa 7 pone en primer plano la vida conyugal, las asociaciones y los asuntos legales durante el año, favoreciendo la expansión en los acuerdos con terceros.",
+        "harmoniousOutcome": "Señala felicidad conyugal —o un año de vida en pareja tranquila—, buen entendimiento con los socios y éxito en gestiones, acuerdos y asuntos legales.",
+        "tenseOutcome": "Aconseja ser menos confiado y extremar la cautela, ya que esta posición suele asociarse con abusos de confianza por parte de terceros.",
+        "keywords": [
+          "pareja",
+          "socios",
+          "asuntos legales",
+          "confianza"
+        ],
+        "light": [
+          "Favorece la armonía conyugal y el buen entendimiento con asociados.",
+          "Promete éxito en gestiones, acuerdos y asuntos legales."
+        ],
+        "shadow": [
+          "Exige cautela para evitar abusos de confianza por parte de terceros."
+        ]
+      },
+      "8": {
+        "summary": "Júpiter en la casa 8 favorece la resolución de procesos legales y suele prometer regalos o apoyos financieros apreciables durante el año.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Tiende a incrementar las deudas o acarrear diversas molestias y contratiempos materiales.",
+        "keywords": [
+          "procesos",
+          "regalos",
+          "apoyo financiero",
+          "deudas"
+        ],
+        "light": [
+          "Favorece los procesos legales y aporta regalos o concursos financieros valiosos."
+        ],
+        "shadow": [
+          "Tendencia a aumentar las deudas o acarrear contratiempos materiales."
+        ]
+      },
+      "9": {
+        "summary": "En la casa 9, Júpiter eleva la reputación, la estima general y la generosidad de espíritu. Favorece ampliamente todo lo propio de esta casa, como los viajes, los altos estudios filosóficos, científicos o morales y las relaciones con países extranjeros.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Requiere prudencia y cautela respecto a los créditos y las obligaciones financieras.",
+        "keywords": [
+          "reputación",
+          "viajes",
+          "altos estudios",
+          "extranjero"
+        ],
+        "light": [
+          "Aumenta la estima general, la reputación y la generosidad de espíritu.",
+          "Favorece viajes, estudios superiores y vínculos con el extranjero."
+        ],
+        "shadow": [
+          "Exige cautela con los créditos y compromisos financieros."
+        ]
+      },
+      "10": {
+        "summary": "Júpiter en la casa 10 suele acompañar años con hechos felices que traen mejora de la fortuna, elevación de vida o ascenso social, poniendo en relieve la proyección profesional y los negocios.",
+        "harmoniousOutcome": "Asegura un excelente año para los negocios, la mejora económica y el ascenso social.",
+        "tenseOutcome": "Anuncia dificultades, conflictos y tropiezos originados por imprudencias, ambiciones desmedidas y proyectos demasiado vastos.",
+        "keywords": [
+          "ascenso",
+          "negocios",
+          "fortuna",
+          "imprudencia"
+        ],
+        "light": [
+          "Trae hechos felices vinculados a la mejora económica o la elevación de vida.",
+          "Marca un buen período para los negocios."
+        ],
+        "shadow": [
+          "Conflictos y tropiezos por imprudencias, ambiciones desmedidas o proyectos excesivos."
+        ]
+      },
+      "11": {
+        "summary": "Júpiter en la casa 11 despierta la necesidad de expansión material, social o mundana acorde con el conjunto de la carta, favoreciendo en principio el ámbito de las relaciones y amistades.",
+        "harmoniousOutcome": "Impulsa la expansión social o material y favorece el apoyo genuino de las relaciones y amistades.",
+        "tenseOutcome": "Las amistades no responden a lo esperado y cualquier ayuda recibida llega por cálculo o interés antes que por afecto.",
+        "keywords": [
+          "expansión social",
+          "amistades",
+          "relaciones",
+          "interés"
+        ],
+        "light": [
+          "Impulsa la expansión social o material y favorece el ámbito de las amistades."
+        ],
+        "shadow": [
+          "Amistades que decepcionan o solo brindan apoyo por cálculo e interés."
+        ]
+      },
+      "12": {
+        "summary": "Júpiter en la casa 12 permite descubrir y frenar las maniobras de los enemigos secretos y detractores. Dignificado, favorece también el progreso en sociedades o ámbitos reservados.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Señala malestares crónicos generalmente poco dolorosos ligados a la circulación sanguínea o al hígado.",
+        "keywords": [
+          "enemigos secretos",
+          "protección",
+          "circulación",
+          "hígado"
+        ],
+        "light": [
+          "Permite descubrir y neutralizar las acciones de enemigos secretos y detractores.",
+          "Dignificado, favorece el avance dentro de sociedades reservadas o secretas."
+        ],
+        "shadow": [
+          "Malestares crónicos poco dolorosos relacionados con la circulación de la sangre o el hígado."
+        ]
       }
     },
     "saturn": {
       "1": {
+        "summary": "Saturno en la casa 1 genera un año de inquietud, desánimo, saturación y retrasos constantes en las tareas, a menudo vinculados a una tendencia al debilitamiento de la salud. Exige esfuerzos por encima de las propias fuerzas, refleja fatiga física y moral, y suele señalar un año de luchas exigentes.",
+        "harmoniousOutcome": "Aun sosteniendo la resistencia y el rigor, el año sigue exigiendo esfuerzos superiores a las propias fuerzas y conlleva fatiga física y moral.",
+        "tenseOutcome": "",
         "keywords": [
           "fatiga",
           "retrasos",
@@ -722,55 +821,13 @@
         "light": [],
         "shadow": [
           "Tendencia al debilitamiento de la salud, inquietud, desánimo y agotamiento físico y moral.",
-          "Retrasos persistentes en las tareas y exigencias por encima de las fuerzas disponibles, incluso bajo buenos aspectos."
-        ],
-        "summary": "Saturno en la casa 1 genera un año de inquietud, desánimo, saturación y retrasos constantes en las tareas, a menudo vinculados a una tendencia al debilitamiento de la salud. Incluso si está dignificado y bien aspectado, exige esfuerzos por encima de las propias fuerzas y refleja fatiga física y moral. Suele señalar un año de luchas cuyo éxito o fracaso dependerá del conjunto de la Revolución Solar."
-      },
-      "10": {
-        "keywords": [
-          "estancamiento",
-          "estabilidad difícil",
-          "negocios",
-          "salud materna"
-        ],
-        "light": [
-          "Bien aspectado y dignificado, permite estabilizar la situación profesional pese a ciertas inquietudes."
-        ],
-        "shadow": [
-          "Afligido, trae trabas en los negocios, riesgo de grandes pérdidas y duro esfuerzo para mantener la posición.",
-          "Posible acontecimiento desafortunado con impacto en la situación o enfermedad de la madre."
-        ],
-        "summary": "Saturno en la casa 10 frena el progreso: si está bien aspectado y dignificado consolida una situación estable, aunque no exenta de inquietudes. Cuando está afligido, provoca contratiempos en los negocios, grandes esfuerzos solo para sostener la posición alcanzada, riesgo de fuertes pérdidas o algún hecho desafortunado que repercute en el estatus. Asimismo, suele señalar la posibilidad de enfermedad de la madre."
-      },
-      "11": {
-        "keywords": [
-          "proyectos demorados",
-          "obstáculos",
-          "soledad",
-          "círculo reducido"
-        ],
-        "light": [],
-        "shadow": [
-          "Retrasos en el cumplimiento de proyectos y esperanzas por obstáculos de toda índole.",
-          "Restricción del círculo amistoso, tendencia a una vida más solitaria y preocupaciones en las relaciones."
-        ],
-        "summary": "Saturno en la casa 11 anuncia demoras en la concreción de proyectos y esperanzas a causa de obstáculos de todo tipo. También señala preocupaciones en los vínculos y, en ocasiones, una existencia más retirada y solitaria. Tiende a restringir el círculo social o a reducir la frecuencia de los contactos con amistades."
-      },
-      "12": {
-        "keywords": [
-          "reposo necesario",
-          "cuidados metódicos",
-          "secuelas duraderas",
-          "cronicidad"
-        ],
-        "light": [],
-        "shadow": [
-          "Necesidad de descanso completo o cuidados metódicos ante enfermedades propensas a volverse crónicas o dejar secuelas de por vida.",
-          "En cartas anuales muy afligidas, riesgo de atravesar alguna fatalidad o circunstancia adversa."
-        ],
-        "summary": "Saturno en la casa 12 indica por lo general que la salud requiere reposo completo o cuidados metódicos. Una enfermedad que se manifieste bajo esta configuración tiende a dejar secuelas profundas, volverse crónica o arrastrar consecuencias duraderas. En Revoluciones Solares muy afligidas, puede anunciar algún suceso adverso de carácter inevitable."
+          "Retrasos persistentes en las tareas y exigencias por encima de las fuerzas disponibles."
+        ]
       },
       "2": {
+        "summary": "Saturno en la casa 2 anuncia inquietudes y preocupaciones económicas, entorpece los negocios, demora los ingresos y dificulta la concreción de proyectos financieros. Resulta un mal año para gestionar asuntos inmobiliarios.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Presagia pérdidas económicas de consideración.",
         "keywords": [
           "preocupación financiera",
           "demoras en ingresos",
@@ -780,11 +837,13 @@
         "light": [],
         "shadow": [
           "Entorpecimiento de los negocios, retrasos en las entradas de dinero y trabas en proyectos financieros.",
-          "Año desfavorable para operaciones inmobiliarias y riesgo de grandes pérdidas si está afligido."
-        ],
-        "summary": "Saturno en la casa 2 anuncia inquietudes y preocupaciones económicas, ya que entorpece los negocios, demora los ingresos y dificulta la concreción de proyectos financieros. Resulta un mal año para gestionar asuntos inmobiliarios. Cuando recibe aflicciones, presagia pérdidas de consideración."
+          "Año desfavorable para operaciones inmobiliarias y riesgo de grandes pérdidas."
+        ]
       },
       "3": {
+        "summary": "Saturno en la casa 3 inclina al pesimismo y anuncia relaciones tensas o molestas con el entorno cercano, especialmente con personas de mayor edad, así como retrasos en viajes y asuntos cotidianos de esta casa.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Resulta particularmente desfavorable para estudiantes, escritores y editores; en tensión con el Ascendente anual o natal y en resonancia con las luminarias natales, señala riesgo de afecciones pulmonares.",
         "keywords": [
           "pesimismo",
           "entorno cercano",
@@ -794,11 +853,13 @@
         "light": [],
         "shadow": [
           "Tensiones o molestias en el trato con el entorno, especialmente con personas mayores, y demoras en desplazamientos.",
-          "Mayor vulnerabilidad para estudiantes, escritores y editores, además de riesgo pulmonar si aflige al Ascendente repitiendo aspectos natales."
-        ],
-        "summary": "Saturno en la casa 3 inclina al pesimismo y anuncia relaciones tensas o molestas con el entorno cercano, especialmente con personas de mayor edad, así como retrasos en viajes y asuntos cotidianos de esta casa. Sus aflicciones resultan particularmente desfavorables para estudiantes, escritores y editores. Si aflige al Ascendente anual o natal y repite malos aspectos natales con las luminarias, señala riesgo de afecciones pulmonares."
+          "Mayor vulnerabilidad para estudiantes, escritores y editores, además de riesgo de afecciones pulmonares."
+        ]
       },
       "4": {
+        "summary": "Saturno en la casa 4 anuncia obligaciones e inquietudes relacionadas con el hogar, los bienes inmobiliarios, los parientes y las herencias. Con frecuencia indica un aumento progresivo de las dificultades hacia el final del año.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Puede generar un ambiente familiar asfixiante o de grandes molestias, especialmente en movimiento retrógrado.",
         "keywords": [
           "hogar",
           "familia",
@@ -808,11 +869,13 @@
         "light": [],
         "shadow": [
           "Cargas e inquietudes por asuntos familiares, domésticos, inmobiliarios o sucesorios.",
-          "Ambiente familiar asfixiante si está afligido y retrógrado, con tendencia a que las dificultades crezcan hacia el cierre del año."
-        ],
-        "summary": "Saturno en la casa 4 anuncia obligaciones e inquietudes relacionadas con el hogar, los bienes inmobiliarios, los parientes y las herencias. Si se encuentra afligido y retrógrado, puede generar un ambiente familiar asfixiante o de grandes molestias. Con frecuencia indica un aumento progresivo de las dificultades hacia el final del año."
+          "Ambiente familiar asfixiante y tendencia a que las dificultades crezcan hacia el cierre del año."
+        ]
       },
       "5": {
+        "summary": "Saturno en la casa 5 suele expresar insatisfacción en el plano afectivo, reduciendo el impulso físico y sentimental u oponiendo obstáculos a la plenitud amorosa, y resulta desfavorable para el juego y las especulaciones. Estas indicaciones a menudo se atenúan o anulan si Saturno rige el Ascendente anual en Capricornio, caso en el que acentúa los asuntos de esta casa.",
+        "harmoniousOutcome": "Se mantiene como una posición adversa para los juegos de azar y las especulaciones financieras, que exigen contención y prudencia.",
+        "tenseOutcome": "",
         "keywords": [
           "insatisfacción afectiva",
           "especulación",
@@ -822,11 +885,13 @@
         "light": [],
         "shadow": [
           "Insatisfacción sentimental, disminución del impulso físico y afectivo o bloqueos para alcanzar plenitud amorosa.",
-          "Posición adversa para juegos de azar y especulaciones financieras, incluso bajo buenos aspectos."
-        ],
-        "summary": "Saturno en la casa 5 suele expresar insatisfacción en el plano afectivo, ya sea reduciendo el impulso físico y sentimental u oponiendo obstáculos a la plenitud amorosa. Es una posición desfavorable para el juego y las especulaciones, incluso cuando está bien aspectado. No obstante, estas indicaciones a menudo se anulan si Saturno rige el Ascendente anual en Capricornio, caso en el que acentúa los asuntos de esta casa según el conjunto del tema."
+          "Posición adversa para juegos de azar y especulaciones financieras."
+        ]
       },
       "6": {
+        "summary": "Saturno en la casa 6 señala una salud debilitada, ya sea por enfermedad o por inquietudes más o menos constantes. La recuperación física tiende a ser lenta y difícil, salvo que Saturno se encuentre en Libra, Capricornio o Acuario, signos que aumentan la resistencia del organismo. En el plano laboral, suele provocar disgusto o fastidio hacia las ocupaciones habituales.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "salud frágil",
           "recuperación lenta",
@@ -837,10 +902,12 @@
         "shadow": [
           "Salud desfalleciente o preocupaciones físicas constantes con mejoría lenta y difícil.",
           "Desgano o disgusto frente a las tareas y ocupaciones laborales cotidianas."
-        ],
-        "summary": "Saturno en la casa 6 señala una salud debilitada, ya sea por enfermedad o por inquietudes más o menos constantes. La recuperación física tiende a ser lenta y difícil, salvo que Saturno se encuentre en Libra, Capricornio o Acuario, signos que aumentan la resistencia del organismo. En el plano laboral, suele provocar disgusto o fastidio hacia las ocupaciones habituales."
+        ]
       },
       "7": {
+        "summary": "Saturno en la casa 7 indica falta de entendimiento con la pareja o con los socios y tiende a demorar más de lo previsto los planes de matrimonio durante el año. También es una posición adversa para litigios o procesos legales, que no concluyen en este período.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Impide que el casamiento previsto llegue a concretarse (especialmente en movimiento retrógrado) y prolonga sin resolución los procesos legales.",
         "keywords": [
           "pareja y socios",
           "desacuerdo",
@@ -850,11 +917,13 @@
         "light": [],
         "shadow": [
           "Poco entendimiento con el cónyuge o socio y retrasos en compromisos matrimoniales previstos.",
-          "Si está retrógrado y afligido impide que el casamiento tenga lugar, y prolonga sin resolución los procesos legales durante el año."
-        ],
-        "summary": "Saturno en la casa 7 indica falta de entendimiento con la pareja o con los socios. Si existen planes de matrimonio durante el año de la Revolución Solar, tiende a demorar la boda más de lo previsto, y si está retrógrado y afligido impide que se concrete. También es una posición adversa para litigios o procesos legales, que no concluirán en este período."
+          "Obstáculos graves para concretar un casamiento y procesos legales que se prolongan sin resolución durante el año."
+        ]
       },
       "8": {
+        "summary": "Saturno en la casa 8 suele corresponder a años en los que se teme un fallecimiento o se viven preocupaciones por deudas que generan recelo. Con frecuencia señala una baja en las rentas o en el valor de los bienes y anuncia un mal año para especulaciones y para la compra de títulos, acciones o valores.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "deudas",
           "baja de rentas",
@@ -865,10 +934,12 @@
         "shadow": [
           "Temor ante posibles decesos y presión por deudas que vuelven desconfiada a la persona.",
           "Caída de rentas o valores; año desfavorable para especular o comprar acciones y títulos."
-        ],
-        "summary": "Saturno en la casa 8 suele corresponder a años en los que se teme un fallecimiento o se viven preocupaciones por deudas que generan recelo. Con frecuencia señala una baja en las rentas o en el valor de los bienes. En general, anuncia un mal año para especulaciones y para la compra de títulos, acciones o valores."
+        ]
       },
       "9": {
+        "summary": "Saturno en la casa 9 imprime seriedad en el plano de las ideas, los viajes y la familia política; dignificado fortalece la capacidad de juicio y profundiza los conceptos filosóficos, y con frecuencia anuncia molestias o roces provenientes de cuñados y cuñadas.",
+        "harmoniousOutcome": "Fortalece la capacidad de juicio y vuelve más profundos y sólidos los conceptos filosóficos.",
+        "tenseOutcome": "Resulta desfavorable para los viajes al provocar retrasos y obstáculos.",
         "keywords": [
           "juicio profundo",
           "filosofía",
@@ -876,17 +947,69 @@
           "familia política"
         ],
         "light": [
-          "Dignificado, fortalece la capacidad de juicio y vuelve más profundos los conceptos filosóficos."
+          "Fortalece la capacidad de juicio y vuelve más profundos los conceptos filosóficos, en especial dignificado."
         ],
         "shadow": [
-          "Afligido, resulta desfavorable para los viajes al provocar retrasos y obstáculos.",
-          "Suele anunciar contratiempos o molestias provenientes de cuñados y cuñadas."
+          "Desfavorable para los viajes, con retrasos y obstáculos.",
+          "Contratiempos o molestias provenientes de cuñados y cuñadas."
+        ]
+      },
+      "10": {
+        "summary": "Saturno en la casa 10 frena el ritmo del progreso profesional y suele señalar también la posibilidad de enfermedad de la madre.",
+        "harmoniousOutcome": "Consolida una situación profesional estable (en especial dignificado), aunque no exenta de inquietudes.",
+        "tenseOutcome": "Provoca contratiempos y trabas en los negocios, exige grandes esfuerzos solo para sostener la posición alcanzada y conlleva riesgo de fuertes pérdidas o de algún hecho desafortunado que repercuta en el estatus.",
+        "keywords": [
+          "estancamiento",
+          "estabilidad difícil",
+          "negocios",
+          "salud materna"
         ],
-        "summary": "Saturno en la casa 9, cuando está dignificado, favorece la capacidad de juicio y profundiza las ideas y conceptos filosóficos. Cuando se encuentra afligido, resulta desfavorable para los viajes, provocando demoras y obstáculos. Además, con mucha frecuencia anuncia molestias o roces provenientes de cuñados y cuñadas."
+        "light": [
+          "Permite estabilizar la situación profesional pese a ciertas inquietudes."
+        ],
+        "shadow": [
+          "Trabas en los negocios, riesgo de grandes pérdidas y duro esfuerzo para mantener la posición.",
+          "Posible acontecimiento desafortunado con impacto en la situación o enfermedad de la madre."
+        ]
+      },
+      "11": {
+        "summary": "Saturno en la casa 11 anuncia demoras en la concreción de proyectos y esperanzas a causa de obstáculos de todo tipo. Señala preocupaciones en los vínculos, restringe el círculo social o reduce la frecuencia de los contactos con amistades, e inclina en ocasiones a una existencia más retirada y solitaria.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "proyectos demorados",
+          "obstáculos",
+          "soledad",
+          "círculo reducido"
+        ],
+        "light": [],
+        "shadow": [
+          "Retrasos en el cumplimiento de proyectos y esperanzas por obstáculos de toda índole.",
+          "Restricción del círculo amistoso, tendencia a una vida más solitaria y preocupaciones en las relaciones."
+        ]
+      },
+      "12": {
+        "summary": "Saturno en la casa 12 indica por lo general que la salud requiere reposo completo o cuidados metódicos. Una enfermedad que se manifieste bajo esta posición tiende a dejar secuelas profundas, volverse crónica o arrastrar consecuencias duraderas.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Puede anunciar algún suceso adverso o fatalidad de carácter inevitable.",
+        "keywords": [
+          "reposo necesario",
+          "cuidados metódicos",
+          "secuelas duraderas",
+          "cronicidad"
+        ],
+        "light": [],
+        "shadow": [
+          "Necesidad de descanso completo o cuidados metódicos ante enfermedades propensas a volverse crónicas o dejar secuelas de por vida.",
+          "Riesgo de atravesar alguna fatalidad o circunstancia adversa inevitable."
+        ]
       }
     },
     "uranus": {
       "1": {
+        "summary": "Urano en la casa 1 presagia un acontecimiento imprevisto y brusco en la vida del consultante. Cuando en la carta natal ocupaba la casa 1, 3 o 9, o regía el Ascendente, despierta intereses nuevos —como el estudio de una ciencia desconocida o el ocultismo— o una inspiración que reorienta el pensamiento de modo duradero.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Advierte peligro de accidente, del cual la propia persona puede ser causante si se halla conjunto al Ascendente.",
         "keywords": [
           "imprevistos",
           "giro mental",
@@ -894,60 +1017,16 @@
           "nuevos intereses"
         ],
         "light": [
-          "Si en el tema natal ocupa una casa personal (1, 3 o 9) o rige el Ascendente, despierta nuevos intereses, inspiración o afinidad por disciplinas como el ocultismo."
+          "Cuando en el tema natal ocupa las casas 1, 3 o 9 o rige el Ascendente, despierta nuevos intereses, inspiración o afinidad por disciplinas como el ocultismo."
         ],
         "shadow": [
-          "Afligido, señala peligro de accidente, del cual la propia persona puede ser causante si se halla conjunto al Ascendente."
-        ],
-        "summary": "Urano en la casa 1 presagia un acontecimiento imprevisto y brusco en la vida del consultante. Si está afligido, advierte peligro de accidente, del cual la propia persona puede ser causante si se halla conjunto al Ascendente. Cuando en la carta natal ocupaba la casa 1, 3 o 9, o regía el Ascendente, despierta intereses nuevos —como el estudio de una ciencia desconocida o el ocultismo— o una inspiración que reorienta el pensamiento de modo duradero."
-      },
-      "10": {
-        "keywords": [
-          "giro profesional",
-          "intuición",
-          "sucesos colectivos",
-          "éxito extraordinario"
-        ],
-        "light": [
-          "Bien aspectado, abre la probabilidad de un éxito repentino que llega de manera extraordinaria, con exaltación de la intuición."
-        ],
-        "shadow": [
-          "Modificaciones imprevistas en la situación profesional por hechos colectivos ajenos a la voluntad personal.",
-          "Afligido, advierte peligro de una crisis moral o física grave —o incluso la muerte— para la madre."
-        ],
-        "summary": "Urano en la casa 10 anuncia modificaciones imprevistas en la posición o las actividades profesionales, ya sea por cambios propios, por una exaltación de la intuición o por hechos colectivos externos ajenos a la voluntad personal. Bien aspectado brinda la probabilidad de un éxito que llega de modo extraordinario. Si está afligido, advierte riesgo de una crisis moral o física grave para la madre."
-      },
-      "11": {
-        "keywords": [
-          "cambio de proyectos",
-          "nuevas amistades",
-          "prudencia social",
-          "cambio de médico"
-        ],
-        "light": [
-          "Dignificado, presagia una nueva amistad o un conocimiento importante desde algún punto de vista."
-        ],
-        "shadow": [
-          "Afligido, trae disgustos complicados provenientes de amigos y aconseja suma prudencia ante nuevos conocidos.",
-          "Si se atraviesa una enfermedad durante el año, resulta prudente cambiar de médico."
-        ],
-        "summary": "Urano en la casa 11 implica siempre una modificación en los proyectos, relaciones o amistades, muchas veces impulsada por personas recién conocidas. Dignificado presagia una nueva amistad o contacto relevante. Afligido anuncia disgustos complejos con amigos, recomienda suma prudencia frente a nuevos conocidos y, en caso de enfermedad, sugiere cambiar de médico."
-      },
-      "12": {
-        "keywords": [
-          "enemigos ocultos",
-          "intrigas",
-          "rivalidades",
-          "luchas imprevistas"
-        ],
-        "light": [],
-        "shadow": [
-          "Molestias vinculadas a la casa regida por Urano y luchas inesperadas por enemigos, rivalidades, intrigas o complots.",
-          "Fastidios imprevistos cuya gravedad depende de la configuración general de la Revolución Solar."
-        ],
-        "summary": "Urano en la casa 12 anuncia molestias y complicaciones ligadas con frecuencia a los asuntos de la casa que rige en la carta. Trae además luchas y fastidios inesperados originados por enemigos, rivalidades, intrigas o complots. La gravedad real de estas dificultades dependerá del conjunto de la Revolución Solar."
+          "Peligro de accidente, del cual la propia persona puede ser causante si se halla conjunto al Ascendente."
+        ]
       },
       "2": {
+        "summary": "Urano en la casa 2 anuncia ganancias o pérdidas inesperadas y señala fluctuaciones financieras mucho más intensas que las producidas por la Luna en esta posición. Como astro de sorpresas y contrastes, suele marcar un cambio importante en la economía personal o inestabilidad financiera a lo largo del año.",
+        "harmoniousOutcome": "Aporta ganancias inesperadas o giros favorables en la economía personal.",
+        "tenseOutcome": "Exige especial atención respecto a las colocaciones financieras ante el riesgo de pérdidas imprevistas.",
         "keywords": [
           "fluctuación financiera",
           "sorpresas económicas",
@@ -957,11 +1036,13 @@
         "light": [],
         "shadow": [
           "Pérdidas imprevistas y fuertes oscilaciones o inestabilidad financiera durante todo el año.",
-          "Con malos aspectos, exige especial atención respecto a las colocaciones financieras."
-        ],
-        "summary": "Urano en la casa 2 anuncia ganancias o pérdidas inesperadas y señala fluctuaciones financieras mucho más intensas que las producidas por la Luna en esta posición. Como astro de sorpresas y contrastes, suele marcar un cambio importante en la economía personal o inestabilidad financiera a lo largo del año."
+          "Exige especial cautela respecto a las colocaciones financieras."
+        ]
       },
       "3": {
+        "summary": "Urano en la casa 3 advierte posibles contratiempos en la firma de contratos, escritos, arreglos de cuentas o desplazamientos, e introduce inquietud intelectual y cambios en el entorno cotidiano.",
+        "harmoniousOutcome": "Favorece el estudio de disciplinas afines al planeta —como astrología, ocultismo, arqueología, historia antigua, ciencias físicas o electricidad— y puede propiciar un descubrimiento personal.",
+        "tenseOutcome": "Hace temer complicaciones imprevistas con el entorno cercano.",
         "keywords": [
           "contratos y escritos",
           "desplazamientos",
@@ -969,14 +1050,17 @@
           "complicaciones"
         ],
         "light": [
-          "Bien aspectado, facilita estudios de astrología, ocultismo, historia antigua, arqueología, física o electricidad, y puede traer un descubrimiento personal."
+          "Facilita estudios de astrología, ocultismo, historia antigua, arqueología, física o electricidad, y puede traer un descubrimiento personal."
         ],
         "shadow": [
-          "Molestias en contratos, escritos, arreglos de cuentas o desplazamientos, y complicaciones inesperadas con el entorno si está afligido."
-        ],
-        "summary": "Urano en la casa 3 advierte posibles contratiempos en la firma de contratos, escritos, arreglos de cuentas o desplazamientos. Cuando está bien aspectado, favorece el estudio de disciplinas afines al planeta —como astrología, ocultismo, arqueología, historia antigua, ciencias físicas o electricidad— y puede propiciar un descubrimiento personal. Si recibe aflicciones, hace temer complicaciones imprevistas con el entorno."
+          "Molestias en contratos, escritos, arreglos de cuentas o desplazamientos.",
+          "Complicaciones inesperadas con el entorno cercano."
+        ]
       },
       "4": {
+        "summary": "Urano en la casa 4 provoca cambios súbitos e imprevistos en la vida doméstica e inclina a mudanzas o cambios de domicilio. Puede traer choques con parientes —especialmente con el padre— o algún acontecimiento relevante que los involucre, y con frecuencia coincide con separaciones familiares o el fallecimiento de algún pariente.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "cambio de domicilio",
           "vida doméstica",
@@ -987,10 +1071,12 @@
         "shadow": [
           "Alteraciones bruscas en el hogar y posibles conflictos con parientes, en especial con el padre.",
           "Posibilidad de distanciamiento, separación familiar o fallecimiento de algún pariente."
-        ],
-        "summary": "Urano en la casa 4 provoca cambios súbitos e imprevistos en la vida doméstica e inclina a mudanzas o cambios de domicilio. Puede traer choques con parientes —especialmente con el padre— o algún acontecimiento relevante que los involucre. Con frecuencia coincide con años de separación respecto a familiares o de fallecimiento de algún pariente."
+        ]
       },
       "5": {
+        "summary": "Urano en la casa 5 exalta los impulsos sexuales y anuncia cambios sentimentales, amores pasajeros, vínculos precipitados o rupturas, además de posibles complicaciones en el plano íntimo o reproductivo. En etapa escolar suele vincularse también con sucesos relevantes en los estudios.",
+        "harmoniousOutcome": "Promete ganancias imprevistas, obsequios valiosos y éxito en especulaciones o juegos (especialmente dignificado).",
+        "tenseOutcome": "Aporta mala suerte en especulaciones o juegos de azar y, en movimiento retrógrado, suele reactivar molestias provenientes de una antigua relación.",
         "keywords": [
           "vida sentimental",
           "vínculos precipitados",
@@ -998,15 +1084,17 @@
           "imprevistos íntimos"
         ],
         "light": [
-          "Dignificado y bien aspectado, promete ganancias inesperadas, regalos apreciables y éxito en el juego o las especulaciones."
+          "Ganancias inesperadas, regalos apreciables y éxito en el juego o las especulaciones."
         ],
         "shadow": [
-          "Amores pasajeros, rupturas súbitas, complicaciones íntimas o reproductivas, y molestias por una relación pasada si está afligido y retrógrado.",
-          "Basta un solo aspecto maléfico para aportar mala suerte en especulaciones o juegos de azar."
-        ],
-        "summary": "Urano en la casa 5 exalta los impulsos sexuales y anuncia cambios sentimentales, amores pasajeros, vínculos precipitados o rupturas, además de posibles complicaciones en el plano íntimo o reproductivo. Si está afligido y retrógrado suele reactivar molestias por una antigua relación, y en etapa escolar se vincula con sucesos en los estudios. Dignificado y bien aspectado promete ganancias imprevistas, obsequios valiosos y éxito en especulaciones o juegos, pero basta un solo aspecto maléfico para traer mala suerte."
+          "Amores pasajeros, rupturas súbitas, complicaciones íntimas o reproductivas y molestias por relaciones pasadas.",
+          "Mala suerte y riesgo de pérdidas en especulaciones o juegos de azar."
+        ]
       },
       "6": {
+        "summary": "Urano en la casa 6 señala malestares o afecciones complejas, poco comunes y difíciles de diagnosticar, con riesgo de errores en el diagnóstico o en el tratamiento. En el ámbito laboral, casi siempre provoca complicaciones entre empleados y empleadores.",
+        "harmoniousOutcome": "Las dolencias responden favorablemente y se alivian con facilidad mediante terapias modernas o poco convencionales, como electricidad, masajes o magnetismo.",
+        "tenseOutcome": "",
         "keywords": [
           "diagnóstico complejo",
           "terapias alternativas",
@@ -1014,15 +1102,17 @@
           "malestares"
         ],
         "light": [
-          "Bien aspectado, las dolencias pueden curarse con facilidad mediante métodos modernos o heterodoxos como electricidad, masajes o magnetismo."
+          "Las dolencias responden favorablemente a métodos modernos o heterodoxos como electricidad, masajes o magnetismo."
         ],
         "shadow": [
           "Riesgo de afecciones poco conocidas, difícilmente diagnosticables y propensas a errores de diagnóstico o tratamiento.",
           "Complicaciones casi constantes en la relación entre empleados y empleadores."
-        ],
-        "summary": "Urano en la casa 6 señala malestares o afecciones complejas, poco comunes y difíciles de diagnosticar, con riesgo de errores en el diagnóstico o en el tratamiento. Si está bien aspectado, estas dolencias responden favorablemente a terapias modernas o poco convencionales, como electricidad, masajes o magnetismo. En el ámbito laboral, casi siempre provoca complicaciones entre empleados y empleadores."
+        ]
       },
       "7": {
+        "summary": "Urano en la casa 7 hace temer complicaciones repentinas provenientes de la pareja o de un socio. En caso de existir un proceso legal, anuncia un desenlace rápido e inesperado.",
+        "harmoniousOutcome": "Un proceso legal tiende a tener un desenlace rápido e inesperadamente favorable.",
+        "tenseOutcome": "Existe riesgo de ruptura o separación con la pareja o socio, así como una resolución imprevista y adversa en litigios.",
         "keywords": [
           "pareja y socios",
           "complicación brusca",
@@ -1030,15 +1120,17 @@
           "desenlace legal"
         ],
         "light": [
-          "Un proceso legal puede tener un desenlace rápido e inesperadamente favorable según los aspectos del conjunto del tema."
+          "Desenlace rápido e inesperadamente favorable en un proceso legal."
         ],
         "shadow": [
-          "Complicaciones súbitas provenientes del cónyuge o socio y peligro de separación o ruptura si está afligido.",
-          "Resolución imprevista y potencialmente nefasta en litigios cuando predominan malos aspectos en el tema."
-        ],
-        "summary": "Urano en la casa 7 hace temer complicaciones repentinas provenientes de la pareja o de un socio. Si se encuentra afligido, existe riesgo de ruptura o separación. En caso de existir un proceso legal, su desenlace será inesperado y resultará favorable o adverso según los aspectos generales de la carta."
+          "Complicaciones súbitas provenientes del cónyuge o socio y peligro de separación o ruptura.",
+          "Resolución imprevista y potencialmente nefasta en litigios."
+        ]
       },
       "8": {
+        "summary": "Urano en la casa 8 anuncia en general noticias inesperadas sobre fallecimientos, complicaciones en inversiones o colocaciones y la imposibilidad absoluta de acceder a ciertos bienes propios.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Puede señalar en ocasiones peligro de muerte o crisis súbita grave.",
         "keywords": [
           "noticias de deceso",
           "bienes bloqueados",
@@ -1048,11 +1140,13 @@
         "light": [],
         "shadow": [
           "Complicaciones en colocaciones financieras e imposibilidad absoluta de entrar en posesión de ciertos haberes.",
-          "Noticias inesperadas sobre fallecimientos y, si está afligido, peligro de muerte."
-        ],
-        "summary": "Urano en la casa 8 anuncia en general noticias inesperadas sobre fallecimientos, complicaciones en inversiones o colocaciones y la imposibilidad absoluta de acceder a ciertos bienes propios. Cuando se halla afligido, puede señalar en ocasiones peligro de muerte."
+          "Noticias inesperadas sobre fallecimientos y riesgo de crisis vital grave."
+        ]
       },
       "9": {
+        "summary": "Urano en la casa 9 provoca con frecuencia cambios de opinión y señala viajes, especialmente por vía aérea, así como cambios en la familia de la pareja o del socio.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Los viajes —sobre todo aéreos— resultan peligrosos y suelen surgir riñas o disputas con parientes a causa de alianzas.",
         "keywords": [
           "cambio de ideas",
           "viajes aéreos",
@@ -1061,14 +1155,68 @@
         ],
         "light": [],
         "shadow": [
-          "Peligro en viajes, sobre todo aéreos, cuando Urano está afligido.",
-          "Mal aspectado, propicia riñas o conflictos con parientes a raíz de alianzas."
+          "Peligro en viajes, sobre todo por vía aérea.",
+          "Riñas o conflictos con parientes a raíz de alianzas."
+        ]
+      },
+      "10": {
+        "summary": "Urano en la casa 10 anuncia modificaciones imprevistas en la posición o las actividades profesionales, ya sea por cambios propios, por una exaltación de la intuición o por hechos colectivos externos ajenos a la voluntad personal.",
+        "harmoniousOutcome": "Brinda la probabilidad de un éxito repentino que llega de modo extraordinario, acompañado de exaltación de la intuición.",
+        "tenseOutcome": "Advierte riesgo de una crisis moral o física grave —o incluso la muerte— para la madre.",
+        "keywords": [
+          "giro profesional",
+          "intuición",
+          "sucesos colectivos",
+          "éxito extraordinario"
         ],
-        "summary": "Urano en la casa 9 provoca con frecuencia cambios de opinión y señala viajes, especialmente por vía aérea, así como cambios en la familia de la pareja o del socio. Cuando está afligido o mal aspectado, los traslados aéreos resultan peligrosos y suelen surgir disputas con parientes a causa de alianzas."
+        "light": [
+          "Probabilidad de un éxito repentino que llega de manera extraordinaria, con exaltación de la intuición."
+        ],
+        "shadow": [
+          "Modificaciones imprevistas en la situación profesional por hechos colectivos ajenos a la voluntad personal.",
+          "Peligro de una crisis moral o física grave para la madre."
+        ]
+      },
+      "11": {
+        "summary": "Urano en la casa 11 implica siempre una modificación en los proyectos, relaciones o amistades, muchas veces impulsada por personas recién conocidas. Dignificado, presagia una nueva amistad o contacto relevante.",
+        "harmoniousOutcome": "Presagia una nueva amistad o un conocimiento importante desde algún punto de vista.",
+        "tenseOutcome": "Anuncia disgustos complejos provenientes de amigos, recomienda suma prudencia frente a nuevos conocidos y, en caso de enfermedad durante el año, sugiere cambiar de médico.",
+        "keywords": [
+          "cambio de proyectos",
+          "nuevas amistades",
+          "prudencia social",
+          "cambio de médico"
+        ],
+        "light": [
+          "Presagia una nueva amistad o un conocimiento importante, especialmente dignificado."
+        ],
+        "shadow": [
+          "Disgustos complicados provenientes de amigos y necesidad de suma prudencia ante nuevos conocidos.",
+          "En caso de enfermedad durante el año, resulta prudente cambiar de médico."
+        ]
+      },
+      "12": {
+        "summary": "Urano en la casa 12 anuncia molestias y complicaciones ligadas con frecuencia a los asuntos de la casa que rige en la carta. Trae además luchas y fastidios inesperados originados por enemigos, rivalidades, intrigas o complots.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "enemigos ocultos",
+          "intrigas",
+          "rivalidades",
+          "luchas imprevistas"
+        ],
+        "light": [],
+        "shadow": [
+          "Molestias vinculadas a la casa regida por Urano y luchas inesperadas por enemigos, rivalidades, intrigas o complots.",
+          "Fastidios imprevistos y complicaciones reservadas."
+        ]
       }
     },
     "neptune": {
       "1": {
+        "summary": "Neptuno en la casa 1 señala ilusiones alimentadas durante el año o proyectos difícilmente realizables, cuyo ámbito se precisa observando las casas que este planeta rige u ocupa en las cartas natal y anual. Casi siempre es indicio de una vida interior intensa.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Las esperanzas y proyectos difícilmente realizables derivan en decepciones, inquietudes y temores más o menos ocultos.",
         "keywords": [
           "Ilusiones",
           "Vida interior",
@@ -1077,59 +1225,14 @@
         ],
         "light": [],
         "shadow": [
-          "Decepciones derivadas de esperanzas o proyectos difíciles de concretar cuando recibe malos aspectos.",
-          "Inquietudes y temores más o menos ocultos si el planeta está afligido."
-        ],
-        "summary": "Neptuno en la casa 1 señala ilusiones alimentadas durante el año o proyectos difícilmente realizables, cuyo ámbito se precisa observando las casas que este planeta rige u ocupa en las cartas natal y anual. Casi siempre es indicio de una vida interior intensa. Si recibe malos aspectos o está afligido, dichas esperanzas derivan en decepciones, inquietudes y temores más o menos ocultos."
-      },
-      "10": {
-        "keywords": [
-          "Situación inestable",
-          "Ascenso circunstancial",
-          "Derrumbe",
-          "Escándalo"
-        ],
-        "light": [
-          "Si el tema es favorable, permite elevar la situación por la fuerza de las circunstancias."
-        ],
-        "shadow": [
-          "Situación general inestable que amenaza con mayor frecuencia con derrumbarse.",
-          "Riesgo de verse envuelto en un escándalo si el planeta se encuentra afligido."
-        ],
-        "summary": "Neptuno en la casa 10 marca generalmente una situación inestable durante el año. Si el tema es favorable, la posición puede elevarse por la fuerza de las circunstancias, aunque lo más frecuente es que amenace con derrumbarse. Además, si Neptuno está afligido, esta ubicación conlleva riesgo de escándalo."
-      },
-      "11": {
-        "keywords": [
-          "Amistades",
-          "Decepciones",
-          "Tercera persona",
-          "Proyectos frustrados"
-        ],
-        "light": [
-          "Cuando está muy bien aspectado, se atenúa o evita la falta de fiabilidad en las amistades."
-        ],
-        "shadow": [
-          "Amistades sobre las que no se puede contar y decepciones provenientes de las relaciones si está mal aspectado.",
-          "Posible choque a causa de una tercera persona e incumplimiento de las esperanzas y proyectos."
-        ],
-        "summary": "Neptuno en la casa 11 señala por lo general amistades sobre las que no se puede contar, a menos que el planeta esté muy bien aspectado. Cuando recibe malos aspectos, presagia decepciones provenientes de las relaciones y, en ocasiones, un conflicto a causa de una tercera persona. Asimismo, anuncia que las esperanzas y los proyectos del año no llegarán a realizarse."
-      },
-      "12": {
-        "keywords": [
-          "Secretos",
-          "Introversión",
-          "Depresión nerviosa",
-          "Psiquismo"
-        ],
-        "light": [
-          "Si está muy bien influenciado, resulta favorable para todo lo relacionado con el psiquismo o el espiritismo."
-        ],
-        "shadow": [
-          "Tendencia a debilitar interiormente la salud a causa de inquietudes o depresión nerviosa."
-        ],
-        "summary": "Neptuno en la casa 12 anuncia generalmente algunos secretos o períodos de introversión durante el año. Esta posición tiende a debilitar interiormente la salud debido a las inquietudes o a la depresión nerviosa. No obstante, si está muy bien influenciado, resulta favorable para todo lo concerniente al espiritismo o al psiquismo."
+          "Decepciones derivadas de esperanzas o proyectos difíciles de concretar.",
+          "Inquietudes y temores más o menos ocultos."
+        ]
       },
       "2": {
+        "summary": "Neptuno en la casa 2 crea ilusiones de ganancias y hace que las previsiones financieras del año sean desmentidas. Representa uno de los indicios de inestabilidad o inseguridad pecuniaria.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Hace temer pérdidas debidas a la deshonestidad, más por estafas, abusos de confianza o fraude que por robo violento.",
         "keywords": [
           "Ilusiones económicas",
           "Inestabilidad financiera",
@@ -1139,11 +1242,13 @@
         "light": [],
         "shadow": [
           "Inestabilidad o inseguridad pecuniaria y previsiones financieras que resultan desmentidas.",
-          "Si está muy afligido, riesgo de pérdidas por deshonestidad mediante estafas, abusos de confianza o fraudes."
-        ],
-        "summary": "Neptuno en la casa 2 crea ilusiones de ganancias y hace que las previsiones financieras del año sean desmentidas. Representa uno de los indicios de inestabilidad o inseguridad pecuniaria. Cuando se encuentra muy afligido, hace temer pérdidas debidas a la deshonestidad, más por estafas, abusos de confianza o fraude que por robo violento."
+          "Riesgo de pérdidas por deshonestidad mediante estafas, abusos de confianza o fraudes."
+        ]
       },
       "3": {
+        "summary": "Neptuno en la casa 3 aconseja cautela con mujeres del entorno cercano y, en el plano mental, no favorece los estudios ni los trabajos de precisión. En la correspondencia y los traslados suele traer mensajes perdidos o equivocados y confusión.",
+        "harmoniousOutcome": "Se evitan o atenúan las decepciones en relación con los viajes y desplazamientos.",
+        "tenseOutcome": "Acentúa el riesgo de molestias, apuros o equivocaciones vinculadas a mujeres cercanas, así como decepciones en los desplazamientos.",
         "keywords": [
           "Entorno cercano",
           "Trabajos de precisión",
@@ -1151,15 +1256,17 @@
           "Desplazamientos"
         ],
         "light": [
-          "Si está bien aspectado, se evitan o atenúan las decepciones en relación con los desplazamientos."
+          "Atenúa o evita las decepciones en los desplazamientos."
         ],
         "shadow": [
-          "Los malos aspectos acentúan la necesidad de desconfiar de mujeres cercanas, generando molestias, apuros o equivocaciones.",
+          "Molestias, apuros o equivocaciones vinculadas a mujeres del entorno cercano.",
           "Desfavorece los estudios y trabajos de precisión, con riesgo de cartas perdidas o erróneas y decepciones en viajes."
-        ],
-        "summary": "Neptuno en la casa 3 aconseja desconfiar de las mujeres cercanas, pues los malos aspectos acentúan esa amenaza y pueden originar molestias, apuros o equivocaciones. Desde el punto de vista mental, esta posición no favorece los estudios ni los trabajos de precisión. En cuanto a la correspondencia y los viajes, hace temer mensajes perdidos o equivocados y decepciones en los desplazamientos, salvo que esté bien aspectado."
+        ]
       },
       "4": {
+        "summary": "Neptuno en la casa 4 anuncia inestabilidad e inquietudes familiares, o bien proyectos vinculados con el hogar, la familia o los inmuebles que no se concretan de acuerdo con las previsiones.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Advierte sobre la necesidad de prever complicaciones inverosímiles, entre ellas el robo en la vivienda o una traición por parte de una mujer.",
         "keywords": [
           "Inestabilidad familiar",
           "Hogar",
@@ -1169,11 +1276,13 @@
         "light": [],
         "shadow": [
           "Inestabilidad e inquietudes familiares, con proyectos del hogar o inmuebles que no se realizan según lo previsto.",
-          "Si está afligido, riesgo de complicaciones inverosímiles, incluido el robo en la vivienda o una traición femenina."
-        ],
-        "summary": "Neptuno en la casa 4 anuncia inestabilidad e inquietudes familiares, o bien proyectos vinculados con el hogar, la familia o los inmuebles que no se concretan de acuerdo con las previsiones. Si el planeta está afligido, advierte sobre la necesidad de prever las complicaciones más inverosímiles. Entre estas se incluyen el robo en la vivienda o una traición por parte de una mujer."
+          "Riesgo de complicaciones inverosímiles, incluido el robo en la vivienda o una traición femenina."
+        ]
       },
       "5": {
+        "summary": "Neptuno en la casa 5 marca generalmente inquietudes respecto de los hijos y una vida sentimental que transcurre más en el plano psíquico que en el físico, con peligro de sufrir desilusiones sentimentales durante el año.",
+        "harmoniousOutcome": "Permite evitar resultados decepcionantes en las especulaciones.",
+        "tenseOutcome": "Las especulaciones tienden a resultar decepcionantes y se acentúa el riesgo de desilusiones afectivas.",
         "keywords": [
           "Vida sentimental",
           "Plano psíquico",
@@ -1183,11 +1292,13 @@
         "light": [],
         "shadow": [
           "Inquietudes acerca de los hijos y peligro de desilusiones en la vida sentimental.",
-          "Especulaciones decepcionantes cuando recibe aspectos tensos o maléficos."
-        ],
-        "summary": "Neptuno en la casa 5 marca generalmente inquietudes respecto de los hijos y una vida sentimental que transcurre más en el plano psíquico que en el físico. Existe además el peligro de sufrir desilusiones sentimentales durante el año. Las especulaciones tienden a resultar decepcionantes, a menos que Neptuno no reciba ningún aspecto maléfico."
+          "Especulaciones con resultados decepcionantes."
+        ]
       },
       "6": {
+        "summary": "Neptuno en la casa 6 indica un régimen alimenticio inapropiado para la naturaleza del consultante, con peligro de envenenamiento o intoxicación, o bien enfermedades cuyo origen es más psíquico y nervioso que físico.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Tiende a generar desorden o complicaciones en el trabajo, junto con deshonestidad o torpezas perjudiciales por parte de los subordinados.",
         "keywords": [
           "Alimentación",
           "Salud nerviosa",
@@ -1197,11 +1308,13 @@
         "light": [],
         "shadow": [
           "Régimen alimenticio inapropiado con peligro de envenenamiento y enfermedades de origen más psíquico y nervioso que físico.",
-          "Desorden o complicaciones en el trabajo, junto con deshonestidad o torpezas perjudiciales de subordinados si está muy afligido."
-        ],
-        "summary": "Neptuno en la casa 6 indica un régimen alimenticio inapropiado para la naturaleza del consultante, con peligro de envenenamiento, o enfermedades cuyo origen es más psíquico y nervioso que físico. Cuando esta posición se encuentra muy afligida, tiende a generar desorden o complicaciones en el trabajo. También señala en ese caso deshonestidad o torpezas perjudiciales por parte de los subordinados."
+          "Desorden o complicaciones en el trabajo, junto con deshonestidad o torpezas perjudiciales de subordinados."
+        ]
       },
       "7": {
+        "summary": "Neptuno en la casa 7 vuelve la vida conyugal y las asociaciones poco armónicas o difusas durante el período anual.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Hace temer el engaño o la traición por parte del cónyuge o de personas asociadas bajo cualquier título.",
         "keywords": [
           "Vida conyugal",
           "Falta de armonía",
@@ -1211,11 +1324,13 @@
         "light": [],
         "shadow": [
           "Vida conyugal poco armónica durante el año.",
-          "Si está afligido, riesgo de engaño o traición por parte del cónyuge o de personas asociadas bajo cualquier título."
-        ],
-        "summary": "Neptuno en la casa 7 vuelve la vida conyugal poco armónica durante el período anual. Si el planeta se encuentra afligido, hace temer el engaño o la traición por parte del cónyuge. Esta advertencia se aplica igualmente a las personas que puedan considerarse asociadas bajo cualquier título."
+          "Riesgo de engaño o traición por parte del cónyuge o de personas asociadas bajo cualquier título."
+        ]
       },
       "8": {
+        "summary": "Neptuno en la casa 8 amenaza ante todo los intereses pecuniarios a raíz de una estafa o de un asunto turbio y tenebroso. Con frecuencia, este perjuicio se produce por culpa del cónyuge o de un socio.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Intereses pecuniarios",
           "Estafa",
@@ -1225,10 +1340,12 @@
         "light": [],
         "shadow": [
           "Amenaza sobre los intereses económicos por una estafa o asunto turbio, con frecuencia por culpa del cónyuge o de un socio."
-        ],
-        "summary": "Neptuno en la casa 8 amenaza ante todo los intereses pecuniarios a raíz de una estafa o de un asunto turbio y tenebroso. Con frecuencia, este perjuicio se produce por culpa del cónyuge o de un socio."
+        ]
       },
       "9": {
+        "summary": "Neptuno en la casa 9 indica viajes por agua o cerca del agua —como un descanso en un balneario— o un aumento de las tendencias místicas, advirtiendo también precaución frente al peligro de ahogo.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Predispone a complicaciones legales, ansiedad, credulidad y angustias que el consultante confunde con presentimientos.",
         "keywords": [
           "Viajes por agua",
           "Misticismo",
@@ -1237,63 +1354,81 @@
         ],
         "light": [],
         "shadow": [
-          "Muy afligido, predispone a complicaciones legales, ansiedad, credulidad y angustias confundidas con presentimientos.",
+          "Predisposición a complicaciones legales, ansiedad, credulidad y angustias confundidas con presentimientos.",
           "Señala peligro de ahogo en relación con el agua."
+        ]
+      },
+      "10": {
+        "summary": "Neptuno en la casa 10 marca generalmente una situación profesional y pública inestable durante el año, sujeta a la fuerza de las circunstancias.",
+        "harmoniousOutcome": "Permite elevar la posición profesional y social por la fuerza de las circunstancias.",
+        "tenseOutcome": "La situación amenaza con derrumbarse y conlleva riesgo de verse envuelto en un escándalo.",
+        "keywords": [
+          "Situación inestable",
+          "Ascenso circunstancial",
+          "Derrumbe",
+          "Escándalo"
         ],
-        "summary": "Neptuno en la casa 9 indica viajes por agua o cerca del agua, como un descanso en un balneario, o bien un aumento de las tendencias místicas. Cuando está muy afligido, predispone a complicaciones legales, ansiedad, credulidad y angustias que el consultante interpreta como presentimientos. Asimismo, existe peligro de ahogo."
+        "light": [
+          "Permite elevar la situación por la fuerza de las circunstancias."
+        ],
+        "shadow": [
+          "Situación general inestable que amenaza con derrumbarse.",
+          "Riesgo de verse envuelto en un escándalo."
+        ]
+      },
+      "11": {
+        "summary": "Neptuno en la casa 11 señala por lo general amistades poco fiables sobre las que cuesta contar y anuncia dificultades para que las esperanzas y los proyectos del año lleguen a concretarse.",
+        "harmoniousOutcome": "Atenúa o evita la falta de fiabilidad en las amistades y las relaciones.",
+        "tenseOutcome": "Presagia decepciones provenientes de las relaciones y, en ocasiones, un choque o conflicto a causa de una tercera persona.",
+        "keywords": [
+          "Amistades",
+          "Decepciones",
+          "Tercera persona",
+          "Proyectos frustrados"
+        ],
+        "light": [
+          "Atenúa la falta de fiabilidad en las amistades."
+        ],
+        "shadow": [
+          "Amistades sobre las que no se puede contar y decepciones provenientes de las relaciones.",
+          "Posible choque a causa de una tercera persona e incumplimiento de las esperanzas y proyectos."
+        ]
+      },
+      "12": {
+        "summary": "Neptuno en la casa 12 anuncia generalmente secretos o períodos de introversión durante el año y tiende a debilitar interiormente la salud a causa de inquietudes o depresión nerviosa.",
+        "harmoniousOutcome": "Resulta favorable para todo lo concerniente al psiquismo, la intuición profunda o el espiritismo.",
+        "tenseOutcome": "",
+        "keywords": [
+          "Secretos",
+          "Introversión",
+          "Depresión nerviosa",
+          "Psiquismo"
+        ],
+        "light": [
+          "Resulta favorable para todo lo relacionado con el psiquismo o el espiritismo."
+        ],
+        "shadow": [
+          "Tendencia a debilitar interiormente la salud a causa de inquietudes o depresión nerviosa."
+        ]
       }
     },
     "pluto": {
       "1": {
+        "summary": "En la Revolución Solar, Plutón en la casa 1 caracteriza un punto de giro en el curso de la existencia. Se manifiesta a través del deseo de buscar una nueva vía o dirección vital y suele acompañarse de un marcado rebrote de actividad.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Punto de giro",
           "Nueva vía",
           "Rebrote de actividad"
         ],
         "light": [],
-        "shadow": [],
-        "summary": "En la Revolución Solar, Plutón en la casa 1 caracteriza un punto de giro en el curso de la existencia. Se manifiesta a través del deseo de buscar una nueva vía o dirección vital. Bajo esta posición se observa también un marcado rebrote de actividad."
-      },
-      "10": {
-        "keywords": [
-          "Gran actividad",
-          "Negocios",
-          "Ambición",
-          "Desorden"
-        ],
-        "light": [
-          "Implica cambios favorables en los negocios y un aumento de la ambición."
-        ],
-        "shadow": [
-          "Predispone a una gran actividad algo desordenada y dispersa en múltiples dominios, sobre todo si recibe un aspecto maléfico."
-        ],
-        "summary": "Plutón en la casa 10 predispone a una gran actividad ejercida en muchos dominios, aunque generalmente algo desordenada, sobre todo si recibe algún aspecto maléfico. Al mismo tiempo, implica cambios favorables en el ámbito de los negocios. Esta posición parece además aumentar la ambición durante el año."
-      },
-      "11": {
-        "keywords": [
-          "Realización de proyectos",
-          "Esfuerzo personal",
-          "Circunstancias felices"
-        ],
-        "light": [
-          "La realización de los proyectos cuenta con el concurso de circunstancias felices además del esfuerzo personal."
-        ],
-        "shadow": [],
-        "summary": "Plutón en la casa 11 anuncia que la realización de los proyectos del año no depende exclusivamente de los esfuerzos personales. Para concretarlos interviene también el concurso de circunstancias felices."
-      },
-      "12": {
-        "keywords": [
-          "Inquietudes ocultas",
-          "Esquemas ocultos",
-          "Preocupación"
-        ],
-        "light": [],
-        "shadow": [
-          "Intensa preocupación por esquemas e inquietudes ocultas durante el año."
-        ],
-        "summary": "Plutón en la casa 12 indica que los esquemas y las inquietudes ocultas preocupan mucho al consultante durante el año. La atención anual se ve absorbida por estas preocupaciones reservadas."
+        "shadow": []
       },
       "2": {
+        "summary": "Plutón en la casa 2 suele resultar favorable para las ganancias y trae la promesa de nuevas posibilidades económicas. Sin embargo, induce a exagerar los alcances financieros reales y crea sorpresas de todo tipo en los asuntos monetarios.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Ganancias",
           "Posibilidades nuevas",
@@ -1305,10 +1440,12 @@
         ],
         "shadow": [
           "Induce a exagerar las posibilidades financieras y genera sorpresas de todo tipo en los asuntos monetarios."
-        ],
-        "summary": "Plutón en la casa 2 parece resultar favorable para las ganancias y trae la promesa de nuevas posibilidades. Sin embargo, hace exagerar las posibilidades financieras reales durante el año. Además, crea sorpresas de todo tipo en los asuntos económicos."
+        ]
       },
       "3": {
+        "summary": "Plutón en la casa 3 subraya la importancia de los compromisos asumidos o conduce hacia un cambio en ellos a lo largo del año.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Señala obligaciones morales o materiales irregulares y predispone a una actitud de rebeldía frente a ellas, especialmente en relación con el Sol o Marte.",
         "keywords": [
           "Compromisos",
           "Cambio",
@@ -1317,11 +1454,13 @@
         ],
         "light": [],
         "shadow": [
-          "En malos aspectos con el Sol o Marte, señala obligaciones morales o materiales irregulares y predispone a rebelarse contra ellas."
-        ],
-        "summary": "Plutón en la casa 3 subraya la importancia de los compromisos asumidos o conduce hacia un cambio en ellos. Cuando forma malos aspectos con Marte o con el Sol, indica obligaciones morales o materiales irregulares. Bajo esas tensiones, parece predisponer a una actitud de rebeldía frente a dichas obligaciones."
+          "Obligaciones morales o materiales irregulares y predisposición a rebelarse contra ellas."
+        ]
       },
       "4": {
+        "summary": "Plutón en la casa 4 anuncia disentimientos con la familia durante el año. Quien atraviesa esta posición puede tender a encerrarse, vivir en soledad o aislamiento y ocultar sus pensamientos, ambiciones y preocupaciones, además de emprender iniciativas distintas respecto de la residencia.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Disentimientos familiares",
           "Aislamiento",
@@ -1332,10 +1471,12 @@
         "shadow": [
           "Anuncia desacuerdos o disentimientos en el ámbito familiar.",
           "Tendencia a encerrarse, aislarse y no revelar pensamientos, ambiciones ni preocupaciones."
-        ],
-        "summary": "Plutón en la casa 4 anuncia disentimientos con la familia durante el año. Quien atraviesa esta posición puede tender a encerrarse, vivir en soledad o aislamiento y ocultar sus pensamientos, ambiciones y preocupaciones. Es también indicio de iniciativas distintas respecto de la residencia."
+        ]
       },
       "5": {
+        "summary": "Plutón en la casa 5 aporta incertidumbre o un cambio en la vida sentimental y, sin oponerse a las satisfacciones afectivas ni a las ganancias arriesgadas, genera circunstancias poco comunes que quebrantan la estabilidad e inclinan al romance intenso, al adulterio o a la unión doble. También anuncia con frecuencia hechos imprevistos provenientes de los hijos, no necesariamente negativos.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Pasa de provocar temor a causar estragos reales en la estabilidad afectiva o creativa.",
         "keywords": [
           "Incertidumbre sentimental",
           "Inestabilidad",
@@ -1345,11 +1486,13 @@
         "light": [],
         "shadow": [
           "Circunstancias poco comunes que quebrantan la estabilidad afectiva e inclinación al adulterio o a la unión doble.",
-          "Aunque atemoriza más de lo que daña, causa estragos reales cuando se encuentra pesadamente afligido."
-        ],
-        "summary": "Plutón en la casa 5 aporta incertidumbre o un cambio en la vida sentimental y, aunque no se opone a las satisfacciones afectivas ni a las ganancias arriesgadas, genera circunstancias poco comunes que quebrantan la estabilidad e inclinan al romance intenso, al adulterio o a la unión doble. Si bien suele atemorizar, solo causa estragos reales cuando está pesadamente afligido. También anuncia con frecuencia hechos imprevistos provenientes de los hijos, que no son necesariamente malos."
+          "Riesgo de estragos reales en el plano afectivo."
+        ]
       },
       "6": {
+        "summary": "Plutón en la casa 6 suele indicar temores exagerados respecto de la salud, guardando mayor relación con afecciones mentales, psíquicas y nerviosas que físicas. En una persona enferma, señala una forma inhabitual de una dolencia conocida o una enfermedad rara.",
+        "harmoniousOutcome": "Promete una mejoría espectacular de la salud.",
+        "tenseOutcome": "",
         "keywords": [
           "Temores de salud",
           "Plano psíquico",
@@ -1357,15 +1500,17 @@
           "Mejoría"
         ],
         "light": [
-          "Con buenos aspectos, promete una mejoría espectacular de la salud."
+          "Promete una mejoría espectacular de la salud."
         ],
         "shadow": [
           "Temores exagerados en la salud, más vinculados con afecciones mentales, psíquicas y nerviosas que físicas.",
           "En personas ya enfermas, puede marcar una forma inhabitual de una dolencia conocida o una enfermedad rara."
-        ],
-        "summary": "Plutón en la casa 6 suele indicar temores exagerados respecto de la salud, ya que guarda mayor relación con afecciones mentales, psíquicas y nerviosas que físicas. En la Revolución Solar de una persona enferma, señala una forma inhabitual de una dolencia conocida o una enfermedad rara. Con buenos aspectos, en cambio, promete una mejoría espectacular de la salud."
+        ]
       },
       "7": {
+        "summary": "Plutón en la casa 7 presagia acercamientos bruscos e inesperados en la vida social y en las asociaciones, cuyos asuntos tienden a resolverse en el propio entorno del consultante.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Anuncia complicaciones imprevisibles e inquietantes —aunque no de larga duración— o el riesgo de un proceso muy desagradable ajeno a la propia voluntad.",
         "keywords": [
           "Vida social",
           "Complicaciones imprevisibles",
@@ -1375,11 +1520,13 @@
         "light": [],
         "shadow": [
           "Acercamientos inesperados y bruscos en la vida social.",
-          "Si está muy afligido, complicaciones imprevisibles e inquietantes aunque breves, o riesgo de un proceso muy desagradable ajeno a la propia voluntad."
-        ],
-        "summary": "Plutón en la casa 7 presagia acercamientos bruscos e inesperados en la vida social. Si se halla muy afligido, anuncia complicaciones imprevisibles e inquietantes —que no parecen ser de larga duración— o un proceso en perspectiva muy desagradable que no depende de la voluntad del consultante. En general, estas complicaciones se resuelven en su propio entorno."
+          "Complicaciones imprevisibles e inquietantes aunque breves, o riesgo de un proceso muy desagradable ajeno a la propia voluntad."
+        ]
       },
       "8": {
+        "summary": "Plutón en la casa 8 señala una esperanza vana o exagerada de aumentar el patrimonio, así como molestias en la liquidación de ciertas obligaciones. En ocasiones refleja también un temor infundado por la vida de un prójimo.",
+        "harmoniousOutcome": "Anuncia una mejora de la situación patrimonial o buenas entradas de dinero independientes de la voluntad propia.",
+        "tenseOutcome": "",
         "keywords": [
           "Patrimonio",
           "Obligaciones",
@@ -1387,15 +1534,17 @@
           "Temor"
         ],
         "light": [
-          "Con otros buenos índices financieros, anuncia una mejora de la situación o buenas entradas de dinero ajenas a la voluntad propia."
+          "Anuncia una mejora de la situación o buenas entradas de dinero ajenas a la voluntad propia."
         ],
         "shadow": [
           "Esperanzas vanas o exageradas de aumentar el haber y molestias en la liquidación de ciertas obligaciones.",
           "En ocasiones, temor inútil por la vida de una persona cercana."
-        ],
-        "summary": "Plutón en la casa 8 señala una esperanza vana o exagerada de aumentar el patrimonio, así como molestias en la liquidación de ciertas obligaciones. No obstante, acompañado de otros buenos índices financieros, anuncia a menudo una mejora de la situación o buenas entradas de dinero independientes de la voluntad propia. Alguna vez refleja también un temor infundado por la vida de un prójimo."
+        ]
       },
       "9": {
+        "summary": "Plutón en la casa 9 favorece todo esfuerzo mental durante el año y despierta el deseo de viajar. Con frecuencia, esos viajes aparecen como un medio para evadirse de una existencia que no satisface plenamente y suelen corresponder a grandes desplazamientos.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
         "keywords": [
           "Esfuerzo mental",
           "Grandes viajes",
@@ -1404,8 +1553,52 @@
         "light": [
           "Favorece todo esfuerzo mental durante el año."
         ],
-        "shadow": [],
-        "summary": "Plutón en la casa 9 favorece todo esfuerzo mental durante el año y despierta el deseo de viajar. Con frecuencia, esos viajes aparecen como un medio para evadirse de una existencia que no satisface plenamente. Habitualmente, esta posición corresponde a la realización de grandes viajes."
+        "shadow": []
+      },
+      "10": {
+        "summary": "Plutón en la casa 10 predispone a una gran actividad ejercida en muchos dominios, implica cambios favorables en el ámbito de los negocios y aumenta la ambición durante el año.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "Vuelve la intensa actividad más desordenada y dispersa en múltiples dominios.",
+        "keywords": [
+          "Gran actividad",
+          "Negocios",
+          "Ambición",
+          "Desorden"
+        ],
+        "light": [
+          "Implica cambios favorables en los negocios y un aumento de la ambición."
+        ],
+        "shadow": [
+          "Predispone a una gran actividad algo desordenada y dispersa en múltiples dominios."
+        ]
+      },
+      "11": {
+        "summary": "Plutón en la casa 11 anuncia que la realización de los proyectos del año no depende exclusivamente de los esfuerzos personales, sino que interviene también el concurso de circunstancias felices.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "Realización de proyectos",
+          "Esfuerzo personal",
+          "Circunstancias felices"
+        ],
+        "light": [
+          "La realización de los proyectos cuenta con el concurso de circunstancias felices además del esfuerzo personal."
+        ],
+        "shadow": []
+      },
+      "12": {
+        "summary": "Plutón en la casa 12 indica que los esquemas y las inquietudes ocultas preocupan mucho al consultante durante el año, absorbiendo su atención en asuntos reservados.",
+        "harmoniousOutcome": "",
+        "tenseOutcome": "",
+        "keywords": [
+          "Inquietudes ocultas",
+          "Esquemas ocultos",
+          "Preocupación"
+        ],
+        "light": [],
+        "shadow": [
+          "Intensa preocupación por esquemas e inquietudes ocultas durante el año."
+        ]
       }
     }
   }

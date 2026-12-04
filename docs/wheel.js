@@ -176,12 +176,19 @@
     const R_ASPECT = 117;
     const R_CORE = 38;
 
-    const isSynastry = rawChart.chartType === "synastry" && Boolean(rawChart.synastry);
-    const syn = rawChart.synastry;
+    const isSynastryLike =
+      (rawChart.chartType === "synastry" || rawChart.chartType === "solar_return_composite") &&
+      Boolean(rawChart.synastry);
+    const isTransits = rawChart.chartType === "transits" && Boolean(rawChart.transits);
+    const isDualRing = isSynastryLike || isTransits;
+    const syn = isSynastryLike ? rawChart.synastry : null;
+    const trData = isTransits ? rawChart.transits : null;
+    const innerChart = isTransits ? trData.natalChart : syn ? syn.personA : null;
+    const outerChart = isTransits ? trData.skyChart : syn ? syn.personB : null;
     const hasHouses = !rawChart.metadata.unknownTime && rawChart.houses.length === 12;
     const refLeftLon = hasHouses ? rawChart.houses[0].longitude : 0;
-    const selPlanet = !isSynastry ? rawChart.planets.find((p) => p.key === selectedKey) || null : null;
-    const rAspectEff = isSynastry ? 96 : R_ASPECT;
+    const selPlanet = !isDualRing ? rawChart.planets.find((p) => p.key === selectedKey) || null : null;
+    const rAspectEff = isDualRing ? 96 : R_ASPECT;
 
     const svg = el("svg", { viewBox: `0 0 ${size} ${size}`, class: "natal-wheel-svg", role: "img" });
     const defs = el("defs");
@@ -261,7 +268,7 @@
     }
 
     svg.appendChild(el("circle", { cx, cy, r: R_ZODIAC_IN, fill: "none", stroke: "#C9A25B", "stroke-width": 1.15, "stroke-opacity": 0.65 }));
-    if (isSynastry) {
+    if (isDualRing) {
       svg.appendChild(el("circle", { cx, cy, r: 151, fill: "none", stroke: "rgba(185,157,246,0.24)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
       svg.appendChild(el("circle", { cx, cy, r: 122, fill: "none", stroke: "rgba(217,183,116,0.24)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
     } else {
@@ -308,7 +315,33 @@
 
     // 3. Cuerdas de Aspectos: TODAS SIEMPRE VISIBLES + capa brillante para el planeta seleccionado
     let chords = [];
-    if (isSynastry && syn) {
+    if (isTransits && trData) {
+      const lonNat = {};
+      const lonTr = {};
+      trData.natalChart.planets.forEach((p) => { lonNat[p.key] = p.longitude; });
+      trData.skyChart.planets.forEach((p) => { lonTr[p.key] = p.longitude; });
+      if (trData.natalChart.houses.length === 12) {
+        lonNat.ac = trData.natalChart.houses[0].longitude;
+        lonNat.mc = trData.natalChart.houses[9].longitude;
+      }
+      chords = trData.transitAspects
+        .slice(0, 40)
+        .map((asp) => {
+          const l1 = lonNat[asp.natalPointKey];
+          const l2 = lonTr[asp.transitPointKey];
+          if (l1 === undefined || l2 === undefined) return null;
+          const p1 = polar(cx, cy, rAspectEff - 3, lonToSvgDeg(l1, refLeftLon));
+          const p2 = polar(cx, cy, rAspectEff - 3, lonToSvgDeg(l2, refLeftLon));
+          let stroke = "#6D9AD8";
+          if (asp.nature === "tense") stroke = "#D96B52";
+          else if (asp.nature === "conjunction") stroke = "#F4E0B5";
+          const isSel = Boolean(
+            selectedKey && (selectedKey === `A:${asp.natalPointKey}` || selectedKey === `B:${asp.transitPointKey}`)
+          );
+          return { asp: { nature: asp.nature, timeSensitive: false }, p1, p2, stroke, isSel };
+        })
+        .filter(Boolean);
+    } else if (isSynastryLike && syn) {
       const lonA = {};
       const lonB = {};
       syn.personA.planets.forEach((p) => { lonA[p.key] = p.longitude; });
@@ -428,10 +461,10 @@
       );
     }
 
-    // 4. Medallones Planetarios (Bi-Rueda en Sinastría o Anillo Único en Natal/RS)
+    // 4. Medallones Planetarios (Bi-Rueda en Sinastría/RS Compuesta/Tránsitos o Anillo Único en Natal/RS)
     const gPlanets = el("g");
-    if (isSynastry && syn) {
-      const spreadB = resolvePlanetAngles(syn.personB.planets.filter((p) => p.key !== "true_node"), 8.5);
+    if (isDualRing && innerChart && outerChart) {
+      const spreadB = resolvePlanetAngles(outerChart.planets.filter((p) => p.key !== "true_node"), 8.5);
       spreadB.forEach((p) => {
         const keyB = `B:${p.key}`;
         const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
@@ -452,7 +485,7 @@
         gPlanets.appendChild(gNode);
       });
 
-      const spreadA = resolvePlanetAngles(syn.personA.planets.filter((p) => p.key !== "true_node"), 9.5);
+      const spreadA = resolvePlanetAngles(innerChart.planets.filter((p) => p.key !== "true_node"), 9.5);
       spreadA.forEach((p) => {
         const keyA = `A:${p.key}`;
         const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);

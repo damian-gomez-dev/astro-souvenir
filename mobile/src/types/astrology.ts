@@ -1,8 +1,20 @@
 export type HouseSystemCode = "P" | "W" | "E";
-export type ChartTypeKey = "natal" | "solar_return" | "solar_progressed" | "synastry";
+export type ChartTypeKey = "natal" | "solar_return" | "solar_return_composite" | "synastry" | "transits";
 export type CuspRuleMode = "bridge_3" | "shift_3" | "strict";
 export type ElementKey = "fire" | "earth" | "air" | "water";
 export type ModalityKey = "cardinal" | "fixed" | "mutable";
+export type AspectBalanceStatus = "harmonious" | "tense" | "mixed" | "unaspected";
+
+export interface PlanetAspectBalance {
+  status: AspectBalanceStatus;
+  harmoniousCount: number;
+  tenseCount: number;
+  conjunctionCount: number;
+  harmoniousLabels: string[];
+  tenseLabels: string[];
+  conjunctionLabels: string[];
+  summaryText: string;
+}
 
 export type ConditionRule =
   | { type: "sign_in_house"; sign: string; house: number }
@@ -172,6 +184,8 @@ export interface RawChartData {
   chartType?: ChartTypeKey;
   solarReturn?: SolarReturnOverlay | null;
   synastry?: SynastryData | null;
+  transits?: TransitsData | null;
+  compositeSolarReturn?: CompositeSolarReturnData | null;
 }
 
 export interface BibliographicCitation {
@@ -191,6 +205,9 @@ export interface BibliographicBlock {
   shadow: string[];
   growthAdvice: string;
   aspectNotes: string | null;
+  aspectBalanceNote?: string | null;
+  retrogradeNote?: string | null;
+  aspectStatus?: AspectBalanceStatus;
   matchedConditionals: MatchedConditionalNote[];
   filteredOutConditionalsCount: number;
   citation: BibliographicCitation;
@@ -238,6 +255,10 @@ export interface CuratedSignCard {
   light: string[];
   shadow: string[];
   isGenerationalNote: boolean;
+  retrograde?: boolean;
+  retrogradeNote?: string | null;
+  aspectBalanceNote?: string | null;
+  aspectStatus?: AspectBalanceStatus;
   moonUncertaintyNote: string | null;
   citation: BibliographicCitation;
 }
@@ -433,6 +454,8 @@ export interface SynastryData {
   missingElementsB: ElementKey[];
   complementaryElements: { element: ElementKey; lacksPersonName: string; providesPersonName: string }[];
   harmonyCounts: { conjunction: number; harmonious: number; tense: number };
+  houseOverlaysAInB: { planetKey: string; planetEs: string; targetHouse: number }[];
+  houseOverlaysBInA: { planetKey: string; planetEs: string; targetHouse: number }[];
 }
 
 export interface SynastryAnalysisData {
@@ -441,6 +464,75 @@ export interface SynastryAnalysisData {
   affinityCards: SolarReturnCard[];
   aspectCards: SolarReturnCard[];
   stylesAndDynamicsCards: SolarReturnCard[];
+}
+
+export interface TransitAspectItem {
+  id: string;
+  transitPointKey: string;
+  transitPointEs: string;
+  transitPointGlyph: string;
+  transitSignEs: string;
+  transitRetrograde: boolean;
+  transitTier: "transpersonal" | "social" | "personal";
+  transitInNatalHouse: number | null;
+  natalPointKey: string;
+  natalPointEs: string;
+  natalPointGlyph: string;
+  natalHouse: number | null;
+  aspectKey: string;
+  aspectEs: string;
+  aspectGlyph: string;
+  exactAngle: number;
+  orb: number;
+  movement: "A" | "S";
+  nature: "harmonious" | "tense" | "conjunction";
+  priority: number;
+}
+
+export interface TransitHouseItem {
+  planetKey: string;
+  planetEs: string;
+  planetGlyph: string;
+  signKey: string;
+  signEs: string;
+  formatted: string;
+  retrograde: boolean;
+  tier: "transpersonal" | "social" | "personal";
+  natalHouse: number | null;
+}
+
+export interface TransitsData {
+  targetDate: string;
+  natalChart: RawChartData;
+  skyChart: RawChartData;
+  transitAspects: TransitAspectItem[];
+  transitsInHouses: TransitHouseItem[];
+  harmonyCounts: { conjunction: number; harmonious: number; tense: number };
+}
+
+export interface TransitsAnalysisData {
+  personName: string;
+  targetDateLabel: string;
+  housesAvailable: boolean;
+  majorTransitsCards: SolarReturnCard[];
+  personalTransitsCards: SolarReturnCard[];
+  housesActivatedCards: SolarReturnCard[];
+}
+
+export interface CompositeSolarReturnData {
+  targetYear: number;
+  srA: RawChartData;
+  srB: RawChartData;
+  interSynastry: SynastryData;
+}
+
+export interface CompositeSolarReturnAnalysisData {
+  targetYear: number;
+  personAName: string;
+  personBName: string;
+  climateCards: SolarReturnCard[];
+  aspectsCards: SolarReturnCard[];
+  natalBridgeCards: SolarReturnCard[];
 }
 
 export interface ChartAnalysisData {
@@ -463,4 +555,6 @@ export interface ChartAnalysisData {
   interceptedNotice: string;
   solarReturnAnalysis?: SolarReturnAnalysisData | null;
   synastryAnalysis?: SynastryAnalysisData | null;
+  transitsAnalysis?: TransitsAnalysisData | null;
+  compositeSolarReturnAnalysis?: CompositeSolarReturnAnalysisData | null;
 }

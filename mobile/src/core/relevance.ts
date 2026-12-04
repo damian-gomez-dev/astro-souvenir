@@ -1,9 +1,11 @@
 import {
+  AspectBalanceStatus,
   ConditionalNote,
   ConditionRule,
   HouseCusp,
   InterceptedAxisData,
   MatchedConditionalNote,
+  PlanetAspectBalance,
   RawChartData,
 } from "../types/astrology";
 
@@ -276,4 +278,186 @@ export function filterConditionalNotes(
     }
   }
   return { matched, filteredOutCount };
+}
+
+const BENEFIC_CONJ_BODIES = new Set(["jupiter", "venus", "sun", "moon", "mercury", "ac", "mc"]);
+const DEMANDING_CONJ_BODIES = new Set(["saturn", "pluto", "mars", "uranus", "neptune", "chiron"]);
+
+/**
+ * Evalúa el balance REAL de aspectos mayores de un planeta dentro de su carta
+ * (y en Revolución Solar también incluye contactos estrechos RS → Carta Natal).
+ */
+export function evaluatePlanetAspectBalance(
+  planetKey: string,
+  rawChart: RawChartData
+): PlanetAspectBalance {
+  const harmoniousLabels: string[] = [];
+  const tenseLabels: string[] = [];
+  const conjunctionLabels: string[] = [];
+
+  let harmScore = 0;
+  let tenseScore = 0;
+
+  for (const asp of rawChart.aspects) {
+    if (!asp.major) continue;
+    if (asp.point1Key !== planetKey && asp.point2Key !== planetKey) continue;
+    const otherKey = asp.point1Key === planetKey ? asp.point2Key : asp.point1Key;
+    const otherEs = asp.point1Key === planetKey ? asp.point2Es : asp.point1Es;
+    const lbl = `${asp.aspectEs} ${otherEs} (${asp.orb.toFixed(1)}°)`;
+
+    if (asp.nature === "harmonious") {
+      harmoniousLabels.push(lbl);
+      harmScore += 1;
+    } else if (asp.nature === "tense") {
+      tenseLabels.push(lbl);
+      tenseScore += 1;
+    } else if (asp.nature === "conjunction") {
+      conjunctionLabels.push(lbl);
+      if (DEMANDING_CONJ_BODIES.has(otherKey)) {
+        tenseLabels.push(lbl);
+        tenseScore += 1;
+      } else if (BENEFIC_CONJ_BODIES.has(otherKey)) {
+        harmoniousLabels.push(lbl);
+        harmScore += 1;
+      }
+    }
+  }
+
+  // En Revolución Solar, considerar también contactos directos del planeta RS a planetas natales
+  if (rawChart.chartType === "solar_return" && rawChart.solarReturn?.crossAspects?.length) {
+    for (const ca of rawChart.solarReturn.crossAspects) {
+      if (ca.srPointKey !== planetKey) continue;
+      const lbl = `${ca.aspectEs} ${ca.natalPointEs} (${ca.orb.toFixed(1)}°)`;
+      if (ca.nature === "harmonious") {
+        harmoniousLabels.push(lbl);
+        harmScore += 1;
+      } else if (ca.nature === "tense") {
+        tenseLabels.push(lbl);
+        tenseScore += 1;
+      } else if (ca.nature === "conjunction") {
+        conjunctionLabels.push(lbl);
+        if (DEMANDING_CONJ_BODIES.has(ca.natalPointKey)) {
+          tenseLabels.push(lbl);
+          tenseScore += 1;
+        } else {
+          harmoniousLabels.push(lbl);
+          harmScore += 1;
+        }
+      }
+    }
+  }
+
+  let status: AspectBalanceStatus = "unaspected";
+  let summaryText =
+    "En tu carta no recibe aspectos mayores estrechos, por lo que actúa de forma autónoma y directa según su signo y casa.";
+
+  if (harmScore > 0 && tenseScore === 0) {
+    status = "harmonious";
+    summaryText = `Recibe aspectos armónicos (${harmoniousLabels.slice(0, 4).join(", ")}), lo que favorece que esta energía fluya con naturalidad.`;
+  } else if (tenseScore > 0 && harmScore === 0) {
+    status = "tense";
+    summaryText = `Recibe aspectos tensos (${tenseLabels.slice(0, 4).join(", ")}), lo que activa retos concretos que piden conciencia y trabajo activo.`;
+  } else if (harmScore > 0 && tenseScore > 0) {
+    status = "mixed";
+    summaryText = `Combina apoyos armónicos (${harmoniousLabels.slice(0, 3).join(", ")}) con tensiones activas (${tenseLabels.slice(0, 3).join(", ")}), alternando facilidad y desafío.`;
+  }
+
+  return {
+    status,
+    harmoniousCount: harmScore,
+    tenseCount: tenseScore,
+    conjunctionCount: conjunctionLabels.length,
+    harmoniousLabels,
+    tenseLabels,
+    conjunctionLabels,
+    summaryText,
+  };
+}
+
+/**
+ * Evalúa el balance real de aspectos de una Casa según su regente y los planetas que la ocupan.
+ */
+export function evaluateHouseAspectBalance(
+  houseNum: number,
+  rawChart: RawChartData
+): PlanetAspectBalance {
+  const cusp = rawChart.houses[houseNum - 1];
+  if (!cusp) {
+    return {
+      status: "unaspected",
+      harmoniousCount: 0,
+      tenseCount: 0,
+      conjunctionCount: 0,
+      harmoniousLabels: [],
+      tenseLabels: [],
+      conjunctionLabels: [],
+      summaryText: "",
+    };
+  }
+
+  const keysToCheck = new Set<string>([cusp.rulerKey]);
+  for (const p of rawChart.planets) {
+    if (p.mathematicalHouse === houseNum) keysToCheck.add(p.key);
+  }
+
+  const harmoniousLabels: string[] = [];
+  const tenseLabels: string[] = [];
+  const conjunctionLabels: string[] = [];
+  let harmScore = 0;
+  let tenseScore = 0;
+
+  for (const pk of keysToCheck) {
+    const b = evaluatePlanetAspectBalance(pk, rawChart);
+    harmScore += b.harmoniousCount;
+    tenseScore += b.tenseCount;
+    const pName = rawChart.planets.find((x) => x.key === pk)?.nameEs || pk;
+    for (const h of b.harmoniousLabels.slice(0, 2)) harmoniousLabels.push(`${pName}: ${h}`);
+    for (const t of b.tenseLabels.slice(0, 2)) tenseLabels.push(`${pName}: ${t}`);
+    for (const c of b.conjunctionLabels.slice(0, 2)) conjunctionLabels.push(`${pName}: ${c}`);
+  }
+
+  let status: AspectBalanceStatus = "unaspected";
+  let summaryText = `El regente de esta casa (${cusp.rulerEs}) no presenta aspectos mayores estrechos, dando una expresión directa a esta área.`;
+  if (harmScore > 0 && tenseScore === 0) {
+    status = "harmonious";
+    summaryText = `Esta casa cuenta con aspectos predominantemente armónicos (${harmoniousLabels.slice(0, 3).join(" · ")}), facilitando el despliegue de sus temas.`;
+  } else if (tenseScore > 0 && harmScore === 0) {
+    status = "tense";
+    summaryText = `Esta casa presenta aspectos predominantemente tensos (${tenseLabels.slice(0, 3).join(" · ")}), exigiendo decisiones firmes y madurez en sus asuntos.`;
+  } else if (harmScore > 0 && tenseScore > 0) {
+    status = "mixed";
+    summaryText = `Esta casa combina apoyos (${harmoniousLabels.slice(0, 2).join(" · ")}) y tensiones (${tenseLabels.slice(0, 2).join(" · ")}), integrando recursos y aprendizajes activos.`;
+  }
+
+  return {
+    status,
+    harmoniousCount: harmScore,
+    tenseCount: tenseScore,
+    conjunctionCount: conjunctionLabels.length,
+    harmoniousLabels,
+    tenseLabels,
+    conjunctionLabels,
+    summaryText,
+  };
+}
+
+/**
+ * Selecciona estrictamente qué polaridades (Luz vs Sombra) corresponden mostrar
+ * según el balance real de aspectos del planeta o la casa.
+ */
+export function selectPolaritiesByBalance(
+  light: string[],
+  shadow: string[],
+  balance: PlanetAspectBalance
+): { light: string[]; shadow: string[] } {
+  if (balance.status === "harmonious") {
+    return { light, shadow: [] };
+  }
+  if (balance.status === "tense") {
+    return { light: [], shadow };
+  }
+  if (balance.status === "unaspected") {
+    return { light, shadow: [] };
+  }
+  return { light, shadow };
 }

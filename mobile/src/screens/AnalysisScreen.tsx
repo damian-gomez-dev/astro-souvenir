@@ -16,6 +16,8 @@ interface Props {
 type AnaTab = "signs" | "houses" | "aspects" | "cusps";
 type SrAnaTab = "overview" | "planets" | "comparison";
 type SynAnaTab = "affinity" | "aspects" | "styles";
+type TrAnaTab = "major" | "personal" | "houses";
+type CompSrAnaTab = "climate" | "aspects" | "bridge";
 
 const SolarReturnCardView: React.FC<{
   card: SolarReturnCard;
@@ -113,6 +115,20 @@ const CuratedBlockView: React.FC<{ block: BibliographicBlock; isBridge?: boolean
 
     <Text style={styles.summaryTxt}>{block.summary}</Text>
 
+    {Boolean(block.retrogradeNote) && (
+      <View style={styles.condBox}>
+        <Text style={styles.condBadge}>✦ Movimiento retrógrado</Text>
+        <Text style={styles.condTxt}>{block.retrogradeNote}</Text>
+      </View>
+    )}
+
+    {Boolean(block.aspectBalanceNote) && (
+      <View style={styles.condBox}>
+        <Text style={styles.condBadge}>✦ Balance real de aspectos en tu carta</Text>
+        <Text style={styles.condTxt}>{block.aspectBalanceNote}</Text>
+      </View>
+    )}
+
     {/* Matices relevantes a la carta del usuario (los irrelevantes ya fueron filtrados en silencio) */}
     {block.matchedConditionals.length > 0 && (
       <View style={styles.condStack}>
@@ -160,6 +176,8 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
   const [anaTab, setAnaTab] = useState<AnaTab>("signs");
   const [srTab, setSrTab] = useState<SrAnaTab>("overview");
   const [synTab, setSynTab] = useState<SynAnaTab>("affinity");
+  const [trTab, setTrTab] = useState<TrAnaTab>("major");
+  const [compSrTab, setCompSrTab] = useState<CompSrAnaTab>("climate");
   const [openSrCardId, setOpenSrCardId] = useState<string | null>("sr_asc");
   const [openSignKey, setOpenSignKey] = useState<string | null>("__asc__");
   const [openHouseKey, setOpenHouseKey] = useState<string | null>(focusedPlanetKey || "sun");
@@ -178,6 +196,17 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
     } else if (analysis.chartType === "synastry" && analysis.synastryAnalysis) {
       setOpenSrCardId(analysis.synastryAnalysis.affinityCards[0]?.id || null);
       setSynTab("affinity");
+    } else if (analysis.chartType === "transits" && analysis.transitsAnalysis) {
+      const firstTr =
+        analysis.transitsAnalysis.majorTransitsCards[0]?.id ||
+        analysis.transitsAnalysis.personalTransitsCards[0]?.id ||
+        analysis.transitsAnalysis.housesActivatedCards[0]?.id ||
+        null;
+      setOpenSrCardId(firstTr);
+      setTrTab(analysis.transitsAnalysis.majorTransitsCards.length ? "major" : "personal");
+    } else if (analysis.chartType === "solar_return_composite" && analysis.compositeSolarReturnAnalysis) {
+      setOpenSrCardId(analysis.compositeSolarReturnAnalysis.climateCards[0]?.id || null);
+      setCompSrTab("climate");
     }
   }, [analysis]);
 
@@ -219,6 +248,130 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
     });
   }, [analysis.planetsInHouses, topicQuery]);
 
+  if (analysis.chartType === "transits" && analysis.transitsAnalysis) {
+    const trAna = analysis.transitsAnalysis;
+    const activeTrCards =
+      trTab === "major"
+        ? trAna.majorTransitsCards
+        : trTab === "personal"
+        ? trAna.personalTransitsCards
+        : trAna.housesActivatedCards;
+
+    return (
+      <View style={styles.container}>
+        <View style={styles.titleBlock}>
+          <Text style={styles.kicker}>LECTURA DE TRÁNSITOS · {trAna.targetDateLabel}</Text>
+          <Text style={styles.heading}>{trAna.personName}</Text>
+        </View>
+
+        <View style={styles.tabsRow}>
+          {(
+            [
+              ["major", "Mayores"],
+              ["personal", "Personales"],
+              ["houses", "Casas"],
+            ] as const
+          ).map(([k, label]) => (
+            <TouchableOpacity
+              key={k}
+              onPress={() => {
+                setTrTab(k);
+                const list =
+                  k === "major"
+                    ? trAna.majorTransitsCards
+                    : k === "personal"
+                    ? trAna.personalTransitsCards
+                    : trAna.housesActivatedCards;
+                setOpenSrCardId(list[0]?.id || null);
+              }}
+              style={[styles.tabPill, trTab === k && styles.tabPillActive]}
+            >
+              <Text style={[styles.tabPillTxt, trTab === k && styles.tabPillTxtActive]}>{label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {activeTrCards.length === 0 ? (
+          <View style={styles.noTimeCard}>
+            <Text style={styles.noTimeDesc}>
+              No hay tránsitos activos dentro de orbe en esta categoría para la fecha seleccionada.
+            </Text>
+          </View>
+        ) : (
+          <View style={{ gap: 10 }}>
+            {activeTrCards.map((card) => (
+              <SolarReturnCardView
+                key={card.id}
+                card={card}
+                isOpen={openSrCardId === card.id}
+                onToggle={() => setOpenSrCardId(openSrCardId === card.id ? null : card.id)}
+              />
+            ))}
+          </View>
+        )}
+      </View>
+    );
+  }
+
+  if (analysis.chartType === "solar_return_composite" && analysis.compositeSolarReturnAnalysis) {
+    const compAna = analysis.compositeSolarReturnAnalysis;
+    const activeCompCards =
+      compSrTab === "climate"
+        ? compAna.climateCards
+        : compSrTab === "aspects"
+        ? compAna.aspectsCards
+        : compAna.natalBridgeCards;
+
+    return (
+      <View style={styles.container}>
+        <View style={styles.titleBlock}>
+          <Text style={styles.kicker}>REVOLUCIÓN SOLAR COMPUESTA {compAna.targetYear}</Text>
+          <Text style={styles.heading}>
+            {compAna.personAName} ✦ {compAna.personBName}
+          </Text>
+        </View>
+
+        <View style={styles.tabsRow}>
+          {(
+            [
+              ["climate", "Clima del Año"],
+              ["aspects", "Aspectos"],
+              ["bridge", "Puente Natal"],
+            ] as const
+          ).map(([k, label]) => (
+            <TouchableOpacity
+              key={k}
+              onPress={() => {
+                setCompSrTab(k);
+                const list =
+                  k === "climate"
+                    ? compAna.climateCards
+                    : k === "aspects"
+                    ? compAna.aspectsCards
+                    : compAna.natalBridgeCards;
+                setOpenSrCardId(list[0]?.id || null);
+              }}
+              style={[styles.tabPill, compSrTab === k && styles.tabPillActive]}
+            >
+              <Text style={[styles.tabPillTxt, compSrTab === k && styles.tabPillTxtActive]}>{label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        <View style={{ gap: 10 }}>
+          {activeCompCards.map((card) => (
+            <SolarReturnCardView
+              key={card.id}
+              card={card}
+              isOpen={openSrCardId === card.id}
+              onToggle={() => setOpenSrCardId(openSrCardId === card.id ? null : card.id)}
+            />
+          ))}
+        </View>
+      </View>
+    );
+  }
+
   if (analysis.chartType === "synastry" && analysis.synastryAnalysis) {
     const synAna = analysis.synastryAnalysis;
     const activeSynCards =
@@ -242,7 +395,7 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
             [
               ["affinity", "Afinidad"],
               ["aspects", "Aspectos"],
-              ["styles", "Estilos y Vínculo"],
+              ["styles", "Dinámica Vincular"],
             ] as const
           ).map(([k, label]) => (
             <TouchableOpacity
@@ -467,6 +620,18 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
                     {s.moonUncertaintyNote && (
                       <View style={styles.noTimeCard}>
                         <Text style={styles.noTimeDesc}>{s.moonUncertaintyNote}</Text>
+                      </View>
+                    )}
+                    {Boolean(s.retrogradeNote) && (
+                      <View style={styles.condBox}>
+                        <Text style={styles.condBadge}>✦ Movimiento retrógrado</Text>
+                        <Text style={styles.condTxt}>{s.retrogradeNote}</Text>
+                      </View>
+                    )}
+                    {Boolean(s.aspectBalanceNote) && (
+                      <View style={styles.condBox}>
+                        <Text style={styles.condBadge}>✦ Balance real de aspectos en tu carta</Text>
+                        <Text style={styles.condTxt}>{s.aspectBalanceNote}</Text>
                       </View>
                     )}
                     <View style={styles.kwWrap}>

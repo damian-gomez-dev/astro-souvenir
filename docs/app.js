@@ -5,6 +5,8 @@
     calculateOfflineRawChart,
     calculateOfflineSolarReturnChart,
     calculateOfflineSynastryChart,
+    calculateOfflineTransitsChart,
+    calculateOfflineCompositeSolarReturnChart,
     buildOfflineCuratedAnalysis,
   } = window.AstroOfflineEngine;
 
@@ -13,8 +15,9 @@
   const CHART_TYPE_LABELS = {
     natal: "Carta natal",
     solar_return: "Revolución Solar",
-    solar_progressed: "Rev. Solar Progresada",
+    solar_return_composite: "Rev. Solar Compuesta",
     synastry: "Sinastría de Parejas",
+    transits: "Tránsitos",
   };
 
   const EMPTY_INPUT = {
@@ -35,6 +38,7 @@
     chartType: "natal",
     srYear: new Date().getFullYear(),
     srLocation: null,
+    transitDate: new Date().toISOString().slice(0, 10),
     synAId: null,
     synBId: null,
     selectedPlanetKey: null,
@@ -246,29 +250,44 @@
       btn.setAttribute("aria-pressed", isAct ? "true" : "false");
     });
 
+    const isPairMode = state.chartType === "synastry" || state.chartType === "solar_return_composite";
     const srBox = document.getElementById("srOptionsBox");
-    if (srBox) srBox.style.display = state.chartType === "solar_return" ? "block" : "none";
+    if (srBox) srBox.style.display = state.chartType === "solar_return" || state.chartType === "solar_return_composite" ? "block" : "none";
 
     const synBox = document.getElementById("synOptionsBox");
-    if (synBox) synBox.style.display = state.chartType === "synastry" ? "block" : "none";
+    if (synBox) synBox.style.display = isPairMode ? "block" : "none";
+    const synKicker = document.getElementById("synOptionsKicker");
+    if (synKicker) {
+      synKicker.textContent =
+        state.chartType === "solar_return_composite"
+          ? "SELECCIÓN DE PAREJA (REVOLUCIONES SOLARES)"
+          : "SELECCIÓN DE PAREJA (CARTAS NATALES)";
+    }
+
+    const trBox = document.getElementById("transitOptionsBox");
+    if (trBox) trBox.style.display = state.chartType === "transits" ? "block" : "none";
 
     const saveBtn = document.getElementById("saveProfileBtn");
-    if (saveBtn) saveBtn.style.display = state.chartType === "synastry" ? "none" : "block";
+    if (saveBtn) saveBtn.style.display = isPairMode ? "none" : "block";
 
     const submitBtn = document.getElementById("birthSubmitBtn");
     if (submitBtn) {
       submitBtn.textContent =
         state.chartType === "synastry"
           ? "Crear Sinastría de Parejas"
+          : state.chartType === "solar_return_composite"
+          ? "Crear Rev. Solar Compuesta"
           : state.chartType === "solar_return"
           ? "Crear Revolución Solar"
+          : state.chartType === "transits"
+          ? "Ver Tránsitos"
           : "Crear Carta Natal";
     }
     syncSynastryPickers();
   }
 
   function recomputeAll() {
-    if (state.chartType === "synastry") {
+    if (state.chartType === "synastry" || state.chartType === "solar_return_composite") {
       syncSynastryPickers();
       if (state.savedProfiles.length < 2) {
         updateNavLockState();
@@ -280,7 +299,18 @@
         state.savedProfiles.find((p) => p.id === state.synBId && p.id !== profA.id) ||
         state.savedProfiles.find((p) => p.id !== profA.id);
       if (!profA || !profB) return;
-      state.rawChart = calculateOfflineSynastryChart(profA, profB);
+      if (state.chartType === "solar_return_composite") {
+        const opts = { targetYear: state.srYear };
+        if (state.srLocation) {
+          opts.locationName = state.srLocation.displayName;
+          opts.latitude = state.srLocation.latitude;
+          opts.longitude = state.srLocation.longitude;
+          opts.timezone = state.srLocation.timezone;
+        }
+        state.rawChart = calculateOfflineCompositeSolarReturnChart(profA, profB, opts);
+      } else {
+        state.rawChart = calculateOfflineSynastryChart(profA, profB);
+      }
       state.analysis = buildOfflineCuratedAnalysis(state.rawChart, "bridge_3", 3.0);
       renderRawChart();
       renderAnalysis();
@@ -295,7 +325,9 @@
       updateNavLockState();
       return;
     }
-    if (state.chartType === "solar_return") {
+    if (state.chartType === "transits") {
+      state.rawChart = calculateOfflineTransitsChart(state.currentInput, state.transitDate);
+    } else if (state.chartType === "solar_return") {
       const opts = { targetYear: state.srYear };
       if (state.srLocation) {
         opts.locationName = state.srLocation.displayName;
@@ -351,6 +383,20 @@
     document.querySelectorAll("[data-syntab]").forEach((b) => b.classList.toggle("active", b.dataset.syntab === target));
     document.querySelectorAll(".syn-subpane").forEach((p) => {
       p.style.display = p.id === `synpane-${target}` ? "block" : "none";
+    });
+  }
+
+  function switchTrTab(target) {
+    document.querySelectorAll("[data-trtab]").forEach((b) => b.classList.toggle("active", b.dataset.trtab === target));
+    document.querySelectorAll(".tr-subpane").forEach((p) => {
+      p.style.display = p.id === `trpane-${target}` ? "block" : "none";
+    });
+  }
+
+  function switchCompSrTab(target) {
+    document.querySelectorAll("[data-compsr]").forEach((b) => b.classList.toggle("active", b.dataset.compsr === target));
+    document.querySelectorAll(".compsr-subpane").forEach((p) => {
+      p.style.display = p.id === `compsrp-${target}` ? "block" : "none";
     });
   }
 
@@ -458,16 +504,17 @@
       btn.addEventListener("click", () => {
         const found = state.savedProfiles.find((x) => x.id === btn.dataset.loadid);
         if (found) {
-          if (state.chartType === "synastry") state.chartType = "natal";
+          // Selecciona la carta guardada en Fase 1 sin redirigir automáticamente al Módulo 2
           state.activeProfileId = found.id;
           state.editingId = undefined;
           state.savedDropdownOpen = false;
           state.currentInput = { ...found };
           applyInputToForm(found);
           state.selectedPlanetKey = null;
-          recomputeAll();
+          if (state.chartType !== "synastry" && state.chartType !== "solar_return_composite") {
+            recomputeAll();
+          }
           renderSavedProfilesDropdown();
-          switchScreen("raw");
         }
       });
     });
@@ -551,52 +598,56 @@
     if (!raw) return;
     const meta = raw.metadata;
     const isSR = raw.chartType === "solar_return";
-    const isSyn = raw.chartType === "synastry" && Boolean(raw.synastry);
+    const isCompSR = raw.chartType === "solar_return_composite" && Boolean(raw.compositeSolarReturn);
+    const isSynLike = (raw.chartType === "synastry" || isCompSR) && Boolean(raw.synastry);
+    const isTr = raw.chartType === "transits" && Boolean(raw.transits);
     const srInfo = raw.solarReturn;
     const syn = raw.synastry;
+    const compSr = raw.compositeSolarReturn;
+    const tr = raw.transits;
 
+    const planetsTabBtn = document.querySelector('[data-rawtab="planets"]');
     const housesTabBtn = document.querySelector('[data-rawtab="houses"]');
-    if (housesTabBtn) housesTabBtn.textContent = isSyn ? "Aspectos" : "Casas";
+    if (planetsTabBtn) planetsTabBtn.textContent = isTr ? "Tránsitos" : "Planetas";
+    if (housesTabBtn) housesTabBtn.textContent = isSynLike || isTr ? "Aspectos" : "Casas";
 
     const minorToggleBtn = document.getElementById("wheelMinorToggle");
-    if (minorToggleBtn) minorToggleBtn.style.display = isSyn ? "none" : "";
+    if (minorToggleBtn) minorToggleBtn.style.display = isSynLike || isTr ? "none" : "";
 
     const synLegendEl = document.getElementById("synLegendRow");
 
-    if (isSyn && syn) {
-      const nameA = syn.personA.metadata.fullName;
-      const nameB = syn.personB.metadata.fullName;
+    if (isTr && tr) {
+      const nat = tr.natalChart;
+      const sky = tr.skyChart;
+      const name = nat.metadata.fullName;
 
-      document.getElementById("rawChartKicker").textContent = "SINASTRÍA DE PAREJAS";
-      document.getElementById("rawPersonName").textContent = `${nameA} ✦ ${nameB}`;
-      document.getElementById("anaPersonName").textContent = `${nameA} ✦ ${nameB}`;
-
-      document.getElementById("rawMetaLine").textContent = `${nameA}: Sol en ${syn.personA.metadata.sunSignEs} · Luna en ${syn.personA.metadata.moonSignEs}${
-        syn.personA.metadata.ascendantSignEs ? ` · AC ${syn.personA.metadata.ascendantSignEs}` : ""
-      }`;
-      document.getElementById("rawLocLine").textContent = `${nameB}: Sol en ${syn.personB.metadata.sunSignEs} · Luna en ${syn.personB.metadata.moonSignEs}${
-        syn.personB.metadata.ascendantSignEs ? ` · AC ${syn.personB.metadata.ascendantSignEs}` : ""
+      document.getElementById("rawChartKicker").textContent = "TRÁNSITOS ASTROLÓGICOS";
+      document.getElementById("rawPersonName").textContent = name;
+      document.getElementById("anaPersonName").textContent = name;
+      document.getElementById("rawMetaLine").textContent = `Cielo del día: ${fmtSlashDate(tr.targetDate)}`;
+      document.getElementById("rawLocLine").textContent = `Base Natal: Sol ${nat.metadata.sunSignEs} · Luna ${nat.metadata.moonSignEs}${
+        nat.metadata.ascendantSignEs ? ` · AC ${nat.metadata.ascendantSignEs}` : ""
       }`;
 
       const srDetEl = document.getElementById("rawSrDetailLine");
       srDetEl.style.display = "block";
-      srDetEl.textContent = `Comparación entre cartas natales · ${syn.interAspects.length} aspectos clave`;
+      srDetEl.textContent = `${tr.transitAspects.length} tránsitos activos sobre tu carta natal`;
 
       document.getElementById("triadMount").innerHTML = `
-        <div class="triad-medallion"><span class="syn-dot gold" style="margin:0;"></span><div><small>CONJUNCIONES</small><strong>${syn.conjunctionCount}</strong></div></div>
-        <div class="triad-medallion"><span style="color:#75A3E0;font-size:14px;">△</span><div><small>ARMÓNICOS</small><strong>${syn.harmoniousCount}</strong></div></div>
-        <div class="triad-medallion"><span style="color:#E0755C;font-size:14px;">□</span><div><small>TENSOS</small><strong>${syn.tenseCount}</strong></div></div>
+        <div class="triad-medallion"><span class="syn-dot gold" style="margin:0;"></span><div><small>CONJUNCIONES</small><strong>${tr.harmonyCounts.conjunction}</strong></div></div>
+        <div class="triad-medallion"><span style="color:#75A3E0;font-size:14px;">△</span><div><small>ARMÓNICOS</small><strong>${tr.harmonyCounts.harmonious}</strong></div></div>
+        <div class="triad-medallion"><span style="color:#E0755C;font-size:14px;">□</span><div><small>TENSOS</small><strong>${tr.harmonyCounts.tense}</strong></div></div>
       `;
 
       const rawWarnBox = document.getElementById("rawUnknownWarnBanner");
-      if (syn.personA.metadata.unknownTime || syn.personB.metadata.unknownTime) {
+      if (nat.metadata.unknownTime) {
         rawWarnBox.style.display = "block";
-        rawWarnBox.innerHTML = `<strong>Observación sin hora exacta</strong><br/>Una o ambas cartas no tienen hora exacta: se omiten contactos al Ascendente correspondiente y la Luna puede variar ±6.5°.`;
+        rawWarnBox.innerHTML = `<strong>Carta natal sin hora exacta</strong><br/>Se muestran todos los tránsitos planetarios sobre tus planetas natales, omitiendo las casas natales y ángulos.`;
       } else {
         rawWarnBox.style.display = "none";
       }
 
-      document.getElementById("wheelTitleSpan").textContent = "BI-RUEDA DE SINASTRÍA";
+      document.getElementById("wheelTitleSpan").textContent = "BI-RUEDA NATAL + TRÁNSITOS";
 
       window.renderNatalWheel(
         document.getElementById("wheelSvgMount"),
@@ -612,8 +663,151 @@
       if (synLegendEl) {
         synLegendEl.style.display = "flex";
         synLegendEl.innerHTML = `
-          <span class="syn-legend-item"><i class="syn-dot gold"></i> Interior: ${escapeHtml(nameA)}</span>
-          <span class="syn-legend-item"><i class="syn-dot amethyst"></i> Exterior: ${escapeHtml(nameB)}</span>
+          <span class="syn-legend-item"><i class="syn-dot gold"></i> Interior: Natal (${escapeHtml(name)})</span>
+          <span class="syn-legend-item"><i class="syn-dot amethyst"></i> Exterior: Tránsitos (${fmtSlashDate(tr.targetDate)})</span>
+        `;
+      }
+
+      const pStrip = document.getElementById("planetStripMount");
+      const chipsTr = tr.transitsInHouses.slice(0, 10).map((item) => {
+        const id = `B:${item.planetKey}`;
+        const act = state.selectedPlanetKey === id;
+        return `<button type="button" class="pstrip-btn ${act ? "active" : ""}" data-pstrip="${id}">
+          <span class="syn-dot amethyst" style="margin:0;width:6px;height:6px;"></span>
+          ${window.astroGlyphHtml(item.planetKey, 12, act ? "#F6E5BF" : "#B99DF2")}
+          <span>${item.planetEs}${item.retrograde ? " Rx" : ""}</span>
+        </button>`;
+      });
+      pStrip.innerHTML = chipsTr.join("");
+      pStrip.querySelectorAll("[data-pstrip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedPlanetKey = state.selectedPlanetKey === btn.dataset.pstrip ? null : btn.dataset.pstrip;
+          renderRawChart();
+        });
+      });
+
+      renderPlanetInspector(raw);
+
+      document.getElementById("planetsTableHead").innerHTML = `<tr><th>Tránsito</th><th>Posición actual</th><th>Casa Natal</th></tr>`;
+      document.getElementById("planetsTableBody").innerHTML = tr.transitsInHouses
+        .map(
+          (item) => `
+          <tr>
+            <td><span class="cell-flex">${window.astroGlyphHtml(item.planetKey, 14, "#B99DF2")}<strong>${item.planetEs}</strong>${
+            item.retrograde ? '<span class="rx-tag">Rx</span>' : ""
+          }</span></td>
+            <td class="mono-deg">${item.formatted}</td>
+            <td style="color:var(--gold-accent);font-weight:700;">${item.natalHouse ? `Casa ${item.natalHouse}` : "—"}</td>
+          </tr>`
+        )
+        .join("");
+
+      const trRowsHtml = (list) =>
+        list.length
+          ? list
+              .map(
+                (a) => `
+              <tr>
+                <td><span class="syn-dot amethyst"></span>${a.transitPointEs}${a.transitRetrograde ? '<span class="rx-tag">Rx</span>' : ""}</td>
+                <td style="font-weight:600;font-size:12px;color:${
+                  a.nature === "tense" ? "#E0755C" : a.nature === "harmonious" ? "#75A3E0" : "#F6E5BF"
+                }">${a.aspectGlyph} ${a.aspectEs}</td>
+                <td><span class="syn-dot gold"></span>${a.natalPointEs}</td>
+                <td class="mono-deg">${a.orb.toFixed(1)}° ${a.movement}</td>
+              </tr>`
+              )
+              .join("")
+          : `<tr><td colspan="4" style="color:var(--text-secondary);padding:12px;">No hay tránsitos en este filtro para la fecha elegida.</td></tr>`;
+
+      document.getElementById("housesTableHead").innerHTML = `<tr><th>Tránsito</th><th>Aspecto</th><th>Natal</th><th>Orbe</th></tr>`;
+      document.getElementById("housesTableBody").innerHTML = trRowsHtml(tr.transitAspects);
+
+      document.getElementById("elementsKicker").textContent = "CIELO ACTUAL VS. BASE NATAL";
+      const elNames = { fire: "Fuego", earth: "Tierra", air: "Aire", water: "Agua" };
+      document.getElementById("elementBarsMount").innerHTML = ["fire", "earth", "air", "water"]
+        .map(
+          (elKey) => `
+          <div class="syn-el-compare">
+            <span style="font-family:var(--font-display);font-size:11px;font-weight:700;color:${EL_COLOR[elKey]}">${elNames[elKey]}</span>
+            <div class="syn-el-pill gold"><span style="color:var(--text-secondary);">Natal</span><strong style="color:#F6E5BF;">${nat.elementTotals[elKey]}</strong></div>
+            <div class="syn-el-pill amethyst"><span style="color:var(--text-secondary);">Cielo</span><strong style="color:#B99DF2;">${sky.elementTotals[elKey]}</strong></div>
+          </div>`
+        )
+        .join("");
+
+      const filteredTrAspects = tr.transitAspects.filter((a) => {
+        if (state.aspectFilter === "tense") return a.nature === "tense";
+        if (state.aspectFilter === "harmonious") return a.nature === "harmonious";
+        if (state.aspectFilter === "conjunction") return a.nature === "conjunction";
+        return true;
+      });
+      document.getElementById("aspectsTableHead").innerHTML = `<tr><th>Tránsito</th><th>Aspecto</th><th>Natal</th><th>Orbe</th></tr>`;
+      document.getElementById("aspectsTableBody").innerHTML = trRowsHtml(filteredTrAspects);
+
+      document.getElementById("rawCtaTitle").textContent = "Desvelar la lectura de tus tránsitos";
+      document.getElementById("rawCtaDesc").textContent =
+        "Explora los tránsitos mayores de ciclo, los movimientos personales del día y las casas natales activadas.";
+      document.getElementById("goToAnalysisBtn").textContent = "Explorar Tránsitos →";
+      return;
+    }
+
+    if (isSynLike && syn) {
+      const nameA = syn.personA.metadata.fullName;
+      const nameB = syn.personB.metadata.fullName;
+
+      document.getElementById("rawChartKicker").textContent = isCompSR
+        ? `REVOLUCIÓN SOLAR COMPUESTA ${compSr ? compSr.targetYear : ""}`
+        : "SINASTRÍA DE PAREJAS";
+      document.getElementById("rawPersonName").textContent = `${nameA} ✦ ${nameB}`;
+      document.getElementById("anaPersonName").textContent = `${nameA} ✦ ${nameB}`;
+
+      document.getElementById("rawMetaLine").textContent = `${isCompSR ? `RS ${nameA}` : nameA}: Sol en ${syn.personA.metadata.sunSignEs} · Luna en ${syn.personA.metadata.moonSignEs}${
+        syn.personA.metadata.ascendantSignEs ? ` · AC ${syn.personA.metadata.ascendantSignEs}` : ""
+      }`;
+      document.getElementById("rawLocLine").textContent = `${isCompSR ? `RS ${nameB}` : nameB}: Sol en ${syn.personB.metadata.sunSignEs} · Luna en ${syn.personB.metadata.moonSignEs}${
+        syn.personB.metadata.ascendantSignEs ? ` · AC ${syn.personB.metadata.ascendantSignEs}` : ""
+      }`;
+
+      const srDetEl = document.getElementById("rawSrDetailLine");
+      srDetEl.style.display = "block";
+      srDetEl.textContent = isCompSR
+        ? `Sinastría entre Revoluciones Solares ${compSr ? compSr.targetYear : ""} · ${syn.interAspects.length} aspectos del ciclo`
+        : `Comparación entre cartas natales · ${syn.interAspects.length} aspectos clave`;
+
+      document.getElementById("triadMount").innerHTML = `
+        <div class="triad-medallion"><span class="syn-dot gold" style="margin:0;"></span><div><small>CONJUNCIONES</small><strong>${syn.harmonyCounts.conjunction}</strong></div></div>
+        <div class="triad-medallion"><span style="color:#75A3E0;font-size:14px;">△</span><div><small>ARMÓNICOS</small><strong>${syn.harmonyCounts.harmonious}</strong></div></div>
+        <div class="triad-medallion"><span style="color:#E0755C;font-size:14px;">□</span><div><small>TENSOS</small><strong>${syn.harmonyCounts.tense}</strong></div></div>
+      `;
+
+      const rawWarnBox = document.getElementById("rawUnknownWarnBanner");
+      if (syn.personA.metadata.unknownTime || syn.personB.metadata.unknownTime) {
+        rawWarnBox.style.display = "block";
+        rawWarnBox.innerHTML = `<strong>Observación sin hora exacta</strong><br/>Una o ambas cartas no tienen hora exacta: se omiten contactos al Ascendente correspondiente y la Luna puede variar ±6.5°.`;
+      } else {
+        rawWarnBox.style.display = "none";
+      }
+
+      document.getElementById("wheelTitleSpan").textContent = isCompSR
+        ? `BI-RUEDA REVOLUCIÓN SOLAR ${compSr ? compSr.targetYear : ""}`
+        : "BI-RUEDA DE SINASTRÍA";
+
+      window.renderNatalWheel(
+        document.getElementById("wheelSvgMount"),
+        raw,
+        state.selectedPlanetKey,
+        (newKey) => {
+          state.selectedPlanetKey = state.selectedPlanetKey === newKey ? null : newKey;
+          renderRawChart();
+        },
+        false
+      );
+
+      if (synLegendEl) {
+        synLegendEl.style.display = "flex";
+        synLegendEl.innerHTML = `
+          <span class="syn-legend-item"><i class="syn-dot gold"></i> Interior: ${isCompSR ? "RS " : ""}${escapeHtml(nameA)}</span>
+          <span class="syn-legend-item"><i class="syn-dot amethyst"></i> Exterior: ${isCompSR ? "RS " : ""}${escapeHtml(nameB)}</span>
         `;
       }
 
@@ -679,11 +873,11 @@
               .map(
                 (a) => `
               <tr>
-                <td><span class="syn-dot gold"></span>${a.pointAEs}</td>
+                <td><span class="syn-dot gold"></span>${a.person1PointEs}</td>
                 <td style="font-weight:600;font-size:12px;color:${
                   a.nature === "tense" ? "#E0755C" : a.nature === "harmonious" ? "#75A3E0" : "#F6E5BF"
                 }">${a.aspectGlyph} ${a.aspectEs}</td>
-                <td><span class="syn-dot amethyst"></span>${a.pointBEs}</td>
+                <td><span class="syn-dot amethyst"></span>${a.person2PointEs}</td>
                 <td class="mono-deg">${a.orb.toFixed(1)}°</td>
               </tr>`
               )
@@ -693,21 +887,23 @@
       document.getElementById("housesTableHead").innerHTML = `<tr><th>${escapeHtml(nameA)}</th><th>Aspecto</th><th>${escapeHtml(nameB)}</th><th>Orbe</th></tr>`;
       document.getElementById("housesTableBody").innerHTML = synAspectRowsHtml(syn.interAspects);
 
-      document.getElementById("elementsKicker").textContent = "ELEMENTOS DE LA PAREJA";
+      document.getElementById("elementsKicker").textContent = isCompSR ? "ELEMENTOS DEL AÑO COMPARTIDO" : "ELEMENTOS DE LA PAREJA";
       const elNames = { fire: "Fuego", earth: "Tierra", air: "Aire", water: "Agua" };
       const compHtml = ["fire", "earth", "air", "water"]
         .map(
           (elKey) => `
           <div class="syn-el-compare">
             <span style="font-family:var(--font-display);font-size:11px;font-weight:700;color:${EL_COLOR[elKey]}">${elNames[elKey]}</span>
-            <div class="syn-el-pill gold"><span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(nameA.split(" ")[0])}</span><strong style="color:#F6E5BF;">${syn.elementsA[elKey]}</strong></div>
-            <div class="syn-el-pill amethyst"><span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(nameB.split(" ")[0])}</span><strong style="color:#B99DF2;">${syn.elementsB[elKey]}</strong></div>
+            <div class="syn-el-pill gold"><span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(nameA.split(" ")[0])}</span><strong style="color:#F6E5BF;">${syn.personA.elementTotals[elKey]}</strong></div>
+            <div class="syn-el-pill amethyst"><span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(nameB.split(" ")[0])}</span><strong style="color:#B99DF2;">${syn.personB.elementTotals[elKey]}</strong></div>
           </div>`
         )
         .join("");
       const compNote =
         syn.complementaryElements && syn.complementaryElements.length
-          ? `<div style="margin-top:8px;font-size:12px;color:var(--gold-accent);">✦ Complementariedad elemental: ${syn.complementaryElements.map((e) => elNames[e] || e).join(", ")}.</div>`
+          ? `<div style="margin-top:8px;font-size:12px;color:var(--gold-accent);">✦ Complementariedad elemental: ${syn.complementaryElements
+              .map((c) => `${c.providesPersonName} aporta ${elNames[c.element] || c.element} a ${c.lacksPersonName}`)
+              .join(" · ")}.</div>`
           : "";
       document.getElementById("elementBarsMount").innerHTML = compHtml + compNote;
 
@@ -720,10 +916,15 @@
       document.getElementById("aspectsTableHead").innerHTML = `<tr><th>${escapeHtml(nameA)}</th><th>Aspecto</th><th>${escapeHtml(nameB)}</th><th>Orbe</th></tr>`;
       document.getElementById("aspectsTableBody").innerHTML = synAspectRowsHtml(filteredSynAspects);
 
-      document.getElementById("rawCtaTitle").textContent = "Desvelar la lectura del vínculo";
-      document.getElementById("rawCtaDesc").textContent =
-        "Explora la afinidad de elementos, los aspectos entre ambas cartas natales y el estilo afectivo de cada uno.";
-      document.getElementById("goToAnalysisBtn").textContent = "Explorar Sinastría →";
+      document.getElementById("rawCtaTitle").textContent = isCompSR
+        ? `Desvelar el año compartido ${compSr ? compSr.targetYear : ""}`
+        : "Desvelar la lectura del vínculo";
+      document.getElementById("rawCtaDesc").textContent = isCompSR
+        ? "Explora el clima anual compartido, los aspectos entre sus revoluciones solares y el puente con cada carta natal."
+        : "Explora la afinidad de elementos, los aspectos entre ambas cartas natales y la dinámica vincular entre ustedes.";
+      document.getElementById("goToAnalysisBtn").textContent = isCompSR
+        ? "Explorar Rev. Solar Compuesta →"
+        : "Explorar Sinastría →";
       return;
     }
 
@@ -890,8 +1091,55 @@
 
   function renderPlanetInspector(raw) {
     const box = document.getElementById("planetInspectorBox");
-    if (raw.chartType === "synastry" && raw.synastry) {
+    if (raw.chartType === "transits" && raw.transits) {
+      const tr = raw.transits;
+      if (!state.selectedPlanetKey || (!state.selectedPlanetKey.startsWith("A:") && !state.selectedPlanetKey.startsWith("B:"))) {
+        box.innerHTML = `<div style="color:var(--text-secondary);font-size:13px;">Toca cualquier planeta natal (<strong style="color:#F6E5BF;">interior</strong>) o en tránsito (<strong style="color:#B99DF2;">exterior</strong>) para iluminar sus activaciones activas.</div>`;
+        return;
+      }
+      const side = state.selectedPlanetKey.startsWith("A:") ? "A" : "B";
+      const key = state.selectedPlanetKey.slice(2);
+      const ownerChart = side === "A" ? tr.natalChart : tr.skyChart;
+      const p = ownerChart.planets.find((x) => x.key === key);
+      if (!p) return;
+      const contacts = tr.transitAspects
+        .filter((a) => (side === "A" ? a.natalPointKey === key : a.transitPointKey === key))
+        .slice(0, 6)
+        .map((a) =>
+          side === "A"
+            ? `${a.transitPointEs} en tránsito ${a.aspectEs} (${a.orb.toFixed(1)}°)`
+            : `${a.aspectEs} ${a.natalPointEs} natal (${a.orb.toFixed(1)}°)`
+        );
+      box.innerHTML = `
+        <div class="planet-inspector-head">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span class="syn-dot ${side === "A" ? "gold" : "amethyst"}" style="margin:0;"></span>
+            ${window.astroGlyphHtml(p.key, 18, side === "A" ? "#F6E5BF" : "#B99DF2")}
+            <div>
+              <div class="planet-inspector-title">${p.nameEs}${p.displayRetrograde ? " Rx" : ""} ${
+        side === "A" ? "Natal" : "en Tránsito"
+      } en ${p.signEs}</div>
+              <div class="mono-deg">${p.formatted}</div>
+            </div>
+          </div>
+          <button type="button" class="jump-btn" id="jumpToPlanetAnaBtn">Leer →</button>
+        </div>
+        <div style="margin-top:6px;font-size:12.5px;color:var(--text-body);line-height:1.5;">
+          <strong style="color:var(--gold-accent);">Activaciones:</strong> ${
+            contacts.length ? contacts.join(" · ") : "Sin aspectos mayores en orbe para esta fecha"
+          }
+        </div>
+      `;
+      document.getElementById("jumpToPlanetAnaBtn").addEventListener("click", () => {
+        switchScreen("analysis");
+        switchTrTab("major");
+      });
+      return;
+    }
+
+    if ((raw.chartType === "synastry" || raw.chartType === "solar_return_composite") && raw.synastry) {
       const syn = raw.synastry;
+      const isComp = raw.chartType === "solar_return_composite";
       const nameA = syn.personA.metadata.fullName;
       const nameB = syn.personB.metadata.fullName;
       if (!state.selectedPlanetKey || (!state.selectedPlanetKey.startsWith("A:") && !state.selectedPlanetKey.startsWith("B:"))) {
@@ -907,9 +1155,9 @@
       if (!p) return;
 
       const contacts = syn.interAspects
-        .filter((a) => (side === "A" ? a.pointAKey === key : a.pointBKey === key))
+        .filter((a) => (side === "A" ? a.person1PointKey === key : a.person2PointKey === key))
         .slice(0, 7)
-        .map((a) => `${a.aspectEs} ${side === "A" ? a.pointBEs : a.pointAEs} de ${partnerName} (${a.orb.toFixed(1)}°)`);
+        .map((a) => `${a.aspectEs} ${side === "A" ? a.person2PointEs : a.person1PointEs} de ${partnerName} (${a.orb.toFixed(1)}°)`);
 
       box.innerHTML = `
         <div class="planet-inspector-head">
@@ -931,7 +1179,8 @@
       `;
       document.getElementById("jumpToPlanetAnaBtn").addEventListener("click", () => {
         switchScreen("analysis");
-        switchSynTab("aspects");
+        if (isComp) switchCompSrTab("aspects");
+        else switchSynTab("aspects");
       });
       return;
     }
@@ -1008,6 +1257,16 @@
         }
         <div class="kw-row">${block.keywords.map((kw) => `<span class="kw-chip">${kw}</span>`).join("")}</div>
         <div class="interp-summary">${block.summary}</div>
+        ${
+          block.retrogradeNote
+            ? `<div class="cond-box"><div class="cond-badge">✦ Movimiento retrógrado</div><div>${block.retrogradeNote}</div></div>`
+            : ""
+        }
+        ${
+          block.aspectBalanceNote
+            ? `<div class="cond-box"><div class="cond-badge">✦ Balance real de aspectos en tu carta</div><div>${block.aspectBalanceNote}</div></div>`
+            : ""
+        }
         ${condHtml}
         ${
           block.light.length
@@ -1072,21 +1331,65 @@
     if (!ana || !raw) return;
     const isSR = ana.chartType === "solar_return" && ana.solarReturnAnalysis;
     const isSyn = ana.chartType === "synastry" && ana.synastryAnalysis;
+    const isTr = ana.chartType === "transits" && ana.transitsAnalysis;
+    const isCompSR = ana.chartType === "solar_return_composite" && ana.compositeSolarReturnAnalysis;
 
     const natalWrap = document.getElementById("natalAnalysisWrap");
     const srWrap = document.getElementById("srAnalysisWrap");
     const synWrap = document.getElementById("synAnalysisWrap");
+    const trWrap = document.getElementById("trAnalysisWrap");
+    const compSrWrap = document.getElementById("compSrAnalysisWrap");
     const kickerEl = document.getElementById("anaKicker");
     const subEl = document.getElementById("anaSubLine");
+
+    natalWrap.style.display = "none";
+    srWrap.style.display = "none";
+    synWrap.style.display = "none";
+    trWrap.style.display = "none";
+    compSrWrap.style.display = "none";
+
+    if (isTr) {
+      const trAna = ana.transitsAnalysis;
+      kickerEl.textContent = `LECTURA DE TRÁNSITOS · ${trAna.targetDateLabel}`;
+      document.getElementById("anaPersonName").textContent = trAna.personName;
+      subEl.style.display = "block";
+      subEl.textContent = "Cómo los planetas en el cielo activan hoy tu Carta Natal";
+      trWrap.style.display = "block";
+
+      document.getElementById("trMajorMount").innerHTML = renderSrCardsHtml(trAna.majorTransitsCards, "Clave del tránsito");
+      document.getElementById("trPersonalMount").innerHTML = renderSrCardsHtml(trAna.personalTransitsCards, "Clave del tránsito");
+      document.getElementById("trHousesMount").innerHTML = renderSrCardsHtml(trAna.housesActivatedCards, "Clave del tránsito");
+
+      document.querySelectorAll("#trAnalysisWrap .interp-header").forEach((btn) => {
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+      });
+      return;
+    }
+
+    if (isCompSR) {
+      const compAna = ana.compositeSolarReturnAnalysis;
+      kickerEl.textContent = `REVOLUCIÓN SOLAR COMPUESTA ${compAna.targetYear}`;
+      document.getElementById("anaPersonName").textContent = `${compAna.personAName} ✦ ${compAna.personBName}`;
+      subEl.style.display = "block";
+      subEl.textContent = `Sinastría entre sus Revoluciones Solares ${compAna.targetYear} y sus puentes natales`;
+      compSrWrap.style.display = "block";
+
+      document.getElementById("compSrClimateMount").innerHTML = renderSrCardsHtml(compAna.climateCards, "Clave del año compartido");
+      document.getElementById("compSrAspectsMount").innerHTML = renderSrCardsHtml(compAna.aspectsCards, "Clave del año compartido");
+      document.getElementById("compSrBridgeMount").innerHTML = renderSrCardsHtml(compAna.natalBridgeCards, "Clave del año compartido");
+
+      document.querySelectorAll("#compSrAnalysisWrap .interp-header").forEach((btn) => {
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+      });
+      return;
+    }
 
     if (isSyn) {
       const synAna = ana.synastryAnalysis;
       kickerEl.textContent = "LECTURA DE SINASTRÍA DE PAREJAS";
-      document.getElementById("anaPersonName").textContent = `${synAna.nameA} ✦ ${synAna.nameB}`;
+      document.getElementById("anaPersonName").textContent = `${synAna.personAName} ✦ ${synAna.personBName}`;
       subEl.style.display = "block";
-      subEl.textContent = `Comparación entre cartas natales · ${synAna.subtitle}`;
-      natalWrap.style.display = "none";
-      srWrap.style.display = "none";
+      subEl.textContent = "Relación vincular entre ambas Cartas Natales";
       synWrap.style.display = "block";
 
       document.getElementById("synAffinityMount").innerHTML = renderSrCardsHtml(synAna.affinityCards, "Clave para la pareja");
@@ -1104,9 +1407,7 @@
       kickerEl.textContent = `LECTURA DE REVOLUCIÓN SOLAR ${srAna.targetYear}`;
       subEl.style.display = "block";
       subEl.textContent = `${srAna.exactMomentLabel} · ${srAna.locationName}`;
-      natalWrap.style.display = "none";
       srWrap.style.display = "block";
-      synWrap.style.display = "none";
 
       const srUnk = document.getElementById("srUnknownNotice");
       if (srAna.unknownTimeNotice) {
@@ -1129,8 +1430,6 @@
     kickerEl.textContent = "LECTURA ASTRAL";
     subEl.style.display = "none";
     natalWrap.style.display = "block";
-    srWrap.style.display = "none";
-    synWrap.style.display = "none";
 
     // 1. SIGNOS (+ Ascendente + Interceptados si existen)
     let signsHtml = "";
@@ -1174,6 +1473,8 @@
           </button>
           <div class="interp-body">
             ${s.moonUncertaintyNote ? `<div class="warn-inline" style="margin-bottom:8px;">${s.moonUncertaintyNote}</div>` : ""}
+            ${s.retrogradeNote ? `<div class="cond-box" style="margin-top:0;margin-bottom:8px;"><div class="cond-badge">✦ Movimiento retrógrado</div><div>${s.retrogradeNote}</div></div>` : ""}
+            ${s.aspectBalanceNote ? `<div class="cond-box" style="margin-top:0;margin-bottom:8px;"><div class="cond-badge">✦ Balance real de aspectos en tu carta</div><div>${s.aspectBalanceNote}</div></div>` : ""}
             <div class="kw-row">${s.keywords.map((kw) => `<span class="kw-chip">${kw}</span>`).join("")}</div>
             <div class="interp-summary">${s.summary}</div>
             ${s.light.length ? `<div class="polarity-box polarity-light"><h5 style="color:var(--elem-earth)">Luz y Potencial</h5><ul>${s.light.map((l) => `<li>${l}</li>`).join("")}</ul></div>` : ""}
@@ -1491,7 +1792,7 @@
     });
 
     document.getElementById("newChartBtn").addEventListener("click", () => {
-      if (state.chartType === "synastry") {
+      if (state.chartType === "synastry" || state.chartType === "solar_return_composite") {
         state.chartType = "natal";
         updateChartTypeUI();
       }
@@ -1538,7 +1839,19 @@
     });
 
     document.getElementById("srYearInput").value = String(state.srYear);
+    document.getElementById("transitDateInput").value = state.transitDate;
     updateChartTypeUI();
+
+    document.getElementById("transitDateInput").addEventListener("change", (ev) => {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(ev.target.value)) {
+        state.transitDate = ev.target.value;
+      }
+    });
+
+    document.getElementById("transitTodayBtn").addEventListener("click", () => {
+      state.transitDate = new Date().toISOString().slice(0, 10);
+      document.getElementById("transitDateInput").value = state.transitDate;
+    });
 
     document.querySelectorAll("[data-charttype]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1546,7 +1859,7 @@
         state.chartType = btn.dataset.charttype;
         showFormError(null);
         updateChartTypeUI();
-        if (state.chartType === "synastry") {
+        if (state.chartType === "synastry" || state.chartType === "solar_return_composite") {
           if (state.savedProfiles.length >= 2) {
             state.selectedPlanetKey = null;
             recomputeAll();
@@ -1567,7 +1880,7 @@
       }
       state.synAId = val;
       syncSynastryPickers();
-      if (state.chartType === "synastry" && state.savedProfiles.length >= 2) {
+      if ((state.chartType === "synastry" || state.chartType === "solar_return_composite") && state.savedProfiles.length >= 2) {
         state.selectedPlanetKey = null;
         recomputeAll();
       }
@@ -1580,7 +1893,7 @@
       }
       state.synBId = val;
       syncSynastryPickers();
-      if (state.chartType === "synastry" && state.savedProfiles.length >= 2) {
+      if ((state.chartType === "synastry" || state.chartType === "solar_return_composite") && state.savedProfiles.length >= 2) {
         state.selectedPlanetKey = null;
         recomputeAll();
       }
@@ -1588,6 +1901,14 @@
 
     document.querySelectorAll("[data-syntab]").forEach((btn) => {
       btn.addEventListener("click", () => switchSynTab(btn.dataset.syntab));
+    });
+
+    document.querySelectorAll("[data-trtab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTrTab(btn.dataset.trtab));
+    });
+
+    document.querySelectorAll("[data-compsr]").forEach((btn) => {
+      btn.addEventListener("click", () => switchCompSrTab(btn.dataset.compsr));
     });
 
     document.getElementById("srYearMinusBtn").addEventListener("click", () => {
@@ -1612,24 +1933,6 @@
 
     document.getElementById("birthForm").addEventListener("submit", (ev) => {
       ev.preventDefault();
-      if (state.chartType === "synastry") {
-        syncSynastryPickers();
-        if (state.savedProfiles.length < 2) {
-          showFormError("Necesitas guardar al menos 2 cartas natales en 'Mis Cartas' para calcular una Sinastría de Parejas.");
-          return;
-        }
-        if (!state.synAId || !state.synBId || state.synAId === state.synBId) {
-          showFormError("Selecciona dos personas distintas para calcular la sinastría.");
-          return;
-        }
-        showFormError(null);
-        state.selectedPlanetKey = null;
-        recomputeAll();
-        switchScreen("raw");
-        return;
-      }
-      const valid = readValidatedFormInput();
-      if (!valid) return;
       const yVal = Number(document.getElementById("srYearInput").value);
       state.srYear = Number.isFinite(yVal) ? Math.max(1920, Math.min(2050, Math.round(yVal))) : new Date().getFullYear();
       const srLocTxt = document.getElementById("srLocationInput").value.trim();
@@ -1640,6 +1943,33 @@
           document.getElementById("srLocationInput").value = bestSr.displayName;
         }
       }
+      const trInputVal = document.getElementById("transitDateInput").value;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(trInputVal)) {
+        state.transitDate = trInputVal;
+      }
+
+      if (state.chartType === "synastry" || state.chartType === "solar_return_composite") {
+        syncSynastryPickers();
+        if (state.savedProfiles.length < 2) {
+          showFormError(
+            state.chartType === "solar_return_composite"
+              ? "Necesitas guardar al menos 2 cartas natales para calcular una Revolución Solar Compuesta."
+              : "Necesitas guardar al menos 2 cartas natales en 'Mis Cartas' para calcular una Sinastría de Parejas."
+          );
+          return;
+        }
+        if (!state.synAId || !state.synBId || state.synAId === state.synBId) {
+          showFormError("Selecciona dos personas distintas para continuar.");
+          return;
+        }
+        showFormError(null);
+        state.selectedPlanetKey = null;
+        recomputeAll();
+        switchScreen("raw");
+        return;
+      }
+      const valid = readValidatedFormInput();
+      if (!valid) return;
       state.selectedPlanetKey = null;
       upsertCurrentProfile(valid);
       switchScreen("raw");
@@ -1659,7 +1989,7 @@
     document.getElementById("favoriteQuickBtn").addEventListener("click", () => {
       const favProf = getFavoriteProfile();
       if (!favProf) return;
-      if (state.chartType === "synastry") state.chartType = "natal";
+      if (state.chartType === "synastry" || state.chartType === "solar_return_composite") state.chartType = "natal";
       state.activeProfileId = favProf.id;
       state.editingId = undefined;
       state.currentInput = { ...favProf };
@@ -1673,6 +2003,8 @@
     document.getElementById("goToAnalysisBtn").addEventListener("click", () => {
       switchScreen("analysis");
       if (state.chartType === "synastry") switchSynTab("affinity");
+      else if (state.chartType === "solar_return_composite") switchCompSrTab("climate");
+      else if (state.chartType === "transits") switchTrTab("major");
       else if (state.chartType === "solar_return") switchSrTab("overview");
       else switchAnaTab("signs");
     });

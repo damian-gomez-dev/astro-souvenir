@@ -105,24 +105,31 @@ export const NatalWheelSvg: React.FC<Props> = ({
   onSelectPlanet,
   showMinorAspects = false,
 }) => {
-  const isSynastry = rawChart.chartType === "synastry" && Boolean(rawChart.synastry);
-  const syn = rawChart.synastry;
+  const isSynastryLike =
+    (rawChart.chartType === "synastry" || rawChart.chartType === "solar_return_composite") &&
+    Boolean(rawChart.synastry);
+  const isTransits = rawChart.chartType === "transits" && Boolean(rawChart.transits);
+  const isDualRing = isSynastryLike || isTransits;
+  const syn = isSynastryLike ? rawChart.synastry : null;
+  const trData = isTransits ? rawChart.transits : null;
+  const innerChart = isTransits ? trData!.natalChart : syn?.personA || null;
+  const outerChart = isTransits ? trData!.skyChart : syn?.personB || null;
   const hasHouses = !rawChart.metadata.unknownTime && rawChart.houses.length === 12;
   const refLeftLon = hasHouses ? rawChart.houses[0].longitude : 0;
-  const rAspectEff = isSynastry ? 96 : R_ASPECT;
+  const rAspectEff = isDualRing ? 96 : R_ASPECT;
 
   const spreadPlanets = useMemo(() => resolvePlanetSpread(rawChart.planets), [rawChart.planets]);
   const spreadPlanetsA = useMemo(
-    () => (syn ? resolvePlanetSpread(syn.personA.planets.filter((p) => p.key !== "true_node"), 9.5) : []),
-    [syn]
+    () => (innerChart ? resolvePlanetSpread(innerChart.planets.filter((p) => p.key !== "true_node"), 9.5) : []),
+    [innerChart]
   );
   const spreadPlanetsB = useMemo(
-    () => (syn ? resolvePlanetSpread(syn.personB.planets.filter((p) => p.key !== "true_node"), 8.5) : []),
-    [syn]
+    () => (outerChart ? resolvePlanetSpread(outerChart.planets.filter((p) => p.key !== "true_node"), 8.5) : []),
+    [outerChart]
   );
   const selectedPlanet = useMemo(
-    () => (!isSynastry ? rawChart.planets.find((p) => p.key === selectedPlanetKey) || null : null),
-    [rawChart.planets, selectedPlanetKey, isSynastry]
+    () => (!isDualRing ? rawChart.planets.find((p) => p.key === selectedPlanetKey) || null : null),
+    [rawChart.planets, selectedPlanetKey, isDualRing]
   );
 
   const bodyLonMap = useMemo(() => {
@@ -132,16 +139,43 @@ export const NatalWheelSvg: React.FC<Props> = ({
   }, [rawChart.planets]);
 
   const highlightedHouseSector = useMemo(() => {
-    if (isSynastry || !hasHouses || !selectedPlanet || !selectedPlanet.mathematicalHouse) return null;
+    if (isDualRing || !hasHouses || !selectedPlanet || !selectedPlanet.mathematicalHouse) return null;
     const hIdx = selectedPlanet.mathematicalHouse - 1;
     const startLon = rawChart.houses[hIdx].longitude;
     const endLon = rawChart.houses[(hIdx + 1) % 12].longitude;
     return sectorPath(R_ZODIAC_IN, R_CORE, startLon, endLon, refLeftLon);
-  }, [isSynastry, hasHouses, selectedPlanet, rawChart.houses, refLeftLon]);
+  }, [isDualRing, hasHouses, selectedPlanet, rawChart.houses, refLeftLon]);
 
-  // Preparamos todas las cuerdas de aspectos (en Sinastría: inter-carta A↔B; en Natal/RS: intra-carta)
+  // Preparamos todas las cuerdas de aspectos (Bi-Rueda en Sinastría/RS Compuesta/Tránsitos o Anillo Único en Natal/RS)
   const aspectChords = useMemo(() => {
-    if (isSynastry && syn) {
+    if (isTransits && trData) {
+      const lonNat: Record<string, number> = {};
+      const lonTr: Record<string, number> = {};
+      for (const p of trData.natalChart.planets) lonNat[p.key] = p.longitude;
+      for (const p of trData.skyChart.planets) lonTr[p.key] = p.longitude;
+      if (trData.natalChart.houses.length === 12) {
+        lonNat.ac = trData.natalChart.houses[0].longitude;
+        lonNat.mc = trData.natalChart.houses[9].longitude;
+      }
+
+      return trData.transitAspects
+        .slice(0, 40)
+        .filter((asp) => lonNat[asp.natalPointKey] !== undefined && lonTr[asp.transitPointKey] !== undefined)
+        .map((asp, idx) => {
+          const p1 = polar(CX, CY, rAspectEff - 3, lonToSvgDeg(lonNat[asp.natalPointKey], refLeftLon));
+          const p2 = polar(CX, CY, rAspectEff - 3, lonToSvgDeg(lonTr[asp.transitPointKey], refLeftLon));
+          let stroke = COLORS.water;
+          if (asp.nature === "tense") stroke = COLORS.fire;
+          else if (asp.nature === "conjunction") stroke = COLORS.goldBright;
+          const isSelectedLine = Boolean(
+            selectedPlanetKey &&
+              (selectedPlanetKey === `A:${asp.natalPointKey}` || selectedPlanetKey === `B:${asp.transitPointKey}`)
+          );
+          return { asp: { nature: asp.nature, timeSensitive: false }, idx, p1, p2, stroke, isSelectedLine };
+        });
+    }
+
+    if (isSynastryLike && syn) {
       const lonA: Record<string, number> = {};
       const lonB: Record<string, number> = {};
       for (const p of syn.personA.planets) lonA[p.key] = p.longitude;
@@ -184,7 +218,7 @@ export const NatalWheelSvg: React.FC<Props> = ({
         );
         return { asp, idx, p1, p2, stroke, isSelectedLine };
       });
-  }, [isSynastry, syn, rawChart.aspects, showMinorAspects, bodyLonMap, refLeftLon, selectedPlanetKey, rAspectEff]);
+  }, [isSynastryLike, isTransits, syn, trData, rawChart.aspects, showMinorAspects, bodyLonMap, refLeftLon, selectedPlanetKey, rAspectEff]);
 
   return (
     <View style={styles.container}>
@@ -279,7 +313,7 @@ export const NatalWheelSvg: React.FC<Props> = ({
 
           {/* Anillos orbitales de latón fino */}
           <Circle cx={CX} cy={CY} r={R_ZODIAC_IN} fill="none" stroke={COLORS.goldAntique} strokeWidth={1.15} strokeOpacity={0.65} />
-          {isSynastry ? (
+          {isDualRing ? (
             <>
               <Circle cx={CX} cy={CY} r={151} fill="none" stroke="rgba(185,157,246,0.22)" strokeWidth={0.8} strokeDasharray="2,4" />
               <Circle cx={CX} cy={CY} r={122} fill="none" stroke="rgba(217,183,116,0.22)" strokeWidth={0.8} strokeDasharray="2,4" />
@@ -423,8 +457,8 @@ export const NatalWheelSvg: React.FC<Props> = ({
             </SvgText>
           )}
 
-          {/* 4. Medallones planetarios vectoriales (Bi-Rueda en Sinastría o Anillo Único en Natal/RS) */}
-          {isSynastry && syn ? (
+          {/* 4. Medallones planetarios vectoriales (Bi-Rueda en Sinastría/RS Compuesta/Tránsitos o Anillo Único en Natal/RS) */}
+          {isDualRing && innerChart && outerChart ? (
             <G>
               {/* Persona B (Anillo Exterior — Amatista) */}
               {spreadPlanetsB.map((p) => {
@@ -585,18 +619,26 @@ export const NatalWheelSvg: React.FC<Props> = ({
         </Svg>
       </View>
 
-      {isSynastry && syn ? (
+      {isDualRing && innerChart && outerChart ? (
         <View style={styles.synLegendRow}>
           <View style={styles.synLegendItem}>
             <View style={[styles.synDot, { backgroundColor: COLORS.goldAccent }]} />
             <Text style={styles.synLegendTxt} numberOfLines={1}>
-              Interior: {syn.personA.metadata.fullName}
+              {isTransits
+                ? `Interior: Natal (${innerChart.metadata.fullName})`
+                : rawChart.chartType === "solar_return_composite"
+                ? `Interior: RS ${innerChart.metadata.fullName}`
+                : `Interior: ${innerChart.metadata.fullName}`}
             </Text>
           </View>
           <View style={styles.synLegendItem}>
             <View style={[styles.synDot, { backgroundColor: "#B99DF6" }]} />
             <Text style={styles.synLegendTxt} numberOfLines={1}>
-              Exterior: {syn.personB.metadata.fullName}
+              {isTransits
+                ? `Exterior: Tránsitos (${trData!.targetDate})`
+                : rawChart.chartType === "solar_return_composite"
+                ? `Exterior: RS ${outerChart.metadata.fullName}`
+                : `Exterior: ${outerChart.metadata.fullName}`}
             </Text>
           </View>
         </View>

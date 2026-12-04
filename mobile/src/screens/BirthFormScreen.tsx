@@ -12,11 +12,22 @@ interface Props {
   initialInput: BirthProfileInput | null;
   initialChartType: ChartTypeKey;
   initialSolarReturnOptions: SolarReturnOptions;
+  initialTransitDate: string;
   initialSynastryIds: { aId: string | null; bId: string | null };
   savedProfiles: SavedBirthProfile[];
   guardNotice?: string | null;
-  onCalculate: (input: BirthProfileInput, chartType: ChartTypeKey, srOpts: SolarReturnOptions) => Promise<void> | void;
-  onCalculateSynastry: (aId: string, bId: string) => void;
+  onCalculate: (
+    input: BirthProfileInput,
+    chartType: ChartTypeKey,
+    srOpts: SolarReturnOptions,
+    transitDate?: string
+  ) => Promise<void> | void;
+  onCalculatePairChart: (
+    aId: string,
+    bId: string,
+    mode: "synastry" | "solar_return_composite",
+    srOpts?: SolarReturnOptions
+  ) => void;
   onChartTypeChange: (chartType: ChartTypeKey) => void;
   onSaveProfile: (input: BirthProfileInput) => Promise<SavedBirthProfile | void> | void;
   onSetFavorite: (id: string) => void;
@@ -28,11 +39,12 @@ export const BirthFormScreen: React.FC<Props> = ({
   initialInput,
   initialChartType,
   initialSolarReturnOptions,
+  initialTransitDate,
   initialSynastryIds,
   savedProfiles,
   guardNotice,
   onCalculate,
-  onCalculateSynastry,
+  onCalculatePairChart,
   onChartTypeChange,
   onSaveProfile,
   onSetFavorite,
@@ -63,6 +75,8 @@ export const BirthFormScreen: React.FC<Props> = ({
   const [srLon, setSrLon] = useState<number | undefined>(initialSolarReturnOptions.longitude);
   const [srTz, setSrTz] = useState<string | undefined>(initialSolarReturnOptions.timezone);
   const [showSrCitySuggestions, setShowSrCitySuggestions] = useState(false);
+  const [transitDate, setTransitDate] = useState<string>(initialTransitDate || new Date().toISOString().slice(0, 10));
+  const [transitDateModalOpen, setTransitDateModalOpen] = useState(false);
 
   const [savedDropdownOpen, setSavedDropdownOpen] = useState(false);
   const [showCitySuggestions, setShowCitySuggestions] = useState(false);
@@ -202,31 +216,13 @@ export const BirthFormScreen: React.FC<Props> = ({
   };
 
   const handleCalcPress = async () => {
-    if (chartType === "synastry") {
-      if (savedProfiles.length < 2) {
-        setFormError("Guarda al menos 2 cartas natales para calcular una Sinastría de Parejas.");
-        return;
-      }
-      const idA = synAId || savedProfiles[0].id;
-      const idB = synBId || savedProfiles.find((p) => p.id !== idA)?.id || null;
-      if (!idA || !idB || idA === idB) {
-        setFormError("Selecciona dos personas distintas de tus cartas guardadas.");
-        return;
-      }
-      setFormError(null);
-      onCalculateSynastry(idA, idB);
-      return;
-    }
-
-    const valid = buildValidatedInput();
-    if (!valid) return;
     let parsedYear = Number(srYearText.trim());
     if (!Number.isFinite(parsedYear) || parsedYear < 1920 || parsedYear > 2050) {
       parsedYear = new Date().getFullYear();
       setSrYearText(String(parsedYear));
     }
     let srOpts: SolarReturnOptions = { targetYear: parsedYear };
-    if (chartType === "solar_return" && srCityQuery.trim()) {
+    if ((chartType === "solar_return" || chartType === "solar_return_composite") && srCityQuery.trim()) {
       if (srLat !== undefined && srLon !== undefined && srTz) {
         srOpts = { targetYear: parsedYear, locationName: srCityQuery.trim(), latitude: srLat, longitude: srLon, timezone: srTz };
       } else {
@@ -242,9 +238,32 @@ export const BirthFormScreen: React.FC<Props> = ({
         }
       }
     }
+
+    if (chartType === "synastry" || chartType === "solar_return_composite") {
+      if (savedProfiles.length < 2) {
+        setFormError(
+          chartType === "solar_return_composite"
+            ? "Guarda al menos 2 cartas natales para calcular una Revolución Solar Compuesta."
+            : "Guarda al menos 2 cartas natales para calcular una Sinastría de Parejas."
+        );
+        return;
+      }
+      const idA = synAId || savedProfiles[0].id;
+      const idB = synBId || savedProfiles.find((p) => p.id !== idA)?.id || null;
+      if (!idA || !idB || idA === idB) {
+        setFormError("Selecciona dos personas distintas de tus cartas guardadas.");
+        return;
+      }
+      setFormError(null);
+      onCalculatePairChart(idA, idB, chartType, srOpts);
+      return;
+    }
+
+    const valid = buildValidatedInput();
+    if (!valid) return;
     setEditingId(undefined);
     setEditingName(null);
-    await onCalculate(valid, chartType, srOpts);
+    await onCalculate(valid, chartType, srOpts, transitDate);
   };
 
   const handleSavePress = async () => {
@@ -528,62 +547,56 @@ export const BirthFormScreen: React.FC<Props> = ({
           </View>
         </View>
 
-        {/* Tipo de carta (Carta Natal, Revolución Solar y Sinastría de Parejas habilitadas) */}
+        {/* Tipo de carta (todas las 5 modalidades activas) */}
         <View style={styles.field}>
           <Text style={styles.label}>TIPO DE CARTA</Text>
           <View style={styles.chartTypeGrid}>
             {(
               [
-                ["natal", "Carta Natal", true],
-                ["solar_return", "Revolución Solar", true],
-                ["solar_progressed", "Revolución Solar Progresada", false],
-                ["synastry", "Sinastría de Parejas", true],
+                ["natal", "Carta Natal"],
+                ["solar_return", "Revolución Solar"],
+                ["solar_return_composite", "Revolución Solar Compuesta"],
+                ["synastry", "Sinastría de Parejas"],
+                ["transits", "Tránsitos"],
               ] as const
-            ).map(([key, label, enabled]) => {
+            ).map(([key, label]) => {
               const isSelected = chartType === key;
               return (
                 <TouchableOpacity
                   key={key}
-                  disabled={!enabled}
-                  activeOpacity={enabled ? 0.85 : 1}
+                  activeOpacity={0.85}
                   onPress={() => {
-                    if (!enabled) return;
                     setChartType(key);
                     onChartTypeChange(key);
                     setFormError(null);
                   }}
                   style={[
                     styles.chartTypePill,
-                    !enabled
-                      ? styles.chartTypePillDisabled
-                      : isSelected
-                      ? styles.chartTypePillActive
-                      : styles.chartTypePillIdle,
+                    isSelected ? styles.chartTypePillActive : styles.chartTypePillIdle,
                   ]}
                 >
                   <Text
                     style={[
                       styles.chartTypeTxt,
-                      !enabled
-                        ? styles.chartTypeTxtDisabled
-                        : isSelected
-                        ? styles.chartTypeTxtActive
-                        : styles.chartTypeTxtIdle,
+                      isSelected ? styles.chartTypeTxtActive : styles.chartTypeTxtIdle,
                     ]}
                     numberOfLines={2}
                   >
                     {label}
                   </Text>
-                  {!enabled && <Text style={styles.soonTag}>Próximamente</Text>}
                 </TouchableOpacity>
               );
             })}
           </View>
         </View>
 
-        {chartType === "synastry" && (
+        {(chartType === "synastry" || chartType === "solar_return_composite") && (
           <View style={styles.srOptionsBox}>
-            <Text style={styles.label}>SELECCIONAR LAS DOS CARTAS NATALES</Text>
+            <Text style={styles.label}>
+              {chartType === "solar_return_composite"
+                ? "SELECCIONAR LAS DOS PERSONAS (REVOLUCIONES SOLARES)"
+                : "SELECCIONAR LAS DOS CARTAS NATALES"}
+            </Text>
             {savedProfiles.length < 2 ? (
               <Text style={styles.warnText}>
                 Necesitas al menos 2 cartas guardadas para calcular una Sinastría de Parejas. Guarda una segunda carta natal y luego vuelve a elegir esta opción.
@@ -646,7 +659,7 @@ export const BirthFormScreen: React.FC<Props> = ({
           </View>
         )}
 
-        {chartType === "solar_return" && (
+        {(chartType === "solar_return" || chartType === "solar_return_composite") && (
           <View style={styles.srOptionsBox}>
             <Text style={styles.label}>PARÁMETROS DE REVOLUCIÓN SOLAR</Text>
             <View style={styles.srYearRow}>
@@ -713,27 +726,54 @@ export const BirthFormScreen: React.FC<Props> = ({
           </View>
         )}
 
+        {chartType === "transits" && (
+          <View style={styles.srOptionsBox}>
+            <Text style={styles.label}>FECHA DE TRÁNSITOS</Text>
+            <View style={styles.srYearRow}>
+              <TouchableOpacity
+                style={[styles.pickerTrigger, { flex: 1 }]}
+                onPress={() => setTransitDateModalOpen(true)}
+              >
+                <IconCalendarArcane size={15} color={COLORS.goldAccent} />
+                <Text style={styles.pickerVal}>{formatSlashDateEs(transitDate)}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.srStepBtn}
+                onPress={() => setTransitDate(new Date().toISOString().slice(0, 10))}
+              >
+                <Text style={[styles.srStepBtnTxt, { fontSize: 11 }]}>Hoy</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
+
         {formError && <Text style={styles.errorTxt}>{formError}</Text>}
 
         <TouchableOpacity style={styles.primaryBtn} onPress={handleCalcPress} activeOpacity={0.86}>
           <Text style={styles.primaryBtnTxt}>
             {chartType === "synastry"
               ? "Crear Sinastría de Parejas"
+              : chartType === "solar_return_composite"
+              ? "Crear Rev. Solar Compuesta"
               : chartType === "solar_return"
               ? "Crear Revolución Solar"
+              : chartType === "transits"
+              ? "Ver Tránsitos"
               : "Crear Carta Natal"}
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.secondaryBtn} onPress={handleSavePress} activeOpacity={0.8}>
-          <Text style={styles.secondaryBtnTxt}>
-            {savedFeedback
-              ? "Guardada en tu registro"
-              : editingId
-              ? "Actualizar carta guardada"
-              : "Guardar en Mis Cartas"}
-          </Text>
-        </TouchableOpacity>
+        {chartType !== "synastry" && chartType !== "solar_return_composite" && (
+          <TouchableOpacity style={styles.secondaryBtn} onPress={handleSavePress} activeOpacity={0.8}>
+            <Text style={styles.secondaryBtnTxt}>
+              {savedFeedback
+                ? "Guardada en tu registro"
+                : editingId
+                ? "Actualizar carta guardada"
+                : "Guardar en Mis Cartas"}
+            </Text>
+          </TouchableOpacity>
+        )}
       </ArcaneCard>
 
       <BirthDatePickerModal
@@ -741,6 +781,12 @@ export const BirthFormScreen: React.FC<Props> = ({
         value={birthDate}
         onClose={() => setDateModalOpen(false)}
         onConfirm={setBirthDate}
+      />
+      <BirthDatePickerModal
+        visible={transitDateModalOpen}
+        value={transitDate}
+        onClose={() => setTransitDateModalOpen(false)}
+        onConfirm={setTransitDate}
       />
       <BirthTimePickerModal
         visible={timeModalOpen}

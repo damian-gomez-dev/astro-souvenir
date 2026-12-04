@@ -53,9 +53,15 @@ import synVenusKb from "../knowledge/synastry/venus_relationship.json";
 import synMarsKb from "../knowledge/synastry/mars_relationship.json";
 import synAspectsKb from "../knowledge/synastry/synastry_aspects.json";
 
+// 8. Tránsitos y Retrógrados / Temas de Casas — Módulo Tránsitos (Clases 1–9 + Cuadernillo) + Sasportas
+import transitHousesKb from "../knowledge/transits/transit_planets_in_houses.json";
+import transitAspectsKb from "../knowledge/transits/transit_aspects.json";
+import retroHousesKb from "../knowledge/retrogrades_and_houses.json";
+
 import {
   BibliographicBlock,
   ChartAnalysisData,
+  CompositeSolarReturnAnalysisData,
   ConditionalNote,
   CuratedAscendantCard,
   CuratedAspectCard,
@@ -65,12 +71,19 @@ import {
   CuratedSignCard,
   CuspRuleMode,
   ElementKey,
+  PlanetAspectBalance,
   RawChartData,
   SolarReturnAnalysisData,
   SolarReturnCard,
   SynastryAnalysisData,
+  TransitsAnalysisData,
 } from "../types/astrology";
-import { filterConditionalNotes } from "./relevance";
+import {
+  evaluateHouseAspectBalance,
+  evaluatePlanetAspectBalance,
+  filterConditionalNotes,
+  selectPolaritiesByBalance,
+} from "./relevance";
 
 export const DEFAULT_CUSP_ORB_DEG = 3.0;
 
@@ -187,6 +200,46 @@ for (const chap of ASPECT_CHAPTERS) {
   }
 }
 
+const RETRO_HOUSES_DATA = retroHousesKb as {
+  natalRetrogrades: Record<string, { badge: string; summary: string }>;
+  transitRetrogrades: Record<string, string>;
+  houseThemes: Record<string, { shortName: string; areaDescription: string; synastryOverlay: string }>;
+};
+
+const TRANSIT_HOUSES_DATA = transitHousesKb as {
+  planets: Record<
+    string,
+    {
+      tier: "personal" | "social" | "transpersonal";
+      nameEs: string;
+      role: string;
+      retrogradeNote: string;
+      houses: Record<string, { summary: string; keywords: string[]; opportunity: string; challenge: string }>;
+    }
+  >;
+};
+
+const TRANSIT_ASPECTS_DATA = transitAspectsKb as {
+  aspectNatures: Record<string, string>;
+  transits: Record<
+    string,
+    Record<string, { core: string; conjunction: string; harmonious: string; tense: string; keywords: string[] }>
+  >;
+};
+
+function getHouseShort(houseNum: number): string {
+  return RETRO_HOUSES_DATA.houseThemes?.[String(houseNum)]?.shortName || `área de Casa ${ROMAN_HOUSES[houseNum]}`;
+}
+
+function getHouseAreaDesc(houseNum: number): string {
+  return RETRO_HOUSES_DATA.houseThemes?.[String(houseNum)]?.areaDescription || `los asuntos de la Casa ${ROMAN_HOUSES[houseNum]}`;
+}
+
+function getNatalRetrogradeNote(planetKey: string, isRetro: boolean): string | null {
+  if (!isRetro) return null;
+  return RETRO_HOUSES_DATA.natalRetrogrades?.[planetKey]?.summary || null;
+}
+
 function lookupTompkinsPair(
   k1: string,
   k2: string
@@ -194,14 +247,48 @@ function lookupTompkinsPair(
   return ASPECT_PAIR_INDEX[`${k1}_${k2}`] || ASPECT_PAIR_INDEX[`${k2}_${k1}`] || null;
 }
 
+/**
+ * Explica en concreto el significado de un aspecto específico (conjunción / armónico / tenso)
+ * entre dos cuerpos usando la bibliografía de aspectos o tránsitos.
+ */
+function explainConcreteAspect(
+  k1: string,
+  k2: string,
+  nature: "conjunction" | "harmonious" | "tense"
+): string | null {
+  const trEntry = TRANSIT_ASPECTS_DATA.transits?.[k1]?.[k2] || TRANSIT_ASPECTS_DATA.transits?.[k2]?.[k1];
+  if (trEntry) {
+    const specific =
+      nature === "conjunction"
+        ? trEntry.conjunction
+        : nature === "harmonious"
+        ? trEntry.harmonious
+        : trEntry.tense;
+    return specific || trEntry.core;
+  }
+  const tomp = lookupTompkinsPair(k1, k2);
+  if (tomp) {
+    const e = tomp.entry;
+    if (nature === "conjunction" && e.conjunction) return e.conjunction;
+    if (nature === "harmonious" && e.harmonious) return e.harmonious;
+    if (nature === "tense" && e.tense) return e.tense;
+    return e.core || null;
+  }
+  return null;
+}
+
 function extractFilteredHouseBlock(
   kbKey: string,
   houseNum: number,
-  rawChart: RawChartData
+  rawChart: RawChartData,
+  aspectBalance?: PlanetAspectBalance,
+  retrogradeNote?: string | null
 ): BibliographicBlock {
   const kb = HOUSE_KB[kbKey];
   const entry = kb?.houses?.[String(houseNum)] || {};
   const { matched, filteredOutCount } = filterConditionalNotes(entry.conditional_notes, rawChart);
+  const bal = aspectBalance || evaluatePlanetAspectBalance(kbKey, rawChart);
+  const { light, shadow } = selectPolaritiesByBalance(entry.light || [], entry.shadow || [], bal);
 
   return {
     house: houseNum,
@@ -209,10 +296,13 @@ function extractFilteredHouseBlock(
     title: entry.title || `Casa ${ROMAN_HOUSES[houseNum]}`,
     summary: entry.summary || "En espera de bibliografía.",
     keywords: entry.keywords || [],
-    light: entry.light || [],
-    shadow: entry.shadow || [],
+    light,
+    shadow,
     growthAdvice: entry.growth_advice || "",
     aspectNotes: entry.aspect_notes ?? null,
+    aspectBalanceNote: bal.summaryText || null,
+    retrogradeNote: retrogradeNote ?? null,
+    aspectStatus: bal.status,
     matchedConditionals: matched,
     filteredOutConditionalsCount: filteredOutCount,
     citation: {
@@ -247,10 +337,14 @@ function buildPlanetsInSigns(rawChart: RawChartData): CuratedSignCard[] {
         ? `Hora desconocida: la Luna se desplaza ±${p.moonUncertaintyDeg ?? 6.5}° durante el día; verifica si cambia de signo en las horas extremas.`
         : null;
 
+    const pBalance = evaluatePlanetAspectBalance(p.key, rawChart);
+    const pRetroNote = getNatalRetrogradeNote(p.key, p.displayRetrograde);
+
     if (SIGN_KB[p.key]) {
       const kb = SIGN_KB[p.key];
       const sEntry = kb.signs?.[p.signKey];
       if (!sEntry) continue;
+      const { light, shadow } = selectPolaritiesByBalance(sEntry.light || [], sEntry.shadow || [], pBalance);
       cards.push({
         planetKey: p.key,
         planetEs: p.nameEs,
@@ -259,12 +353,16 @@ function buildPlanetsInSigns(rawChart: RawChartData): CuratedSignCard[] {
         signEs: p.signEs,
         signGlyph: p.signGlyph,
         formattedPosition: p.formatted,
-        title: sEntry.title || `${p.nameEs} en ${p.signEs}`,
+        title: `${sEntry.title || `${p.nameEs} en ${p.signEs}`}${p.displayRetrograde ? " (Retrógrado)" : ""}`,
         summary: sEntry.summary || "",
         keywords: sEntry.keywords || [],
-        light: sEntry.light || [],
-        shadow: sEntry.shadow || [],
+        light,
+        shadow,
         isGenerationalNote: false,
+        retrograde: p.displayRetrograde,
+        retrogradeNote: pRetroNote,
+        aspectBalanceNote: pBalance.summaryText,
+        aspectStatus: pBalance.status,
         moonUncertaintyNote: moonNote,
         citation: {
           author: kb.source.author,
@@ -283,12 +381,16 @@ function buildPlanetsInSigns(rawChart: RawChartData): CuratedSignCard[] {
         signEs: p.signEs,
         signGlyph: p.signGlyph,
         formattedPosition: p.formatted,
-        title: `${p.nameEs} en ${p.signEs}`,
+        title: `${p.nameEs} en ${p.signEs}${p.displayRetrograde ? " (Retrógrado)" : ""}`,
         summary: `${oInfo.summary}\n\n${outerData.general_note}`,
         keywords: oInfo.keywords || [],
         light: [],
         shadow: [],
         isGenerationalNote: true,
+        retrograde: p.displayRetrograde,
+        retrogradeNote: pRetroNote,
+        aspectBalanceNote: pBalance.summaryText,
+        aspectStatus: pBalance.status,
         moonUncertaintyNote: null,
         citation: {
           author: outerData.source.author,
@@ -393,6 +495,9 @@ function buildAspectsAnalysis(rawChart: RawChartData): {
       filteredOutSpecificCount += availableVariants.length;
     }
 
+    const aspLight = asp.nature === "tense" ? [] : entry.light || [];
+    const aspShadow = asp.nature === "harmonious" ? [] : entry.shadow || [];
+
     cards.push({
       id: `${asp.point1Key}_${asp.aspectKey}_${asp.point2Key}`,
       point1Key: asp.point1Key,
@@ -413,8 +518,8 @@ function buildAspectsAnalysis(rawChart: RawChartData): {
       specificNatureLabel: specificLabel,
       specificNatureText: specificText,
       keywords: entry.keywords || [],
-      light: entry.light || [],
-      shadow: entry.shadow || [],
+      light: aspLight,
+      shadow: aspShadow,
       citation: {
         author: source.author,
         title: source.title,
@@ -503,6 +608,54 @@ export function buildOfflineCuratedAnalysis(
       interceptedNotice: "",
       solarReturnAnalysis: null,
       synastryAnalysis: buildOfflineSynastryAnalysis(rawChart),
+      transitsAnalysis: null,
+      compositeSolarReturnAnalysis: null,
+    };
+  }
+
+  if (rawChart.chartType === "transits" && rawChart.transits) {
+    return {
+      chartType: "transits",
+      housesAvailable: !rawChart.metadata.unknownTime && rawChart.houses.length === 12,
+      unknownTimeNotice: rawChart.metadata.unknownTime
+        ? "Sin hora de nacimiento exacta se calculan todos los tránsitos planetarios sobre tus planetas natales, omitiendo las casas natales y los ángulos."
+        : null,
+      cuspOrbDeg,
+      cuspRuleMode,
+      relevanceStats: { evaluatedRules: 0, matchedCount: 0, filteredOutCount: 0 },
+      ascendantCard: null,
+      planetsInHouses: [],
+      planetsInSigns: [],
+      aspectsAnalysis: [],
+      housesBySignAnalogy: [],
+      interceptedAxesCards: [],
+      interceptedNotice: "",
+      solarReturnAnalysis: null,
+      synastryAnalysis: null,
+      transitsAnalysis: buildOfflineTransitsAnalysis(rawChart),
+      compositeSolarReturnAnalysis: null,
+    };
+  }
+
+  if (rawChart.chartType === "solar_return_composite" && rawChart.compositeSolarReturn) {
+    return {
+      chartType: "solar_return_composite",
+      housesAvailable: true,
+      unknownTimeNotice: null,
+      cuspOrbDeg,
+      cuspRuleMode,
+      relevanceStats: { evaluatedRules: 0, matchedCount: 0, filteredOutCount: 0 },
+      ascendantCard: null,
+      planetsInHouses: [],
+      planetsInSigns: [],
+      aspectsAnalysis: [],
+      housesBySignAnalogy: [],
+      interceptedAxesCards: [],
+      interceptedNotice: "",
+      solarReturnAnalysis: null,
+      synastryAnalysis: null,
+      transitsAnalysis: null,
+      compositeSolarReturnAnalysis: buildOfflineCompositeSolarReturnAnalysis(rawChart),
     };
   }
 
@@ -544,30 +697,32 @@ export function buildOfflineCuratedAnalysis(
     const nextHouse = p.nextHouse ?? ((mathHouse % 12) + 1);
     const dist = p.distanceToNextCusp ?? 30;
     const withinOrb = dist <= cuspOrbDeg;
+    const pBalance = evaluatePlanetAspectBalance(p.key, rawChart);
+    const pRetroNote = getNatalRetrogradeNote(p.key, p.displayRetrograde);
 
     let effectiveHouse = mathHouse;
-    let primaryBlock = extractFilteredHouseBlock(p.key, mathHouse, rawChart);
+    let primaryBlock = extractFilteredHouseBlock(p.key, mathHouse, rawChart, pBalance, pRetroNote);
     let bridgeBlock: BibliographicBlock | null = null;
     let cuspBanner: string | null = null;
 
     if (withinOrb) {
       if (cuspRuleMode === "bridge_3") {
         effectiveHouse = mathHouse;
-        primaryBlock = extractFilteredHouseBlock(p.key, mathHouse, rawChart);
-        bridgeBlock = extractFilteredHouseBlock(p.key, nextHouse, rawChart);
+        primaryBlock = extractFilteredHouseBlock(p.key, mathHouse, rawChart, pBalance, pRetroNote);
+        bridgeBlock = extractFilteredHouseBlock(p.key, nextHouse, rawChart, pBalance, null);
         cuspBanner =
           `${p.nameEs} está a solo ${dist.toFixed(1)}° de la cúspide de Casa ${ROMAN_HOUSES[nextHouse]} (regla ≤ ${cuspOrbDeg}°). ` +
           `Modo Dual/Puente activo: revisa tanto su base en Casa ${ROMAN_HOUSES[mathHouse]} como su proyección hacia Casa ${ROMAN_HOUSES[nextHouse]}.`;
       } else if (cuspRuleMode === "shift_3") {
         effectiveHouse = nextHouse;
-        primaryBlock = extractFilteredHouseBlock(p.key, nextHouse, rawChart);
-        bridgeBlock = extractFilteredHouseBlock(p.key, mathHouse, rawChart);
+        primaryBlock = extractFilteredHouseBlock(p.key, nextHouse, rawChart, pBalance, pRetroNote);
+        bridgeBlock = extractFilteredHouseBlock(p.key, mathHouse, rawChart, pBalance, null);
         cuspBanner =
           `Regla de ${cuspOrbDeg}° aplicada: al ubicarse a ${dist.toFixed(1)}° de la cúspide, ${p.nameEs} se interpreta en Casa ${ROMAN_HOUSES[nextHouse]} ` +
           `(posición matemática: fin de Casa ${ROMAN_HOUSES[mathHouse]}).`;
       } else {
         effectiveHouse = mathHouse;
-        primaryBlock = extractFilteredHouseBlock(p.key, mathHouse, rawChart);
+        primaryBlock = extractFilteredHouseBlock(p.key, mathHouse, rawChart, pBalance, pRetroNote);
         cuspBanner =
           `${p.nameEs} se encuentra a ${dist.toFixed(1)}° de la Casa ${ROMAN_HOUSES[nextHouse]} (modo matemático estricto).`;
       }
@@ -602,7 +757,8 @@ export function buildOfflineCuratedAnalysis(
   const housesBySignAnalogy: CuratedHouseCuspCard[] = rawChart.houses.map((h) => {
     const isAngle = h.house === 1 || h.house === 4 || h.house === 7 || h.house === 10;
     const houseLabel = `Casa ${ROMAN_HOUSES[h.house]}${isAngle ? ` (${h.label})` : ""}`;
-    const block = extractFilteredHouseBlock(h.rulerKey, h.house, rawChart);
+    const houseBalance = evaluateHouseAspectBalance(h.house, rawChart);
+    const block = extractFilteredHouseBlock(h.rulerKey, h.house, rawChart, houseBalance, null);
     matchedCount += block.matchedConditionals.length;
     filteredOutCount += block.filteredOutConditionalsCount;
     return {
@@ -688,7 +844,17 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
   const planetsHousesData = srPlanetsHousesKb as {
     planets: Record<
       string,
-      Record<string, { summary: string; keywords: string[]; light: string[]; shadow: string[] }>
+      Record<
+        string,
+        {
+          summary: string;
+          harmoniousOutcome?: string;
+          tenseOutcome?: string;
+          keywords: string[];
+          light: string[];
+          shadow: string[];
+        }
+      >
     >;
   };
   const patternsData = srPatternsKb as {
@@ -701,10 +867,11 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
     superpositionRules: Record<string, string>;
   };
 
-  const formatRuledList = (houses: number[]): string => {
+  const formatRuledListExplained = (houses: number[]): string => {
     if (!houses.length) return "";
-    if (houses.length === 1) return `la Casa ${houses[0]}`;
-    return `las Casas ${houses.join(" y ")}`;
+    return houses
+      .map((h) => `la Casa ${ROMAN_HOUSES[h]} (${getHouseShort(h)})`)
+      .join(" y ");
   };
 
   const describeNatalRoot = (planetKey: string, srHouseNum: number | null): string | null => {
@@ -712,16 +879,20 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
     if (!link) return null;
     const parts: string[] = [];
     if (link.natalHouse) {
-      parts.push(`ocupa tu Casa ${link.natalHouse} natal (${link.natalSignEs})`);
+      parts.push(
+        `ocupa tu Casa ${ROMAN_HOUSES[link.natalHouse]} natal (${getHouseShort(link.natalHouse)}) en ${link.natalSignEs}`
+      );
     } else {
       parts.push(`nace en ${link.natalSignEs}`);
     }
     if (link.natalRuledHouses.length) {
-      parts.push(`rige ${formatRuledList(link.natalRuledHouses)} natal${link.natalRuledHouses.length > 1 ? "es" : ""}`);
+      parts.push(`rige ${formatRuledListExplained(link.natalRuledHouses)}`);
     }
     const targetTxt = srHouseNum
-      ? `Durante este año solar, arrastra esas temáticas natales hacia el escenario de tu Casa ${ROMAN_HOUSES[srHouseNum]} Solar.`
-      : "Durante este año solar, reactiva esa base natal.";
+      ? `Durante este año solar, traslada los asuntos vinculados a ${
+          link.natalHouse ? getHouseShort(link.natalHouse) : "su naturaleza natal"
+        } hacia el escenario de tu Casa ${ROMAN_HOUSES[srHouseNum]} Solar (${getHouseShort(srHouseNum)}), haciendo que ambos planos se influyan mutuamente.`
+      : "Durante este año solar, reactiva esa base natal de forma directa.";
     return `En tu Carta Natal, ${link.planetEs} ${parts.join(" y ")}. ${targetTxt}`;
   };
 
@@ -733,14 +904,14 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
       .slice(0, 4)
       .map((c) => {
         const natLink = ov.planetNatalLinks?.find((l) => l.planetKey === c.natalPointKey);
-        const natCtx = natLink?.natalHouse
-          ? ` (Casa ${natLink.natalHouse} natal${
-              natLink.natalRuledHouses.length ? `, rige ${formatRuledList(natLink.natalRuledHouses)}` : ""
-            })`
+        const natArea = natLink?.natalHouse
+          ? ` — activa tu Casa ${ROMAN_HOUSES[natLink.natalHouse]} natal (${getHouseShort(natLink.natalHouse)})`
           : "";
-        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs}${natCtx} — orbe ${c.orb.toFixed(1)}°`;
+        const meaning = explainConcreteAspect(c.srPointKey, c.natalPointKey, c.nature);
+        const explained = meaning ? `\n  ${meaning}` : "";
+        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs} (${c.orb.toFixed(1)}°)${natArea}.${explained}`;
       })
-      .join("\n");
+      .join("\n\n");
   };
 
   // 1. ASCENDENTE SOLAR (Escenario Natal activado + Signo + Regente del Año + MC + Modalidad/Elemento)
@@ -762,15 +933,15 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
       }
       if (ov?.yearRulerEs && ov?.yearRulerSrHouse) {
         const natRootRuler = ov.yearRulerNatalHouse
-          ? ` En tu Carta Natal ocupa la Casa ${ov.yearRulerNatalHouse}${
+          ? ` En tu Carta Natal ocupa la Casa ${ROMAN_HOUSES[ov.yearRulerNatalHouse]} (${getHouseShort(ov.yearRulerNatalHouse)})${
               ov.yearRulerNatalRuledHouses.length
-                ? ` y rige ${formatRuledList(ov.yearRulerNatalRuledHouses)}`
+                ? ` y rige ${formatRuledListExplained(ov.yearRulerNatalRuledHouses)}`
                 : ""
-            }, enlazando esos temas natales con el protagonismo del año.`
+            }, haciendo que esos temas natales cobren protagonismo directo a través de ${getHouseShort(ov.yearRulerSrHouse)}.`
           : "";
         extraNotes.push({
           badge: `✦ Regente del Año: ${ov.yearRulerEs}`,
-          text: `${ov.yearRulerEs} actúa como director de orquesta de tu año desde ${ov.yearRulerSrSignEs} en la Casa ${ROMAN_HOUSES[ov.yearRulerSrHouse]} Solar.${natRootRuler}`,
+          text: `${ov.yearRulerEs} actúa como director de orquesta de tu año desde ${ov.yearRulerSrSignEs} en la Casa ${ROMAN_HOUSES[ov.yearRulerSrHouse]} Solar (${getHouseShort(ov.yearRulerSrHouse)}).${natRootRuler}`,
         });
       }
       const ascNatalHits = describeDirectNatalActivations("ac");
@@ -899,7 +1070,7 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
     }
   }
 
-  // 4. PLANETAS EN CASAS DE REVOLUCIÓN SOLAR (Mercurio a Plutón + Raíz Natal + Activaciones Natales)
+  // 4. PLANETAS EN CASAS DE REVOLUCIÓN SOLAR (Mercurio a Plutón + Balance Real de Aspectos + Raíz Natal Explicada + Retrógrados)
   if (housesAvailable) {
     const srPlanetOrder = ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"];
     for (const pk of srPlanetOrder) {
@@ -908,15 +1079,40 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
       const entry = planetsHousesData.planets[pk]?.[String(p.mathematicalHouse)];
       if (!entry) continue;
 
+      const pBalance = evaluatePlanetAspectBalance(pk, srChart);
+      const { light, shadow } = selectPolaritiesByBalance(entry.light || [], entry.shadow || [], pBalance);
+
+      // Componemos el resumen concreto según los aspectos REALES que recibe este planeta en la RS (y hacia la Natal)
+      const summaryParts: string[] = [entry.summary];
+      if ((pBalance.status === "harmonious" || pBalance.status === "mixed") && entry.harmoniousOutcome) {
+        summaryParts.push(entry.harmoniousOutcome);
+      }
+      if ((pBalance.status === "tense" || pBalance.status === "mixed") && entry.tenseOutcome) {
+        summaryParts.push(entry.tenseOutcome);
+      }
+
       const extraNotes: { badge: string; text: string }[] = [];
+      if (pBalance.summaryText) {
+        extraNotes.push({
+          badge:
+            pBalance.status === "harmonious"
+              ? "✦ Aspectos armónicos activos este año"
+              : pBalance.status === "tense"
+              ? "✦ Aspectos tensos activos este año"
+              : pBalance.status === "mixed"
+              ? "✦ Balance de aspectos este año"
+              : "✦ Estado de aspectos este año",
+          text: pBalance.summaryText,
+        });
+      }
       const natalRoot = describeNatalRoot(pk, p.mathematicalHouse);
       if (natalRoot) {
-        extraNotes.push({ badge: "✦ Raíz natal que arrastra este año", text: natalRoot });
+        extraNotes.push({ badge: "✦ Qué arrastra de tu Carta Natal", text: natalRoot });
       }
       const natalHits = describeDirectNatalActivations(pk);
       if (natalHits) {
         extraNotes.push({
-          badge: "✦ Toca posiciones de tu Carta Natal",
+          badge: "✦ Cómo activa tu Carta Natal",
           text: natalHits,
         });
       }
@@ -926,23 +1122,27 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
           text: patternsData.mercuryRelationToSun[ov.mercurySunRelation],
         });
       }
-      if (p.retrograde && patternsData.retrogradePersonal[pk]) {
-        extraNotes.push({
-          badge: `✦ ${p.nameEs} retrógrado en el retorno`,
-          text: patternsData.retrogradePersonal[pk],
-        });
+      if (p.displayRetrograde) {
+        const retroTxt =
+          patternsData.retrogradePersonal[pk] || RETRO_HOUSES_DATA.natalRetrogrades?.[pk]?.summary || "";
+        if (retroTxt) {
+          extraNotes.push({
+            badge: `✦ ${p.nameEs} retrógrado en el retorno`,
+            text: retroTxt,
+          });
+        }
       }
 
       planetsCards.push({
         id: `sr_planet_${pk}`,
         iconKey: pk,
-        title: `${p.nameEs} en Casa ${ROMAN_HOUSES[p.mathematicalHouse]} Solar`,
-        subtitle: `${p.formatted} · ${p.signEs}${p.displayRetrograde ? " (Retrógrado)" : ""}`,
-        summary: entry.summary,
+        title: `${p.nameEs}${p.displayRetrograde ? " Retrógrado" : ""} en Casa ${ROMAN_HOUSES[p.mathematicalHouse]} Solar`,
+        subtitle: `${p.formatted} · ${p.signEs}`,
+        summary: summaryParts.join("\n\n"),
         extraNotes: extraNotes.length ? extraNotes : undefined,
         keywords: entry.keywords || [],
-        light: entry.light || [],
-        shadow: entry.shadow || [],
+        light,
+        shadow,
       });
     }
   }
@@ -1052,44 +1252,39 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
       });
     }
 
-    // 5d. Contactos Estrechos RS -> Carta Natal (con casas natales ocupadas y regidas)
+    // 5d. Contactos Estrechos RS -> Carta Natal (EXPLICADOS con significado concreto y casas natales)
     if (ov.crossAspects.length) {
       const formatContactLine = (c: (typeof ov.crossAspects)[number]) => {
         const natLink = ov.planetNatalLinks?.find((l) => l.planetKey === c.natalPointKey);
         const natCtx = natLink?.natalHouse
-          ? ` — Casa ${natLink.natalHouse} natal${
-              natLink.natalRuledHouses.length ? `, rige ${formatRuledList(natLink.natalRuledHouses)}` : ""
-            }`
+          ? ` (activa tu Casa ${ROMAN_HOUSES[natLink.natalHouse]} natal: ${getHouseShort(natLink.natalHouse)})`
           : "";
-        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs}${natCtx} (${c.orb.toFixed(1)}°)`;
+        const meaning = explainConcreteAspect(c.srPointKey, c.natalPointKey, c.nature);
+        const explained = meaning ? `\n  ${meaning}` : "";
+        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs} (${c.orb.toFixed(1)}°)${natCtx}.${explained}`;
       };
       const cuspContacts = ov.crossAspects.filter((c) => c.isCuspContact);
       const planetContacts = ov.crossAspects.filter((c) => !c.isCuspContact);
       const notes: { badge: string; text: string }[] = [];
       if (cuspContacts.length) {
         notes.push({
-          badge: "✦ Ángulos y Puntos Clave entre ambas Cartas",
-          text: `${patternsData.superpositionRules.cuspToNatalPlanet}\n${cuspContacts
-            .map(formatContactLine)
-            .join("\n")}`,
+          badge: "✦ Ángulos y Puntos Clave activando tu Carta Natal",
+          text: cuspContacts.slice(0, 6).map(formatContactLine).join("\n\n"),
         });
       }
       if (planetContacts.length) {
         notes.push({
-          badge: "✦ Planetas Solares activando Planetas Natales (orbe ≤ 4°)",
-          text: `${patternsData.superpositionRules.planetToNatalPlanet}\n${planetContacts
-            .slice(0, 12)
-            .map(formatContactLine)
-            .join("\n")}`,
+          badge: "✦ Planetas Solares despertando Planetas Natales",
+          text: planetContacts.slice(0, 8).map(formatContactLine).join("\n\n"),
         });
       }
       comparisonCards.push({
         id: "sr_cross_aspects",
         iconKey: "jupiter",
-        title: "Cruce con tu Carta Natal (Contactos Clave)",
+        title: "Cruce con tu Carta Natal (Contactos Explicados)",
         subtitle: `${ov.crossAspects.length} contacto${ov.crossAspects.length > 1 ? "s" : ""} dentro de orbe`,
         summary:
-          "Los planetas y ángulos de la Revolución Solar que tocan posiciones de tu Carta Natal señalan exactamente qué potenciales natales se despiertan desde este cumpleaños hasta el siguiente.",
+          "Cuando un planeta o ángulo de la Revolución Solar toca una posición de tu Carta Natal, despierta ese potencial durante el año y lo vuelve concreto:",
         extraNotes: notes,
         keywords: ["Cruce Natal–RS", "Activación anual"],
         light: [],
@@ -1097,16 +1292,34 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
       });
     }
 
-    // 5e. Superposición de Casas Solares sobre Casas Natales
+    // 5e. Superposición de Casas Solares sobre Casas Natales (EXPLICANDO los 4 ejes angulares + mapa completo)
     if (housesAvailable && ov.houseOverlays.length === 12) {
+      const keyAngularOverlays = [1, 4, 7, 10]
+        .map((hNum) => ov.houseOverlays.find((ho) => ho.srHouse === hNum))
+        .filter((ho): ho is NonNullable<typeof ho> => Boolean(ho))
+        .map(
+          (ho) =>
+            `• Casa ${ROMAN_HOUSES[ho.srHouse]} Solar (${getHouseShort(ho.srHouse)}) cae sobre tu Casa ${ROMAN_HOUSES[ho.natalHouse]} Natal (${getHouseShort(ho.natalHouse)}): este año canalizas ${getHouseAreaDesc(ho.srHouse)} a través de ${getHouseAreaDesc(ho.natalHouse)}.`
+        )
+        .join("\n\n");
+
       comparisonCards.push({
         id: "sr_house_overlays",
         iconKey: srChart.houses[0].signKey,
         title: "Superposición de Casas Solares sobre Natales",
         subtitle: `Ascendente Solar en Casa ${ov.ascInNatalHouse} Natal · MC en Casa ${ov.mcInNatalHouse} Natal`,
-        summary: `${patternsData.superpositionRules.houseOverlay}\n\n${ov.houseOverlays
-          .map((ho) => `• Casa ${ROMAN_HOUSES[ho.srHouse]} Solar (${ho.srSignEs}) → sobre Casa ${ho.natalHouse} Natal`)
-          .join("\n")}`,
+        summary: `${patternsData.superpositionRules.houseOverlay}\n\n${keyAngularOverlays}`,
+        extraNotes: [
+          {
+            badge: "✦ Mapa completo de las 12 casas",
+            text: ov.houseOverlays
+              .map(
+                (ho) =>
+                  `• Casa ${ROMAN_HOUSES[ho.srHouse]} Solar (${ho.srSignEs}) → Casa ${ROMAN_HOUSES[ho.natalHouse]} Natal (${getHouseShort(ho.natalHouse)})`
+              )
+              .join("\n"),
+          },
+        ],
         keywords: ["Casas Solares", "Casas Natales"],
         light: [],
         shadow: [],
@@ -1155,6 +1368,14 @@ function resolveSynastryPairKey(k1: string, k2: string): string {
   if (k1 === "chiron" || k2 === "chiron") return "chiron_any";
   if (k1 === "jupiter" || k2 === "jupiter") return "jupiter_any";
   return "mercury_any";
+}
+
+function filterPairPolarities(
+  pair: { harmony: string; light: string[]; shadow: string[] }
+): { light: string[]; shadow: string[] } {
+  if (pair.harmony === "natural") return { light: pair.light, shadow: [] };
+  if (pair.harmony === "challenging") return { light: [], shadow: pair.shadow };
+  return { light: pair.light, shadow: pair.shadow };
 }
 
 export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAnalysisData {
@@ -1206,109 +1427,118 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
   const aspectCards: SolarReturnCard[] = [];
   const stylesAndDynamicsCards: SolarReturnCard[] = [];
 
-  // 1. AFINIDAD ELEMENTAL GENERAL Y COMPLEMENTARIEDAD
+  // 1. AFINIDAD ELEMENTAL GENERAL Y COMPLEMENTARIEDAD (enfocada en el encuentro entre ambos)
   const domPair = elemData.pairs[elementPairKey(syn.dominantElementA, syn.dominantElementB)];
+  const domPol = filterPairPolarities(domPair);
   const domNotes: { badge: string; text: string }[] = [];
   if (syn.complementaryElements.length) {
     domNotes.push({
-      badge: "✦ Elementos complementarios entre ambos",
+      badge: "✦ Elementos que se equilibran entre ambos",
       text: `${syn.complementaryElements
         .map(
           (c) =>
-            `• ${c.providesPersonName} aporta abundante ${elemNames[c.element]} frente a la baja presencia de ese elemento en ${c.lacksPersonName}.`
+            `• ${c.providesPersonName} aporta abundante ${elemNames[c.element]} frente a la baja presencia de ese elemento en ${c.lacksPersonName}, generando atracción por complemento y aprendizaje mutuo.`
         )
         .join("\n")}\n\n${elemData.missingElementNote}`,
     });
   }
   if (pA.houses.length === 12 && pB.houses.length === 12) {
+    const acPair = elemData.pairs[
+      elementPairKey(
+        (pA.planets.find((x) => x.signKey === pA.houses[0].signKey)?.element || syn.dominantElementA),
+        (pB.planets.find((x) => x.signKey === pB.houses[0].signKey)?.element || syn.dominantElementB)
+      )
+    ];
     domNotes.push({
-      badge: `✦ Ascendentes: ${pA.houses[0].signEs} (${nameA}) y ${pB.houses[0].signEs} (${nameB})`,
-      text: elemData.ascendantSynastryNote,
+      badge: `✦ Encuentro de Ascendentes: ${pA.houses[0].signEs} (${nameA}) ↔ ${pB.houses[0].signEs} (${nameB})`,
+      text: `${elemData.ascendantSynastryNote}${acPair ? `\n\nEl cruce entre ambos perfiles proyectados muestra una dinámica de ${harmonyLabels[acPair.harmony]?.toLowerCase() || "complemento"}.` : ""}`,
     });
   }
   affinityCards.push({
     id: "syn_elements_overview",
     iconKey: "sun",
-    title: `Balance Elemental: ${elemNames[syn.dominantElementA]} y ${elemNames[syn.dominantElementB]}`,
-    subtitle: `${nameA} (${elemNames[syn.dominantElementA]}) · ${nameB} (${elemNames[syn.dominantElementB]}) · ${
+    title: `Clima Elemental del Vínculo: ${elemNames[syn.dominantElementA]} y ${elemNames[syn.dominantElementB]}`,
+    subtitle: `${nameA} (${elemNames[syn.dominantElementA]}) ↔ ${nameB} (${elemNames[syn.dominantElementB]}) · ${
       harmonyLabels[domPair.harmony] || ""
     }`,
     summary: domPair.summary,
     extraNotes: domNotes.length ? domNotes : undefined,
     keywords: [elemNames[syn.dominantElementA], elemNames[syn.dominantElementB], harmonyLabels[domPair.harmony] || "Sinastría"],
-    light: domPair.light,
-    shadow: domPair.shadow,
+    light: domPol.light,
+    shadow: domPol.shadow,
   });
 
-  // 2. SOL ↔ SOL
+  // 2. SOL ↔ SOL (Diálogo de identidades en pareja)
   const sunA = pA.planets[0];
   const sunB = pB.planets[0];
   const sunPair = elemData.pairs[elementPairKey(sunA.element, sunB.element)];
+  const sunPol = filterPairPolarities(sunPair);
   affinityCards.push({
     id: "syn_sun_sun",
     iconKey: "sun",
-    title: `Soles: ${sunA.signEs} (${nameA}) y ${sunB.signEs} (${nameB})`,
-    subtitle: `${sunPair.title} · ${harmonyLabels[sunPair.harmony] || ""}`,
+    title: `Encuentro de Identidades: Sol ${sunA.signEs} ↔ Sol ${sunB.signEs}`,
+    subtitle: `${nameA} y ${nameB} · ${sunPair.title} (${harmonyLabels[sunPair.harmony] || ""})`,
     summary: sunPair.summary,
-    keywords: ["Identidad", "Vitalidad", sunPair.title],
-    light: sunPair.light,
-    shadow: sunPair.shadow,
+    keywords: ["Identidad compartida", "Vitalidad", sunPair.title],
+    light: sunPol.light,
+    shadow: sunPol.shadow,
   });
 
-  // 3. LUNA ↔ LUNA (Convivencia emocional)
+  // 3. LUNA ↔ LUNA (Convivencia emocional entre ambos — sin biografías sueltas)
   const moonA = pA.planets[1];
   const moonB = pB.planets[1];
   const moonPair = elemData.pairs[elementPairKey(moonA.element, moonB.element)];
+  const moonPol = filterPairPolarities(moonPair);
+  const mNeedsA = moonData.signs[moonA.signKey]?.needs || "";
+  const mNeedsB = moonData.signs[moonB.signKey]?.needs || "";
   affinityCards.push({
     id: "syn_moon_moon",
     iconKey: "moon",
-    title: `Lunas en Convivencia: ${moonA.signEs} y ${moonB.signEs}`,
+    title: `Convivencia Emocional: Luna ${moonA.signEs} ↔ Luna ${moonB.signEs}`,
     subtitle: `${moonPair.title} · ${harmonyLabels[moonPair.harmony] || ""}`,
     summary: moonPair.summary,
     extraNotes: [
       {
-        badge: `✦ Qué necesita ${nameA} (Luna en ${moonA.signEs})`,
-        text: moonData.signs[moonA.signKey]?.needs || "",
-      },
-      {
-        badge: `✦ Qué necesita ${nameB} (Luna en ${moonB.signEs})`,
-        text: moonData.signs[moonB.signKey]?.needs || "",
+        badge: "✦ Cómo se cruzan sus necesidades afectivas en el día a día",
+        text: `Para sostener el bienestar emocional del vínculo, ${nameA} necesita ${mNeedsA.charAt(0).toLowerCase() + mNeedsA.slice(1)} mientras que ${nameB} necesita ${mNeedsB.charAt(0).toLowerCase() + mNeedsB.slice(1)} El acuerdo cotidiano nace de respetar ambos ritmos sin exigir que el otro sienta igual.`,
       },
     ],
-    keywords: ["Convivencia", "Seguridad emocional", moonPair.title],
-    light: moonPair.light,
-    shadow: moonPair.shadow,
+    keywords: ["Convivencia", "Cuidado mutuo", moonPair.title],
+    light: moonPol.light,
+    shadow: moonPol.shadow,
   });
 
-  // 4. QUÍMICA VENUS ↔ MARTE
+  // 4. QUÍMICA VENUS ↔ MARTE (Afecto y deseo entre ambos)
   const venusA = pA.planets.find((p) => p.key === "venus")!;
   const marsA = pA.planets.find((p) => p.key === "mars")!;
   const venusB = pB.planets.find((p) => p.key === "venus")!;
   const marsB = pB.planets.find((p) => p.key === "mars")!;
   const vm1 = elemData.pairs[elementPairKey(venusA.element, marsB.element)];
   const vm2 = elemData.pairs[elementPairKey(venusB.element, marsA.element)];
+  const vm1Pol = filterPairPolarities(vm1);
+  const vm2Pol = filterPairPolarities(vm2);
   affinityCards.push({
     id: "syn_venus_mars",
     iconKey: "venus",
     title: "Química Afectiva y Deseo (Venus ↔ Marte)",
-    subtitle: `Venus ${venusA.signEs} / Marte ${marsB.signEs} · Venus ${venusB.signEs} / Marte ${marsA.signEs}`,
-    summary: `El cruce entre Venus (cómo se ama y atrae) y Marte (cómo se desea y acciona) marca el pulso erótico y afectivo de la pareja.`,
+    subtitle: `Venus ${venusA.signEs} ↔ Marte ${marsB.signEs} · Venus ${venusB.signEs} ↔ Marte ${marsA.signEs}`,
+    summary: `El cruce entre la forma de amar de uno (Venus) y el impulso de deseo del otro (Marte) define la atracción y el magnetismo recíproco de la pareja.`,
     extraNotes: [
       {
-        badge: `✦ Venus de ${nameA} (${venusA.signEs}) ↔ Marte de ${nameB} (${marsB.signEs}) · ${vm1.title}`,
+        badge: `✦ Afecto de ${nameA} (Venus ${venusA.signEs}) ↔ Deseo de ${nameB} (Marte ${marsB.signEs})`,
         text: vm1.summary,
       },
       {
-        badge: `✦ Venus de ${nameB} (${venusB.signEs}) ↔ Marte de ${nameA} (${marsA.signEs}) · ${vm2.title}`,
+        badge: `✦ Afecto de ${nameB} (Venus ${venusB.signEs}) ↔ Deseo de ${nameA} (Marte ${marsA.signEs})`,
         text: vm2.summary,
       },
     ],
-    keywords: ["Atracción", "Deseo", "Afecto", "Química"],
-    light: [...vm1.light.slice(0, 1), ...vm2.light.slice(0, 1)],
-    shadow: [...vm1.shadow.slice(0, 1), ...vm2.shadow.slice(0, 1)],
+    keywords: ["Atracción", "Deseo mutuo", "Química"],
+    light: [...vm1Pol.light.slice(0, 1), ...vm2Pol.light.slice(0, 1)],
+    shadow: [...vm1Pol.shadow.slice(0, 1), ...vm2Pol.shadow.slice(0, 1)],
   });
 
-  // 5. ASPECTOS INTER-CARTA DE SINASTRÍA
+  // 5. ASPECTOS INTER-CARTA DE SINASTRÍA (estrictamente filtrados por naturaleza real presente)
   for (const asp of syn.interAspects.slice(0, 22)) {
     const pairKey = resolveSynastryPairKey(asp.person1PointKey, asp.person2PointKey);
     const dyn = aspData.pairDynamics[pairKey];
@@ -1326,173 +1556,186 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
       iconKey: asp.person1PointKey === "ac" ? pA.houses[0]?.signKey || "aries" : asp.person1PointKey,
       title: `${asp.person1PointEs} de ${nameA} ${asp.aspectEs} ${asp.person2PointEs} de ${nameB}`,
       subtitle: `Orbe ${asp.orb.toFixed(1)}° · ${dyn.title}`,
-      summary: dyn.core,
-      extraNotes: [
-        {
-          badge: `✦ Dinámica de ${asp.aspectEs} entre ambos`,
-          text: specificText,
-        },
-        ...(aspectNatureNote
-          ? [{ badge: `✦ Naturaleza de la ${asp.aspectEs}`, text: aspectNatureNote }]
-          : []),
-      ],
+      summary: `${dyn.core}\n\n${specificText}`,
+      extraNotes: aspectNatureNote
+        ? [{ badge: `✦ Qué aporta esta ${asp.aspectEs} al vínculo`, text: aspectNatureNote }]
+        : undefined,
       keywords: dyn.keywords,
       light: [],
       shadow: [],
     });
   }
 
-  // 6. ESTILOS VINCULARES DE CADA PERSONA (Luna, Venus y Marte de A y de B)
-  const buildPersonStyleCard = (personName: string, chart: RawChartData, side: "A" | "B"): SolarReturnCard => {
-    const m = chart.planets[1];
-    const v = chart.planets.find((p) => p.key === "venus")!;
-    const ma = chart.planets.find((p) => p.key === "mars")!;
-    const mInfo = moonData.signs[m.signKey];
-    const vInfo = venusData.signs[v.signKey];
-    const maInfo = marsData.signs[ma.signKey];
-    return {
-      id: `syn_style_${side}`,
-      iconKey: "venus",
-      title: `Estilo Vincular de ${personName}`,
-      subtitle: `Luna en ${m.signEs} · Venus en ${v.signEs} · Marte en ${ma.signEs}`,
-      summary: `Cómo vive las emociones, expresa el afecto y canaliza el deseo ${personName} dentro de una relación de pareja:`,
-      extraNotes: [
-        {
-          badge: `✦ Luna en ${m.signEs} (Convivencia y afecto cotidiano)`,
-          text: `${mInfo.summary}\nNecesidad clave: ${mInfo.needs}`,
-        },
-        {
-          badge: `✦ Venus en ${v.signEs} (Forma de amar y valorar)`,
-          text: `${vInfo.summary}\nQué busca en el vínculo: ${vInfo.needs}`,
-        },
-        {
-          badge: `✦ Marte en ${ma.signEs} (Deseo, iniciativa y conflicto)`,
-          text: `${maInfo.summary}\nQué enciende su impulso: ${maInfo.needs}`,
-        },
-      ],
-      keywords: [...(vInfo.keywords || []).slice(0, 2), ...(mInfo.keywords || []).slice(0, 2)],
-      light: [...(vInfo.light || []).slice(0, 1), ...(mInfo.light || []).slice(0, 1)],
-      shadow: [...(vInfo.shadow || []).slice(0, 1), ...(maInfo.shadow || []).slice(0, 1)],
-    };
-  };
+  // 6. DINÁMICA VINCULAR (100% relacional: diálogo Venus↔Venus, Marte↔Marte, Superposición de Casas explicada y dinámicas profundas)
+  const vvPair = elemData.pairs[elementPairKey(venusA.element, venusB.element)];
+  const mmPair = elemData.pairs[elementPairKey(marsA.element, marsB.element)];
+  const vNeedA = venusData.signs[venusA.signKey]?.needs || "";
+  const vNeedB = venusData.signs[venusB.signKey]?.needs || "";
+  const maNeedA = marsData.signs[marsA.signKey]?.needs || "";
+  const maNeedB = marsData.signs[marsB.signKey]?.needs || "";
 
-  stylesAndDynamicsCards.push(buildPersonStyleCard(nameA, pA, "A"));
-  stylesAndDynamicsCards.push(buildPersonStyleCard(nameB, pB, "B"));
+  stylesAndDynamicsCards.push({
+    id: "syn_relational_love_desire",
+    iconKey: "venus",
+    title: "Diálogo del Afecto y la Acción en Pareja",
+    subtitle: `Venus ${venusA.signEs} ↔ ${venusB.signEs} · Marte ${marsA.signEs} ↔ ${marsB.signEs}`,
+    summary:
+      "Más allá de cómo ama cada uno por separado, la sinastría muestra cómo se acoplan sus valores afectivos (Venus–Venus) y su manera de decidir o resolver desacuerdos (Marte–Marte).",
+    extraNotes: [
+      {
+        badge: `✦ Cómo se encuentran sus valores afectivos (${vvPair.title})`,
+        text: `${vvPair.summary}\n\nEn el encuentro mutuo, ${nameA} valora ${vNeedA.charAt(0).toLowerCase() + vNeedA.slice(1)} y ${nameB} busca ${vNeedB.charAt(0).toLowerCase() + vNeedB.slice(1)}`,
+      },
+      {
+        badge: `✦ Cómo manejan la iniciativa y el conflicto (${mmPair.title})`,
+        text: `${mmPair.summary}\n\nAl actuar juntos, ${nameA} responde desde ${maNeedA.charAt(0).toLowerCase() + maNeedA.slice(1)} mientras ${nameB} se mueve desde ${maNeedB.charAt(0).toLowerCase() + maNeedB.slice(1)}`,
+      },
+    ],
+    keywords: ["Acuerdo afectivo", "Resolución de conflictos", "Ritmo en pareja"],
+    light: [...filterPairPolarities(vvPair).light.slice(0, 1), ...filterPairPolarities(mmPair).light.slice(0, 1)],
+    shadow: [...filterPairPolarities(vvPair).shadow.slice(0, 1), ...filterPairPolarities(mmPair).shadow.slice(0, 1)],
+  });
 
-  // 7. DINÁMICAS PSICOLÓGICAS PROFUNDAS (Condicional estricto — solo si realmente existen esos contactos)
+  // Superposición de casas mutuas EXPLICADA (solo si al menos una carta tiene hora)
+  if (syn.houseOverlaysAInB.length || syn.houseOverlaysBInA.length) {
+    const overlayNotes: { badge: string; text: string }[] = [];
+    if (syn.houseOverlaysAInB.length) {
+      const groupedB = new Map<number, string[]>();
+      for (const ov of syn.houseOverlaysAInB) {
+        const list = groupedB.get(ov.targetHouse) || [];
+        list.push(ov.planetEs);
+        groupedB.set(ov.targetHouse, list);
+      }
+      const lines = Array.from(groupedB.entries())
+        .slice(0, 4)
+        .map(([h, pNames]) => {
+          const ovTxt = RETRO_HOUSES_DATA.houseThemes?.[String(h)]?.synastryOverlay || "";
+          return `• ${pNames.join(", ")} de ${nameA} en Casa ${ROMAN_HOUSES[h]} de ${nameB} (${getHouseShort(h)}): ${ovTxt}`;
+        });
+      overlayNotes.push({
+        badge: `✦ Qué despierta ${nameA} en la vida de ${nameB}`,
+        text: lines.join("\n\n"),
+      });
+    }
+    if (syn.houseOverlaysBInA.length) {
+      const groupedA = new Map<number, string[]>();
+      for (const ov of syn.houseOverlaysBInA) {
+        const list = groupedA.get(ov.targetHouse) || [];
+        list.push(ov.planetEs);
+        groupedA.set(ov.targetHouse, list);
+      }
+      const lines = Array.from(groupedA.entries())
+        .slice(0, 4)
+        .map(([h, pNames]) => {
+          const ovTxt = RETRO_HOUSES_DATA.houseThemes?.[String(h)]?.synastryOverlay || "";
+          return `• ${pNames.join(", ")} de ${nameB} en Casa ${ROMAN_HOUSES[h]} de ${nameA} (${getHouseShort(h)}): ${ovTxt}`;
+        });
+      overlayNotes.push({
+        badge: `✦ Qué despierta ${nameB} en la vida de ${nameA}`,
+        text: lines.join("\n\n"),
+      });
+    }
+    stylesAndDynamicsCards.push({
+      id: "syn_house_overlays",
+      iconKey: "sun",
+      title: "Áreas de Vida que Activan Mutuamente",
+      subtitle: "Superposición de planetas sobre las casas natales del otro",
+      summary:
+        "Las casas natales de una persona donde caen los planetas de la otra muestran en qué escenarios concretos de la vida se siente con más fuerza la presencia de la pareja.",
+      extraNotes: overlayNotes,
+      keywords: ["Escenarios del vínculo", "Activación mutua"],
+      light: [],
+      shadow: [],
+    });
+  }
+
+  // 7. DINÁMICAS PSICOLÓGICAS PROFUNDAS (Condicional estricto — con explicación de cada contacto presente)
   const hasPlanetContact = (pk: string) =>
     syn.interAspects.filter((a) => a.person1PointKey === pk || a.person2PointKey === pk);
 
-  const satHits = hasPlanetContact("saturn");
-  if (satHits.length) {
-    stylesAndDynamicsCards.push({
+  const formatExplainedSynContacts = (hits: typeof syn.interAspects) =>
+    hits
+      .slice(0, 4)
+      .map((a) => {
+        const pk = resolveSynastryPairKey(a.person1PointKey, a.person2PointKey);
+        const dyn = aspData.pairDynamics[pk];
+        const detail = dyn
+          ? a.nature === "conjunction"
+            ? dyn.conjunction
+            : a.nature === "harmonious"
+            ? dyn.harmonious
+            : dyn.tense
+          : "";
+        return `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°${detail ? `\n  ${detail}` : ""}`;
+      })
+      .join("\n\n");
+
+  const themeConfigs: {
+    key: string;
+    id: string;
+    icon: string;
+    title: string;
+    themeKey: keyof typeof aspData.bondThemes;
+    keywords: string[];
+  }[] = [
+    {
+      key: "saturn",
       id: "syn_theme_saturn",
-      iconKey: "saturn",
+      icon: "saturn",
       title: "Compromiso, Límites y Durabilidad (Saturno)",
-      subtitle: `${satHits.length} contacto${satHits.length > 1 ? "s" : ""} de Saturno entre ambas cartas`,
-      summary: aspData.bondThemes.enduring_saturn,
-      extraNotes: [
-        {
-          badge: "✦ Contactos presentes",
-          text: satHits
-            .slice(0, 5)
-            .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
-            .join("\n"),
-        },
-      ],
+      themeKey: "enduring_saturn",
       keywords: ["Compromiso", "Estabilidad", "Madurez"],
-      light: [],
-      shadow: [],
-    });
-  }
-
-  const pluHits = hasPlanetContact("pluto");
-  if (pluHits.length) {
-    stylesAndDynamicsCards.push({
+    },
+    {
+      key: "pluto",
       id: "syn_theme_pluto",
-      iconKey: "pluto",
+      icon: "pluto",
       title: "Intensidad, Profundidad y Poder (Plutón)",
-      subtitle: `${pluHits.length} contacto${pluHits.length > 1 ? "s" : ""} de Plutón entre ambas cartas`,
-      summary: aspData.bondThemes.intensity_pluto,
-      extraNotes: [
-        {
-          badge: "✦ Contactos presentes",
-          text: pluHits
-            .slice(0, 5)
-            .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
-            .join("\n"),
-        },
-      ],
+      themeKey: "intensity_pluto",
       keywords: ["Intensidad", "Transformación", "Lealtad"],
-      light: [],
-      shadow: [],
-    });
-  }
-
-  const nepHits = hasPlanetContact("neptune");
-  if (nepHits.length) {
-    stylesAndDynamicsCards.push({
+    },
+    {
+      key: "neptune",
       id: "syn_theme_neptune",
-      iconKey: "neptune",
+      icon: "neptune",
       title: "Romanticismo, Empatía e Idealización (Neptuno)",
-      subtitle: `${nepHits.length} contacto${nepHits.length > 1 ? "s" : ""} de Neptuno entre ambas cartas`,
-      summary: aspData.bondThemes.idealization_neptune,
-      extraNotes: [
-        {
-          badge: "✦ Contactos presentes",
-          text: nepHits
-            .slice(0, 5)
-            .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
-            .join("\n"),
-        },
-      ],
+      themeKey: "idealization_neptune",
       keywords: ["Empatía", "Romanticismo", "Límites claros"],
-      light: [],
-      shadow: [],
-    });
-  }
-
-  const uraHits = hasPlanetContact("uranus");
-  if (uraHits.length) {
-    stylesAndDynamicsCards.push({
+    },
+    {
+      key: "uranus",
       id: "syn_theme_uranus",
-      iconKey: "uranus",
+      icon: "uranus",
       title: "Espacio Individual y Renovación (Urano)",
-      subtitle: `${uraHits.length} contacto${uraHits.length > 1 ? "s" : ""} de Urano entre ambas cartas`,
-      summary: aspData.bondThemes.freedom_uranus,
-      extraNotes: [
-        {
-          badge: "✦ Contactos presentes",
-          text: uraHits
-            .slice(0, 5)
-            .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
-            .join("\n"),
-        },
-      ],
+      themeKey: "freedom_uranus",
       keywords: ["Libertad", "Originalidad", "Espacio mutuo"],
-      light: [],
-      shadow: [],
-    });
-  }
-
-  const chiHits = hasPlanetContact("chiron");
-  if (chiHits.length) {
-    stylesAndDynamicsCards.push({
+    },
+    {
+      key: "chiron",
       id: "syn_theme_chiron",
-      iconKey: "chiron",
+      icon: "chiron",
       title: "Sensibilidad, Confianza y Sanación (Quirón)",
-      subtitle: `${chiHits.length} contacto${chiHits.length > 1 ? "s" : ""} de Quirón entre ambas cartas`,
-      summary: aspData.bondThemes.healing_chiron,
+      themeKey: "healing_chiron",
+      keywords: ["Sanación", "Compasión", "Diálogo honesto"],
+    },
+  ];
+
+  for (const cfg of themeConfigs) {
+    const hits = hasPlanetContact(cfg.key);
+    if (!hits.length) continue;
+    stylesAndDynamicsCards.push({
+      id: cfg.id,
+      iconKey: cfg.icon,
+      title: cfg.title,
+      subtitle: `${hits.length} contacto${hits.length > 1 ? "s" : ""} activo${hits.length > 1 ? "s" : ""} entre ambos`,
+      summary: aspData.bondThemes[cfg.themeKey],
       extraNotes: [
         {
-          badge: "✦ Contactos presentes",
-          text: chiHits
-            .slice(0, 5)
-            .map((a) => `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) — ${a.orb.toFixed(1)}°`)
-            .join("\n"),
+          badge: "✦ Cómo se manifiesta en sus contactos",
+          text: formatExplainedSynContacts(hits),
         },
       ],
-      keywords: ["Sanación", "Compasión", "Diálogo honesto"],
+      keywords: cfg.keywords,
       light: [],
       shadow: [],
     });
@@ -1517,5 +1760,387 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
     affinityCards,
     aspectCards,
     stylesAndDynamicsCards,
+  };
+}
+
+/**
+ * Motor de Lectura de Tránsitos Astrológicos (Tránsitos Mayores · Personales · Casas Activadas).
+ * Explica cada contacto según su naturaleza exacta (conjunción / armónico / tenso),
+ * movimiento aplicativo/separativo, retrogradación activa y casa natal involucrada.
+ */
+export function buildOfflineTransitsAnalysis(rawChart: RawChartData): TransitsAnalysisData {
+  const tr = rawChart.transits!;
+  const personName = tr.natalChart.metadata.fullName;
+  const targetDateLabel = fmtSlashDateSimple(tr.targetDate);
+  const housesAvailable = !tr.natalChart.metadata.unknownTime && tr.natalChart.houses.length === 12;
+
+  const majorTransitsCards: SolarReturnCard[] = [];
+  const personalTransitsCards: SolarReturnCard[] = [];
+  const housesActivatedCards: SolarReturnCard[] = [];
+
+  for (const asp of tr.transitAspects) {
+    const trEntry = TRANSIT_ASPECTS_DATA.transits?.[asp.transitPointKey]?.[asp.natalPointKey];
+    if (!trEntry) continue;
+
+    const specificText =
+      asp.nature === "conjunction"
+        ? trEntry.conjunction
+        : asp.nature === "harmonious"
+        ? trEntry.harmonious
+        : trEntry.tense;
+
+    const extraNotes: { badge: string; text: string }[] = [];
+    const aspNatureDesc = TRANSIT_ASPECTS_DATA.aspectNatures?.[asp.aspectKey];
+    if (aspNatureDesc) {
+      extraNotes.push({
+        badge: `✦ Dinámica de ${asp.aspectEs} en tránsito (${asp.movement === "A" ? "Aplicativo · en aumento" : "Separativo · integrándose"})`,
+        text: aspNatureDesc,
+      });
+    }
+    if (asp.transitRetrograde) {
+      const retroNote = RETRO_HOUSES_DATA.transitRetrogrades?.[asp.transitPointKey];
+      if (retroNote) {
+        extraNotes.push({
+          badge: `✦ ${asp.transitPointEs} en movimiento retrógrado`,
+          text: retroNote,
+        });
+      }
+    }
+    if (housesAvailable && (asp.transitInNatalHouse || asp.natalHouse)) {
+      const parts: string[] = [];
+      if (asp.transitInNatalHouse) {
+        parts.push(
+          `${asp.transitPointEs} actúa desde tu Casa ${ROMAN_HOUSES[asp.transitInNatalHouse]} natal (${getHouseAreaDesc(asp.transitInNatalHouse)})`
+        );
+      }
+      if (asp.natalHouse) {
+        parts.push(
+          `estimulando directamente tu ${asp.natalPointEs} natal en Casa ${ROMAN_HOUSES[asp.natalHouse]} (${getHouseAreaDesc(asp.natalHouse)})`
+        );
+      }
+      extraNotes.push({
+        badge: "✦ Escenario natal activado",
+        text: `${parts.join(", ")}.`,
+      });
+    }
+
+    const card: SolarReturnCard = {
+      id: asp.id,
+      iconKey: asp.transitPointKey,
+      title: `${asp.transitPointEs}${asp.transitRetrograde ? " Rx" : ""} ${asp.aspectEs} ${asp.natalPointEs} Natal`,
+      subtitle: `${asp.transitSignEs} · Orbe ${asp.orb.toFixed(1)}° · ${
+        asp.movement === "A" ? "Aplicativo" : "Separativo"
+      }`,
+      summary: `${trEntry.core}\n\n${specificText}`,
+      extraNotes: extraNotes.length ? extraNotes : undefined,
+      keywords: trEntry.keywords || [],
+      light: [],
+      shadow: [],
+    };
+
+    if (asp.transitTier === "transpersonal" || asp.transitTier === "social") {
+      majorTransitsCards.push(card);
+    } else {
+      personalTransitsCards.push(card);
+    }
+  }
+
+  // Casas Natales activadas por los planetas en tránsito (ordenados de más lentos a rápidos)
+  if (housesAvailable) {
+    const houseOrder = ["pluto", "neptune", "uranus", "saturn", "jupiter", "mars", "venus", "mercury", "sun", "moon"];
+    for (const pk of houseOrder) {
+      const item = tr.transitsInHouses.find((x) => x.planetKey === pk);
+      if (!item || !item.natalHouse) continue;
+      const pKb = TRANSIT_HOUSES_DATA.planets?.[pk];
+      const hKb = pKb?.houses?.[String(item.natalHouse)];
+      if (!pKb || !hKb) continue;
+
+      // Evaluar si este planeta en tránsito forma aspectos armónicos o tensos con la carta natal hoy
+      const activeHits = tr.transitAspects.filter((a) => a.transitPointKey === pk);
+      const hasHarm = activeHits.some((a) => a.nature === "harmonious" || a.nature === "conjunction");
+      const hasTense = activeHits.some((a) => a.nature === "tense");
+
+      const light: string[] = hasTense && !hasHarm ? [] : hKb.opportunity ? [hKb.opportunity] : [];
+      const shadow: string[] = hasHarm && !hasTense ? [] : hKb.challenge ? [hKb.challenge] : [];
+
+      const extraNotes: { badge: string; text: string }[] = [];
+      if (item.retrograde && pKb.retrogradeNote) {
+        extraNotes.push({
+          badge: `✦ ${item.planetEs} retrógrado en esta casa`,
+          text: pKb.retrogradeNote,
+        });
+      }
+      if (activeHits.length) {
+        extraNotes.push({
+          badge: "✦ Aspectos activos que forma ahora",
+          text: activeHits
+            .slice(0, 4)
+            .map((a) => `• ${a.aspectEs} ${a.natalPointEs} natal (${a.orb.toFixed(1)}°)`)
+            .join("\n"),
+        });
+      }
+
+      housesActivatedCards.push({
+        id: `tr_house_${pk}`,
+        iconKey: pk,
+        title: `${item.planetEs}${item.retrograde ? " Rx" : ""} transitando tu Casa ${ROMAN_HOUSES[item.natalHouse]} Natal`,
+        subtitle: `${item.formatted} · ${getHouseShort(item.natalHouse)}`,
+        summary: hKb.summary,
+        extraNotes: extraNotes.length ? extraNotes : undefined,
+        keywords: hKb.keywords || [],
+        light,
+        shadow,
+      });
+    }
+  }
+
+  return {
+    personName,
+    targetDateLabel,
+    housesAvailable,
+    majorTransitsCards,
+    personalTransitsCards,
+    housesActivatedCards,
+  };
+}
+
+/**
+ * Motor de Lectura de Revolución Solar Compuesta (Sinastría entre la Revolución Solar de A y la de B,
+ * manteniendo el puente de cada Revolución Solar con su propia Carta Natal).
+ */
+export function buildOfflineCompositeSolarReturnAnalysis(
+  rawChart: RawChartData
+): CompositeSolarReturnAnalysisData {
+  const comp = rawChart.compositeSolarReturn!;
+  const { targetYear, srA, srB, interSynastry: syn } = comp;
+  const nameA = srA.metadata.fullName;
+  const nameB = srB.metadata.fullName;
+
+  const elemNames: Record<ElementKey, string> = {
+    fire: "Fuego",
+    earth: "Tierra",
+    air: "Aire",
+    water: "Agua",
+  };
+  const harmonyLabels: Record<string, string> = {
+    natural: "Sintonia anual fluida",
+    complementary: "Complemento durante el ciclo",
+    challenging: "Ritmos distintos que piden acuerdos",
+  };
+
+  const elemData = synElementsKb as {
+    ascendantSynastryNote: string;
+    missingElementNote: string;
+    pairs: Record<
+      string,
+      { title: string; harmony: string; summary: string; light: string[]; shadow: string[] }
+    >;
+  };
+  const aspData = synAspectsKb as {
+    aspectNatures: Record<string, string>;
+    pairDynamics: Record<
+      string,
+      { title: string; core: string; conjunction: string; harmonious: string; tense: string; keywords: string[] }
+    >;
+    bondThemes: Record<string, string>;
+  };
+  const ascSignsData = srAscSignsKb as {
+    signs: Record<string, { title: string; mood: string; themes: string }>;
+  };
+
+  const climateCards: SolarReturnCard[] = [];
+  const aspectsCards: SolarReturnCard[] = [];
+  const natalBridgeCards: SolarReturnCard[] = [];
+
+  // 1. CLIMA ELEMENTAL DEL AÑO COMPARTIDO
+  const domPair = elemData.pairs[elementPairKey(syn.dominantElementA, syn.dominantElementB)];
+  const domPol = filterPairPolarities(domPair);
+  climateCards.push({
+    id: "comp_sr_elements",
+    iconKey: "sun",
+    title: `Clima del Año Compartido (${targetYear}): ${elemNames[syn.dominantElementA]} y ${elemNames[syn.dominantElementB]}`,
+    subtitle: `RS ${nameA} (${elemNames[syn.dominantElementA]}) ↔ RS ${nameB} (${elemNames[syn.dominantElementB]}) · ${
+      harmonyLabels[domPair.harmony] || ""
+    }`,
+    summary: `Al cruzar las Revoluciones Solares de ambos para ${targetYear}, el tono energético que atraviesan juntos combina ${elemNames[syn.dominantElementA]} y ${elemNames[syn.dominantElementB]}.\n\n${domPair.summary}`,
+    keywords: [`Ciclo ${targetYear}`, elemNames[syn.dominantElementA], elemNames[syn.dominantElementB]],
+    light: domPol.light,
+    shadow: domPol.shadow,
+  });
+
+  // 2. ENCUENTRO DE ASCENDENTES SOLARES (qué etapa anual vive cada uno frente al otro)
+  if (srA.houses.length === 12 && srB.houses.length === 12) {
+    const acA = srA.houses[0];
+    const acB = srB.houses[0];
+    const infoA = ascSignsData.signs?.[acA.signKey];
+    const infoB = ascSignsData.signs?.[acB.signKey];
+    const hNatA = srA.solarReturn?.ascInNatalHouse;
+    const hNatB = srB.solarReturn?.ascInNatalHouse;
+    climateCards.push({
+      id: "comp_sr_ascendants",
+      iconKey: acA.signKey,
+      title: `Escenarios Anuales Frente a Frente: AC ${acA.signEs} ↔ AC ${acB.signEs}`,
+      subtitle: `${nameA}${hNatA ? ` (Casa ${ROMAN_HOUSES[hNatA]} Natal)` : ""} · ${nameB}${
+        hNatB ? ` (Casa ${ROMAN_HOUSES[hNatB]} Natal)` : ""
+      }`,
+      summary:
+        "El Ascendente de cada Revolución Solar marca el ánimo y la prioridad del año. Observar ambos juntos revela desde qué escenario vital se encuentra la pareja durante este ciclo.",
+      extraNotes: [
+        {
+          badge: `✦ Prioridad anual de ${nameA} (AC Solar en ${acA.signEs}${hNatA ? ` · Casa ${ROMAN_HOUSES[hNatA]} Natal` : ""})`,
+          text: `${infoA?.mood || ""}${hNatA ? `\nActiva en su Carta Natal: ${getHouseAreaDesc(hNatA)}.` : ""}`,
+        },
+        {
+          badge: `✦ Prioridad anual de ${nameB} (AC Solar en ${acB.signEs}${hNatB ? ` · Casa ${ROMAN_HOUSES[hNatB]} Natal` : ""})`,
+          text: `${infoB?.mood || ""}${hNatB ? `\nActiva en su Carta Natal: ${getHouseAreaDesc(hNatB)}.` : ""}`,
+        },
+      ],
+      keywords: ["Ascendentes Solares", "Prioridades del año"],
+      light: [],
+      shadow: [],
+    });
+  }
+
+  // 3. PULSO EMOCIONAL DEL AÑO (Luna RS A ↔ Luna RS B)
+  const mA = srA.planets[1];
+  const mB = srB.planets[1];
+  const moonPair = elemData.pairs[elementPairKey(mA.element, mB.element)];
+  const moonPol = filterPairPolarities(moonPair);
+  climateCards.push({
+    id: "comp_sr_moons",
+    iconKey: "moon",
+    title: `Clima Emocional del Año: Luna ${mA.signEs} ↔ Luna ${mB.signEs}`,
+    subtitle: `${nameA}${mA.mathematicalHouse ? ` (Casa ${ROMAN_HOUSES[mA.mathematicalHouse]} RS)` : ""} · ${nameB}${
+      mB.mathematicalHouse ? ` (Casa ${ROMAN_HOUSES[mB.mathematicalHouse]} RS)` : ""
+    }`,
+    summary: `Durante ${targetYear}, las necesidades emocionales de ambos se expresan desde ${mA.signEs} y ${mB.signEs}.\n\n${moonPair.summary}`,
+    keywords: ["Clima emocional", "Convivencia anual"],
+    light: moonPol.light,
+    shadow: moonPol.shadow,
+  });
+
+  // 4. ASPECTOS INTER-RS DEL AÑO (Sinastría entre ambas Revoluciones Solares)
+  for (const asp of syn.interAspects.slice(0, 20)) {
+    const pairKey = resolveSynastryPairKey(asp.person1PointKey, asp.person2PointKey);
+    const dyn = aspData.pairDynamics[pairKey];
+    if (!dyn) continue;
+    const specificText =
+      asp.nature === "conjunction"
+        ? dyn.conjunction
+        : asp.nature === "harmonious"
+        ? dyn.harmonious
+        : dyn.tense;
+
+    aspectsCards.push({
+      id: `comp_sr_asp_${asp.id}`,
+      iconKey: asp.person1PointKey === "ac" ? srA.houses[0]?.signKey || "aries" : asp.person1PointKey,
+      title: `${asp.person1PointEs} RS (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} RS (${nameB})`,
+      subtitle: `Orbe ${asp.orb.toFixed(1)}° · Vínculo del ciclo ${targetYear}`,
+      summary: `${dyn.core}\n\n${specificText}`,
+      keywords: dyn.keywords,
+      light: [],
+      shadow: [],
+    });
+  }
+
+  // 5. PUENTE NATAL: cómo la RS de cada uno activa su propia Carta Natal + superposición mutua de casas solares
+  const buildNatalBridgeForPartner = (personName: string, srChart: RawChartData, side: "A" | "B"): SolarReturnCard => {
+    const ov = srChart.solarReturn;
+    const notes: { badge: string; text: string }[] = [];
+    if (ov?.ascInNatalHouse) {
+      notes.push({
+        badge: `✦ Escenario natal activado: Casa ${ROMAN_HOUSES[ov.ascInNatalHouse]} Natal`,
+        text: `El Ascendente Solar de ${personName} cae sobre su Casa ${ROMAN_HOUSES[ov.ascInNatalHouse]} natal, poniendo en primer plano ${getHouseAreaDesc(ov.ascInNatalHouse)}.`,
+      });
+    }
+    if (ov?.yearRulerEs && ov?.yearRulerSrHouse) {
+      notes.push({
+        badge: `✦ Regente del año: ${ov.yearRulerEs} en Casa ${ROMAN_HOUSES[ov.yearRulerSrHouse]} Solar`,
+        text: `${ov.yearRulerEs} dirige su proceso anual hacia ${getHouseAreaDesc(ov.yearRulerSrHouse)}${
+          ov.yearRulerNatalHouse
+            ? `, trayendo aprendizajes desde su Casa ${ROMAN_HOUSES[ov.yearRulerNatalHouse]} natal (${getHouseShort(ov.yearRulerNatalHouse)})`
+            : ""
+        }.`,
+      });
+    }
+    if (ov?.crossAspects?.length) {
+      const topHits = ov.crossAspects.slice(0, 4).map((c) => {
+        const exp = explainConcreteAspect(c.srPointKey, c.natalPointKey, c.nature);
+        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs} (${c.orb.toFixed(1)}°)${exp ? `\n  ${exp}` : ""}`;
+      });
+      notes.push({
+        badge: `✦ Activaciones directas sobre la Carta Natal de ${personName}`,
+        text: topHits.join("\n\n"),
+      });
+    }
+    return {
+      id: `comp_sr_bridge_${side}`,
+      iconKey: srChart.houses[0]?.signKey || "sun",
+      title: `Puente Natal de ${personName} (${targetYear})`,
+      subtitle: ov
+        ? `Retorno: ${fmtSlashDateSimple(ov.exactLocalDate)} · ${ov.exactLocalTime} hs`
+        : `Ciclo ${targetYear}`,
+      summary: `Así es como la Revolución Solar ${targetYear} de ${personName} dialoga con su propia Carta Natal y tiñe lo que aporta este año a la pareja:`,
+      extraNotes: notes.length ? notes : undefined,
+      keywords: ["Puente RS–Natal", `Ciclo ${targetYear}`],
+      light: [],
+      shadow: [],
+    };
+  };
+
+  natalBridgeCards.push(buildNatalBridgeForPartner(nameA, srA, "A"));
+  natalBridgeCards.push(buildNatalBridgeForPartner(nameB, srB, "B"));
+
+  if (syn.houseOverlaysAInB.length || syn.houseOverlaysBInA.length) {
+    const ovNotes: { badge: string; text: string }[] = [];
+    if (syn.houseOverlaysAInB.length) {
+      ovNotes.push({
+        badge: `✦ Dónde impacta ${nameA} en el año de ${nameB}`,
+        text: syn.houseOverlaysAInB
+          .slice(0, 4)
+          .map(
+            (o) =>
+              `• ${o.planetEs} Solar de ${nameA} en Casa ${ROMAN_HOUSES[o.targetHouse]} Solar de ${nameB} (${getHouseShort(o.targetHouse)}): ${
+                RETRO_HOUSES_DATA.houseThemes?.[String(o.targetHouse)]?.synastryOverlay || ""
+              }`
+          )
+          .join("\n\n"),
+      });
+    }
+    if (syn.houseOverlaysBInA.length) {
+      ovNotes.push({
+        badge: `✦ Dónde impacta ${nameB} en el año de ${nameA}`,
+        text: syn.houseOverlaysBInA
+          .slice(0, 4)
+          .map(
+            (o) =>
+              `• ${o.planetEs} Solar de ${nameB} en Casa ${ROMAN_HOUSES[o.targetHouse]} Solar de ${nameA} (${getHouseShort(o.targetHouse)}): ${
+                RETRO_HOUSES_DATA.houseThemes?.[String(o.targetHouse)]?.synastryOverlay || ""
+              }`
+          )
+          .join("\n\n"),
+      });
+    }
+    natalBridgeCards.push({
+      id: "comp_sr_house_overlays",
+      iconKey: "jupiter",
+      title: "Activación Mutua de Áreas del Año",
+      subtitle: "Cruce de planetas solares sobre las casas anuales del otro",
+      summary:
+        "Muestra en qué sectores del año de cada uno influye con más fuerza la energía anual de su pareja:",
+      extraNotes: ovNotes,
+      keywords: ["Casas Solares", "Impacto mutuo"],
+      light: [],
+      shadow: [],
+    });
+  }
+
+  return {
+    targetYear,
+    personAName: nameA,
+    personBName: nameB,
+    climateCards,
+    aspectsCards,
+    natalBridgeCards,
   };
 }

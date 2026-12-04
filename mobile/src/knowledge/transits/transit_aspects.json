@@ -1,0 +1,961 @@
+{
+  "source": {
+    "author": "Módulo Tránsitos",
+    "title": "Aspectos en Tránsito"
+  },
+  "aspectNatures": {
+    "conjunction": "Momento de fusión y fertilización en el que dos energías se combinan con máxima cercanía, abriendo un nuevo ciclo y un antes y un después en el punto activado. Es un instante generador y de pura potencialidad que siembra una semilla inédita y sacude las pautas habituales del planeta natal.",
+    "trine": "Aspecto armónico muy fluido y suave en el que las energías se combinan sin obstáculos ni interrupciones, favoreciendo el progreso, el éxito y las síntesis creativas. Aporta una sensación de sostén, alegría y facilidad para aprovechar oportunidades y recuperarse durante etapas exigentes.",
+    "sextile": "Aspecto armónico, agradable y estimulante que integra las energías involucradas a través del diálogo, los acuerdos y el entendimiento mutuo. Ofrece ventanas claras de oportunidad y crecimiento que se concretan mediante colaboración, iniciativa y energía aplicada.",
+    "square": "Aspecto inarmónico de gran intensidad y acción basada en la tensión, donde el planeta en tránsito desafía u obstaculiza el funcionamiento habitual del punto natal. Saca de la zona de confort mediante fricciones o exigencias concretas que impulsan a ajustar la dirección vital, fijar objetivos y actuar con decisión.",
+    "opposition": "Aspecto inarmónico de máxima intensidad que enfrenta dos polaridades, manifestándose como contradicción interna o como personas y circunstancias externas que bloquean o demoran nuestros propósitos. Invita a tomar conciencia de ambos extremos, negociar con lucidez y alcanzar una visión más amplia e integradora."
+  },
+  "transits": {
+    "pluto": {
+      "sun": {
+        "core": "Plutón somete la identidad, la voluntad y el propósito vital del Sol natal a un proceso profundo de purificación y renacimiento. Durante uno a dos años impulsa a soltar viejas máscaras para descubrir una fortaleza personal más auténtica.",
+        "conjunction": "Marca un punto de inflexión decisivo en tu identidad y dirección de vida, cerrando etapas agotadas para renacer con un poder personal renovado. La voluntad se intensifica notablemente, llevándote a asumir decisiones de fondo sobre quién eres y qué deseas construir.",
+        "harmonious": "Fortalece la resiliencia, la claridad de propósito y la capacidad de regenerar proyectos o metas personales con determinación sostenida. Facilita alianzas con personas influyentes y avances profundos que consolidan tu autoridad sin desgastes innecesarios.",
+        "tense": "Plantea situaciones límite, choques con figuras de autoridad o pulsos de poder que ponen a prueba tu confianza y tus viejas formas de afirmarte. Al soltar el afán de control y enfrentar lo que ya no sirve, emerge una identidad mucho más firme y honesta.",
+        "keywords": ["renacimiento personal", "empoderamiento", "voluntad"]
+      },
+      "moon": {
+        "core": "Plutón desciende hacia el mundo emocional, las memorias familiares y las necesidades de seguridad de la Luna natal para depurarlos de raíz. Activa vivencias intensas que sacan a la luz apegos antiguos y promueven una profunda regeneración afectiva.",
+        "conjunction": "Inicia una transformación profunda de tu vida emocional, tus vínculos íntimos y tu sentido de hogar, removiendo capas antiguas del psiquismo. Pueden vivirse duelos, cierres familiares o una intensa renovación en la manera en que te nutres y proteges afectivamente.",
+        "harmonious": "Brinda una gran capacidad de depuración emocional, intuición aguda y resiliencia para sanar viejas heridas familiares o afectivas. Favorece la profundización honesta en vínculos cercanos y cambios constructivos en la dinámica del hogar.",
+        "tense": "Despierta emociones intensas, celos, temores de pérdida o tensiones profundas en la familia y la intimidad que resultan imposibles de ignorar. Enfrentar con valentía estos apegos te permite decir basta a dinámicas absorbentes y recuperar paz interior.",
+        "keywords": ["depuración emocional", "intensidad afectiva", "raíces"]
+      },
+      "mercury": {
+        "core": "Plutón profundiza la mente, el criterio y la forma de comunicarte de tu Mercurio natal, impulsando a cuestionar ideas superficiales y condicionamientos antiguos. Favorece la investigación psicológica y descubre el peso transformador de las palabras.",
+        "conjunction": "Abre un ciclo de intensa regeneración mental donde tu pensamiento se vuelve penetrante, estratégico y enfocado en llegar al fondo de cada asunto. Es propicio para estudios profundos, terapias verbales o conversaciones decisivas que cambian tu mirada.",
+        "harmonious": "Potencia la concentración, la persuasión honesta y la capacidad para resolver problemas complejos mediante análisis profundos y lúcidos. Facilita diálogos esclarecedores, acuerdos sólidos y aprendizajes que transforman tu criterio cotidiano.",
+        "tense": "Puede generar pensamientos obsesivos, desconfianza, discusiones cargadas de tensión o la necesidad de soltar creencias rígidas que ya no funcionan. Canalizar esa intensidad en investigación y comunicación franca evita caer en juegos verbales de poder.",
+        "keywords": ["mente penetrante", "investigación", "poder de la palabra"]
+      },
+      "venus": {
+        "core": "Plutón intensifica los deseos, la afectividad, la autoestima y el manejo de los recursos simbolizados por Venus natal. Lleva a revisar a fondo qué valoras realmente y a transformar vínculos basados en la dependencia o las apariencias.",
+        "conjunction": "Despierta pasiones profundas, atracción magnética y un cambio radical en tu escala de valores afectivos y materiales. Abre una nueva etapa en el amor y la economía donde solo perdura aquello que tiene verdad y profundidad genuina.",
+        "harmonious": "Profundiza la entrega afectiva, fortalece la lealtad en vínculos existentes y favorece mejoras duraderas en la valoración personal y los recursos. Permite renovar el deseo, el arte o los acuerdos financieros con mayor solidez y magnetismo.",
+        "tense": "Saca a la superficie celos, posesividad, luchas de control afectivo o crisis financieras que exigen transformar la manera de vincularte y valorar. A través de estos desafíos se cierran apegos dañinos para construir relaciones y valores más auténticos.",
+        "keywords": ["pasión profunda", "transformación afectiva", "valores"]
+      },
+      "mars": {
+        "core": "Plutón potencia al máximo la voluntad, el deseo, la ambición y la capacidad de acción de tu Marte natal. Moviliza una fuerza volcánica que pide ser canalizada con conciencia hacia metas constructivas y transformadoras.",
+        "conjunction": "Inyecta una determinación extraordinaria y un impulso renovado para emprender proyectos exigentes o cortar de raíz situaciones toleradas por demasiado tiempo. Marca el inicio de una etapa de gran vigor y ambición donde cada decisión tiene enorme alcance.",
+        "harmonious": "Aporta resistencia sostenida, coraje sereno y una gran eficacia para concretar cambios profundos, trabajos complejos o metas a largo plazo. Permite ejercer el liderazgo y la autoafirmación con firmeza sin necesidad de imponer fuerza bruta.",
+        "tense": "Eleva el riesgo de enfrentamientos frontales, impotencia contenida, impulsividad extrema o pulsos de poder en el trabajo y los vínculos. Redirigir esta enorme energía hacia la disciplina, la terapia o metas concretas previene desgastes y rupturas violentas.",
+        "keywords": ["fuerza volcánica", "determinación", "lucha de poder"]
+      },
+      "jupiter": {
+        "core": "Plutón intensifica las aspiraciones, las creencias y el deseo de expansión de tu Júpiter natal, impulsando ambiciones profundas y cambios de cosmovisión. Invita a alinear el crecimiento material y espiritual con un propósito genuino.",
+        "conjunction": "Abre un gran ciclo de empoderamiento, expansión ambiciosa y transformación profunda en tus ideales, estudios o proyección profesional. Ofrece oportunidades de crecimiento significativo cuando actúas con ética y visión de largo alcance.",
+        "harmonious": "Favorece avances notables en proyectos importantes, conexiones con personas o instituciones influyentes y una profunda renovación de tu fe y tus conocimientos. Permite concretar metas ambiciosas combinando entusiasmo con estrategia y determinación.",
+        "tense": "Pone a prueba tus convicciones y ambiciones frente a excesos de control, fanatismos ideológicos o disputas legales y financieras de gran escala. Ajustar expectativas desmedidas te permite crecer sobre bases mucho más reales y sólidas.",
+        "keywords": ["ambición profunda", "cambio de creencias", "crecimiento"]
+      },
+      "saturn": {
+        "core": "Plutón somete las estructuras, responsabilidades y límites de tu Saturno natal a una reestructuración profunda e ineludible. Obliga a soltar sostenes envejecidos para construir cimientos más resistentes y acordes a tu madurez actual.",
+        "conjunction": "Marca el cierre de estructuras de vida que ya cumplieron su función y el comienzo de una reconstrucción exigente pero muy duradera. Demanda temple, paciencia y trabajo profundo para asumir una nueva autoridad personal.",
+        "harmonious": "Combina disciplina y resiliencia para consolidar logros importantes, reorganizar tu vida material y superar pruebas con notable entereza. Favorece decisiones estratégicas de largo plazo que fortalecen tu estabilidad profesional y personal.",
+        "tense": "Produce una fuerte fricción entre el deseo de sostener el orden conocido y la presión inevitable de transformar estructuras obsoletas. Soportar la exigencia sin rigidez permite atravesar demoras o cargas pesadas y salir con mayor solidez.",
+        "keywords": ["reestructuración", "resiliencia", "cimientos nuevos"]
+      },
+      "uranus": {
+        "core": "Plutón activa un proceso generacional de cambio radical que se personaliza según la casa donde se ubica tu Urano natal. Combina transformación profunda y despertar súbito para renovar áreas donde la libertad pedía espacio.",
+        "conjunction": "Despierta una necesidad profunda de romper viejos condicionamientos en el ámbito natal de Urano, abriendo un ciclo inédito de autenticidad y cambio. Las renovaciones que se gestan ahora alteran de raíz rutinas y modelos heredados.",
+        "harmonious": "Facilita introducir innovaciones profundas, cambios tecnológicos o giros liberadores en los asuntos de la casa natal de Urano con fluidez y convicción. Permite actualizar proyectos y vínculos de forma audaz pero sostenible.",
+        "tense": "Genera tensión intensa entre la necesidad urgente de cambiar y las estructuras resistentes del entorno, pudiendo precipitar cortes bruscos. Canalizar esta presión en reformas conscientes evita crisis innecesarias y abre horizontes más libres.",
+        "keywords": ["cambio radical", "liberación", "proceso generacional"]
+      },
+      "neptune": {
+        "core": "Plutón moviliza a escala generacional los ideales, la sensibilidad y los contenidos inconscientes de tu Neptuno natal, cobrando sentido personal según la casa que ocupa. Pide depurar ilusiones para anclar una espiritualidad o creatividad más verdadera.",
+        "conjunction": "Inicia una etapa de intensa transformación en tus ideales, tu mundo imaginativo y tu conexión con lo sutil, disolviendo fantasías que ya no sostienen tu vida. Despierta una búsqueda espiritual o creativa más profunda y honesta.",
+        "harmonious": "Favorece la integración serena entre intuición, arte, terapia profunda y propósito vital en el ámbito donde reside tu Neptuno natal. Ayuda a transformar viejas sensibilidades en compasión lúcida y creatividad inspirada.",
+        "tense": "Saca a la luz desengaños, confusiones inconscientes o idealizaciones que se derrumban para dar paso a una percepción más clara de la realidad. Sostener el proceso con honestidad emocional permite sanar viejas evasiones.",
+        "keywords": ["depuración de ideales", "inconsciente", "verdad interior"]
+      },
+      "pluto": {
+        "core": "Plutón dialoga con su propia posición natal marcando hitos generacionales de maduración psicológica que se concretan en la casa natal implicada. Invita a revisar cómo ejerces tu poder personal y qué ciclos vitales requieren cierre y renovación.",
+        "conjunction": "Representa un contacto de ciclo extremo que simboliza la depuración completa y la regeneración total de los temas plutonianos de la carta. Concentra un llamado profundo a la autenticidad y a soltar todo lo accesorio.",
+        "harmonious": "Acompaña etapas de fortalecimiento interno, mayor dominio emocional y crecimiento consciente en los asuntos regidos por tu Plutón natal. Facilita cerrar capítulos pasados con madurez y aprovechar tu resiliencia acumulada.",
+        "tense": "Señala crisis evolutivas importantes de la biografía que cuestionan viejos apegos, luchas de control y estructuras ya desgastadas. Atravesar estos momentos de transformación profunda consolida una nueva etapa de vida más libre y poderosa.",
+        "keywords": ["ciclo evolutivo", "regeneración", "poder personal"]
+      },
+      "ac": {
+        "core": "El contacto de Plutón con el Ascendente activa simultáneamente el eje de la identidad y las relaciones (Casas 1 y 7), generando cambios de gran envergadura. Impulsa una profunda purificación de tu imagen personal y de tu manera de vincularte.",
+        "conjunction": "Marca un antes y un después biográfico en el que dejas atrás viejas apariencias y patrones impuestos para renacer con mayor determinación personal. Este giro interior repercute de inmediato en tu pareja y tus sociedades más cercanas.",
+        "harmonious": "Fortalece tu presencia personal, tu magnetismo y tu capacidad para impulsar cambios constructivos tanto en tu rumbo vital como en tus vínculos. Favorece acuerdos profundos y el descubrimiento de recursos internos antes dormidos.",
+        "tense": "Presenta desafíos intensos en tu identidad o a través de parejas, socios y situaciones externas que presionan por una transformación profunda. Al soltar el control defensivo, redefine quién eres y cómo eliges relacionarte con el mundo.",
+        "keywords": ["cambio de identidad", "eje vincular", "purificación"]
+      },
+      "mc": {
+        "core": "Plutón sobre el Medio Cielo activa el eje de la vocación y las raíces familiares (Casas 10 y 4), promoviendo decisiones de destino. Transforma tus ambiciones profesionales, tu relación con la autoridad y el lugar que ocupas en tu familia.",
+        "conjunction": "Abre un capítulo decisivo en tu carrera e imagen pública, despertando una fuerte ambición de autorrealización o un giro profundo de vocación. Simultáneamente remueve las bases domésticas y familiares para alinearlas con tu nuevo rumbo.",
+        "harmonious": "Impulsa el crecimiento profesional sostenido, el acceso a posiciones de mayor influencia y una renovación sólida de tus metas de largo plazo. Facilita respaldos valiosos y transformaciones armónicas entre tu vida laboral y tu hogar.",
+        "tense": "Trae presiones intensas en la profesión, choques con autoridades o cambios profundos en el hogar y las raíces que obligan a redefinir tus objetivos. Soltar metas obsoletas abre paso a una vocación más auténtica y al servicio de un propósito mayor.",
+        "keywords": ["destino profesional", "autoridad", "raíces familiares"]
+      }
+    },
+    "neptune": {
+      "sun": {
+        "core": "Neptuno suaviza las defensas del Sol natal y vuelve más porosa tu identidad, abriendo la conciencia hacia lo creativo, empático y espiritual. Su paso silencioso invita a soltar la rigidez del ego y aceptar fases de incertidumbre hasta aclarar un propósito más elevado.",
+        "conjunction": "Inaugura un ciclo de profunda sensibilización e inspiración en el que las viejas certezas del ego se disuelven para dar lugar a una mirada más compasiva y creativa. Conviene evitar decisiones drásticas mientras el panorama se aclara y cuidar tu vitalidad física.",
+        "harmonious": "Aporta inspiración serena, empatía, creatividad fluida y una grata sintonía con actividades artísticas, terapéuticas o espirituales. Ayuda a expresar tu identidad con mayor sutileza, paz interior y receptividad hacia los demás.",
+        "tense": "Puede traer baja de vitalidad, confusión sobre tu dirección personal o desilusiones cuando ideales poco realistas chocan con los hechos. Cultivar el descanso, la honestidad y la creatividad evita caer en evasiones o victimización.",
+        "keywords": ["sensibilización", "inspiración", "disolución del ego"]
+      },
+      "moon": {
+        "core": "Neptuno encuentra afinidad natural con la Luna natal, elevando al máximo la sensibilidad emocional, la imaginación, los sueños y la empatía. Pide cuidar los límites afectivos para disfrutar de su riqueza poética sin absorber angustias ajenas.",
+        "conjunction": "Sumerge tu mundo emocional en una etapa de gran receptividad, romanticismo, intuición y anhelo de paz espiritual. Abre un nuevo ciclo afectivo muy sensible donde conviene discernir entre verdadera empatía e idealización.",
+        "harmonious": "Nutre el ánimo con calma, inspiración artística, sueños reveladores y una calidez compasiva que enriquece la vida familiar e íntima. Favorece la sanación emocional suave y la conexión profunda con tus afectos.",
+        "tense": "Acentúa la hipersensibilidad, la nostalgia, la confusión emocional o situaciones poco claras en el hogar y con personas cercanas. Mantener límites sanos y hábitos estables previene el desborde melancólico y las decepciones afectivas.",
+        "keywords": ["empatía", "sueños", "hipersensibilidad"]
+      },
+      "mercury": {
+        "core": "Neptuno vuelve más imaginativa y receptiva la mente de tu Mercurio natal, aunque plantea un desafío para la lógica estricta y la precisión práctica. Favorece el pensamiento simbólico y artístico mientras exige atención doble en trámites y acuerdos.",
+        "conjunction": "Abre un ciclo en el que tu pensamiento se impregna de intuición, fantasía y percepción sutil, ideal para escribir, meditar o crear en imágenes. En asuntos cotidianos exige verificar datos con calma para no distraerte ni malinterpretar acuerdos.",
+        "harmonious": "Combina lucidez e imaginación para inspirar escritos, charlas empáticas, estudios creativos y soluciones intuitivas a problemas complejos. Facilita comprender matices emocionales y comunicarte con sensibilidad y tacto.",
+        "tense": "Puede generar dispersión mental, olvidos, malentendidos, confusión en papeles o evaluaciones poco realistas de propuestas ajenas. Comprobar hechos concretos y evitar decisiones apresuradas protege frente a errores o engaños.",
+        "keywords": ["imaginación", "intuición mental", "cautela en acuerdos"]
+      },
+      "venus": {
+        "core": "Neptuno armoniza con la sensibilidad de Venus natal, despertando romanticismo, idealismo amoroso, creatividad artística y entrega compasiva. Al mismo tiempo invita a mirar con realismo afectos y finanzas para no quedar atrapado en espejismos.",
+        "conjunction": "Envuelve tus afectos y gustos en un aura de magia, enamoramiento e inspiración estética, abriendo un ciclo de amor más espiritual y sensible. En lo económico conviene mantener orden y claridad para evitar gastos confusos o expectativas irreales.",
+        "harmonious": "Regala momentos de gran inspiración artística, ternura en los vínculos y receptividad amable del entorno hacia ti. Favorece actividades culturales, gestos solidarios y un disfrute más sutil y elevado de la belleza.",
+        "tense": "Suele revelar idealizaciones amorosas, desilusiones vinculares, auto-postergación por otros o descuidos y pérdidas económicas por mala evaluación. Aceptar a las personas tal como son protege tu corazón y tus recursos.",
+        "keywords": ["romanticismo", "arte", "idealización"]
+      },
+      "mars": {
+        "core": "Neptuno diluye el impulso directo y combativo de tu Marte natal, invitando a actuar desde la inspiración, la compasión o una causa noble en lugar de la fuerza bruta. Puede disminuir el vigor físico habitual si no se respeta el ritmo interior.",
+        "conjunction": "Inicia una etapa en la que tu deseo y tu acción se orientan hacia metas creativas, espirituales o solidarias, perdiendo interés por las luchas egoístas. Pide claridad en tus objetivos para no dispersar tu energía en esfuerzos confusos.",
+        "harmonious": "Canaliza la iniciativa con suavidad, intuición y elegancia, favoreciendo proyectos artísticos, terapéuticos o de ayuda desinteresada. Permite avanzar sin fricciones innecesarias confiando en el momento oportuno.",
+        "tense": "Puede provocar fatiga, desgano, sensación de falta de dirección o frustración cuando las acciones no producen resultados inmediatos y concretos. Evitar evasiones, acciones encubiertas o acuerdos poco claros te ayuda a preservar tu energía.",
+        "keywords": ["acción inspirada", "causas nobles", "falta de vitalidad"]
+      },
+      "jupiter": {
+        "core": "Neptuno amplifica los ideales, la fe y la búsqueda de sentido de tu Júpiter natal, inspirando generosidad, espiritualidad y grandes sueños. Requiere anclaje práctico para que el entusiasmo visionario no derive en fantasías sin sustento.",
+        "conjunction": "Abre un ciclo de profunda apertura espiritual, creatividad desbordante e idealismo elevado que ensancha tus horizontes interiores. Es favorable para causas humanitarias y estudios místicos, cuidando siempre el realismo en negocios o inversiones.",
+        "harmonious": "Brinda optimismo sereno, confianza intuitiva, sincronicidades oportunas e inspiración para proyectos culturales, educativos o solidarios. Facilita conectar con guías, espacios espirituales y una visión más compasiva de la vida.",
+        "tense": "Aumenta el riesgo de exagerar expectativas, confiar en promesas poco claras o sufrir desilusiones por evaluar mal proyectos y negocios. Contrastar tus ideales con datos concretos preserva tu fe sin exponerte a engaños.",
+        "keywords": ["idealismo", "espiritualidad", "discernimiento"]
+      },
+      "saturn": {
+        "core": "Neptuno representa una etapa delicada para Saturno natal porque disuelve certezas rígidas, estructuras materiales y formas tradicionales de control. Su propósito es flexibilizar tus límites para unir solidez práctica con sensibilidad y propósito espiritual.",
+        "conjunction": "Marca un proceso lento en el que viejas estructuras laborales o personales pierden consistencia para que construyas metas más acordes a tus ideales verdaderos. Puede sentirse incertidumbre temporal mientras aprendes a combinar disciplina e intuición.",
+        "harmonious": "Ayuda a dar forma concreta a sueños creativos, proyectos espirituales o iniciativas de servicio mediante paciencia y organización realista. Permite disolver miedos antiguos con serenidad sin perder estabilidad material.",
+        "tense": "Suele vivirse como desorientación, desgaste, disolución de estructuras materiales o temor ante situaciones que escapan a tu control habitual. Soltar la rigidez y revisar cuentas y compromisos con transparencia evita pérdidas y agotamiento.",
+        "keywords": ["disolución de estructuras", "flexibilidad", "concreción de ideales"]
+      },
+      "uranus": {
+        "core": "Neptuno entra en diálogo generacional con tu Urano natal, personalizándose en la casa que este ocupa al mezclar sensibilidad sutil e impulso de libertad. Puede inspirar visiones originales o generar climas confusos alrededor de tus cambios.",
+        "conjunction": "Abre una etapa prolongada de inspiración innovadora donde la intuición espiritual renueva tus ideales de independencia en el área natal de Urano. Pide discernimiento para distinguir corazonadas lúcidas de fugas utópicas.",
+        "harmonious": "Combina creatividad imaginativa y originalidad para abrir caminos alternativos, intereses espirituales o cambios amables en la casa natal de Urano. Favorece la intuición rápida y la apertura a perspectivas más humanas.",
+        "tense": "Puede introducir enredos o incertidumbre en el ámbito de tu Urano natal que complican tu libertad y precipitan cambios inesperados. Mantener claridad en tus acuerdos evita tomar decisiones drásticas movido por la confusión.",
+        "keywords": ["intuición original", "incertidumbre", "cambios sutiles"]
+      },
+      "neptune": {
+        "core": "Neptuno activa su propia posición natal marcando etapas generacionales de evolución espiritual y reevaluación de ideales en la casa implicada. Invita a revisar qué sueños siguen vivos y cuáles necesitan transformarse con madurez.",
+        "conjunction": "Simboliza un ciclo vital completo de apertura hacia lo trascendente que disuelve viejos apegos y renueva la sensibilidad profunda. Invita a honrar la compasión y la creatividad sin perder pie en lo cotidiano.",
+        "harmonious": "Favorece momentos de calma interior, inspiración artística y sintonía armónica con tus ideales más genuinos en el ámbito natal de Neptuno. Ayuda a integrar aprendizajes espirituales con serenidad y empatía.",
+        "tense": "Señala etapas generacionales de desencanto frente a ilusiones antiguas o búsqueda profunda de sentido cuando las metas previas se sienten vacías. Atravesar la incertidumbre con honestidad abre una conexión más madura y real con tu espiritualidad.",
+        "keywords": ["ciclo espiritual", "revisión de sueños", "compasión"]
+      },
+      "pluto": {
+        "core": "Neptuno se relaciona generacionalmente con tu Plutón natal, suavizando su intensidad y cobrando relevancia personal en la casa que Plutón ocupa. Invita a transformar el deseo de control en entrega consciente y comprensión más profunda.",
+        "conjunction": "Marca un proceso sutil y hondo que disuelve viejas compulsiones en el área de tu Plutón natal para abrir espacio a una sensibilidad renovada. Pide paciencia frente a cambios silenciosos cuyo sentido se revela con el tiempo.",
+        "harmonious": "Aporta una valiosa sintonía entre intuición profunda, capacidad terapéutica y regeneración emocional en el sector natal de Plutón. Favorece procesos espirituales y creativos de gran hondura sin sobresaltos.",
+        "tense": "Puede sacar a la superficie confusiones profundas, miedos difusos o desengaños ligados a dinámicas de poder en la casa de tu Plutón natal. Sostener la honestidad y evitar la evasión permite depurar esas emociones con lucidez.",
+        "keywords": ["transformación sutil", "entrega", "percepción profunda"]
+      },
+      "ac": {
+        "core": "Neptuno en contacto con el Ascendente sensibiliza intensamente tu presencia personal y repercute en el eje de tus vínculos (Casas 1 y 7). Deja una huella duradera al abrirte a lo creativo y espiritual mientras pide paciencia frente a la incertidumbre.",
+        "conjunction": "Vuelve tu personalidad mucho más perceptiva, empática e imaginativa, marcando un período de apertura interior donde las viejas definiciones de ti mismo se flexibilizan. Conviene avanzar sin apuro en decisiones grandes y cuidar tu energía física.",
+        "harmonious": "Embellece tu manera de mostrarte al mundo con calma, empatía e inspiración artística, facilitando la receptividad amable de los demás. Favorece el inicio de prácticas espirituales y vínculos más compasivos.",
+        "tense": "Puede generar desconcierto sobre tu rumbo personal o atraer dinámicas confusas e idealizaciones en la pareja y las relaciones cercanas. Clarificar expectativas y cuidar tus límites te protege de desilusiones y auto-postergación.",
+        "keywords": ["apertura personal", "porosidad", "empatía vincular"]
+      },
+      "mc": {
+        "core": "Neptuno activando el Medio Cielo impacta el eje de tu vocación y tus raíces (Casas 10 y 4), disolviendo mandatos rígidos sobre el éxito. Invita a alinear tu profesión con tu sensibilidad, tu imaginación o un propósito de servicio.",
+        "conjunction": "Abre un ciclo en el que tus metas profesionales se vuelven más fluidas, creativas o espirituales, cuestionando ambiciones puramente convencionales. Puede traer incertidumbre temporal en tu carrera hasta descubrir una vocación más genuina.",
+        "harmonious": "Favorece la incorporación de la intuición, el arte o la vocación de ayuda en tu trabajo público con aceptación y serenidad. Aporta armonía inspirada entre tus metas exteriores y el clima emocional de tu hogar.",
+        "tense": "Suele manifestarse como confusión laboral, decepciones profesionales por expectativas poco realistas o incertidumbre en el ámbito familiar. Evitar acuerdos ambiguos y sostener pasos realistas ayuda a atravesar la niebla con integridad.",
+        "keywords": ["vocación sensible", "metas fluidas", "servicio"]
+      }
+    },
+    "uranus": {
+      "sun": {
+        "core": "Urano electrifica y despierta al Sol natal preguntando si tu forma actual de expresarte y dirigir tu vida sigue siendo auténtica. Impulsa una fuerte necesidad de libertad, renovación e independencia personal.",
+        "conjunction": "Inicia una etapa vibrante de despertar personal y reinvención en la que te atreves a romper rutinas estrechas para vivir con mayor originalidad. Suelen surgir cambios inesperados y propuestas excitantes que aceleran tu evolución.",
+        "harmonious": "Aporta chispa creativa, claridad innovadora y oportunidades refrescantes para actualizar tus proyectos y ganar independencia sin sobresaltos. Favorece el aprendizaje de nuevos métodos y una expresión personal más libre.",
+        "tense": "Provoca fuerte inquietud, impaciencia y choques con estructuras o personas que limitan tu libertad, pudiendo precipitar cambios abruptos. Responder con creatividad y flexibilidad evita cortes reactivos y abre un camino mucho más propio.",
+        "keywords": ["despertar", "libertad personal", "reinvención"]
+      },
+      "moon": {
+        "core": "Urano sacude los hábitos emocionales, las dependencias afectivas y la zona de confort simbolizados por tu Luna natal. Busca liberar viejos apegos familiares o cotidianos para renovar tu forma de sentir y habitar tu espacio.",
+        "conjunction": "Trae cambios súbitos en el hogar, la familia o tu vida emocional que te liberan de rutinas afectivas estancadas. Abre un ciclo de mayor independencia interna donde aprendes a sostenerte con más libertad y frescura.",
+        "harmonious": "Permite renovar con agrado tu vida doméstica, modernizar tus hábitos y ganar desapego saludable frente a viejas preocupaciones emocionales. Favorece encuentros estimulantes y cambios hogareños refrescantes.",
+        "tense": "Despierta nerviosismo, inestabilidad emocional, sensación de desarraigo o alteraciones inesperadas en la convivencia y la familia. Dar aire a tus emociones y evitar decisiones impulsivas permite atravesar el remezón con lucidez.",
+        "keywords": ["liberación emocional", "cambios hogareños", "desapego"]
+      },
+      "mercury": {
+        "core": "Urano acelera y electrifica tu Mercurio natal, abriendo la mente a ideas originales, comprensiones súbitas y nuevos lenguajes o tecnologías. Invita a cuestionar pensamientos repetitivos y a comunicarte con mayor libertad.",
+        "conjunction": "Inaugura un período de notable ingenio, destellos intuitivos y apertura intelectual para estudiar disciplinas innovadoras o renovar tu forma de comunicar. Tu mente busca información fresca y soluciones distintas a las habituales.",
+        "harmonious": "Estimula la agilidad mental, el aprendizaje rápido, las conversaciones reveladoras y la llegada de noticias u oportunidades inesperadas a tu favor. Es excelente para proyectos tecnológicos, escritura original y cambios prácticos.",
+        "tense": "Puede generar sobrecarga nerviosa, impaciencia al hablar, discusiones bruscas o imprevistos en trámites, traslados y comunicaciones. Bajar el ritmo y ordenar tus ideas transforma la agitación mental en creatividad útil.",
+        "keywords": ["ingenio", "ideas súbitas", "innovación mental"]
+      },
+      "venus": {
+        "core": "Urano cuestiona si tus vínculos, gustos y acuerdos económicos simbolizados por Venus natal siguen vivos o se han vuelto rutinarios. Trae aire fresco, sorpresas afectivas y deseo de mayor libertad en el amor y los valores.",
+        "conjunction": "Abre una etapa excitante de renovación en tu vida afectiva, creativa y financiera, atrayendo personas originales o nuevas formas de disfrutar. Si un vínculo estaba enquistado, pide actualizar sus acuerdos para respirar con autenticidad.",
+        "harmonious": "Aporta frescura, diversión, encuentros estimulantes y oportunidades creativas o económicas fuera de lo común que renuevan tu entusiasmo. Facilita acuerdos más libres y modernos dentro de tus relaciones existentes.",
+        "tense": "Suele tensar relaciones atrapadas en la rutina, provocar altibajos afectivos o imprevistos financieros que exigen revisar tus valores. Evitar la frialdad afectiva o cortes por pura rebeldía permite renovar el vínculo con conciencia.",
+        "keywords": ["aire fresco afectivo", "sorpresas", "libertad vincular"]
+      },
+      "mars": {
+        "core": "Urano electrifica el impulso, el deseo y la acción de tu Marte natal, multiplicando la necesidad de autonomía, audacia y movimiento rápido. Demanda canalizar esta alta carga energética de modo constructivo y prudente.",
+        "conjunction": "Enciende una energía potente e intrépida para lanzar proyectos innovadores, romper bloqueos y actuar con total independencia. Al mismo tiempo exige cautela frente al apuro excesivo para prevenir imprudencias o accidentes.",
+        "harmonious": "Brinda iniciativa ágil, coraje inventivo y capacidad para resolver desafíos con métodos originales y rápidos. Favorece avances dinámicos en proyectos independientes y una renovada vitalidad física.",
+        "tense": "Eleva la impaciencia, la irritabilidad, las reacciones impulsivas y el riesgo de rupturas bruscas o accidentes por exceso de velocidad. Descargar la tensión con actividad consciente y pausas estratégicas evita decisiones destructivas.",
+        "keywords": ["audacia", "impulso eléctrico", "independencia"]
+      },
+      "jupiter": {
+        "core": "Urano despierta nuevas posibilidades en tu Júpiter natal, expandiendo tus horizontes mediante cambios repentinos, viajes, estudios o golpes de ingenio. Impulsa a salir de esquemas estrechos para abrazar una visión más libre del futuro.",
+        "conjunction": "Abre un ciclo estimulante de oportunidades inesperadas, saltos de crecimiento y liberación frente a limitaciones antiguas. Favorece emprendimientos originales, viajes reveladores y una renovación audaz de tu filosofía de vida.",
+        "harmonious": "Acelera circunstancias a tu favor trayendo propuestas excitantes, contactos originales y avances felices en estudios, viajes o proyectos. Combina optimismo e innovación para dar un salto cualitativo con fluidez.",
+        "tense": "Puede incitar a tomar riesgos desmedidos, cambiar de rumbo por impaciencia o chocar con normas legales y creencias establecidas. Equilibrar tu sed de libertad con un mínimo de prudencia evita sobresaltos innecesarios.",
+        "keywords": ["oportunidades súbitas", "expansión libre", "innovación"]
+      },
+      "saturn": {
+        "core": "Urano confronta las estructuras, reglas y seguridades de tu Saturno natal para modernizar aquello que se ha vuelto demasiado rígido. Busca un equilibrio creativo entre la necesidad de estabilidad y el impulso de renovación.",
+        "conjunction": "Inicia una reestructuración innovadora en tu trabajo y responsabilidades, reemplazando métodos caducos por sistemas más ágiles y propios. Permite construir nuevas bases que integren orden y libertad.",
+        "harmonious": "Facilita introducir mejoras tecnológicas, cambios laborales ordenados y reformas prácticas que modernizan tu vida sin perder estabilidad. Une disciplina e ingenio para materializar proyectos originales con éxito.",
+        "tense": "Genera una fuerte fricción entre el deseo de cortar con todo y el miedo a perder seguridad, produciendo estrés o quiebres de estructuras rígidas. Actualizar paso a paso tus compromisos evita shocks y libera tensiones acumuladas.",
+        "keywords": ["modernización", "cambio estructural", "libertad y orden"]
+      },
+      "uranus": {
+        "core": "Urano activa su propia posición natal marcando hitos generacionales de libertad y autenticidad (como las crisis creativas de los veintiuno y cuarenta y dos años) focalizados en su casa natal. Invita a revisar cuánto te pareces a la vida que eliges.",
+        "conjunction": "Representa el retorno completo del ciclo uraniano, despertando una profunda libertad mental y desapego frente a viejas convenciones. Abre espacio para vivir con autenticidad renovada en el sector natal implicado.",
+        "harmonious": "Ofrece ventanas de renovación serena, actualización de intereses y sensación de estar alineado con tu propia originalidad. Facilita cambios oportunos en el ámbito natal de Urano sin generar caos.",
+        "tense": "Marca puntos de inflexión biográficos intensos que cuestionan rutinas vitales y exigen recuperar autenticidad, creatividad e independencia. Encarar los cambios con lucidez evita rupturas impulsivas y rejuvenece tu proyecto de vida.",
+        "keywords": ["ciclo de libertad", "autenticidad", "punto de inflexión"]
+      },
+      "neptune": {
+        "core": "Urano se conecta a nivel generacional con tu Neptuno natal, personalizándose a través de la casa donde este reside. Despierta intuiciones súbitas que sacuden viejas fantasías y renuevan tu sensibilidad creativa o espiritual.",
+        "conjunction": "Inaugura un ciclo en el que ideales e imaginación se actualizan de manera original, abriendo nuevas búsquedas espirituales o artísticas en la casa natal de Neptuno. Invita a unir inspiración con lucidez mental.",
+        "harmonious": "Facilita despertares intuitivos, creatividad vanguardista y una liberación amable de confusiones pasadas en el ámbito de tu Neptuno natal. Conecta inspiración e ingenio de manera fluida y estimulante.",
+        "tense": "Sacude idealizaciones estancadas y puede provocar nerviosismo, desorientación súbita o cambios inesperados en temas ligados a tu Neptuno natal. Aceptar la verdad que sale a la luz te libera de falsas expectativas.",
+        "keywords": ["despertar intuitivo", "creatividad nueva", "claridad súbita"]
+      },
+      "pluto": {
+        "core": "Urano dialoga generacionalmente con tu Plutón natal y se expresa en forma personal mediante la casa que Plutón ocupa. Acelera procesos profundos de liberación que rompen ataduras arraigadas.",
+        "conjunction": "Activa un impulso radical de renovación en el ámbito natal de Plutón, empujando a soltar viejas estructuras de control para abrir un ciclo mucho más libre. Combina profundidad e intrepidez.",
+        "harmonious": "Potencia tu capacidad para ejecutar cambios profundos y modernizaciones estratégicas en la casa natal de Plutón con notable lucidez. Favorece la liberación de hábitos limitantes de forma constructiva.",
+        "tense": "Intensifica la presión por romper con situaciones asfixiantes en el sector de tu Plutón natal, pudiendo detonar giros abruptos o choques de poder. Canalizar esa energía hacia reformas conscientes evita explosiones innecesarias.",
+        "keywords": ["liberación profunda", "ruptura de ataduras", "renovación"]
+      },
+      "ac": {
+        "core": "Urano tocando el Ascendente electrifica toda tu carta y activa de lleno el eje identidad-vínculos (Casas 1 y 7). Trae un fuerte impulso de libertad personal que transforma tu imagen, tu ritmo de vida y tus relaciones.",
+        "conjunction": "Marca un despertar personal contundente que te lleva a renovar tu imagen, tus decisiones y tu forma de estar en el mundo con audacia. Este giro hacia la autenticidad repercute directamente en tu pareja y tus acuerdos vinculares.",
+        "harmonious": "Aporta frescura, carisma original y circunstancias que se aceleran a tu favor tanto en proyectos propios como en encuentros estimulantes. Permite introducir cambios positivos en tu estilo de vida con naturalidad.",
+        "tense": "Desencadena inquietud, necesidad urgente de aire o giros inesperados provenientes de tu pareja, socios o entorno cercano. Mantener apertura al cambio sin cortar por puro impulso permite actualizar tu vida y tus lazos.",
+        "keywords": ["renovación personal", "giros inesperados", "independencia"]
+      },
+      "mc": {
+        "core": "Urano en aspecto al Medio Cielo sacude el eje profesional y familiar (Casas 10 y 4) para liberar tu vocación de mandatos que ya quedaron viejos. Impulsa cambios innovadores en tu carrera, tu proyección pública y tu base doméstica.",
+        "conjunction": "Señala un punto de inflexión laboral y público que puede traer un giro vocacional, mayor independencia profesional o un proyecto original muy propio. También remueve la dinámica hogareña para adaptarla a tu nueva libertad.",
+        "harmonious": "Abre puertas profesionales inesperadas, propuestas modernas y avances estimulantes que te permiten mostrar tu originalidad ante el mundo. Facilita cambios favorables tanto en el trabajo como en el hogar.",
+        "tense": "Genera tensión en tu carrera, choques con autoridades o cambios imprevistos en el empleo y la vivienda cuando te aferras a estructuras rígidas. Flexibilizar tu rumbo te permite pasar del sobresalto a una dirección mucho más auténtica.",
+        "keywords": ["giro vocacional", "innovación laboral", "libertad pública"]
+      }
+    },
+    "chiron": {
+      "sun": {
+        "core": "Quirón pone a prueba la identidad y la confianza del Sol natal tocando viejas heridas de inadecuación para despertar tu resiliencia. Invita a revisar duelos pasados y a aceptar tu humanidad con mayor autenticidad y compasión.",
+        "conjunction": "Inicia una etapa iniciática en la que emergen vulnerabilidades ligadas a tu autoestima o propósito vital para ser sanadas conscientemente. Al atravesar el proceso descubres recursos internos antes no utilizados y una fuerza más genuina.",
+        "harmonious": "Facilita procesos terapéuticos, el encuentro con maestros o guías oportunos y una valiosa capacidad para transformar experiencias dolorosas en sabiduría personal. Fortalece tu confianza desde la aceptación realista.",
+        "tense": "Puede reactivar sentimientos de vergüenza, duda sobre tu valía o heridas ligadas a figuras paternas y de autoridad que piden elaboración. Escuchar ese dolor sin aislarte abre la puerta a una profunda reparación personal.",
+        "keywords": ["sanación de identidad", "resiliencia", "aceptación"]
+      },
+      "moon": {
+        "core": "Quirón toca las fibras más sensibles de tu Luna natal, activando memorias emocionales antiguas, duelos familiares y necesidades afectivas no resueltas. Su propósito es sanar el mundo íntimo y despertar una empatía más compasiva.",
+        "conjunction": "Saca a la superficie heridas tempranas vinculadas al cuidado, la familia o la pertenencia para que reciban atención consciente. Aunque al inicio resulte conmovedor, abre un ciclo de reparación sistémica y mayor contención propia.",
+        "harmonious": "Brinda una sensibilidad terapéutica muy fértil, facilitando el perdón, la sanación de vínculos familiares y el apoyo de personas protectoras. Ayuda a transformar viejos dolores emocionales en capacidad de escuchar y acompañar.",
+        "tense": "Reactiva angustias pasadas, sensación de vulnerabilidad afectiva o tendencia a encerrarte en soledad frente a desencuentros familiares. Pedir ayuda, hablar de lo que duele y cuidar tu cuerpo evita somatizaciones y aislamiento.",
+        "keywords": ["reparación emocional", "duelos familiares", "empatía"]
+      },
+      "mercury": {
+        "core": "Quirón interpela la mente y la expresión de tu Mercurio natal, iluminando viejas inseguridades al comunicarte o pensamientos ligados a heridas no elaboradas. Favorece la búsqueda intelectual, el aprendizaje terapéutico y el diálogo sanador.",
+        "conjunction": "Abre un proceso para poner en palabras dolores guardados, secretos familiares que liberan o aprendizajes que redefinen tu manera de pensar. Te impulsa a estudiar y explorar temas profundos que den sentido a tu experiencia.",
+        "harmonious": "Estimula la lucidez empática, el diálogo reparador y el encuentro con lecturas, terapias o maestros que aportan respuestas muy claras. Tus palabras adquieren una gran capacidad para orientar y aliviar a otros.",
+        "tense": "Puede despertar dudas sobre tu criterio, recuerdos dolorosos que ocupan tu mente o comunicaciones ásperas donde te sientes incomprendido. Expresar tu vulnerabilidad con honestidad desarma viejas corazas mentales.",
+        "keywords": ["diálogo sanador", "aprendizaje profundo", "escucha"]
+      },
+      "venus": {
+        "core": "Quirón toca los temas afectivos, la autovaloración y los vínculos de tu Venus natal, examinando duelos amorosos o heridas de rechazo. Invita a sanar la forma en que te valoras para amar desde un lugar más honesto y libre.",
+        "conjunction": "Señala una fase sensible en el amor y la autoestima donde emergen viejas marcas vinculares para ser comprendidas y reparadas. Abre un nuevo ciclo afectivo más compasivo, realista y conectado con tu verdadero valor.",
+        "harmonious": "Favorece la reconciliación, el perdón en vínculos cercanos y el acercamiento a personas o espacios creativos que nutren tu corazón. Ayuda a reparar tu relación con el placer, el afecto y los recursos personales.",
+        "tense": "Puede reactivar miedos al rechazo, comparaciones dolorosas, pérdidas afectivas o dudas sobre merecer cariño y abundancia. Reconocer esas heridas sin cerrarte al afecto te permite construir lazos mucho más sanos.",
+        "keywords": ["sanación afectiva", "autovaloración", "perdón"]
+      },
+      "mars": {
+        "core": "Quirón pone a prueba la autoafirmación, el deseo y la capacidad de acción de tu Marte natal, sacando a la luz viejas inhibiciones o enojos heridos. Enseña a ejercer tu fuerza con conciencia, valentía y cuidado por tus límites.",
+        "conjunction": "Abre un ciclo iniciático para sanar heridas ligadas a la impotencia, la rabia o la dificultad para defender tu espacio. Al elaborar ese dolor recuperas una iniciativa más serena, valiente y alineada con tu propósito.",
+        "harmonious": "Aporta coraje reparador para tomar decisiones saludables, encarar tratamientos o procesos terapéuticos y defender causas justas con empatía. Canaliza la energía física hacia la superación y el aprendizaje.",
+        "tense": "Puede despertar frustración, reactividad defensiva, agotamiento físico o la sensación de que tus esfuerzos chocan contra viejos bloqueos. Respetar tus límites corporales y trabajar el enojo conscientemente evita lesiones y desgastes.",
+        "keywords": ["coraje reparador", "límites sanos", "cuidado corporal"]
+      },
+      "jupiter": {
+        "core": "Quirón dialoga con las creencias, la fe y la búsqueda de sentido de tu Júpiter natal, invitando a sanar desencantos filosóficos o vacíos de propósito. Impulsa una exploración profunda que conecta sabiduría y compasión.",
+        "conjunction": "Abre una búsqueda sincera de maestros, aprendizajes y horizontes que den nuevo sentido a tu vida tras etapas de duda. Permite integrar tus experiencias difíciles en una filosofía personal más humana y amplia.",
+        "harmonious": "Favorece el contacto con guías generosos, estudios terapéuticos y oportunidades de crecimiento que reparan tu confianza en la vida. Inspira a compartir lo aprendido como apoyo para el camino de otros.",
+        "tense": "Puede poner a prueba tu optimismo despertando escepticismo, sensación de vacío de sentido o choques con creencias heredadas que ya no consuelan. Investigar con apertura te conduce a una fe más madura y auténtica.",
+        "keywords": ["búsqueda de sentido", "maestros", "sabiduría"]
+      },
+      "saturn": {
+        "core": "Quirón conecta con su propia raíz disciplinada en tu Saturno natal, examinando estructuras, deberes y viejas heridas frente a la exigencia o la autoridad. Propone transformar las limitaciones en maestría y resiliencia.",
+        "conjunction": "Inicia una revisión profunda de tus límites, responsabilidades y defensas construidas para protegerte del dolor. Te invita a soltar corazas rígidas para levantar estructuras de vida más sanas y verdaderas.",
+        "harmonious": "Combina disciplina y capacidad de sanación para superar obstáculos con paciencia, constancia y acompañamiento adecuado. Favorece la consolidación de aprendizajes exigentes y la reparación de vínculos con figuras de autoridad.",
+        "tense": "Puede acentuar el peso del deber, la autocrítica severa, síntomas físicos por tensión acumulada o la sensación de insuficiencia frente a metas exigentes. Tratar tus límites con compasión en lugar de castigo destraba el crecimiento.",
+        "keywords": ["maestría", "límites conscientes", "reparación estructural"]
+      },
+      "uranus": {
+        "core": "Quirón activa un diálogo profundo con tu Urano natal en la casa donde reside, tocando heridas ligadas a sentirte distinto o excluido. Invita a sanar esa diferencia convirtiéndola en originalidad y libertad consciente.",
+        "conjunction": "Despierta una comprensión repentina sobre viejos condicionamientos en el área natal de Urano, abriendo un camino de búsqueda personal más libre. Permite reconciliarte con tu singularidad sin sentirte inadecuado.",
+        "harmonious": "Favorece soluciones creativas, enfoques terapéuticos innovadores y amistades comprensivas que acompañan tus procesos en la casa natal de Urano. Ayuda a liberar bloqueos antiguos con frescura e ingenio.",
+        "tense": "Puede reactivar tensiones entre tu deseo de independencia y el temor al rechazo o a la soledad en el sector de tu Urano natal. Aceptar tu diferencia sin aislarte convierte la incomodidad en autenticidad liberadora.",
+        "keywords": ["singularidad", "sanación creativa", "pertenencia"]
+      },
+      "neptune": {
+        "core": "Quirón toca la sensibilidad espiritual y emocional de tu Neptuno natal, personalizándose según la casa que ocupa. Invita a sanar viejas desilusiones o sacrificios excesivos para cultivar una compasión lúcida.",
+        "conjunction": "Abre una etapa muy sensible de búsqueda interior, sanación espiritual y comprensión de heridas sutiles en el ámbito natal de Neptuno. Favorece terapias integrales y el descubrimiento de empatía profunda.",
+        "harmonious": "Aporta consuelo interior, inspiración sanadora y una notable capacidad para perdonar y acompañar dolores propios y ajenos. Conecta sensibilidad espiritual con recursos concretos de alivio.",
+        "tense": "Puede sacar a la luz angustias difusas, cansancio emocional o desengaños que piden discernimiento en el área de tu Neptuno natal. Buscar contención real y evitar la evasión transforma la vulnerabilidad en sabiduría.",
+        "keywords": ["compasión lúcida", "sanación espiritual", "consuelo"]
+      },
+      "pluto": {
+        "core": "Quirón dialoga con la hondura de tu Plutón natal en la casa donde se ubica, tocando heridas profundas, duelos silenciados y memorias de pérdida. Promueve una intensa reparación psicológica y resiliencia.",
+        "conjunction": "Marca un proceso hondo de elaboración de duelos antiguos y liberación de dolores reprimidos en el sector natal de Plutón. Al atravesarlo emerge una enorme fortaleza interior y capacidad regeneradora.",
+        "harmonious": "Favorece terapias profundas, cierre sano de etapas dolorosas y transformación de traumas pasados en herramientas de ayuda y fortaleza. Aporta claridad para sanar raíces psicológicas en la casa implicada.",
+        "tense": "Reactiva heridas profundas, sensación de pérdida o miedo a la vulnerabilidad en el ámbito de tu Plutón natal. Aceptar acompañamiento y mirar el dolor sin luchas de poder permite una liberación duradera.",
+        "keywords": ["elaboración de duelos", "resiliencia profunda", "terapia"]
+      },
+      "ac": {
+        "core": "Quirón en contacto con el Ascendente marca un hito biográfico que deja huella en tu identidad y en el eje de tus vínculos (Casas 1 y 7). Saca a la luz heridas personales o síntomas físicos que invitan a un cuidado más profundo de ti mismo.",
+        "conjunction": "Inaugura un ciclo iniciático de sanación personal donde aprendes a mostrarte más auténtico y a aceptar tus fragilidades sin vergüenza. También renueva la manera en que recibes ayuda y te vinculas con los demás.",
+        "harmonious": "Atrae aliados, guías y espacios de salud o aprendizaje que fortalecen tu presencia y reparan antiguas inseguridades personales. Favorece relaciones empáticas basadas en la escucha mutua.",
+        "tense": "Puede despertar susceptibilidad ante la mirada ajena, heridas en la pareja o síntomas físicos que alertan sobre un desgaste descuidado. Dejar de esconder tu vulnerabilidad abre paso a vínculos más honestos y protectores.",
+        "keywords": ["iniciación personal", "cuidado integral", "aliados"]
+      },
+      "mc": {
+        "core": "Quirón tocando el Medio Cielo impacta el eje de tu vocación y tus raíces familiares (Casas 10 y 4), dejando marcas significativas en tu trayectoria. Invita a sanar dudas sobre tu lugar en el mundo y a orientar tu labor hacia un propósito con sentido.",
+        "conjunction": "Marca un giro profundo en tu vocación donde tus propios aprendizajes y experiencias difíciles pueden convertirse en oficio, guía o servicio para otros. Al mismo tiempo invita a revisar heridas ligadas a la familia y a las figuras parentales.",
+        "harmonious": "Favorece el reconocimiento de tu experiencia, el encuentro con mentores profesionales y la integración armoniosa entre vocación y sanación personal. Permite construir metas laborales más acordes a tu sensibilidad.",
+        "tense": "Puede manifestarse como dudas dolorosas sobre tu dirección profesional, críticas externas o heridas familiares que repercuten en tus metas públicas. Revisar qué expectativas ajenas cargas te ayuda a elegir un camino más propio.",
+        "keywords": ["vocación sanadora", "mentores", "propósito público"]
+      }
+    },
+    "saturn": {
+      "sun": {
+        "core": "Saturno somete al Sol natal a una prueba de realidad y maduración, pidiendo disciplina, responsabilidad y coherencia entre quien eres y lo que construyes. Cosechas con claridad el fruto de tu trabajo previo y defines metas duraderas.",
+        "conjunction": "Inicia un ciclo serio de maduración personal en el que asumes nuevas responsabilidades y redefines tu propósito con realismo. Aunque el ritmo se sienta exigente o pesado al comienzo, sienta bases sólidas para tu futuro.",
+        "harmonious": "Consolida tu vitalidad, tu autoridad personal y tus proyectos mediante constancia, organización y apoyo de figuras con experiencia. Favorece logros concretos y una profunda satisfacción por el trabajo bien hecho.",
+        "tense": "Trae obstáculos, demoras, sobreexigencia o choques con autoridades que ponen a prueba tu confianza y tus planes. Aceptar el desafío con paciencia, orden y realismo fortalece tu carácter y depura lo que no tiene base firme.",
+        "keywords": ["maduración", "responsabilidad", "prueba de realidad"]
+      },
+      "moon": {
+        "core": "Saturno enfría y vuelve más sobrio el mundo emocional de la Luna natal, invitando a madurar afectivamente y a asumir responsabilidades en el hogar y la familia. Pide cuidar tu ánimo con realismo sin endurecer el corazón.",
+        "conjunction": "Marca un momento serio de maduración afectiva y responsabilidades familiares o domésticas que piden templanza y orden. Puede sentirse cierta soledad o nostalgia mientras construyes una seguridad emocional más autónoma.",
+        "harmonious": "Aporta serenidad emocional, estabilidad en el hogar y sentido práctico para organizar asuntos familiares y hábitos de cuidado. Favorece compromisos afectivos serios y una calma interna duradera.",
+        "tense": "Puede despertar tristeza, sensación de falta de apoyo, cansancio anímico o cargas familiares que pesan sobre tu bienestar cotidiano. Poner límites claros y atender tus necesidades reales evita la depresión y la frialdad defensiva.",
+        "keywords": ["sobriedad emocional", "deberes familiares", "estabilidad"]
+      },
+      "mercury": {
+        "core": "Saturno exige rigor, concentración y realismo al pensamiento y la comunicación de tu Mercurio natal. Es ideal para estudiar a fondo, planificar estrategias y respaldar tus ideas con hechos concretos.",
+        "conjunction": "Concentra tu mente en tareas serias, estudios exigentes, acuerdos formales o decisiones que requieren máxima responsabilidad. Aunque el ritmo mental se vuelva más lento, tus conclusiones ganan profundidad y solidez.",
+        "harmonious": "Favorece la organización intelectual, la memoria práctica, la escritura estructurada y las negociaciones claras y duraderas. Permite tomar decisiones sensatas y planificar proyectos con notable precisión.",
+        "tense": "Introduce restricciones, demoras en trámites, autocrítica mental o dificultades para expresarte con libertad y ligereza. Evitar el pesimismo y revisar cada detalle con método convierte las trabas en criterio firme.",
+        "keywords": ["rigor mental", "concentración", "restricciones"]
+      },
+      "venus": {
+        "core": "Saturno evalúa la solidez de tus vínculos, tu autoestima y tu situación económica simbolizados por Venus natal. Distingue lo verdaderamente valioso de lo pasajero, pidiendo lealtad, sobriedad y madurez en el amor y el dinero.",
+        "conjunction": "Inicia una etapa de mayor seriedad y compromiso en relaciones y finanzas, ya sea formalizando un vínculo sólido o cerrando lo que carecía de base. En lo económico invita a administrar tus recursos con prudencia y visión de largo plazo.",
+        "harmonious": "Consolida afectos estables, acuerdos financieros confiables y relaciones basadas en el respeto, la lealtad y el apoyo mutuo. Favorece inversiones prudentes y un disfrute sereno de logros duraderos.",
+        "tense": "Puede traer frialdad afectiva, distanciamiento en la pareja, restricciones económicas o sensación de no sentirte suficientemente valorado. Revisar expectativas y actuar con honestidad madura fortalece tu autoestima y tus acuerdos.",
+        "keywords": ["compromiso", "sobriedad financiera", "evaluación afectiva"]
+      },
+      "mars": {
+        "core": "Saturno frena y disciplina la energía en acción de tu Marte natal, pidiendo paciencia, estrategia y esfuerzo dosificado en lugar de apuro. Enseña a dirigir la fuerza hacia metas concretas que resistan el paso del tiempo.",
+        "conjunction": "Marca el comienzo de un trabajo exigente y sostenido donde tu energía debe enfocarse con precisión para superar pruebas prácticas. Aunque inicialmente sientas lentitud o freno, construyes una resistencia admirable.",
+        "harmonious": "Combina empuje y disciplina para ejecutar tareas difíciles con eficiencia, estrategia y constancia sin desperdiciar vitalidad. Es excelente para consolidar proyectos laborales y logros físicos medidos.",
+        "tense": "Genera una intensa frustración por sentir bloqueos, demoras o choques con límites y autoridades que frenan tu avance. Reducir la impaciencia y corregir tus métodos te permite superar el obstáculo sin desgastarte ni lesionarte.",
+        "keywords": ["disciplina activa", "resistencia", "fricción y freno"]
+      },
+      "jupiter": {
+        "core": "Saturno aporta estructura realista a la expansión y las metas de tu Júpiter natal, pidiendo dar forma concreta a tus ideales y moderar excesos. Equilibra optimismo y prudencia para construir crecimiento duradero.",
+        "conjunction": "Abre un ciclo clave donde las oportunidades de crecimiento se concretan mediante planificación seria, estudio riguroso y responsabilidad. Te invita a elegir un proyecto viable y comprometerte con él a largo plazo.",
+        "harmonious": "Favorece el progreso sostenido en la carrera, las inversiones prudentes, los estudios formales y las metas que requieren tanto visión como método. Lo que edificas ahora tiene gran estabilidad y proyección.",
+        "tense": "Produce tironeo entre las ganas de expandirte y las restricciones prácticas, demoras burocráticas o límites financieros del momento. Ajustar ambiciones excesivas a pasos realistas evita frustraciones y asegura bases firmes.",
+        "keywords": ["crecimiento ordenado", "prudencia", "concreción"]
+      },
+      "saturn": {
+        "core": "Saturno completa hitos de su ciclo de casi treinta años sobre su propia posición natal (cuadraturas, oposición y retorno), marcando evaluaciones decisivas de madurez. Revisa qué estructuras sostienen tu vida y cuáles deben reorganizarse.",
+        "conjunction": "Señala el retorno de Saturno, un gran punto de inflexión vital que cierra un ciclo de veintinueve años y abre una etapa de plena responsabilidad adulta. Pide asumir compromisos auténticos y consolidar tu propio camino.",
+        "harmonious": "Acompaña etapas de equilibrio constructivo en las que recoges frutos estables de tu constancia previa y organizas con acierto tus siguientes pasos. Aporta serenidad, realismo y sensación de crecimiento sostenido.",
+        "tense": "Marca crisis de ajuste dentro del ciclo saturnino que ponen a prueba tus responsabilidades laborales, tus límites y las decisiones tomadas años atrás. Reordenar prioridades con honestidad consolida tu madurez para la siguiente fase.",
+        "keywords": ["ciclo de madurez", "reorganización", "cosecha"]
+      },
+      "uranus": {
+        "core": "Saturno interactúa con tu Urano natal poniendo a prueba tus proyectos de libertad e innovación en la casa donde Urano se encuentra. Invita a dar estructura realista a tus ideas originales para que puedan sostenerse en el tiempo.",
+        "conjunction": "Inicia una etapa para disciplinar y materializar cambios originales en el ámbito natal de Urano, uniendo creatividad y método práctico. Permite transformar inquietudes sueltas en proyectos concretos.",
+        "harmonious": "Brinda una combinación muy productiva de ingenio y organización para modernizar tus metas con estabilidad y buenos resultados. Facilita cambios graduales pero firmes en la casa natal de Urano.",
+        "tense": "Genera tensión entre tus deseos de independencia y las obligaciones, normas o demoras externas en el sector de tu Urano natal. Evitar tanto la rigidez como la rebeldía apresurada ayuda a encontrar salidas viables.",
+        "keywords": ["estructura innovadora", "límites", "ajuste práctico"]
+      },
+      "neptune": {
+        "core": "Saturno confronta con hechos concretos los sueños, ideales y sensibilidades de tu Neptuno natal en la casa que este ocupa. Pide bajar a tierra tus proyectos inspirados y disipar ilusiones poco prácticas.",
+        "conjunction": "Inaugura un ciclo de prueba realista para tus ideales en el ámbito natal de Neptuno, permitiendo concretar lo viable y soltar fantasías sin sustento. Exige claridad, disciplina y pies en la tierra.",
+        "harmonious": "Ayuda a dar forma organizada a talentos artísticos, búsquedas espirituales o iniciativas de servicio en la casa natal de Neptuno. Aporta serenidad práctica para materializar sueños con paciencia.",
+        "tense": "Puede traer desengaños realistas, fatiga o sensación de freno cuando las expectativas previas chocan con límites materiales. Revisar cuentas y compromisos con transparencia convierte la incertidumbre en claridad.",
+        "keywords": ["realismo", "bajar a tierra", "claridad práctica"]
+      },
+      "pluto": {
+        "core": "Saturno pone a prueba la resistencia y los límites de tu Plutón natal en la casa donde reside, exigiendo madurez frente a cambios profundos. Combina disciplina y poder transformador para construir bases muy sólidas.",
+        "conjunction": "Abre una etapa exigente de reestructuración y trabajo concentrado en el sector natal de Plutón para cerrar lo agotado con rigor. Demanda paciencia y responsabilidad frente a decisiones de gran peso.",
+        "harmonious": "Fortalece tu determinación, estrategia y capacidad de trabajo profundo para consolidar transformaciones duraderas en la casa natal de Plutón. Favorece logros serios y dominio consciente de situaciones complejas.",
+        "tense": "Puede manifestarse como fuerte presión externa, bloqueos rígidos o choques con estructuras de poder en el ámbito de tu Plutón natal. Actuar con integridad y constancia sin aferrarte al control te permite superar la prueba.",
+        "keywords": ["temple", "reestructuración", "trabajo profundo"]
+      },
+      "ac": {
+        "core": "Saturno sobre el Ascendente señala un momento decisivo cada casi treinta años que activa el eje identidad-vínculos (Casas 1 y 7). Redefine tu relación con la autoridad, tu disciplina personal y la madurez de tus compromisos.",
+        "conjunction": "Inicia un nuevo ciclo personal donde te confrontas con la realidad de quién eres y asumes plena responsabilidad por el carácter que quieres construir. Puede comenzar con cansancio o seriedad y consolidarse en firme autoconfianza.",
+        "harmonious": "Aporta aplomo, estabilidad física y mental, credibilidad ante los demás y acuerdos maduros en tu pareja o sociedades. Es ideal para estructurar proyectos personales con resultados duraderos.",
+        "tense": "Plantea exigencias personales o pruebas de compromiso y objetividad en la pareja y el trato con el entorno. Sostener límites claros y responder con seriedad fortalece tanto tu autonomía como la calidad de tus vínculos.",
+        "keywords": ["nuevo ciclo personal", "autoridad propia", "compromiso"]
+      },
+      "mc": {
+        "core": "Saturno en aspecto al Medio Cielo evalúa el eje profesional y familiar (Casas 10 y 4), cosechando lo sembrado en tu trayectoria. Consolida logros construidos con seriedad o marca los ajustes necesarios para madurar tu vocación.",
+        "conjunction": "Marca un hito de máxima responsabilidad y visibilidad profesional, consolidando prestigio si trabajaste con disciplina o imponiendo un replanteo realista de metas. También cobra peso el cuidado del orden familiar y las obligaciones con padres.",
+        "harmonious": "Favorece ascensos merecidos, estabilidad laboral, buena relación con autoridades y bases sólidas tanto en tu carrera como en tu hogar. Tu esfuerzo constante recibe reconocimiento concreto.",
+        "tense": "Trae cargas laborales pesadas, demoras en metas públicas, choques con superiores o responsabilidades familiares que exigen reorganizar tu tiempo. Asumir el trabajo con estrategia y definir objetivos auténticos supera el desgaste.",
+        "keywords": ["prestigio", "responsabilidad laboral", "consolidación"]
+      }
+    },
+    "jupiter": {
+      "sun": {
+        "core": "Júpiter expande la vitalidad, la confianza y el entusiasmo de tu Sol natal, abriendo puertas y nuevos horizontes de crecimiento. Favorece el optimismo y las oportunidades concretas cuando mantienes el sentido de la proporción.",
+        "conjunction": "Inicia un ciclo alegre y expansivo de confianza personal, proyectos ambiciosos y apertura hacia nuevas experiencias, viajes o estudios. Te sientes impulsado a salir de lo conocido y a apostar con fe por tu propio desarrollo.",
+        "harmonious": "Aporta fluidez, buena disposición del entorno, apoyo de personas influyentes y avances felices en tus metas personales y profesionales. La alegría y la claridad facilitan aprovechar oportunidades con naturalidad.",
+        "tense": "Eleva el entusiasmo pero advierte contra el exceso de confianza, la exageración o abarcar más compromisos de los que puedes cumplir. Moderar el impulso y elegir con criterio te permite aprovechar igualmente su potencial de crecimiento.",
+        "keywords": ["confianza", "expansión vital", "oportunidades"]
+      },
+      "moon": {
+        "core": "Júpiter amplía y reconforta el mundo emocional de tu Luna natal, trayendo calidez, generosidad, optimismo y bienestar en el hogar y la familia. Inspira a nutrirte de experiencias más ricas y abiertas.",
+        "conjunction": "Las emociones se expanden a través de una nueva oportunidad o cambio grato que renueva tu ánimo y tu vida familiar. Favorece mejoras en el hogar, reuniones cálidas y una mayor sensación de abundancia interior.",
+        "harmonious": "Regala bienestar anímico, armonía doméstica, generosidad en los afectos y apoyo cálido proveniente de familiares o personas cercanas. Facilita disfrutar de la vida cotidiana con alegría y tranquilidad.",
+        "tense": "Puede intensificar emociones desbordadas, autoindulgencia con la comida o gastos domésticos exagerados por optimismo apresurado. Mantener equilibrio en el hogar y en tus expectativas preserva el clima positivo.",
+        "keywords": ["bienestar emocional", "generosidad", "armonía hogareña"]
+      },
+      "mercury": {
+        "core": "Júpiter ensancha la mente, la curiosidad y el alcance comunicativo de tu Mercurio natal, favoreciendo estudios, viajes, lecturas y acuerdos. Invita a mirar el panorama amplio sin perder de vista los detalles prácticos.",
+        "conjunction": "Abre un ciclo estimulante de nuevas ideas, aprendizajes, cursos, escritura y conversaciones que amplían tus proyectos. Tus palabras transmiten confianza y resultan propicias para negociar, enseñar o planificar viajes.",
+        "harmonious": "Facilita acuerdos comerciales exitosos, exámenes, publicaciones, charlas productivas y desplazamientos que enriquecen tu horizonte. La mente combina lucidez práctica con optimismo y amplitud de miras.",
+        "tense": "Puede provocar dispersión mental, promesas exageradas, descuido de detalles en trámites o debates acalorados por exceso de convicción. Revisar los datos concretos antes de comprometerte evita errores evitables.",
+        "keywords": ["amplitud mental", "estudios", "acuerdos"]
+      },
+      "venus": {
+        "core": "Júpiter amplifica el encanto, el disfrute, la vida social y la atracción de recursos simbolizados por Venus natal. Es uno de los tránsitos más placenteros para el amor, la creatividad y las oportunidades materiales.",
+        "conjunction": "Trae un soplo de alegría, romanticismo, sociabilidad y posibles mejoras financieras o gestos generosos hacia ti. Abre una fase muy grata para celebrar, disfrutar del arte y enriquecer tus vínculos afectivos.",
+        "harmonious": "Favorece acuerdos armoniosos, ganancias oportunas, encuentros cálidos y una sensación general de bienestar, abundancia y disfrute. Potencia tu magnetismo y la buena voluntad de quienes te rodean.",
+        "tense": "Advierte sobre gastos excesivos, indulgencia en placeres, pereza o expectativas demasiado altas en el amor y las finanzas. Disfrutar con moderación y cuidar tu presupuesto mantiene intacto el buen ánimo del tránsito.",
+        "keywords": ["disfrute", "abundancia", "armonía social"]
+      },
+      "mars": {
+        "core": "Júpiter multiplica la energía, el coraje y la iniciativa de tu Marte natal, impulsándote a emprender desafíos grandes con optimismo. Canalizado con dirección clara produce avances vigorosos y decididos.",
+        "conjunction": "Enciende un fuerte impulso de acción para lanzar proyectos nuevos, asumir retos deportivos o laborales y defender tus metas con confianza. Aporta entusiasmo y valentía para dar pasos que antes parecían lejanos.",
+        "harmonious": "Combina energía y oportunidad para concretar iniciativas con éxito, liderar equipos y avanzar con rapidez sin desgastes innecesarios. Favorece viajes activos, negocios dinámicos y logros concretos.",
+        "tense": "Puede llevar a actuar con precipitación, asumir riesgos sin medir consecuencias o excederte físicamente por entusiasmo desmedido. Dosificar tu empuje y planificar antes de lanzar movimientos evita roces y tropiezos.",
+        "keywords": ["empuje optimista", "coraje", "iniciativa"]
+      },
+      "jupiter": {
+        "core": "Júpiter recorre hitos de su ciclo de doce años sobre su posición natal (cuadraturas, oposición y retorno), marcando etapas clave de aprendizaje y crecimiento. Invita a renovar tu sentido de propósito y tus metas a largo plazo.",
+        "conjunction": "Marca tu retorno de Júpiter cada doce años, inaugurando un gran ciclo de expansión, confianza, estudios, viajes y nuevos horizontes. Es un momento excelente para sembrar proyectos ambiciosos alineados con tu crecimiento.",
+        "harmonious": "Acompaña fases de progreso fluido, buenas oportunidades educativas o laborales y apoyo de maestros o benefactores. Refuerza tu optimismo y confirma el acierto de tus metas de expansión.",
+        "tense": "Plantea puntos de ajuste donde el entusiasmo o la impaciencia pueden llevarte a dispersarte o a sobrestimar resultados rápidos. Revisar tus prioridades y evitar excesos encauza la expansión de manera provechosa.",
+        "keywords": ["ciclo expansivo", "nuevos horizontes", "propósito"]
+      },
+      "saturn": {
+        "core": "Júpiter trae aire fresco y oportunidades de crecimiento a las estructuras y responsabilidades de tu Saturno natal. Permite expandir tus logros con prudencia, uniendo ambición con disciplina realista.",
+        "conjunction": "Inicia un ciclo constructivo en el que puedes ampliar tu profesión, tus proyectos o tus responsabilidades sobre cimientos serios y duraderos. Es propicio para decisiones maduras de negocio, estudio o reorganización vital.",
+        "harmonious": "Combina orden y oportunidad para consolidar avances laborales, inversiones seguras y metas a largo plazo que rinden frutos sostenidos. Aporta confianza realista y respaldo de personas con trayectoria.",
+        "tense": "Genera un pulso entre las ganas de crecer rápido y las obligaciones, límites o cautelas que exigen paciencia. Evitar riesgos apresurados y respetar los tiempos necesarios transforma la tensión en avance estable.",
+        "keywords": ["progreso sólido", "oportunidad madura", "equilibrio"]
+      },
+      "uranus": {
+        "core": "Júpiter potencia el deseo de libertad, originalidad e innovación de tu Urano natal en la casa donde este reside. Abre puertas inesperadas que refrescan tu rutina y despiertan entusiasmo por lo nuevo.",
+        "conjunction": "Trae oportunidades súbitas, ideas brillantes y un fuerte impulso de independencia en el área natal de Urano. Favorece estudios vanguardistas, tecnología, viajes imprevistos y proyectos que rompen moldes.",
+        "harmonious": "Acelera cambios positivos, encuentros estimulantes y soluciones ingeniosas que amplían tus posibilidades con fluidez. Es ideal para innovar y aprovechar golpes de suerte en el ámbito de tu Urano natal.",
+        "tense": "Puede despertar impaciencia por liberarte de golpe, inquietud o apuestas demasiado arriesgadas en la casa natal de Urano. Dirigir esa chispa hacia mejoras creativas y medidas evita inestabilidad innecesaria.",
+        "keywords": ["innovación", "suerte inesperada", "libertad"]
+      },
+      "neptune": {
+        "core": "Júpiter expande la inspiración, la sensibilidad espiritual y la imaginación de tu Neptuno natal en la casa que este ocupa. Eleva los ideales y la compasión mientras pide sostener cierto criterio práctico.",
+        "conjunction": "Abre un período muy inspirador para el arte, la espiritualidad, la meditación y las causas solidarias en el sector natal de Neptuno. Conviene cuidar el realismo en acuerdos materiales para no dejarte llevar por fantasías.",
+        "harmonious": "Aporta paz, creatividad fluida, fe interior y sincronicidades gratas que enriquecen tu vida afectiva o espiritual. Favorece la empatía y el encuentro con espacios y personas inspiradoras.",
+        "tense": "Aumenta la tendencia a idealizar proyectos, confiar sin verificar o dispersarte en expectativas poco realistas en el ámbito de tu Neptuno natal. Contrastar tus sueños con hechos concretos protege tus logros.",
+        "keywords": ["inspiración elevada", "fe", "imaginación"]
+      },
+      "pluto": {
+        "core": "Júpiter amplifica la ambición, el poder personal y los procesos de regeneración de tu Plutón natal en la casa donde se ubica. Impulsa avances de gran escala cuando se combinan visión amplia e integridad.",
+        "conjunction": "Inicia un ciclo de notable empuje, empoderamiento y oportunidades de crecimiento profundo en el sector natal de Plutón. Favorece proyectos transformadores, alianzas influyentes y mejoras materiales de peso.",
+        "harmonious": "Potencia la resiliencia, la estrategia y la capacidad de regenerar recursos, proyectos o metas personales con éxito sostenido. Ayuda a aprovechar oportunidades valiosas con determinación serena.",
+        "tense": "Puede exagerar la ambición, el afán de control o las disputas por recursos y poder en el ámbito de tu Plutón natal. Actuar con transparencia y moderación evita excesos y choques innecesarios.",
+        "keywords": ["crecimiento profundo", "ambición", "recursos"]
+      },
+      "ac": {
+        "core": "Júpiter tocando el Ascendente inaugura fases de expansión personal cada pocos años y dinamiza el eje identidad-relaciones (Casas 1 y 7). Refresca tu vitalidad, tu confianza y tu manera de abrirte al mundo.",
+        "conjunction": "Marca el comienzo de un nuevo ciclo personal de doce años lleno de optimismo, deseo de libertad y fe en tus propias iniciativas. Atrae oportunidades y benefactores, cuidando únicamente los excesos en comida o confianza desmedida.",
+        "harmonious": "Aporta carisma, buen ánimo, facilidad para abrir puertas y vínculos cooperativos que impulsan tus proyectos personales. Te sientes estimulado a crecer, viajar y ampliar tu círculo social.",
+        "tense": "Puede generar expectativas exageradas en ti o en tu pareja, impaciencia por más libertad o excesos que desordenan tu ritmo. Canalizar el entusiasmo en acuerdos claros convierte el impulso en crecimiento mutuo.",
+        "keywords": ["nuevo ciclo", "optimismo", "benefactores"]
+      },
+      "mc": {
+        "core": "Júpiter en aspecto al Medio Cielo ilumina el eje de la profesión y el hogar (Casas 10 y 4), abriendo oportunidades de progreso y reconocimiento. Impulsa a proyectar tu vocación hacia horizontes más amplios.",
+        "conjunction": "Señala una fase muy favorable para el avance profesional, promociones, crecimiento de clientela o transición hacia una vocación con mayor futuro. También irradia confianza y mejoras en tu base familiar.",
+        "harmonious": "Facilita reconocimientos laborales, apoyos de superiores o mentores y oportunidades de capacitación, viajes o expansión de negocios. Armoniza el progreso público con el bienestar en casa.",
+        "tense": "Advierte contra prometer más de lo que puedes cumplir en el trabajo, sobreestimar resultados rápidos o descuidar tu hogar por exceso de ambición. Mantener metas realistas te permite capitalizar el impulso sin sobresaltos.",
+        "keywords": ["avance profesional", "reconocimiento", "expansión laboral"]
+      }
+    },
+    "mars": {
+      "sun": {
+        "core": "Marte energiza directamente tu Sol natal, avivando el vigor físico, la voluntad y el impulso de afirmar tu individualidad. Actúa además como detonador que vuelve concretos y visibles procesos más largos en marcha.",
+        "conjunction": "Inyecta una oleada de energía, coraje y decisión para dar el puntapié inicial a un proyecto personal o encarar un desafío pendiente. Te impulsa a liderar y hacerte valer, cuidando el apuro para evitar roces innecesarios.",
+        "harmonious": "Aporta vitalidad equilibrada, gran capacidad de trabajo y seguridad para avanzar con decisión en metas personales o deportivas. Permite poner límites claros y motivar a otros sin caer en conflictos.",
+        "tense": "Eleva la impaciencia, el enojo y el riesgo de enfrentamientos con personas de autoridad o de actuar de modo impulsivo. Descargar el exceso de tensión en actividad física o trabajo enfocado previene discusiones y golpes.",
+        "keywords": ["vigor", "iniciativa", "autoafirmación"]
+      },
+      "moon": {
+        "core": "Marte enciende las emociones, la sensibilidad reactiva y la actividad en el hogar ligadas a tu Luna natal. Moviliza rápidamente el ánimo para defender lo que necesitas o resolver asuntos domésticos pendientes.",
+        "conjunction": "Activa un fuerte impulso emocional que puede volcarse con éxito en tareas domésticas exigentes o en expresar con franqueza lo que sientes. Conviene moderar la impulsividad para que el calor del momento no derive en discusiones familiares.",
+        "harmonious": "Brinda entusiasmo afectivo, decisión para proteger a los tuyos y energía constructiva para organizar asuntos del hogar. Ayuda a responder a tus necesidades emocionales con valentía y rapidez.",
+        "tense": "Aumenta la susceptibilidad, la irritabilidad y el riesgo de peleas en casa o reacciones defensivas desproporcionadas. Respirar antes de responder y canalizar la inquietud en movimiento físico evita tensiones innecesarias.",
+        "keywords": ["calor emocional", "impulso doméstico", "reactividad"]
+      },
+      "mercury": {
+        "core": "Marte acelera la mente, vuelve más directa y decidida tu expresión verbal y energiza los trámites y gestiones cotidianas de tu Mercurio natal. Impulsa a debatir, resolver y pasar de las ideas a los hechos.",
+        "conjunction": "Aporta gran agilidad mental y determinación para defender tus ideas, cerrar gestiones postergadas o hablar con franqueza en una charla clave. Conviene cuidar el tono y la prisa en desplazamientos para evitar discusiones o descuidos.",
+        "harmonious": "Favorece la elocuencia firme, el estudio activo, las negociaciones ágiles y la ejecución rápida de tareas intelectuales o comerciales. Tus palabras resultan claras, persuasivas y orientadas a resultados.",
+        "tense": "Incrementa las discusiones verbales, la impaciencia al escuchar, el estrés mental y el apuro riesgoso en viajes cortos o conducción. Ordenar prioridades y evitar respuestas cortantes previene conflictos evitables.",
+        "keywords": ["mente activa", "franqueza", "discusión"]
+      },
+      "venus": {
+        "core": "Marte aviva la pasión, el deseo, la seducción y el dinamismo en afectos, creatividad y gastos simbolizados por Venus natal. Estimula la atracción y el movimiento en vínculos, pidiendo equilibrio entre deseo y consideración.",
+        "conjunction": "Enciende el magnetismo, el entusiasmo romántico y el impulso creativo para disfrutar intensamente o tomar la iniciativa en lo afectivo. En lo económico conviene moderar compras rápidas llevadas por el deseo inmediato.",
+        "harmonious": "Combina vitalidad y encanto, favoreciendo encuentros apasionados, salidas divertidas, acuerdos dinámicos y proyectos artísticos llenos de vida. La iniciativa fluye con calidez y buena recepción del entorno.",
+        "tense": "Puede provocar fricciones en la pareja, impaciencia afectiva, celos pasajeros o desacuerdos por dinero y gustos distintos. Cuidar la empatía y no imponer tus deseos transforma la chispa en vitalidad compartida.",
+        "keywords": ["pasión", "deseo", "dinamismo afectivo"]
+      },
+      "mars": {
+        "core": "Marte completa fases de su ciclo bianual sobre su propia posición natal, renovando tu vigor físico, tu estrategia de acción y tu forma de afrontar desafíos. Permite evaluar cómo canalizas tu energía y tu iniciativa.",
+        "conjunction": "Marca tu retorno de Marte cada dos años, abriendo un nuevo ciclo de empuje, autonomía, coraje y proyectos que requieren acción directa. Es ideal para lanzar metas nuevas cuidando la prudencia física.",
+        "harmonious": "Ofrece un aporte energético limpio y sostenido para avanzar con eficacia en el trabajo, el deporte y tus decisiones cotidianas. Te sientes motivado, resolutivo y con buen dominio de tu fuerza.",
+        "tense": "Acentúa la frustración si encuentras frenos externos, elevando el riesgo de impaciencia, choques frontales o desgaste físico por exceso de prisa. Reenfocar la energía con estrategia convierte el obstáculo en auto superación.",
+        "keywords": ["ciclo de acción", "coraje", "empuje"]
+      },
+      "jupiter": {
+        "core": "Marte dinamiza el optimismo, las aspiraciones y la búsqueda de expansión de tu Júpiter natal, impulsando a actuar con audacia para crecer. Favorece el emprendimiento y la aventura cuando se acompaña de medida.",
+        "conjunction": "Despierta un gran entusiasmo para dar pasos valientes en negocios, estudios, viajes o metas ambiciosas que requieren energía decidida. La confianza impulsa a arriesgar y abrir caminos nuevos.",
+        "harmonious": "Combina vigor y buena disposición de las circunstancias para lograr avances rápidos, liderar proyectos o disfrutar de viajes activos. La iniciativa encuentra eco favorable y resultados tangibles.",
+        "tense": "Puede llevar a exagerar el esfuerzo, actuar por impulso confiado de más o discutir acaloradamente por convicciones y derechos. Medir las consecuencias antes de acelerar evita tropiezos innecesarios.",
+        "keywords": ["empuje expansivo", "audacia", "aventura"]
+      },
+      "saturn": {
+        "core": "Marte activa la disciplina, el trabajo exigente y los límites de tu Saturno natal, poniendo a prueba tu paciencia frente a tareas concretas. Enseña a unir fuerza y método para superar resistencias.",
+        "conjunction": "Concentra tu energía en labores serias que exigen esfuerzo sostenido, orden y perseverancia, abriendo un ciclo de trabajo firme. Aunque el avance requiera disciplina, los resultados ganan solidez.",
+        "harmonious": "Brinda excelente resistencia física y mental para ejecutar tareas complejas con precisión, estrategia y constancia. Permite concretar pendientes difíciles sin perder la calma ni la eficiencia.",
+        "tense": "Suele sentirse como un freno molesto donde el impulso choca contra demoras, reglas o cargas pesadas, generando frustración o cansancio. Dosificar el esfuerzo y respetar los límites físicos evita golpes y agotamiento.",
+        "keywords": ["esfuerzo sostenido", "resistencia", "límites"]
+      },
+      "uranus": {
+        "core": "Marte enciende con chispa inmediata la originalidad y la necesidad de libertad de tu Urano natal en la casa donde este se ubica. Trae impulsos rápidos de cambio y pide cautela frente a reacciones precipitadas.",
+        "conjunction": "Detona decisiones intrépidas, ideas súbitas y ganas urgentes de romper rutinas en el ámbito natal de Urano. Canalizar esa electricidad en innovación consciente evita apuros peligrosos.",
+        "harmonious": "Aporta reflejos ágiles, inventiva práctica y valentía para probar métodos nuevos con resultados rápidos y liberadores. Favorece avances dinámicos en proyectos tecnológicos o independientes.",
+        "tense": "Eleva el nerviosismo, la intolerancia ante restricciones y el riesgo de cortes impulsivos o accidentes por exceso de velocidad. Frenar un instante antes de actuar protege tu bienestar y tus acuerdos.",
+        "keywords": ["impulso súbito", "innovación rápida", "prudencia"]
+      },
+      "neptune": {
+        "core": "Marte activa el mundo imaginativo, sensible y espiritual de tu Neptuno natal, invitando a poner acción concreta al servicio de la creatividad o la empatía. Conviene evitar acciones confusas o desgaste sin dirección clara.",
+        "conjunction": "Impulsa proyectos artísticos, solidarios o espirituales con entusiasmo sensible, abriendo un breve ciclo de acción inspirada. En temas prácticos conviene verificar objetivos para no dispersar tu esfuerzo.",
+        "harmonious": "Permite actuar con intuición fina, tacto y creatividad, logrando avances suaves en tareas artísticas, terapéuticas o de ayuda a otros. La energía fluye sin agresividad y con buen sentido del momento.",
+        "tense": "Puede generar baja de vigor, confusión sobre cómo proceder, desgano o frustración por metas poco definidas en la casa natal de Neptuno. Descansar y postergar peleas innecesarias evita errores de cálculo.",
+        "keywords": ["acción creativa", "sensibilidad", "enfoque"]
+      },
+      "pluto": {
+        "core": "Marte detona la intensidad profunda y la voluntad de tu Plutón natal, movilizando una gran reserva de energía y determinación. Requiere canalización consciente para impulsar cambios útiles sin caer en luchas de poder.",
+        "conjunction": "Enciende una fuerza muy concentrada para resolver asuntos complejos, cerrar pendientes viejos o encarar desafíos que exigen enorme coraje. Conviene usar esa potencia con autocontrol y propósito claro.",
+        "harmonious": "Brinda vigor profundo, enfoque estratégico y gran capacidad de superación para transformar tareas exigentes en logros sólidos. Ayuda a tomar decisiones valientes con firmeza serena.",
+        "tense": "Eleva el riesgo de enojos intensos, choques de control, actitudes autoritarias o tensiones fuertes en el área de tu Plutón natal. Liberar la presión mediante trabajo intenso o ejercicio evita confrontaciones dañinas.",
+        "keywords": ["fuerza intensa", "determinación", "autocontrol"]
+      },
+      "ac": {
+        "core": "Marte sobre el Ascendente energiza tu cuerpo, tu iniciativa personal y el eje de tus relaciones (Casas 1 y 7), funcionando como un claro detonador de acción. Te vuelve más visible, directo y dispuesto a tomar decisiones.",
+        "conjunction": "Inaugura un ciclo bianual de vigor físico, liderazgo y autoafirmación en el que te impulsas con coraje a iniciar proyectos personales. Cuidar la prisa y el tono directo evita roces y pequeños accidentes.",
+        "harmonious": "Aporta dinamismo saludable, seguridad corporal, entusiasmo para el ejercicio y empuje constructivo para concretar metas propias y compartidas. Te muestras activo, resuelto y motivador.",
+        "tense": "Puede manifestarse como discusiones con pareja o terceros, sensación de confrontación externa o impaciencia que empuja a reacciones bruscas. Afirmar tus límites con firmeza serena evita peleas improductivas.",
+        "keywords": ["detonador", "vigor físico", "decisión"]
+      },
+      "mc": {
+        "core": "Marte activando el Medio Cielo impulsa el eje de la profesión y el hogar (Casas 10 y 4), dinamizando tus metas laborales y tu visibilidad pública. Puede marcar los días exactos en que una decisión profesional toma forma.",
+        "conjunction": "Despierta ambición, gran capacidad de trabajo y coraje para liderar proyectos o hacerte valer laboralmente ante superiores y clientes. También aporta energía para resolver asuntos pendientes en casa.",
+        "harmonious": "Favorece avances concretos en el trabajo, iniciativas bien recibidas por autoridades y una eficaz coordinación entre tu carrera y tus asuntos domésticos. Tu empuje rinde frutos visibles en poco tiempo.",
+        "tense": "Aumenta la presión laboral, el riesgo de choques con jefes o autoridades y las tensiones entre exigencias profesionales y tareas familiares. Actuar con estrategia en lugar de impulsividad protege tu posición.",
+        "keywords": ["empuje laboral", "liderazgo", "acción pública"]
+      }
+    },
+    "venus": {
+      "sun": {
+        "core": "Venus suaviza y embellece el ánimo de tu Sol natal durante un par de días, atrayendo cordialidad, buen humor y pequeños momentos de disfrute. Favorece la vida social, el arreglo personal y el sentirte a gusto contigo.",
+        "conjunction": "Trae una breve jornada muy grata para el encanto personal, los encuentros afectuosos, el disfrute estético y el buen ánimo. Atrae respuestas amables del entorno y facilita momentos placenteros.",
+        "harmonious": "Regala fluidez en el trato con otros, sociabilidad distendida, inspiración creativa y gestos de afecto que alegran el día. Es propicio para reuniones, celebraciones y acuerdos cordiales.",
+        "tense": "Puede inclinarte a la pereza, pequeños excesos en gustos o gastos superfluos para compensar alguna incomodidad pasajera. Mantener moderación y autenticidad conserva el lado amable del tránsito.",
+        "keywords": ["buen humor", "encanto", "disfrute"]
+      },
+      "moon": {
+        "core": "Venus armoniza el mundo emocional de tu Luna natal, nutriendo el ánimo con calidez, ternura, confort y bienestar en el hogar. Es un pasaje breve muy grato para compartir afecto y relajarte.",
+        "conjunction": "Aporta una sensación dulce de armonía emocional, ganas de disfrutar en casa y cercanía cariñosa con familiares o seres queridos. Favorece el autocuidado, la cocina, la decoración y los gestos afectivos.",
+        "harmonious": "Suaviza cualquier tensión anímica y promueve encuentros cálidos, comprensión mutua y momentos tranquilos de placer cotidiano. Te sientes emocionalmente receptivo y en paz con tu entorno.",
+        "tense": "Puede despertar cierta sensibilidad ante desencuentros menores, indulgencia con comidas o compras por impulso emocional. Cuidar el equilibrio afectivo sin caer en susceptibilidades resuelve rápido el clima.",
+        "keywords": ["calidez", "confort", "ternura"]
+      },
+      "mercury": {
+        "core": "Venus vuelve más diplomáticas, amables y creativas las comunicaciones y pensamientos simbolizados por Mercurio natal. Facilita charlas placenteras, acuerdos sencillos y encuentros sociales distendidos.",
+        "conjunction": "Propicia conversaciones afectuosas, palabras conciliadoras, lecturas artísticas y entendimientos fluidos en asuntos cotidianos o comerciales. Es un gran momento breve para escribir, negociar con tacto o salir con amigos.",
+        "harmonious": "Favorece la expresión encantadora, el intercambio amistoso de ideas y la resolución cordial de pequeños malentendidos. Las reuniones y trámites sociales se desarrollan en un clima muy agradable.",
+        "tense": "Puede generar distracciones placenteras, charlas algo superficiales o pequeños desencuentros por no decir con claridad lo que deseas. Unir amabilidad con precisión evita confusiones innecesarias.",
+        "keywords": ["diplomacia", "charlas gratas", "acuerdos"]
+      },
+      "venus": {
+        "core": "Venus recorre su ciclo anual respecto a su propia posición natal, renovando tus gustos, tu manera de disfrutar y la armonía en tus vínculos y recursos. Ofrece breves pausas de placer y cuidado personal.",
+        "conjunction": "Marca tu retorno de Venus, abriendo un ciclo afectivo y estético agradable para mimarte, disfrutar de la vida social y renovar el valor que te das. Favorece citas, arreglos personales y disfrute artístico.",
+        "harmonious": "Aporta días de calma, sintonía afectiva, buen gusto y fluidez en compras útiles o acuerdos sociales. Te resulta natural recibir afecto y compartir momentos placenteros.",
+        "tense": "Puede señalar pequeñas incomodidades sociales, gastos innecesarios o dudas momentáneas sobre gustos y expectativas afectivas. Evitar las apariencias y cuidar tu presupuesto mantiene el equilibrio.",
+        "keywords": ["retorno afectivo", "estética", "armonía"]
+      },
+      "mars": {
+        "core": "Venus suaviza y seduce el impulso activo de tu Marte natal, combinando deseo y ternura en afectos, creatividad y vida social. Anima las ganas de divertirse y compartir actividades placenteras.",
+        "conjunction": "Despierta atracción, romanticismo apasionado y entusiasmo para disfrutar en pareja o volcar energía en un proyecto creativo. Aporta magnetismo y calidez a tus iniciativas del día.",
+        "harmonious": "Equilibra iniciativa y encanto, facilitando citas, reuniones animadas, deportes recreativos y acuerdos donde ambos lados cooperan con gusto. El ánimo se muestra entusiasta y receptivo.",
+        "tense": "Puede traer pequeños desencuentros entre deseo y sensibilidad, gastos impulsivos o cierta impaciencia en el trato afectivo. Escuchar al otro con amabilidad suaviza rápidamente cualquier roce.",
+        "keywords": ["seducción", "vitalidad afectiva", "recreación"]
+      },
+      "jupiter": {
+        "core": "Venus se une a la generosidad de tu Júpiter natal creando un breve pasaje de alegría, optimismo, vida social y buena disposición material. Es ideal para disfrutar, celebrar y compartir con otros.",
+        "conjunction": "Trae un clima muy expansivo y festivo para reuniones, viajes cortos, actividades culturales, afectos y gestos generosos. Eleva el ánimo y favorece acuerdos o compras provechosas si hay moderación.",
+        "harmonious": "Regala optimismo, amabilidad espontánea, suerte en encuentros sociales y fluidez en pequeños asuntos financieros o creativos. Te sientes abierto a disfrutar lo bueno del momento.",
+        "tense": "Invita a vigilar los excesos en gastos, comidas o indulgencia, así como expectativas un poco infladas en planes sociales. Disfrutar con medida preserva el clima alegre y distendido.",
+        "keywords": ["alegría", "celebración", "generosidad"]
+      },
+      "saturn": {
+        "core": "Venus aporta un matiz cálido y sereno a la seriedad de tu Saturno natal, favoreciendo compromisos leales, buen gusto clásico y manejo sensato del dinero. Equilibra placer y responsabilidad.",
+        "conjunction": "Favorece acuerdos serios, compras duraderas y muestras de afecto constantes y confiables en vínculos maduros. Permite valorar con realismo lo que te da verdadera estabilidad.",
+        "harmonious": "Brinda calma afectiva, cooperación respetuosa con personas mayores o autoridades y criterio práctico para administrar recursos e inversiones. Une belleza, orden y durabilidad.",
+        "tense": "Puede sentirse cierta frialdad pasajera, inseguridad afectiva o incomodidad por límites económicos que restringen un gusto. Aceptar el realismo sin desaliento ayuda a cuidar mejor tus vínculos y cuentas.",
+        "keywords": ["lealtad", "prudencia", "afecto maduro"]
+      },
+      "uranus": {
+        "core": "Venus aporta aire fresco y sorpresas agradables al espíritu libre de tu Urano natal en la casa que este ocupa. Estimula el gusto por lo original, los planes espontáneos y los encuentros distintos.",
+        "conjunction": "Trae una chispa inesperada de diversión, creatividad moderna o atracción fuera de lo común en el ámbito natal de Urano. Es un buen día para probar algo nuevo y salir de la rutina.",
+        "harmonious": "Favorece invitaciones imprevistas, encuentros estimulantes, ideas estéticas originales y libertad placentera en tus relaciones. Refresca el ánimo con ligereza y entusiasmo.",
+        "tense": "Puede generar pequeños caprichos, inquietud afectiva o gastos espontáneos poco prácticos en el sector de tu Urano natal. Dar espacio al aire fresco sin decisiones abruptas evita malentendidos.",
+        "keywords": ["espontaneidad", "frescura", "encuentros originales"]
+      },
+      "neptune": {
+        "core": "Venus despierta la vena romántica, artística y compasiva de tu Neptuno natal, regalando un breve clima de ensueño e inspiración estética. Conviene disfrutar su magia manteniendo claridad en gastos y expectativas.",
+        "conjunction": "Favorece la música, el arte, el romanticismo y los gestos empáticos que elevan el ánimo en el área natal de Neptuno. En compras o acuerdos conviene revisar los detalles para no idealizar de más.",
+        "harmonious": "Aporta dulzura, inspiración creativa, paz afectiva y una grata sensibilidad hacia la belleza y el bienestar ajeno. Es excelente para el descanso, el cine, el arte o una cita romántica.",
+        "tense": "Puede traer pequeñas desilusiones por expectativas poco realistas, gastos confusos o hipersensibilidad en un vínculo cercano. Ver la situación con calma y realismo disipa pronto la niebla.",
+        "keywords": ["ensueño", "inspiración estética", "compasión"]
+      },
+      "pluto": {
+        "core": "Venus intensifica brevemente el magnetismo, el deseo y la profundidad emocional ligados a tu Plutón natal. Despierta ganas de vivir los afectos y el arte con mayor intensidad y verdad.",
+        "conjunction": "Aporta fuerte atracción, intensidad creativa y enfoque profundo en un vínculo o asunto económico en la casa natal de Plutón. Favorece encuentros memorables cuando se evita el afán de control.",
+        "harmonious": "Profundiza la complicidad afectiva, potencia el carisma y facilita acuerdos valiosos o mejoras prácticas en recursos compartidos. Combina suavidad con gran poder de atracción.",
+        "tense": "Puede activar celos pasajeros, susceptibilidad ante gestos ajenos o tensiones breves por gastos y expectativas de control. Hablar con honestidad serena desarma cualquier dramatismo.",
+        "keywords": ["magnetismo", "intensidad afectiva", "complicidad"]
+      },
+      "ac": {
+        "core": "Venus tocando el Ascendente embellece tu trato cotidiano y armoniza el eje personal y vincular (Casas 1 y 7) durante unos días. Atrae simpatía, bienestar estético y mayor predisposición al acuerdo.",
+        "conjunction": "Realza tu encanto, tu buen humor y las ganas de arreglarte, socializar y disfrutar de tu propia compañía y la de otros. Favorece encuentros cordiales y una impresión muy agradable ante el entorno.",
+        "harmonious": "Facilita la cooperación en pareja, invitaciones sociales gratas y gestos afectuosos que elevan tu ánimo. Es propicio para negociaciones amables y actividades recreativas.",
+        "tense": "Puede traer pequeños desencuentros en pareja por expectativas distintas o cierta pereza y deseo excesivo de complacer. Expresar con tacto lo que necesitas restablece rápido la armonía.",
+        "keywords": ["simpatía", "armonía personal", "encuentros"]
+      },
+      "mc": {
+        "core": "Venus en aspecto al Medio Cielo suaviza el clima laboral y activa el eje profesión-hogar (Casas 10 y 4) mediante diplomacia y buena imagen. Favorece acuerdos profesionales cordiales y gratitud en el trabajo.",
+        "conjunction": "Embellece tu reputación pública y propicia trato amable con superiores, clientes o colegas, ideal para presentar trabajos creativos o negociar mejoras. También aporta calma y disfrute en el ámbito doméstico.",
+        "harmonious": "Trae reconocimiento cordial, cooperación laboral fluida y armonía entre tus compromisos profesionales y tu vida familiar. Facilita alianzas agradables y decisiones estéticas acertadas.",
+        "tense": "Puede señalar cierta falta de ganas ante exigencias laborales, pequeños malentendidos con superiores o tensiones por equilibrar trabajo y disfrute hogareño. La diplomacia resuelve pronto la incomodidad.",
+        "keywords": ["diplomacia laboral", "buena imagen", "cooperación"]
+      }
+    },
+    "mercury": {
+      "sun": {
+        "core": "Mercurio activa mentalmente tu Sol natal durante uno o dos días, enfocando tus pensamientos, charlas y trámites en tus objetivos personales. Ayuda a aclarar ideas y expresar con nitidez tus propósitos.",
+        "conjunction": "Aporta claridad mental, foco y agilidad para hablar de tus proyectos, resolver gestiones personales o redactar mensajes importantes. Es propicio para reuniones clave y decisiones cotidianas bien pensadas.",
+        "harmonious": "Facilita la comunicación fluida, el aprendizaje rápido y la presentación convincente de tus ideas ante los demás. Permite ordenar agendas y cerrar acuerdos cotidianos sin fricciones.",
+        "tense": "Puede generar inquietud mental, exceso de pendientes comunicativos o desacuerdos breves por orgullo intelectual. Escuchar con atención y priorizar una tarea a la vez devuelve la claridad.",
+        "keywords": ["claridad", "enfoque personal", "comunicación"]
+      },
+      "moon": {
+        "core": "Mercurio ayuda a poner en palabras las emociones, recuerdos y asuntos domésticos de tu Luna natal. Conecta mente y sentir para conversar con empatía sobre necesidades cotidianas y familiares.",
+        "conjunction": "Estimula charlas sinceras con familiares o personas cercanas y te permite comprender mejor tus propios estados de ánimo. Es un buen momento breve para organizar la casa o escribir lo que sientes.",
+        "harmonious": "Favorece la escucha empática, los acuerdos domésticos fluidos y una comunicación cálida que acerca a las personas. Permite combinar intuición con sentido común en decisiones diarias.",
+        "tense": "Puede provocar pequeños malentendidos emocionales, susceptibilidad ante comentarios casuales o preocupación mental por asuntos familiares. Separar los hechos de las suposiciones aclara rápido el diálogo.",
+        "keywords": ["poner en palabras", "charlas familiares", "empatía"]
+      },
+      "mercury": {
+        "core": "Mercurio recorre su ciclo sobre su propia posición natal renovando la agilidad intelectual, el intercambio de información y los asuntos cotidianos. Invita a revisar cómo te comunicas y organizas tu mente.",
+        "conjunction": "Marca tu retorno de Mercurio, trayendo frescura mental, curiosidad, noticias útiles y buena disposición para estudiar, escribir o resolver trámites. Es ideal para ordenar ideas y planificar próximos pasos.",
+        "harmonious": "Facilita la concentración, el aprendizaje fluido, las conversaciones productivas y la fluidez en viajes cortos o gestiones administrativas. Todo lo comunicativo avanza con buen ritmo.",
+        "tense": "Aumenta la dispersión mental, el volumen de mensajes o el riesgo de errores por apuro en papeles, horarios y conversaciones. Verificar datos y bajar el ritmo evita confusiones innecesarias.",
+        "keywords": ["agilidad mental", "trámites", "curiosidad"]
+      },
+      "venus": {
+        "core": "Mercurio activa mentalmente los afectos, los gustos y las finanzas simbolizados por Venus natal, favoreciendo el diálogo amable y la negociación. Ayuda a expresar cariño y ordenar cuentas con tacto.",
+        "conjunction": "Propicia charlas cariñosas, mensajes agradables, acuerdos económicos sensatos y creatividad verbal o artística. Es excelente para conversar con tu pareja, planificar una salida o evaluar una compra.",
+        "harmonious": "Suaviza las negociaciones, facilita el entendimiento afectivo y aporta buen criterio estético y comercial. Las conversaciones sociales fluyen con gracia y reciprocidad.",
+        "tense": "Puede señalar pequeñas diferencias de criterio en gastos, planes sociales o expectativas afectivas que requieren aclararse hablando. Evitar suposiciones y dialogar con amabilidad resuelve el desacuerdo.",
+        "keywords": ["diálogo afectivo", "negociación", "buen criterio"]
+      },
+      "mars": {
+        "core": "Mercurio aviva el pensamiento estratégico y la comunicación directa sobre los temas de tu Marte natal. Da velocidad para tomar decisiones prácticas, debatir y resolver problemas técnicos.",
+        "conjunction": "Vuelve tu mente incisiva, rápida y decidida, ideal para encarar conversaciones postergadas, negociar con firmeza o resolver trámites complejos. Conviene cuidar el tono para no sonar demasiado cortante.",
+        "harmonious": "Favorece la agilidad para ejecutar planes, el trabajo intelectual intenso y la expresión clara y convincente de tus argumentos. Permite pasar de la idea a la acción con precisión.",
+        "tense": "Incrementa las discusiones rápidas, la impaciencia al hablar, el estrés mental o los despistes por apuro en gestiones y traslados. Pensar antes de responder previene roces innecesarios.",
+        "keywords": ["decisión mental", "debate", "rapidez"]
+      },
+      "jupiter": {
+        "core": "Mercurio dialoga con la amplitud de tu Júpiter natal, estimulando el optimismo intelectual, el aprendizaje, los planes de viaje y las conversaciones inspiradoras. Abre la mente a nuevas perspectivas.",
+        "conjunction": "Favorece buenas noticias, acuerdos comerciales provechosos, estudios superiores y la planificación entusiasta de proyectos futuros. Invita a pensar en grande con curiosidad constructiva.",
+        "harmonious": "Facilita exámenes, publicaciones, charlas enriquecedoras y gestiones legales o de viaje que avanzan sin trabas. Combina visión amplia con habilidad práctica para comunicar.",
+        "tense": "Puede inclinar a hablar de más, pasar por alto detalles pequeños en papeles o prometer plazos difíciles de cumplir. Revisar la letra chica asegura que el entusiasmo termine en buen resultado.",
+        "keywords": ["noticias positivas", "aprendizaje", "visión amplia"]
+      },
+      "saturn": {
+        "core": "Mercurio concentra el pensamiento sobre las responsabilidades, los métodos y la organización representados por Saturno natal. Es excelente para planificar con realismo, estudiar en serio y ordenar archivos.",
+        "conjunction": "Aporta seriedad, concentración y criterio práctico para atender trámites formales, presupuestos, contratos o decisiones laborales importantes. Favorece soluciones sobrias y bien estructuradas.",
+        "harmonious": "Brinda orden mental, buena memoria, paciencia para tareas detallistas y conversaciones maduras con personas de experiencia. Ayuda a estructurar proyectos complejos paso a paso.",
+        "tense": "Puede traer preocupación mental, demoras en respuestas o trámites, autocrítica rígida o sensación de bloqueo comunicativo. Mantener la calma y revisar cada paso con método destraba los pendientes.",
+        "keywords": ["planificación", "rigor", "orden mental"]
+      },
+      "uranus": {
+        "core": "Mercurio recibe destellos de ingenio e ideas originales al conectar con tu Urano natal en la casa donde este se encuentra. Estimula soluciones creativas, tecnología y conversaciones inesperadas.",
+        "conjunction": "Aporta intuiciones súbitas, noticias sorpresivas y gran frescura mental para enfocar de modo distinto los asuntos de la casa natal de Urano. Favorece aprendizajes modernos y cambios ágiles.",
+        "harmonious": "Estimula la creatividad intelectual, el uso eficaz de herramientas digitales y charlas reveladoras que abren nuevas opciones. Las soluciones originales surgen con facilidad.",
+        "tense": "Puede generar agitación nerviosa, dispersión, fallas técnicas pasajeras o comentarios demasiado bruscos en el entorno cotidiano. Anotar tus ideas y evitar la prisa aprovecha el ingenio sin estrés.",
+        "keywords": ["insights", "originalidad", "noticias rápidas"]
+      },
+      "neptune": {
+        "core": "Mercurio sensibiliza el pensamiento y la palabra al conectar con tu Neptuno natal, abriendo paso a la imaginación, la música y la empatía. Conviene prestar atención extra a datos y horarios.",
+        "conjunction": "Favorece la escritura creativa, la meditación, la intuición y las charlas comprensivas en el área natal de Neptuno. En trámites o cuentas conviene verificar la información para evitar distracciones.",
+        "harmonious": "Combina claridad e imaginación para inspirar ideas artísticas, conversaciones compasivas y lecturas enriquecedoras. Facilita captar sutilezas y comunicar con sensibilidad.",
+        "tense": "Aumenta la distracción, los olvidos cotidianos, los malentendidos en mensajes o las interpretaciones confusas de información incompleta. Confirmar acuerdos por escrito previene enredos.",
+        "keywords": ["creatividad verbal", "intuición", "atención a datos"]
+      },
+      "pluto": {
+        "core": "Mercurio penetra con lucidez e intensidad en los temas de tu Plutón natal, favoreciendo la investigación, el análisis profundo y las conversaciones francas. Permite nombrar verdades que antes se callaban.",
+        "conjunction": "Agudiza tu capacidad de observación y concentración para resolver un enigma, investigar a fondo o sostener una charla decisiva. Tus palabras adquieren peso y capacidad esclarecedora.",
+        "harmonious": "Facilita descubrimientos útiles, diálogos terapéuticos, negociaciones estratégicas y una comprensión profunda de asuntos complejos. Aporta firmeza mental y claridad investigativa.",
+        "tense": "Puede despertar sospechas, pensamientos repetitivos o discusiones tensas por querer imponer tu punto de vista. Usar la agudeza mental para comprender en lugar de controlar disipa la fricción.",
+        "keywords": ["análisis profundo", "franqueza", "investigación"]
+      },
+      "ac": {
+        "core": "Mercurio sobre el Ascendente vuelve más ágiles tus intercambios cotidianos y dinamiza el eje personal y vincular (Casas 1 y 7). Te impulsa a expresarte, preguntar y mover asuntos pendientes.",
+        "conjunction": "Aumenta tu curiosidad, tu fluidez verbal y la cantidad de mensajes, trámites o charlas que giran en torno a tus planes personales. Es propicio para presentar ideas y coordinar encuentros.",
+        "harmonious": "Facilita acuerdos claros con pareja, socios o entorno cercano, además de conversaciones estimulantes y desplazamientos ágiles. Te expresas con soltura y buena receptividad.",
+        "tense": "Puede traer sobrecarga de pendientes, pequeñas discusiones con terceros o malentendidos por hablar demasiado rápido. Escuchar el punto de vista ajeno ordena enseguida el intercambio.",
+        "keywords": ["expresión ágil", "reuniones", "intercambio"]
+      },
+      "mc": {
+        "core": "Mercurio en aspecto al Medio Cielo orienta el pensamiento y las gestiones hacia el eje profesional y familiar (Casas 10 y 4). Marca jornadas activas para reuniones laborales, planificación y noticias de carrera.",
+        "conjunction": "Favorece entrevistas, presentaciones, comunicaciones con superiores y la organización estratégica de tus objetivos profesionales. También activa charlas importantes sobre asuntos del hogar.",
+        "harmonious": "Agiliza acuerdos laborales, gestiones administrativas y conversaciones constructivas tanto en el trabajo como en la familia. Tus ideas profesionales encuentran buena escucha.",
+        "tense": "Puede generar estrés mental por exigencias laborales, malentendidos con autoridades o dificultad para coordinar tareas del trabajo y la casa. Priorizar y confirmar datos escritos evita errores.",
+        "keywords": ["gestión laboral", "estrategia", "reuniones clave"]
+      }
+    },
+    "sun": {
+      "sun": {
+        "core": "El Sol en tránsito respecto al Sol natal regula tu ritmo vital anual, marcando el inicio, la evaluación intermedia y los replanteos trimestrales de tu ciclo personal. Invita a cuidar tu salud, tu descanso y la distribución de tu esfuerzo durante el año.",
+        "conjunction": "Marca tu Revolución Solar y el inicio de un nuevo año individual, renovando tu energía vital y abriendo un ciclo fresco de propósitos personales. Conviene dedicar este momento a definir metas y cuidar tu bienestar físico.",
+        "harmonious": "Acompaña fases del año de buena vitalidad, fluidez creativa y sintonía entre tus propósitos y las oportunidades del entorno. Facilita avanzar en tus proyectos con confianza y reconocimiento.",
+        "tense": "En oposición señala la mitad del ciclo anual con evaluación de lo iniciado y cierta baja de energía; en cuadratura marca momentos trimestrales de replanteo que piden ajustar prioridades y cuidar el descanso y la alimentación.",
+        "keywords": ["ciclo solar anual", "vitalidad", "evaluación"]
+      },
+      "moon": {
+        "core": "El Sol ilumina y trae conciencia a tus necesidades emocionales, tu familia y tus hábitos simbolizados por la Luna natal. Favorece la armonía entre lo que quieres lograr y lo que necesitas sentir para estar bien.",
+        "conjunction": "Inicia un breve ciclo de renovación interior que une tu propósito consciente con tus emociones y tu vida hogareña. Es propicio para atender asuntos familiares y renovar hábitos cotidianos.",
+        "harmonious": "Brinda bienestar anímico, buena sintonía con la familia y claridad para equilibrar tu vida pública con tus necesidades afectivas. Te sientes vital, sereno y respaldado emocionalmente.",
+        "tense": "Pone de relieve tensiones entre tus objetivos exteriores y tus demandas emocionales o domésticas, pudiendo sentirse cansancio o susceptibilidad. Escuchar tus necesidades internas y respetar el descanso restablece el equilibrio.",
+        "keywords": ["conciencia emocional", "hogar", "equilibrio interno"]
+      },
+      "mercury": {
+        "core": "El Sol ilumina tu Mercurio natal aportando foco, lucidez y energía vital a tus ideas, estudios, trámites y comunicaciones. Facilita expresar con claridad tus criterios y concretar conversaciones pendientes.",
+        "conjunction": "Concentra la atención en decisiones prácticas, charlas importantes, escritos o desplazamientos que cobran protagonismo durante unos días. Aporta nitidez mental para ordenar tus planes.",
+        "harmonious": "Favorece la comunicación fluida, el aprendizaje ágil, los acuerdos cotidianos y la resolución clara de gestiones. Tus ideas se expresan con seguridad y buena acogida.",
+        "tense": "Puede generar saturación mental, debates encendidos o roces por querer imponer tu criterio en conversaciones diarias. Dosificar compromisos y escuchar otras opiniones devuelve claridad.",
+        "keywords": ["lucidez", "comunicación clara", "decisiones"]
+      },
+      "venus": {
+        "core": "El Sol ilumina el afecto, el disfrute, la creatividad y los valores simbolizados por Venus natal. Aporta calidez a tus relaciones y pone en primer plano el bienestar, el arte y las decisiones económicas.",
+        "conjunction": "Realza tu atractivo, el buen humor y el deseo de compartir afecto, actividades artísticas o momentos gratos con seres queridos. También trae claridad para valorar tus recursos y gustos personales.",
+        "harmonious": "Favorece encuentros armoniosos, acuerdos cordiales, inspiración creativa y gestos cálidos en el amor y la vida social. Te sientes valorado y en buena sintonía con tu entorno.",
+        "tense": "Puede evidenciar diferencias de gustos en pareja, gastos impulsivos o deseo de aprobación externa que pide mayor autoestima. Cuidar el equilibrio entre dar y recibir suaviza cualquier tensión.",
+        "keywords": ["calidez afectiva", "autoestima", "creatividad"]
+      },
+      "mars": {
+        "core": "El Sol enciende la vitalidad, el coraje y la capacidad de acción de tu Marte natal, actuando además como detonador de iniciativas concretas. Impulsa a decidir, trabajar con vigor y defender tus metas.",
+        "conjunction": "Aporta una notable dosis de empuje físico y determinación para iniciar proyectos, hacer deporte o enfrentar un reto pendiente con seguridad. Conviene dosificar la fuerza para evitar apuros o choques.",
+        "harmonious": "Favorece la productividad, el liderazgo sereno, la vitalidad corporal y el avance fluido en metas que exigen iniciativa. Tus esfuerzos encuentran buena respuesta y resultados claros.",
+        "tense": "Aumenta el riesgo de impaciencia, conflictos con personas competitivas o desgaste físico por forzar el ritmo de trabajo. Canalizar el vigor en tareas concretas y evitar provocaciones protege tu energía.",
+        "keywords": ["vitalidad activa", "liderazgo", "detonador"]
+      },
+      "jupiter": {
+        "core": "El Sol activa el optimismo, la confianza y el espíritu expansivo de tu Júpiter natal, iluminando oportunidades de aprendizaje, viajes y progreso. Estimula una mirada amplia y generosa sobre tus metas.",
+        "conjunction": "Trae unos días de entusiasmo, confianza renovada y apertura hacia propuestas estimulantes, estudios o contactos provechosos. Invita a proyectar objetivos positivos con visión de futuro.",
+        "harmonious": "Favorece el buen humor, los acuerdos benéficos, la buena disposición de terceros y avances fluidos en proyectos culturales, legales o educativos. Te sientes optimista y respaldado.",
+        "tense": "Advierte contra promesas exageradas, gastos impulsivos o exceso de confianza al calcular tiempo y energía disponibles. Mantener sentido de la medida te permite aprovechar igualmente el impulso.",
+        "keywords": ["optimismo", "oportunidades", "confianza"]
+      },
+      "saturn": {
+        "core": "El Sol arroja luz realista sobre tus responsabilidades, metas serias y estructuras simbolizadas por Saturno natal. Invita a evaluar con madurez tus avances y a organizar tus deberes con eficacia.",
+        "conjunction": "Acentúa el sentido de responsabilidad, la concentración y la necesidad de atender asuntos serios o compromisos laborales con disciplina. Es propicio para tomar decisiones maduras cuidando tu nivel de descanso.",
+        "harmonious": "Consolida proyectos prácticos, favorece la buena relación con figuras de autoridad y permite avanzar con método, orden y serenidad. Tu constancia se vuelve visible y respetada.",
+        "tense": "Puede sentirse cansancio físico, demoras, exigencias externas o choques con normas y superiores que ponen a prueba tu paciencia. Organizar prioridades sin autocrítica excesiva supera bien el obstáculo.",
+        "keywords": ["realismo", "organización", "responsabilidad"]
+      },
+      "uranus": {
+        "core": "El Sol despierta y vuelve visibles el ingenio, la necesidad de libertad y las ganas de renovar tu rutina ligados a Urano natal. Aporta aire fresco y puede detonar cambios preparados tiempo atrás.",
+        "conjunction": "Trae ideas originales, sorpresas estimulantes y deseo de actuar con mayor independencia en el área natal de Urano. Es ideal para probar soluciones nuevas y salir de lo previsible.",
+        "harmonious": "Facilita iniciativas innovadoras, encuentros refrescantes y cambios prácticos que dinamizan tu semana sin sobresaltos. Aporta lucidez creativa y entusiasmo por lo moderno.",
+        "tense": "Puede despertar impaciencia, nerviosismo, imprevistos en la agenda o choques con personas que intentan imponer rutinas rígidas. Responder con flexibilidad creativa transforma el contratiempo en mejora.",
+        "keywords": ["chispa creativa", "cambio", "independencia"]
+      },
+      "neptune": {
+        "core": "El Sol ilumina la sensibilidad, la imaginación y el mundo interior de tu Neptuno natal, invitando a pausar el ritmo mecánico para conectar con el arte, la empatía o la intuición.",
+        "conjunction": "Aporta inspiración creativa, receptividad espiritual y compasión en el sector natal de Neptuno, aunque la energía física puede sentirse algo más suave. Conviene evitar compromisos ambiguos y escuchar tu intuición.",
+        "harmonious": "Regala serenidad, inspiración artística, gestos empáticos y una grata pausa de armonía interior en medio de la rutina. Favorece la meditación, la música y el acompañamiento sensible.",
+        "tense": "Puede traer fatiga pasajera, distracción o confusión respecto a una expectativa o propuesta poco clara. Postergar decisiones grandes y descansar adecuadamente ayuda a recuperar foco.",
+        "keywords": ["inspiración", "sensibilidad", "pausa consciente"]
+      },
+      "pluto": {
+        "core": "El Sol enfoca la conciencia sobre la fuerza interior, la determinación y los procesos profundos simbolizados por tu Plutón natal. Puede detonar comprensiones intensas o decisiones firmes de cambio.",
+        "conjunction": "Potencia la voluntad, la concentración y el deseo de transformar a fondo un asunto en la casa natal de Plutón. Permite asumir tu poder personal con lucidez si evitas imponer control sobre otros.",
+        "harmonious": "Brinda fortaleza serena, capacidad investigativa y resolución para cerrar pendientes complejos o regenerar un proyecto con eficacia. Te sientes enfocado y resiliente.",
+        "tense": "Puede activar pulsos de poder, tensiones con figuras de autoridad o intensidad emocional elevada en el área de tu Plutón natal. Canalizar la fuerza en autoconocimiento y foco práctico evita choques desgastantes.",
+        "keywords": ["voluntad profunda", "claridad intensa", "transformación"]
+      },
+      "ac": {
+        "core": "El Sol cruzando o aspectando tu Ascendente ilumina tu vitalidad personal y activa el eje identidad-vínculos (Casas 1 y 7). Pone el foco en tu presencia, tu iniciativa y tu manera de relacionarte.",
+        "conjunction": "Renueva tu energía física, tu protagonismo y el deseo de expresarte con autenticidad e iniciar proyectos propios. Marca unos días de mayor visibilidad personal y dinamismo.",
+        "harmonious": "Aporta carisma, vitalidad equilibrada y buena sintonía en encuentros personales, pareja y acuerdos sociales. Te resulta natural mostrarte seguro y cooperativo.",
+        "tense": "Puede señalar roces de ego con pareja o terceros, desafíos a tu autoafirmación o cierta fatiga si descuidas el equilibrio entre tus deseos y los ajenos. Dialogar con claridad serena resuelve la fricción.",
+        "keywords": ["visibilidad", "vitalidad", "autoexpresión"]
+      },
+      "mc": {
+        "core": "El Sol en contacto con el Medio Cielo ilumina el eje profesión-hogar (Casas 10 y 4), poniendo foco consciente sobre tu carrera, tus metas públicas y tus logros.",
+        "conjunction": "Brinda mayor visibilidad laboral, impulso para destacar por tu esfuerzo y oportunidades de diálogo con figuras de autoridad. Invita a revisar con orgullo y claridad hacia dónde diriges tus metas.",
+        "harmonious": "Favorece reconocimientos profesionales, fluidez en compromisos públicos y un buen equilibrio entre tu desempeño laboral y tu tranquilidad en el hogar.",
+        "tense": "Puede traer presión por responsabilidades laborales, choques de criterio con superiores o tensión entre exigencias del trabajo y demandas domésticas. Priorizar con calma mantiene tu eficacia.",
+        "keywords": ["protagonismo laboral", "metas", "reconocimiento"]
+      }
+    },
+    "moon": {
+      "sun": {
+        "core": "La Luna en tránsito dialoga brevemente durante unas horas con tu Sol natal, sintonizando tu estado de ánimo con tu propósito cotidiano. Aporta un pulso emocional que refleja cómo te sientes contigo en el día.",
+        "conjunction": "Alinea tus emociones con tu intención consciente, abriendo un breve reinicio mensual de tu ánimo ideal para iniciar actividades cotidianas con autenticidad. Te sientes enfocado y en contacto contigo.",
+        "harmonious": "Aporta calma, buen humor, fluidez en la convivencia y equilibrio natural entre lo que sientes y lo que haces. Es un momento grato para reuniones, descanso o tareas creativas.",
+        "tense": "Puede traer breves oscilaciones de ánimo o una pequeña tensión entre tus obligaciones del día y tus ganas emocionales. Hacer una pausa breve y atender tus necesidades básicas restablece la armonía.",
+        "keywords": ["estado de ánimo", "sintonía diaria", "pulso mensual"]
+      },
+      "moon": {
+        "core": "La Luna regresa cada mes a su posición natal y forma breves aspectos semanales consigo misma, marcando tu ritmo emocional más íntimo. Refleja necesidades de cuidado, hogar y confort durante unas horas.",
+        "conjunction": "Marca tu retorno lunar mensual, abriendo un nuevo ciclo emocional de veintiocho días en el que tu sensibilidad y tu intuición se muestran muy perceptivas. Conviene escucharte y nutrir tu bienestar.",
+        "harmonious": "Aporta sensación de tranquilidad, calidez afectiva y comodidad con tus hábitos y tu entorno doméstico. Favorece la cercanía con familiares y momentos de descanso reparador.",
+        "tense": "Puede acentuar la susceptibilidad pasajera, los cambios de humor o cierta inquietud en casa durante unas horas. Tratar tus emociones con amabilidad evita discusiones menores.",
+        "keywords": ["ritmo emocional", "cuidado íntimo", "hogar"]
+      },
+      "mercury": {
+        "core": "La Luna conecta por unas horas tus emociones con tu Mercurio natal, volviendo más sensibles tus pensamientos, charlas y recuerdos cotidianos. Favorece conversar sobre cómo te sientes.",
+        "conjunction": "Estimula las charlas cercanas, los mensajes afectivos y la facilidad para expresar en palabras tu ánimo del momento. Es propicio para llamadas familiares, escribir o ordenar pensamientos.",
+        "harmonious": "Facilita diálogos fluidos, escucha comprensiva y trámites cotidianos resueltos con tacto e intuición. Mente y emoción colaboran con naturalidad.",
+        "tense": "Puede generar pequeñas distracciones emocionales, susceptibilidad ante palabras ajenas o inquietud mental pasajera. Tomarte unos minutos para aclarar ideas evita malentendidos.",
+        "keywords": ["charla emotiva", "intuición cotidiana", "escucha"]
+      },
+      "venus": {
+        "core": "La Luna suaviza el día al tocar tu Venus natal durante unas horas, despertando ganas de afecto, belleza, compañía agradable y confort. Aporta un clima breve y muy placentero.",
+        "conjunction": "Regala calidez afectiva, deseo de mimarte, buena disposición social y disfrute de pequeños placeres cotidianos. Es un excelente rato para compartir con seres queridos o cuidar tu entorno.",
+        "harmonious": "Favorece gestos cariñosos, armonía en el trato diario, buen gusto y serenidad emocional. Las actividades sociales o creativas se disfrutan con facilidad.",
+        "tense": "Puede despertar antojos momentáneos, gastos pequeños por impulso anímico o susceptibilidad afectiva breve. Cuidar la moderación y el diálogo amable mantiene el bienestar.",
+        "keywords": ["placer cotidiano", "afecto", "armonía breve"]
+      },
+      "mars": {
+        "core": "La Luna activa por unas horas el calor y la energía de tu Marte natal, volviendo tus reacciones más rápidas, apasionadas o directas. Impulsa a resolver pendientes cotidianos con dinamismo.",
+        "conjunction": "Aporta entusiasmo inmediato y empuje emocional para moverte, entrenar o despachar tareas domésticas y laborales que requerían ánimo. Conviene evitar respuestas apresuradas si algo te irrita.",
+        "harmonious": "Combina energía y buen ánimo para actuar con eficacia, defender lo tuyo con naturalidad y disfrutar de actividades dinámicas. Te sientes animado y resolutivo.",
+        "tense": "Puede provocar impaciencia pasajera, fastidio o reacciones cortantes durante unas horas si encuentras demoras cotidianas. Canalizar esa chispa en actividad práctica disipa pronto el enojo.",
+        "keywords": ["reacción rápida", "entusiasmo", "impaciencia breve"]
+      },
+      "jupiter": {
+        "core": "La Luna eleva el ánimo durante unas horas al conectar con tu Júpiter natal, despertando optimismo, generosidad y ganas de compartir. Favorece un clima cotidiano abierto y cordial.",
+        "conjunction": "Aporta alegría, calidez emocional y entusiasmo para reunirte con personas queridas, aprender algo inspirador o planificar un viaje. El ánimo se siente confiado y expansivo.",
+        "harmonious": "Favorece la buena voluntad, las charlas amenas, los gestos generosos y una mirada positiva sobre los acontecimientos del día. Todo fluye con ligereza.",
+        "tense": "Puede inclinar a pequeños excesos en comida, gastos o promesas entusiastas hechas al calor del momento. Mantener sencillez y medida conserva el buen ánimo.",
+        "keywords": ["buen ánimo", "generosidad", "optimismo breve"]
+      },
+      "saturn": {
+        "core": "La Luna vuelve más sobrio y serio el clima emocional durante unas horas al tocar tu Saturno natal, enfocando el día en deberes prácticos y orden. Invita a cuidarte sin caer en dureza.",
+        "conjunction": "Orientado a la concentración, la responsabilidad doméstica o laboral y la necesidad de tranquilidad ordenada. Si notas algo de cansancio anímico, conviene dosificar exigencias.",
+        "harmonious": "Aporta serenidad emocional, sentido práctico y paciencia para cumplir tareas pendientes con calma y eficacia. Favorece la estabilidad en el trato cotidiano.",
+        "tense": "Puede traer unas horas de nostalgia, pesadez emocional o sensación de estar sobrecargado de obligaciones. Aceptar límites realistas y reservar un breve descanso alivia rápido la tensión.",
+        "keywords": ["sobriedad", "orden diario", "calma práctica"]
+      },
+      "uranus": {
+        "core": "La Luna despierta un breve impulso de aire fresco y espontaneidad al activar tu Urano natal durante unas horas. Puede traer pequeños cambios de planes o ganas de variar la rutina.",
+        "conjunction": "Estimula la curiosidad, las ideas repentinas y el deseo de hacer algo distinto en tu jornada. Aporta frescura emocional si te muestras flexible con los horarios.",
+        "harmonious": "Favorece encuentros inesperados gratos, soluciones creativas rápidas y una agradable sensación de libertad en lo cotidiano. Refresca el ánimo con ligereza.",
+        "tense": "Puede generar inquietud nerviosa pasajera, impaciencia ante rutinas repetitivas o imprevistos menores en la agenda diaria. Adaptarte con calma evita irritaciones innecesarias.",
+        "keywords": ["espontaneidad", "cambio de rutina", "inquietud breve"]
+      },
+      "neptune": {
+        "core": "La Luna vuelve muy perceptivo, soñador y empático tu estado de ánimo durante unas horas al conectar con tu Neptuno natal. Favorece la música, el arte, el descanso y la intuición.",
+        "conjunction": "Acentúa la sensibilidad sutil, la imaginación y el deseo de paz tranquila en tu entorno cotidiano. Conviene evitar ambientes ruidosos o decisiones prácticas apuradas en estas horas.",
+        "harmonious": "Regala dulzura emocional, inspiración artística, sueños vívidos y una compasión amable en el trato con otros. Ideal para relajarte y recargar serenidad.",
+        "tense": "Puede provocar distracción pasajera, cansancio emocional o susceptibilidad ante climas ajenos durante unas horas. Mantener límites suaves y descansar ayuda a despejar el ánimo.",
+        "keywords": ["sensibilidad sutil", "imaginación", "calma"]
+      },
+      "pluto": {
+        "core": "La Luna profundiza brevemente las emociones durante unas horas al activar tu Plutón natal, agudizando tu intuición y la intensidad con que vives el momento. Invita a la sinceridad emocional.",
+        "conjunction": "Aporta gran concentración afectiva y percepción profunda sobre motivaciones propias o ajenas en el ámbito natal de Plutón. Es útil para cerrar un pendiente emocional con honestidad.",
+        "harmonious": "Favorece conversaciones sinceras, intuición acertada y fortaleza emocional para resolver con eficacia asuntos cotidianos delicados. Te sientes centrado y perceptivo.",
+        "tense": "Puede despertar susceptibilidad intensa, celos pasajeros o ganas de controlar una situación cotidiana durante unas horas. Respirar hondo y soltar la tensión evita reacciones desmedidas.",
+        "keywords": ["intensidad breve", "intuición", "honestidad"]
+      },
+      "ac": {
+        "core": "La Luna tocando el Ascendente vuelve más expresivo tu ánimo durante unas horas y sensibiliza el eje personal y vincular (Casas 1 y 7). Hace que respondas al día de forma más intuitiva y cercana.",
+        "conjunction": "Pone tu sensibilidad y tus necesidades inmediatas en primer plano, invitándote a cuidar tu cuerpo y tu bienestar emocional. Te muestras más receptivo al clima de quienes te rodean.",
+        "harmonious": "Favorece la empatía, el trato cálido con pareja o personas cercanas y una jornada fluida en lo personal y vincular. Te sientes cómodo en tu propia piel.",
+        "tense": "Puede traer breves vaivenes de humor o susceptibilidad frente a la actitud de la pareja o el entorno cercano. Escuchar sin reaccionar a la defensiva mantiene la calma.",
+        "keywords": ["receptividad", "ánimo visible", "cercanía"]
+      },
+      "mc": {
+        "core": "La Luna en aspecto al Medio Cielo conecta tu sensibilidad cotidiana con el eje laboral y doméstico (Casas 10 y 4) durante unas horas. Te vuelve atento al clima de tu trabajo y de tu hogar.",
+        "conjunction": "Pone tu intuición en contacto con tus compromisos públicos y laborales, ayudándote a percibir el ánimo de colegas, clientes o superiores. También recuerda atender el equilibrio con tu vida privada.",
+        "harmonious": "Facilita la cooperación cálida en el trabajo y la buena sintonía entre tus responsabilidades públicas y tu tranquilidad en casa. Te desenvuelves con tacto y buena intuición.",
+        "tense": "Puede generar breve incomodidad por equilibrar exigencias laborales con demandas familiares o susceptibilidad frente a comentarios públicos. Priorizar con calma resuelve pronto la tensión.",
+        "keywords": ["clima laboral", "intuición pública", "equilibrio diario"]
+      }
+    }
+  }
+}

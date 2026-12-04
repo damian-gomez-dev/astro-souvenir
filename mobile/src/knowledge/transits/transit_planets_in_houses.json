@@ -1,0 +1,808 @@
+{
+  "source": {
+    "author": "Módulo Tránsitos",
+    "title": "Tránsitos Planetarios"
+  },
+  "planets": {
+    "sun": {
+      "tier": "personal",
+      "nameEs": "Sol",
+      "role": "Ilumina y concentra la energía vital, la conciencia y el impulso de autoexpresión sobre el área que recorre. Además, funciona como detonador que trae a la luz y activa procesos más profundos en marcha dentro de esa casa.",
+      "retrogradeNote": "",
+      "houses": {
+        "1": {
+          "summary": "Inicia un nuevo ciclo personal de energía y protagonismo, colocando el foco sobre tu identidad, tu presencia y tu vigor físico. Impulsa a expresarte con autenticidad, tomar iniciativas propias y hacerte visible ante el entorno. Si hay otros tránsitos lentos activos en este sector, el paso solar los vuelve concretos y perceptibles.",
+          "keywords": ["vitalidad", "nuevo ciclo", "autoafirmación", "presencia"],
+          "opportunity": "Impulsar iniciativas personales con claridad de propósito y renovada confianza en tu propia dirección.",
+          "challenge": "Evitar reacciones egoístas o choques innecesarios al intentar imponer tu voluntad frente a otros."
+        },
+        "2": {
+          "summary": "Dirige la atención consciente hacia tus recursos materiales, tus ingresos, tus valores personales y el sentido de seguridad propia. Es un período favorable para ordenar cuentas, valorar tus talentos productivos y afirmar tu autonomía económica. También ilumina cualquier asunto financiero que requiera una decisión clara.",
+          "keywords": ["recursos", "valores", "autoestima", "economía"],
+          "opportunity": "Clarificar prioridades financieras y poner en valor tus capacidades para generar sustento propio.",
+          "challenge": "No medir tu valía personal únicamente por lo que posees ni ceder a gastos impulsivos por orgullo."
+        },
+        "3": {
+          "summary": "Enciende la actividad mental, la comunicación cotidiana, el intercambio con el entorno cercano y el ritmo de trámites o desplazamientos breves. Favorece la expresión clara de tus ideas, el aprendizaje práctico y el diálogo con hermanos, vecinos o colegas. El foco vital se canaliza a través de conversaciones, lecturas y gestiones diarias.",
+          "keywords": ["comunicación", "aprendizaje", "entorno cercano", "claridad mental"],
+          "opportunity": "Expresar tus ideas con convicción y resolver asuntos cotidianos, estudios o acuerdos pendientes.",
+          "challenge": "Evitar discusiones por querer tener siempre la razón o dispersar la energía en demasiados estímulos."
+        },
+        "4": {
+          "summary": "Lleva la conciencia hacia el hogar, la vida familiar, las raíces y tus necesidades emocionales más íntimas. Invita a fortalecer la base privada, ocuparse de asuntos domésticos y reconocer qué te brinda estabilidad interna. Es una etapa que pide equilibrio entre la vida exterior y el cuidado de tu espacio personal.",
+          "keywords": ["hogar", "familia", "raíces", "intimidad"],
+          "opportunity": "Renovar la calidez del ámbito doméstico y tomar conciencia de tus verdaderas necesidades de pertenencia.",
+          "challenge": "Evitar luchas de autoridad en el seno familiar o reacciones defensivas ligadas a viejos hábitos."
+        },
+        "5": {
+          "summary": "Potencia la creatividad, la alegría de vivir, el romance y el deseo de expresarte libremente desde el corazón. Pone en primer plano los proyectos creativos, el disfrute, los afectos y el vínculo con los hijos si los hay. La energía vital busca brillar a través de actividades lúdicas y genuinamente personales.",
+          "keywords": ["creatividad", "autoexpresión", "romance", "disfrute"],
+          "opportunity": "Dedicar tiempo a proyectos creativos, afectivos o recreativos que reaviven tu entusiasmo vital.",
+          "challenge": "No caer en dramatismos ni exigir atención constante de los demás para validar tu brillo personal."
+        },
+        "6": {
+          "summary": "Focaliza la energía diaria en el trabajo cotidiano, la organización de rutinas, el servicio útil y el cuidado de la salud física. Resulta propicio para mejorar hábitos, ordenar pendientes laborales y revisar cómo distribuyes tu esfuerzo. La conciencia ilumina qué ajustes prácticos elevan tu bienestar y eficiencia.",
+          "keywords": ["trabajo diario", "rutina", "salud", "organización"],
+          "opportunity": "Optimizar tus métodos cotidianos y cuidar la alimentación, el descanso y la vitalidad del cuerpo.",
+          "challenge": "Evitar la sobrecarga laboral, el perfeccionismo excesivo o los roces con compañeros por cuestiones menores."
+        },
+        "7": {
+          "summary": "Coloca el centro de atención en la pareja, las sociedades y los vínculos significativos uno a uno. A través del espejo de los demás reconoces aspectos propios y evalúas el equilibrio entre tu individualidad y la cooperación. También puede activar acuerdos importantes o encuentros con personas que te desafían a afirmarte.",
+          "keywords": ["pareja", "acuerdos", "cooperación", "vínculos"],
+          "opportunity": "Fortalecer el diálogo consciente en tus relaciones y construir acuerdos equilibrados con el otro.",
+          "challenge": "Evitar proyecciones o disputas de protagonismo que dificulten escuchar la perspectiva ajena."
+        },
+        "8": {
+          "summary": "Ilumina los recursos compartidos, los compromisos financieros conjuntos y las dinámicas emocionales más profundas. Invita a mirar con honestidad aquello que necesita transformarse, cerrarse o renovarse en tu mundo interno o en tus acuerdos de intimidad. Aporta claridad para enfrentar temas complejos que suelen permanecer ocultos.",
+          "keywords": ["transformación", "recursos compartidos", "profundidad", "intimidad"],
+          "opportunity": "Ordenar finanzas compartidas y ganar lucidez sobre emociones intensas o procesos de cambio personal.",
+          "challenge": "No aferrarte al control ni entrar en pulsos de poder por dinero, apego o vulnerabilidad."
+        },
+        "9": {
+          "summary": "Expande el foco hacia los estudios superiores, la filosofía de vida, los viajes largos y la búsqueda de sentido. Despierta el deseo de ampliar horizontes, explorar nuevas culturas o conectar con enseñanzas que enriquezcan tu visión del mundo. La energía vital se nutre de ideales elevados y experiencias que te sacan de lo habitual.",
+          "keywords": ["horizontes", "filosofía", "estudios", "viajes"],
+          "opportunity": "Abrir la mente a nuevas perspectivas, capacitaciones o proyectos con proyección más amplia.",
+          "challenge": "Evitar posturas dogmáticas o imponer tus propias creencias como única verdad frente a los demás."
+        },
+        "10": {
+          "summary": "Pone en primer plano la vocación, la carrera profesional, la imagen pública y las metas de largo alcance. Es un momento de mayor visibilidad donde tus logros, responsabilidades y relación con figuras de autoridad cobran protagonismo. Favorece la definición de objetivos concretos y el reconocimiento de tu esfuerzo.",
+          "keywords": ["profesión", "visibilidad", "metas", "autoridad"],
+          "opportunity": "Asumir liderazgo en tus proyectos profesionales y mostrar con seguridad el fruto de tu trabajo.",
+          "challenge": "Evitar tensiones con superiores o descuidar tu vida privada por un exceso de exigencia pública."
+        },
+        "11": {
+          "summary": "Activa la vida en comunidad, las amistades, el trabajo en equipo y los proyectos orientados hacia el futuro. Te impulsa a reconocer qué rol cumples dentro de tus grupos y qué metas colectivas te inspiran genuinamente. La vitalidad crece al compartir ideales y colaborar con personas afines.",
+          "keywords": ["amistades", "grupos", "proyectos futuros", "comunidad"],
+          "opportunity": "Conectar con redes afines, renovar tus metas a futuro y aportar tu singularidad a un propósito común.",
+          "challenge": "No diluir tu criterio personal por buscar aprobación grupal ni imponerte sobre el colectivo."
+        },
+        "12": {
+          "summary": "Marca el tramo final del ciclo solar personal, abriendo un período de mayor introspección, descanso y evaluación interna. La vitalidad física puede sentirse más recogida para favorecer el cierre de etapas, la meditación y el contacto con lo sutil. Conviene observar qué necesita soltarse antes de iniciar un nuevo recorrido.",
+          "keywords": ["cierre de ciclo", "introspección", "descanso", "evaluación"],
+          "opportunity": "Pausar el ritmo externo para descansar, reflexionar sobre lo vivido y depurar cargas emocionales.",
+          "challenge": "Evitar el agotamiento por forzar un ritmo intenso de trabajo o caer en el aislamiento desanimado."
+        }
+      }
+    },
+    "moon": {
+      "tier": "personal",
+      "nameEs": "Luna",
+      "role": "Marca breves oscilaciones cotidianas en el estado de ánimo, la sensibilidad y las necesidades emocionales, con un efecto pasajero de pocas horas a un par de días. Actúa como pulso diario que vuelve perceptibles climas internos y detona matices afectivos en el sector que atraviesa.",
+      "retrogradeNote": "",
+      "houses": {
+        "1": {
+          "summary": "Vuelve tu estado de ánimo más visible y te hace especialmente receptivo al clima emocional del entorno. Tus reacciones cotidianas se guían por la intuición y el sentir del momento, pidiendo cuidado personal y autenticidad afectiva. Es un tránsito breve que acentúa la sensibilidad corporal y la necesidad de sentirte cómodo contigo.",
+          "keywords": ["sensibilidad", "estado de ánimo", "intuición", "cuidado personal"],
+          "opportunity": "Escuchar tus necesidades físicas y emocionales del día sin postergar tu bienestar inmediato.",
+          "challenge": "Evitar cambios bruscos de humor o reaccionar a la defensiva ante estímulos pasajeros."
+        },
+        "2": {
+          "summary": "Orienta la atención emocional hacia la seguridad material, los gastos diarios y el disfrute de comodidades concretas. El ánimo se vincula con la sensación de tranquilidad práctica y con el cuidado de tus pertenencias o recursos. Puede despertar el deseo de darte un gusto o de organizar asuntos económicos cotidianos.",
+          "keywords": ["seguridad", "recursos diarios", "confort", "estabilidad"],
+          "opportunity": "Atender con calma tus necesidades prácticas y disfrutar de placeres sencillos que te den arraigo.",
+          "challenge": "Evitar compras impulsivas motivadas por ansiedad o apego emocional momentáneo."
+        },
+        "3": {
+          "summary": "Colorea con mayor emotividad las conversaciones, los pensamientos cotidianos y el trato con personas del entorno cercano. Aumenta la curiosidad, el deseo de intercambiar noticias y la sensibilidad hacia el tono de las palabras. Es un breve momento propicio para charlas cálidas, mensajes afectivos o lecturas cercanas.",
+          "keywords": ["charlas cotidianas", "receptividad", "entorno", "recuerdos"],
+          "opportunity": "Comunicarte con empatía y escuchar con atención a hermanos, vecinos o personas del día a día.",
+          "challenge": "Evitar tomar comentarios casuales de manera demasiado personal o caer en la dispersión nerviosa."
+        },
+        "4": {
+          "summary": "Intensifica la necesidad de refugio, descanso y conexión con el hogar, la familia o tus recuerdos más íntimos. El mundo interno cobra protagonismo y busca un ambiente conocido, tranquilo y contenedor. Resulta ideal para ocuparte de asuntos domésticos o recargar energías emocionales en privado.",
+          "keywords": ["refugio", "hogar", "familia", "contención"],
+          "opportunity": "Nutrir tu espacio íntimo y compartir momentos cálidos con tus afectos cercanos.",
+          "challenge": "No quedar atrapado en nostalgias o susceptibilidades familiares que nublen el presente."
+        },
+        "5": {
+          "summary": "Despierta una sensibilidad más expresiva, lúdica y afectuosa, orientada al disfrute, el romance y la creatividad. Aumenta el deseo de compartir momentos gratos con seres queridos, hijos o actividades que te den placer genuino. Las emociones buscan expresarse con espontaneidad y calidez.",
+          "keywords": ["afecto", "placer", "espontaneidad", "creatividad"],
+          "opportunity": "Concederte un espacio de recreación, juego o expresión creativa desde el sentir.",
+          "challenge": "Evitar la búsqueda excesiva de validación afectiva o dramatizar pequeños desencuentros."
+        },
+        "6": {
+          "summary": "Dirige la sensibilidad hacia las tareas cotidianas, el orden del entorno y el registro emocional del cuerpo. El bienestar anímico depende en gran medida de sentir que tus pendientes y rutinas fluyen sin sobresaltos. Es un buen momento breve para cuidar la alimentación y atender detalles prácticos.",
+          "keywords": ["rutina", "bienestar físico", "servicio", "orden"],
+          "opportunity": "Atender las señales de tu cuerpo y organizar tareas diarias con una actitud amable y práctica.",
+          "challenge": "Evitar la preocupación excesiva por pequeños desórdenes o somatizar el estrés cotidiano."
+        },
+        "7": {
+          "summary": "Acentúa la necesidad de compañía, cercanía afectiva y armonía en el trato con la pareja o personas significativas. Te vuelves más perceptivo al estado de ánimo de los demás y buscas reciprocidad en tus intercambios. Favorece los encuentros cálidos y la escucha mutua si se mantiene el equilibrio emocional.",
+          "keywords": ["compañía", "reciprocidad", "pareja", "empatía"],
+          "opportunity": "Cuidar el clima afectivo de tus vínculos mediante gestos atentos y disposición al diálogo.",
+          "challenge": "Evitar depender del humor ajeno para sentirte en paz o ceder de más por miedo al conflicto."
+        },
+        "8": {
+          "summary": "Profundiza las emociones y activa la intuición, volviendo más intensas las vivencias afectivas y los lazos de confianza. Pueden aflorar sentimientos guardados, recuerdos significativos o asuntos ligados a recursos compartidos. Es un pasaje breve que invita a la honestidad emocional y a respetar tus tiempos internos.",
+          "keywords": ["intensidad emocional", "intuición", "intimidad", "confianza"],
+          "opportunity": "Reconocer qué emociones profundas necesitan atención y conversar con sinceridad en vínculos íntimos.",
+          "challenge": "Evitar celos, suspicacias o reacciones posesivas frente a situaciones que requieren calma."
+        },
+        "9": {
+          "summary": "Eleva el ánimo hacia la búsqueda de aire fresco, inspiración y experiencias que amplíen tu mirada cotidiana. Despierta ganas de aprender, leer, planificar un viaje o reflexionar sobre el sentido de lo que vives. La sensibilidad se siente más libre cuando puede mirar más allá de la rutina inmediata.",
+          "keywords": ["inspiración", "amplitud", "optimismo", "búsqueda"],
+          "opportunity": "Alimentar tu mente y tus emociones con lecturas, charlas enriquecedoras o nuevas perspectivas.",
+          "challenge": "Evitar la inquietud impaciente o el fastidio con las responsabilidades cotidianas inevitables."
+        },
+        "10": {
+          "summary": "Pone tu sensibilidad en contacto con la vida pública, las metas laborales y la imagen que proyectas ante los demás. Puedes sentirte más atento al reconocimiento profesional o a cómo repercuten tus decisiones en tu entorno. Es un tránsito breve útil para percibir el clima laboral y responder con tacto.",
+          "keywords": ["clima laboral", "visibilidad", "objetivos", "reputación"],
+          "opportunity": "Aplicar empatía e intuición para desenvolverte con acierto en tus compromisos públicos y laborales.",
+          "challenge": "Evitar que la vulnerabilidad emocional o la preocupación por la opinión ajena afecten tus decisiones."
+        },
+        "11": {
+          "summary": "Orientado a la amistad, los grupos y el intercambio con personas que comparten intereses o afinidades. El estado de ánimo mejora al conversar con amigos, colaborar en equipo o proyectar planes futuros con entusiasmo. Aporta una nota cálida y comunitaria al ritmo diario.",
+          "keywords": ["amigos", "grupos", "afinidad", "planes"],
+          "opportunity": "Acercarte a tus amistades y compartir ideas o proyectos en un ambiente de apoyo mutuo.",
+          "challenge": "Evitar susceptibilidades dentro de grupos o expectativas afectivas poco claras con conocidos."
+        },
+        "12": {
+          "summary": "Invita al recogimiento, la pausa silenciosa y la escucha de tu mundo interior, sueños e intuiciones sutiles. La energía emocional se vuelve más porosa y puede acusar cansancio si te expones a demasiado ruido externo. Es un breve cierre mensual ideal para descansar y recobrar serenidad.",
+          "keywords": ["recogimiento", "sueños", "serenidad", "descanso"],
+          "opportunity": "Reservar momentos de quietud para descansar, meditar o procesar emociones acumuladas.",
+          "challenge": "Evitar la melancolía difusa o dejarte arrastrar por preocupaciones imaginarias sin sustento."
+        }
+      }
+    },
+    "mercury": {
+      "tier": "personal",
+      "nameEs": "Mercurio",
+      "role": "Activa el foco mental, el análisis, el aprendizaje, los trámites y la comunicación cotidiana en el sector que recorre. Invita a poner en palabras, pensar y resolver asuntos concretos de esa área, con un efecto ágil y concentrado en pocos días.",
+      "retrogradeNote": "Retrograda cada cuatro meses durante unos veintiún días, abriendo un tiempo propicio para repensar, revisar, ordenar archivos y concluir asuntos pendientes. Durante esta fase son frecuentes los malentendidos, demoras en trámites o fallas técnicas, por lo que conviene planificar y corregir antes de firmar contratos definitivos.",
+      "houses": {
+        "1": {
+          "summary": "Vuelve tu mente más ágil, curiosa y comunicativa, llevándote a expresar tus ideas y opiniones con mayor presencia personal. Es un período activo para presentar propuestas, mantener conversaciones clave y observar cómo te comunicas con el entorno. Los pensamientos giran en torno a decisiones personales y proyectos inmediatos.",
+          "keywords": ["agilidad mental", "expresión", "iniciativa", "diálogo"],
+          "opportunity": "Comunicar con precisión tus puntos de vista y tomar decisiones prácticas sobre tus planes personales.",
+          "challenge": "Evitar hablar con apresuramiento, dispersarte o cargar la mente con inquietud innecesaria."
+        },
+        "2": {
+          "summary": "Concentra el análisis y la atención cotidiana en tus finanzas, presupuestos, trámites económicos y valoración de recursos. Favorece la negociación comercial, la comparación de opciones de compra y la búsqueda de ideas prácticas para generar ingresos. Invita a revisar con criterio racional cómo administras tu dinero y tu tiempo.",
+          "keywords": ["finanzas", "negociación", "cálculo práctico", "recursos"],
+          "opportunity": "Ordenar cuentas, evaluar acuerdos comerciales y diseñar estrategias concretas para mejorar tus ingresos.",
+          "challenge": "Evitar preocupaciones mentales repetitivas por el dinero o acuerdos poco claros por falta de detalle."
+        },
+        "3": {
+          "summary": "Intensifica la comunicación diaria, las llamadas, los mensajes, los trámites y los desplazamientos cortos. La mente se muestra veloz y receptiva para estudiar, leer, escribir y coordinar actividades con hermanos, vecinos o colegas. El movimiento cotidiano aumenta y exige buena organización para no saturarse.",
+          "keywords": ["comunicación", "trámites", "estudios", "movimiento diario"],
+          "opportunity": "Resolver gestiones pendientes, avanzar en lecturas o cursos y mantener conversaciones productivas.",
+          "challenge": "Evitar el estrés mental, el desorden de papeles o los malentendidos por exceso de información."
+        },
+        "4": {
+          "summary": "Dirige los pensamientos y conversaciones hacia el hogar, la familia y los asuntos privados o domésticos. Favorece el diálogo esclarecedor con familiares, la organización de papeles de la casa y la reflexión sobre recuerdos o decisiones íntimas. La mente busca tranquilidad para ordenar ideas desde un espacio seguro.",
+          "keywords": ["diálogo familiar", "hogar", "reflexión", "orden doméstico"],
+          "opportunity": "Conversar con claridad sobre asuntos domésticos y planificar mejoras prácticas en tu vivienda.",
+          "challenge": "Evitar discusiones repetitivas por viejos temas familiares o preocupaciones que resten descanso."
+        },
+        "5": {
+          "summary": "Estimula el ingenio, la creatividad verbal y el intercambio lúdico en romances, pasatiempos o proyectos artísticos. Las palabras adquieren un tono más expresivo y resulta más fácil disfrutar de charlas estimulantes, juegos intelectuales o conversaciones cercanas con hijos. Es un tránsito favorable para dar forma escrita o comunicable a ideas creativas.",
+          "keywords": ["ingenio", "creatividad", "diálogo afectivo", "expresión"],
+          "opportunity": "Explorar intereses creativos, escribir o compartir charlas divertidas y esclarecedoras con tus afectos.",
+          "challenge": "Evitar comentarios impulsivos o intelectualizar en exceso situaciones que piden calidez emocional."
+        },
+        "6": {
+          "summary": "Enfoca la mente analítica en la organización laboral, los detalles técnicos, las rutinas diarias y el cuidado de la salud. Ayuda a resolver problemas prácticos, mejorar métodos de trabajo y coordinar agendas o comunicaciones con compañeros y clientes. También despierta interés por informarse sobre hábitos saludables y bienestar.",
+          "keywords": ["análisis", "eficiencia laboral", "detalles", "hábitos"],
+          "opportunity": "Optimizar procedimientos de trabajo, ordenar pendientes técnicos y adquirir hábitos más saludables.",
+          "challenge": "Evitar la crítica excesiva, la ansiedad por los detalles menores o la sobrecarga mental en la rutina."
+        },
+        "7": {
+          "summary": "Activa el intercambio intelectual, las negociaciones y las conversaciones importantes con la pareja, socios o colaboradores. Facilita poner en palabras expectativas mutuas, revisar contratos y escuchar puntos de vista complementarios al propio. Las decisiones se enriquecen al contrastar ideas con otra persona.",
+          "keywords": ["acuerdos", "diálogo en pareja", "negociación", "perspectiva"],
+          "opportunity": "Alcanzar entendimientos claros con socios o pareja mediante una comunicación abierta y respetuosa.",
+          "challenge": "Evitar debates interminables o malentendidos por asumir lo que el otro piensa sin preguntar."
+        },
+        "8": {
+          "summary": "Orienta el pensamiento hacia investigaciones profundas, asuntos financieros compartidos y conversaciones francas sobre temas sensibles. Permite analizar con lucidez acuerdos de créditos, impuestos, herencias o dinámicas psicológicas complejas. La mente se agudiza para leer entre líneas y comprender motivaciones ocultas.",
+          "keywords": ["investigación", "finanzas compartidas", "lucidez", "conversaciones profundas"],
+          "opportunity": "Aclarar trámites económicos conjuntos y poner en palabras emociones profundas con serenidad.",
+          "challenge": "Evitar pensamientos obsesivos, desconfianza excesiva o conclusiones apresuradas sin datos firmes."
+        },
+        "9": {
+          "summary": "Amplía la curiosidad hacia estudios superiores, lecturas filosóficas, idiomas, publicaciones o planificación de viajes largos. La mente busca comprender el panorama general y conectar hechos concretos con principios más amplios. Resulta favorable para aprender, enseñar, tramitar gestiones legales o dialogar con personas de otras culturas.",
+          "keywords": ["aprendizaje superior", "ideas amplias", "viajes", "enseñanza"],
+          "opportunity": "Profundizar en estudios especializados, compartir conocimientos o proyectar viajes y publicaciones.",
+          "challenge": "Evitar descuidar detalles prácticos o discutir por diferencias ideológicas sin escuchar otros enfoques."
+        },
+        "10": {
+          "summary": "Lleva la actividad mental y las comunicaciones hacia la profesión, las metas públicas y el trato con figuras de autoridad. Es un período propicio para presentar proyectos, planificar estrategias laborales, dar charlas o actualizar tu perfil profesional. Tus palabras y escritos tienen mayor alcance y repercusión externa.",
+          "keywords": ["estrategia profesional", "reuniones", "objetivos", "comunicación pública"],
+          "opportunity": "Exponer tus ideas con claridad ante superiores o clientes y planificar pasos concretos de carrera.",
+          "challenge": "Evitar errores de comunicación por apuro o estrés mental ante las exigencias laborales."
+        },
+        "11": {
+          "summary": "Favorece el intercambio de ideas con amigos, el trabajo en grupos, las redes de contacto y la planificación de proyectos a futuro. La mente se abre a propuestas originales y a conversaciones estimulantes con personas que comparten tus inquietudes. Es un momento útil para organizar actividades colectivas y revisar metas a mediano plazo.",
+          "keywords": ["redes", "trabajo grupal", "ideas nuevas", "amistades"],
+          "opportunity": "Intercambiar conocimientos en grupo y nutrir tus proyectos futuros con aportes de tus amistades.",
+          "challenge": "Evitar la dispersión entre demasiados planes o los malos entendidos dentro de conversaciones grupales."
+        },
+        "12": {
+          "summary": "Vuelve el pensamiento más introspectivo, silencioso y receptivo a la imaginación, los sueños y los procesos internos. Conviene dedicar tiempo a estudiar en reserva, escribir reflexiones privadas o revisar ideas que todavía están madurando. La mente comprende mejor desde la calma y la observación discreta que desde la prisa externa.",
+          "keywords": ["reflexión interna", "imaginación", "estudio reservado", "calma mental"],
+          "opportunity": "Meditar, escribir en privado y procesar ideas o intuiciones que pronto cobrarán forma clara.",
+          "challenge": "Evitar la confusión mental, el olvido de trámites cotidianos o el desgaste por preocupaciones ocultas."
+        }
+      }
+    },
+    "venus": {
+      "tier": "personal",
+      "nameEs": "Venus",
+      "role": "Aporta armonía, placer, sociabilidad, cuidado estético y atracción receptiva de experiencias gratas o recursos en el ámbito que transita. Facilita los acuerdos y el disfrute en vínculos existentes durante un pasaje breve y amable.",
+      "retrogradeNote": "Retrograda durante cuarenta a cuarenta y cinco días, abriendo un período profundo de revisión sobre la autoestima, los afectos, el dinero y los acuerdos laborales. Es propicio para profundizar lazos cercanos, retomar pendientes o renegociar condiciones económicas, evitando iniciar romances nuevos o compras sobrevaluadas.",
+      "houses": {
+        "1": {
+          "summary": "Realza tu encanto personal, el buen humor y el deseo de cuidarte, embellecer tu imagen y relacionarte con amabilidad. Tiendes a atraer respuestas cálidas del entorno y a sentirte más a gusto contigo mismo. Es un período favorable para salidas sociales, renovaciones estéticas y encuentros agradables.",
+          "keywords": ["encanto", "armonía personal", "estética", "buen humor"],
+          "opportunity": "Cuidar tu imagen, disfrutar de la vida social y proyectar una actitud receptiva y conciliadora.",
+          "challenge": "Evitar la vanidad superficial, la pereza o buscar aprobación constante a través de las apariencias."
+        },
+        "2": {
+          "summary": "Favorece la atracción de recursos materiales, las compras acertadas y el disfrute de la estabilidad económica y sensorial. Ayuda a valorar tus talentos y a manejar acuerdos financieros en un clima más fluido y cordial. También despierta el gusto por objetos bellos, confortables o de calidad duradera.",
+          "keywords": ["recursos", "disfrute material", "acuerdos económicos", "valoración"],
+          "opportunity": "Atraer mejoras financieras, realizar gastos útiles y disfrutar de los frutos de tu trabajo.",
+          "challenge": "Evitar gastos superfluos o indulgencias económicas motivadas por el impulso del momento."
+        },
+        "3": {
+          "summary": "Suaviza las comunicaciones, vuelve más amables las conversaciones diarias y armoniza el trato con hermanos, vecinos y colegas. Propicia encuentros sociales cercanos, paseos breves y acuerdos cotidianos alcanzados con diplomacia. Tus palabras resultan más agradables, persuasivas y receptivas.",
+          "keywords": ["diplomacia", "comunicación amable", "encuentros cercanos", "armonía"],
+          "opportunity": "Mejorar el clima de tus vínculos cotidianos y llegar a acuerdos fluidos mediante el diálogo.",
+          "challenge": "Evitar eludir conversaciones necesarias por temor a incomodar o quedarse en charlas superficiales."
+        },
+        "4": {
+          "summary": "Trae calidez, tranquilidad y deseos de embellecer el hogar y disfrutar del tiempo en familia. Resulta ideal para decorar, recibir visitas afectuosas o suavizar tensiones domésticas con gestos de comprensión. El bienestar afectivo se nutre de la paz y la armonía en tu espacio privado.",
+          "keywords": ["calidez hogareña", "armonía familiar", "decoración", "bienestar"],
+          "opportunity": "Crear un ambiente más agradable en casa y fortalecer el afecto con tus seres queridos.",
+          "challenge": "Evitar la pasividad excesiva o ocultar desacuerdos familiares bajo una cortesía aparente."
+        },
+        "5": {
+          "summary": "Potencia el romanticismo, la seducción, la inspiración artística y las ganas de divertirse y celebrar la vida. Favorece los buenos momentos en relaciones afectivas, el disfrute creativo y el vínculo cariñoso con los hijos. Es uno de los pasajes más gratos para el arte, el esparcimiento y el placer compartido.",
+          "keywords": ["romance", "creatividad", "alegría", "seducción"],
+          "opportunity": "Disfrutar del amor, asistir a eventos culturales o dar espacio a tus talentos artísticos.",
+          "challenge": "Evitar pequeños excesos en el placer o expectativas románticas poco realistas."
+        },
+        "6": {
+          "summary": "Mejora el ambiente laboral, fomenta la cooperación con compañeros o clientes y vuelve más llevaderas las rutinas diarias. Invita a cuidar el cuerpo con hábitos agradables y a incorporar armonía estética en el lugar de trabajo. Los acuerdos prácticos y las tareas en equipo fluyen con mayor cordialidad.",
+          "keywords": ["clima laboral", "cooperación", "bienestar diario", "servicio"],
+          "opportunity": "Fortalecer relaciones laborales cordiales y adoptar cuidados saludables que disfrutes sostener.",
+          "challenge": "Evitar la indulgencia con comidas o rutinas y la falta de voluntad frente a deberes poco entretenidos."
+        },
+        "7": {
+          "summary": "Armoniza la vida en pareja, las sociedades y el encuentro uno a uno, estimulando el afecto, la comprensión y los acuerdos. Es un momento favorable para compartir salidas, resolver pequeñas fricciones con tacto y atraer vínculos cooperativos. La reciprocidad y el placer compartido ocupan un lugar central.",
+          "keywords": ["pareja", "acuerdos", "afecto", "cooperación"],
+          "opportunity": "Renovar la complicidad en tus vínculos importantes y cerrar tratos beneficiosos para ambas partes.",
+          "challenge": "Evitar ceder en exceso para mantener la paz o evaluar un vínculo solo por su atractivo superficial."
+        },
+        "8": {
+          "summary": "Intensifica la atracción afectiva y aporta suavidad a los temas de intimidad, confianza profunda y recursos compartidos. Puede facilitar acuerdos económicos con socios o pareja, así como oportunidades vinculadas a inversiones o bienes conjuntos. Promueve una conexión emocional más cálida y receptiva.",
+          "keywords": ["intimidad", "recursos conjuntos", "atracción", "confianza"],
+          "opportunity": "Profundizar la entrega afectiva y llegar a entendimientos favorables en finanzas compartidas.",
+          "challenge": "Evitar apegos celosos, gastos con dinero compartido sin consenso o expectativas ocultas."
+        },
+        "9": {
+          "summary": "Despierta el placer por aprender, viajar, explorar otras culturas y compartir ideales o actividades culturales enriquecedoras. Aporta optimismo en asuntos educativos y favorece vínculos cordiales con personas de otros lugares o ámbitos académicos. La belleza se busca en el conocimiento y en horizontes más amplios.",
+          "keywords": ["cultura", "viajes placenteros", "aprendizaje", "afinidad ideal"],
+          "opportunity": "Disfrutar de viajes, cursos, lecturas artísticas o encuentros con personas que amplíen tu mirada.",
+          "challenge": "Evitar idealizar propuestas lejanas o descuidar compromisos concretos por buscar evasión."
+        },
+        "10": {
+          "summary": "Embellece tu proyección pública, favorece las relaciones laborales con superiores y abre oportunidades de reconocimiento mediante el trato diplomático. Resulta propicio para presentar trabajos creativos, mejorar tu reputación o negociar acuerdos profesionales. El carisma y la amabilidad se convierten en aliados concretos.",
+          "keywords": ["reconocimiento", "diplomacia laboral", "imagen pública", "oportunidades"],
+          "opportunity": "Impulsar tu carrera mediante alianzas cordiales, buen criterio estético y cooperación profesional.",
+          "challenge": "Evitar priorizar las apariencias por encima del mérito real o incomodarte por comparaciones sociales."
+        },
+        "11": {
+          "summary": "Anima la vida social, las reuniones con amigos, las fiestas y la participación placentera en grupos afines. Facilita el apoyo amistoso para tus metas y la creación de lazos afectuosos en entornos comunitarios o culturales. Es una etapa ideal para compartir alegría y cooperación con personas de intereses comunes.",
+          "keywords": ["vida social", "amistades", "grupos", "celebración"],
+          "opportunity": "Disfrutar de encuentros con amistades y tejer alianzas amables que apoyen tus proyectos futuros.",
+          "challenge": "Evitar incomodidades sociales por envidias menores o compromisos grupales asumidos sin ganas."
+        },
+        "12": {
+          "summary": "Lleva el afecto y el disfrute hacia un terreno más reservado, contemplativo y compasivo. Favorece la inspiración artística en soledad, el descanso reparador y los gestos desinteresados hacia quienes necesitan apoyo. Las emociones buscan paz interior y una conexión más sutil con el amor.",
+          "keywords": ["paz interior", "compasión", "inspiración", "afecto reservado"],
+          "opportunity": "Conectar con el arte, la meditación y el disfrute sereno en espacios de intimidad y descanso.",
+          "challenge": "Evitar nostalgias románticas, idealizaciones secretas o postergar tus propios deseos por complacer."
+        }
+      }
+    },
+    "mars": {
+      "tier": "personal",
+      "nameEs": "Marte",
+      "role": "Inyecta vigor físico, deseo, iniciativa y energía en acción sobre el sector que recorre, impulsando a decidir, arriesgar y autoafirmarse. También actúa como detonador de procesos lentos y puede generar roces si la energía encuentra obstáculos o se expresa con apuro.",
+      "retrogradeNote": "Retrograda cada dos años durante sesenta a ochenta días, prolongando su paso por una o dos casas y volviendo el proceso más intenso. Suele traer trabas, demoras o menor empuje en acciones directas, por lo que conviene revisar estrategias, corregir errores y cerrar proyectos pendientes antes de acelerar cuando retome el movimiento directo.",
+      "houses": {
+        "1": {
+          "summary": "Aumenta de forma notable tu vitalidad, iniciativa y determinación para avanzar en proyectos personales y poner límites claros. Te impulsa a actuar por cuenta propia, defender tu espacio y encarar desafíos físicos o laborales con coraje. Al ser un cruce angular, puede detonar decisiones concretas y visibles en tu rumbo personal.",
+          "keywords": ["iniciativa", "vigor físico", "coraje", "autoafirmación"],
+          "opportunity": "Dar el puntapié inicial a metas postergadas y canalizar el empuje en actividad física o liderazgo.",
+          "challenge": "Evitar la impaciencia, la reactividad impulsiva y los golpes o accidentes por exceso de velocidad."
+        },
+        "2": {
+          "summary": "Moviliza una gran energía para trabajar, producir ingresos, defender tus recursos y luchar por mayor autonomía económica. Despierta iniciativa para emprender negocios o cobrar lo que te corresponde, elevando el ritmo de actividad material. Sin embargo, también incrementa el impulso de gastar rápido o discutir por dinero y valores.",
+          "keywords": ["esfuerzo productivo", "ingresos", "defensa de recursos", "impulso"],
+          "opportunity": "Impulsar acciones concretas para mejorar tu economía y trabajar con determinación por tus metas materiales.",
+          "challenge": "Evitar gastos impulsivos, apuros financieros o conflictos por posesiones y diferencias de criterio."
+        },
+        "3": {
+          "summary": "Acelera el ritmo cotidiano, los desplazamientos, las gestiones diarias y la intensidad con que defiendes tus ideas. Aporta decisión para estudiar, debatir, negociar y resolver trámites que exigían empuje. Si la prisa domina, pueden surgir discusiones directas con hermanos, vecinos o colegas, así como tensiones en traslados.",
+          "keywords": ["comunicación directa", "ritmo acelerado", "determinación", "trámites"],
+          "opportunity": "Comunicar con firmeza, avanzar en estudios técnicos y resolver asuntos cotidianos sin dilación.",
+          "challenge": "Evitar palabras hirientes, discusiones por impaciencia y descuidos o apuros al conducir."
+        },
+        "4": {
+          "summary": "Activa un fuerte despliegue de energía en el hogar, la familia y los asuntos domésticos, impulsando reformas, mudanzas o arreglos pendientes. Al mismo tiempo puede sacar a la superficie enojos guardados o tensiones de convivencia que piden límites honestos. Conviene canalizar el empuje en trabajo práctico en casa y proteger tu estabilidad interna.",
+          "keywords": ["actividad doméstica", "límites familiares", "reformas", "emoción intensa"],
+          "opportunity": "Encarar mejoras físicas en la vivienda y expresar necesidades privadas con franqueza constructiva.",
+          "challenge": "Evitar peleas en el ámbito familiar, irritabilidad en la convivencia o reacciones defensivas desmedidas."
+        },
+        "5": {
+          "summary": "Enciende la pasión, el deseo sexual, el espíritu competitivo y el entusiasmo para emprender proyectos creativos y deportes. Te motiva a tomar riesgos en lo artístico o romántico y a expresarte con audacia y vitalidad. En la relación con pareja o hijos puede traer dinamismo compartido, siempre que se cuide el exceso de imposición.",
+          "keywords": ["pasión", "creatividad activa", "deporte", "audacia"],
+          "opportunity": "Volcar tu energía en creaciones audaces, actividad física vigorosa y encuentros afectivos apasionados.",
+          "challenge": "Evitar actitudes dominantes en el romance, riesgos imprudentes o impaciencia con los hijos."
+        },
+        "6": {
+          "summary": "Incrementa la capacidad de trabajo, el dinamismo en la rutina y el deseo de resolver pendientes laborales con rapidez y eficacia. Es una excelente etapa para iniciar entrenamientos físicos y organizar tareas exigentes que requieran resistencia. Conviene dosificar el esfuerzo para evitar agotamiento, fiebres, inflamaciones o choques con compañeros.",
+          "keywords": ["trabajo intenso", "eficiencia", "actividad física", "resolución"],
+          "opportunity": "Despachar tareas acumuladas con energía y fortalecer tu vitalidad mediante una rutina física constante.",
+          "challenge": "Evitar el desgaste por sobreexigencia, los ambientes laborales hostiles o accidentes por apresuramiento."
+        },
+        "7": {
+          "summary": "Energiza los vínculos de pareja, las sociedades y el trato con otras personas, estimulando proyectos conjuntos que requieren acción decidida. También puede manifestarse como confrontación directa o sensación de oposición externa si existen tensiones sin resolver. Invita a afirmar tus deseos con claridad sin avasallar ni entrar en luchas estériles.",
+          "keywords": ["acción conjunta", "confrontación", "pareja", "límites claros"],
+          "opportunity": "Impulsar metas compartidas con socios o pareja y aclarar desacuerdos pendientes con honestidad.",
+          "challenge": "Evitar peleas frontales, actitud competitiva dentro del vínculo o falta de empatía hacia el otro."
+        },
+        "8": {
+          "summary": "Despierta una energía intensa en la intimidad, el deseo, la investigación profunda y las gestiones de recursos compartidos. Impulsa a enfrentar asuntos financieros conjuntos, deudas o transformaciones personales con determinación y coraje. La potencia emocional de este tránsito exige canalizar la fuerza de forma constructiva y evitar pulsos de poder.",
+          "keywords": ["intensidad", "deseo", "finanzas compartidas", "determinación"],
+          "opportunity": "Resolver asuntos económicos conjuntos y afrontar cambios internos profundos con valentía.",
+          "challenge": "Evitar disputas por dinero compartido, celos intensos o conductas impulsivas en momentos de tensión."
+        },
+        "9": {
+          "summary": "Motiva a defender tus convicciones, emprender viajes de aventura, avanzar con energía en estudios superiores o iniciar trámites legales. El entusiasmo se orienta hacia metas amplias que te saquen de la rutina y pongan a prueba tu capacidad de superación. Conviene mantener apertura para que la pasión por tus ideas no se vuelva intransigencia.",
+          "keywords": ["aventura", "convicción", "estudios activos", "expansión"],
+          "opportunity": "Lanzarte a nuevos aprendizajes, viajes estimulantes o proyectos que amplíen tu horizonte vital.",
+          "challenge": "Evitar discusiones ideológicas encendidas, imposición de opiniones o apuros en viajes y gestiones."
+        },
+        "10": {
+          "summary": "Activa la ambición, el empuje profesional y el deseo de hacerte valer y liderar en tu ámbito laboral o público. Es una fase de gran capacidad ejecutiva para iniciar proyectos de carrera y perseguir objetivos desafiantes con visibilidad. Al cruzar este ángulo puede detonar movimientos concretos en tu posición profesional o en el trato con autoridades.",
+          "keywords": ["ambición", "liderazgo", "acción profesional", "metas"],
+          "opportunity": "Tomar la iniciativa en tu carrera, asumir retos visibles y demostrar tu capacidad de ejecución.",
+          "challenge": "Evitar choques frontales con figuras de autoridad, autoritarismo o desgaste por exceso de presión."
+        },
+        "11": {
+          "summary": "Lleva tu energía hacia proyectos grupales, causas compartidas, amistades activas y el impulso concreto de planes a futuro. Te motiva a liderar iniciativas colectivas, organizar actividades en equipo y defender ideales que consideras valiosos. Si cada miembro busca imponer su ritmo, pueden surgir fricciones que piden coordinación y claridad.",
+          "keywords": ["trabajo en equipo", "liderazgo grupal", "metas futuras", "amistades"],
+          "opportunity": "Unir fuerzas con amigos o grupos para poner en marcha proyectos concretos y objetivos ambiciosos.",
+          "challenge": "Evitar discusiones con amistades o tensiones dentro de equipos por impaciencia o deseo de control."
+        },
+        "12": {
+          "summary": "Dirige la energía hacia un plano más interno, reservado y estratégico, ideal para trabajar tras bambalinas o investigar en silencio. Puede sentirse menor claridad para accionar hacia afuera o aflorar cansancio y enojos reprimidos si no se expresan de modo saludable. Conviene dosificar el esfuerzo, cuidar el descanso y preparar el terreno para el próximo ciclo.",
+          "keywords": ["trabajo reservado", "estrategia", "energía interna", "descanso"],
+          "opportunity": "Avanzar en tareas discretas, descargar tensiones de modo terapéutico y preparar proyectos con calma.",
+          "challenge": "Evitar resentimientos silenciados, autosabotaje o fatiga física por actuar sin descanso suficiente."
+        }
+      }
+    },
+    "jupiter": {
+      "tier": "social",
+      "nameEs": "Júpiter",
+      "role": "Expande, abre ventanas de oportunidad, aporta confianza, aprendizaje y nuevos horizontes en el área que recorre, muchas veces a través de viajes, estudios o benefactores. También invita a vigilar la exageración para no abarcar más de lo que puede sostenerse.",
+      "retrogradeNote": "Retrograda durante unos cuatro meses al año abriendo una etapa de retraimiento en la que conviene revisar metas ambiciosas y poner en perspectiva los planes de expansión. Al retomar el movimiento directo aporta mayor claridad sobre cómo continuar el crecimiento a largo plazo.",
+      "houses": {
+        "1": {
+          "summary": "Inicia un nuevo ciclo personal de unos doce años marcado por mayor confianza, vitalidad, optimismo y necesidad de libertad e independencia. Facilita comenzar proyectos pensados durante mucho tiempo y trae intuiciones claras sobre el futuro, especialmente al cruzar el Ascendente. La autoestima y la fe en tus propias habilidades se convierten en motor de oportunidades concretas.",
+          "keywords": ["nuevo ciclo", "confianza", "libertad", "proyectos propios"],
+          "opportunity": "Emprender iniciativas personales con optimismo y valorar tus necesidades y talentos sin temor.",
+          "challenge": "Evitar los excesos en placeres, comida o confianza desmedida que lleven a subir de peso o dispersarte."
+        },
+        "2": {
+          "summary": "Favorece la mejoría de las condiciones financieras a través de remuneraciones laborales, aumentos, comisiones, ventas, capacitación o actividades paralelas. También puede aportar ingresos por la venta de un negocio, derechos, becas o fondos de investigación, fortaleciendo la sensación interna de seguridad. Paralelamente, suele incrementar los gastos o inversiones orientadas a expandir proyectos.",
+          "keywords": ["mejora financiera", "capacitación", "inversiones", "abundancia"],
+          "opportunity": "Ampliar tus ingresos mediante formación práctica, nuevas ventas o inversiones bien planificadas.",
+          "challenge": "Evitar el despilfarro, los gastos excesivos o asumir compromisos económicos mayores a tu capacidad real."
+        },
+        "3": {
+          "summary": "Abre la mente hacia pensamientos más positivos, mayor sociabilidad y un aumento notable de la actividad cotidiana, los estudios, la lectura, la escritura y la enseñanza. Favorece los viajes, la capacitación y el intercambio intelectual, invitando a hablar y enseñar en coherencia con tus propias creencias. También pueden presentarse decisiones que involucren criterios éticos.",
+          "keywords": ["mente abierta", "estudios", "comunicación", "viajes"],
+          "opportunity": "Aprovechar cursos, lecturas, escritura y contactos sociales para ampliar tus conocimientos y horizonte.",
+          "challenge": "Evitar la dispersión, el estrés mental por exceso de información y descuidar detalles cotidianos."
+        },
+        "4": {
+          "summary": "Impulsa el deseo de disfrutar más del lugar donde vives, favoreciendo mudanzas a espacios más cómodos, mejoras agradables en la vivienda o apoyo procedente de la familia. A nivel interno fortalece la confianza y la sensación de seguridad a largo plazo, incluso en planes de retiro o patrimonio. También puede aliviar antiguas cargas domésticas o ampliar la convivencia de forma armónica.",
+          "keywords": ["hogar", "mejoras domésticas", "apoyo familiar", "seguridad interna"],
+          "opportunity": "Mejorar tu calidad de vida en casa, mudarte a un lugar más grato o afianzar tu tranquilidad emocional.",
+          "challenge": "Evitar gastos desmedidos en el hogar o esperar que la familia resuelva compromisos que te corresponden."
+        },
+        "5": {
+          "summary": "Expande la autoexpresión, la creatividad y la búsqueda de libertad individual para explorar nuevos campos de interés y técnicas artísticas. En lo romántico favorece vínculos abiertos, estimulantes y con afinidad espiritual o filosófica que no restrinjan tu individualidad. Con los hijos mejora la comunicación y suelen abrirse etapas de mayor independencia y crecimiento educativo.",
+          "keywords": ["creatividad", "expresión libre", "romance", "crecimiento con hijos"],
+          "opportunity": "Tomar riesgos creativos confiando en tu inspiración y compartir vínculos afectivos más libres y enriquecedores.",
+          "challenge": "Evitar la autoindulgencia, los excesos en placeres o expectativas exageradas en romances y especulaciones."
+        },
+        "6": {
+          "summary": "Trae mejoras en el ambiente laboral, relaciones más amistosas con compañeros o clientes y metodologías o agendas más flexibles que facilitan la tarea diaria. Pueden surgir incentivos, promociones, viajes de trabajo o instancias de capacitación que abren progreso profesional. La salud tiende a recuperarse y despierta interés por estudiar nutrición o bienestar, siempre que se cuide la moderación.",
+          "keywords": ["mejora laboral", "clima amistoso", "capacitación", "salud"],
+          "opportunity": "Optimizar tus condiciones de trabajo, incorporar nuevas herramientas y fortalecer hábitos saludables.",
+          "challenge": "Evitar excesos en comida, bebida o esfuerzo físico que empañen la recuperación de la salud."
+        },
+        "7": {
+          "summary": "Amplía el círculo de relaciones y favorece acuerdos armónicos, cooperación y apoyo concreto de parejas, socios o personas con experiencia. Es un período propicio para resolver problemas de pareja mediante mayor escucha y comprensión, e incluso para iniciar terapia de pareja. También puede traer progreso en la vida del otro que beneficie el proyecto común.",
+          "keywords": ["cooperación", "armonía vincular", "apoyo mutuo", "acuerdos"],
+          "opportunity": "Alcanzar metas conjuntas mediante alianzas constructivas y renovar el entendimiento en la pareja.",
+          "challenge": "Evitar tensiones si la necesidad de libertad social choca con los acuerdos o ritmos de tu pareja."
+        },
+        "8": {
+          "summary": "Beneficia los recursos compartidos y el dinero proveniente de terceros, como ahorros en común, inversiones grandes, herencias, seguros, asuntos legales o derechos de autor. También estimula la profundización emocional, el estudio de temas esotéricos o psicológicos y una mayor apertura en la sexualidad, a veces acompañada de reflexiones éticas. Al compartir bienes, es importante cuidar el equilibrio frente a las deudas.",
+          "keywords": ["recursos compartidos", "inversiones", "profundización", "apertura"],
+          "opportunity": "Potenciar recursos en conjunto con otros y profundizar en tu autoconocimiento emocional o esotérico.",
+          "challenge": "Evitar compartir deudas descontroladas o desequilibrios donde una parte aporta y la otra gasta de más."
+        },
+        "9": {
+          "summary": "Abre un gran período para aprender, enseñar y expandir los horizontes filosóficos, culturales o espirituales en busca de un sentido más elevado de la vida. Favorece viajes, contactos con el extranjero, reconocimientos académicos, escritura con miras a publicar y estudios que permitan disfrute y libertad mental. La mente se mantiene muy activa y ávida de nuevas perspectivas.",
+          "keywords": ["estudios superiores", "espiritualidad", "viajes", "sentido de vida"],
+          "opportunity": "Ampliar tu visión del mundo mediante formación, viajes, enseñanza o proyectos editoriales.",
+          "challenge": "Evitar la ansiedad por saturación de información o la arrogancia al defender tus propias creencias."
+        },
+        "10": {
+          "summary": "Impulsa el avance profesional, las promociones, el aumento de clientela y la aparición de oportunidades acordes a tu verdadera vocación. Quienes trabajaron con constancia cosechan progreso visible, mientras que quienes buscan un cambio encuentran facilidad para transitar hacia un área con mayor futuro. También favorece expandir negocios propios, capacitarse o trabajar en relación con el extranjero.",
+          "keywords": ["avance profesional", "vocación", "expansión laboral", "reconocimiento"],
+          "opportunity": "Aprovechar oportunidades de crecimiento, mejorar condiciones laborales o proyectar tu carrera a mayor escala.",
+          "challenge": "Evitar sobreestimar resultados rápidos o asumir más responsabilidades públicas de las que puedes cumplir."
+        },
+        "11": {
+          "summary": "Clarifica tu rol en la sociedad y te impulsa a fijar metas benéficas a futuro, a menudo ligadas a estudios, causas colectivas o desarrollo personal. Las amistades y grupos cobran gran valor como fuente de ayuda directa, contactos y combinación de energías para alcanzar objetivos. También favorece integrarse a grupos de estudio, autoayuda o intercambio con otras culturas.",
+          "keywords": ["metas a futuro", "apoyo de amigos", "grupos", "rol social"],
+          "opportunity": "Construir redes enriquecedoras y apoyarte en amistades o equipos para concretar ideales compartidos.",
+          "challenge": "Evitar expectativas poco realistas sobre grupos o descuidar tu libertad personal por compromisos sociales."
+        },
+        "12": {
+          "summary": "Conecta con lo intangible, lo espiritual, lo artístico y una profunda sensación de protección o guía interior que ayuda a atravesar situaciones difíciles. Favorece la fe, la meditación, la compasión y el progreso en labores vinculadas a centros de salud, servicio o creación inspirada. Al ampliarse el mundo inconsciente, las emociones pueden volverse más intensas y pedir contención.",
+          "keywords": ["fe interior", "espiritualidad", "compasión", "protección sutil"],
+          "opportunity": "Desarrollar paz interior, inspiración creativa y confianza espiritual mediante prácticas contemplativas.",
+          "challenge": "Evitar que las emociones inconscientes se desborden en ansiedad o que una sola preocupación absorba tu atención."
+        }
+      }
+    },
+    "saturn": {
+      "tier": "social",
+      "nameEs": "Saturno",
+      "role": "Actúa como auditor y maestro realista que examina, ordena, condensa y pone a prueba el área que transita, exigiendo disciplina y responsabilidad. Consolida lo construido con seriedad y señala con claridad qué estructuras deben madurar o ajustarse.",
+      "retrogradeNote": "Retrograda unos cuatro meses y medio al año desacelerando el ritmo externo para que revises métodos, tiempos y responsabilidades. Esa pausa elaborativa permite detectar qué ajustes prácticos son necesarios antes de avanzar con mayor claridad y firmeza cuando vuelve directo.",
+      "houses": {
+        "1": {
+          "summary": "Inicia un nuevo ciclo personal de casi treinta años en el que se construye una estructura de identidad más sólida y realista tras los cierres vividos en la etapa anterior. Al cruzar el Ascendente puede sentirse cansancio o una confrontación honesta con hábitos pasados, impulsando a asumir plena responsabilidad sobre quién quieres ser. Con esfuerzo concentrado se afianzan valores interiores, carácter y autoconfianza duradera.",
+          "keywords": ["maduración personal", "nueva identidad", "responsabilidad", "realismo"],
+          "opportunity": "Construir un nuevo yo basado en valores auténticos, disciplina personal y una mirada honesta sobre tus capacidades.",
+          "challenge": "Evitar la autocrítica paralizante, el pesimismo o el desgaste por aferrarte a viejas apariencias."
+        },
+        "2": {
+          "summary": "Trae una urgencia concreta de ordenar y estructurar la situación económica, estableciendo bases sólidas para la estabilidad a largo plazo. Puede manifestarse como presión financiera o necesidad de aprender oficios y hábitos prácticos que fortalezcan tus ingresos y tu seguridad. Aunque los resultados sean lentos, lo que construyes con paciencia acumula recursos materiales y psicológicos duraderos.",
+          "keywords": ["estructura económica", "estabilidad", "esfuerzo sostenido", "recursos"],
+          "opportunity": "Consolidar tus finanzas con disciplina, iniciar aprendizajes prácticos y construir seguridad duradera.",
+          "challenge": "Evitar la ansiedad por escasez, la avaricia o ignorar el costo personal de tus esfuerzos materiales."
+        },
+        "3": {
+          "summary": "Invita a profundizar y dar seriedad a tus conocimientos, tus ideas y tu forma de comunicarte, basando tus opiniones en la experiencia real. Es un período favorable para estructurar planes educativos, estudiar con rigor, escribir, enseñar o realizar viajes profesionales. También pide definir límites claros en el trato con parientes, vecinos y amistades cercanas.",
+          "keywords": ["pensamiento serio", "aprendizaje sólido", "comunicación precisa", "límites"],
+          "opportunity": "Adquirir una base intelectual rigurosa y ganar seguridad al expresar ideas respaldadas por experiencia.",
+          "challenge": "Evitar la inseguridad mental, el pesimismo en tus juicios o la rigidez al dialogar con tu entorno."
+        },
+        "4": {
+          "summary": "Pone a prueba y ordena la base privada, el sentimiento de pertenencia y las responsabilidades familiares o domésticas. Puede impulsar mudanzas, cambios de residencia, reestructuración del lugar de trabajo o decisiones serias respecto al cuidado de la familia. Invita a construir un sentido profundo de solidez y tranquilidad interior que sostenga también tu proyección profesional.",
+          "keywords": ["solidez familiar", "responsabilidad doméstica", "raíces", "orden privado"],
+          "opportunity": "Establecer una base hogareña y emocional firme que sirva de cimiento para tus proyectos de largo plazo.",
+          "challenge": "Evitar sentirte abrumado por cargas familiares o encerrarte en defensas emocionales frías."
+        },
+        "5": {
+          "summary": "Enfrenta bloqueos o inhibiciones en la alegría, el romance y la autoexpresión para madurar tu forma de amar y crear. Enseña que el amor verdadero incluye responsabilidad y que la creatividad se consolida con oficio y constancia, no solo con inspiración espontánea. Puede atraer vínculos más maduros e intensificar responsabilidades en la educación y cuidado de los hijos.",
+          "keywords": ["madurez afectiva", "oficio creativo", "responsabilidad con hijos", "sobriedad"],
+          "opportunity": "Consolidar tus talentos creativos mediante trabajo constante y construir afectos más honestos y responsables.",
+          "challenge": "Evitar el temor a no ser querido, la frialdad afectiva o la frustración por baja espontaneidad."
+        },
+        "6": {
+          "summary": "Exige ajustes concretos en la organización laboral, los hábitos cotidianos y el cuidado disciplinado de la salud física. Pide discriminar lo esencial de lo accesorio para ganar eficiencia, pudiendo traer cambios de trabajo o señales corporales que obligan a revisar el ritmo diario. Es un tiempo muy útil para ordenar la dieta, el ejercicio y las rutinas antes de una etapa más pública.",
+          "keywords": ["disciplina laboral", "eficiencia", "cuidado de la salud", "hábitos"],
+          "opportunity": "Depurar tu rutina diaria, mejorar tu salud con constancia y volverte más eficaz en tu oficio.",
+          "challenge": "Evitar síntomas psicosomáticos, agotamiento o depresión derivados de una autocrítica implacable."
+        },
+        "7": {
+          "summary": "Evalúa la solidez de la pareja y las sociedades, pidiendo realismo, objetividad y compromiso consciente al entrar en una fase más pública. Permite ver al otro tal como es, retirando proyecciones y revisando patrones vinculares para decidir cuánta energía invertir en cada relación. Los vínculos auténticos se profundizan y los desequilibrados muestran con claridad sus límites.",
+          "keywords": ["compromiso realista", "objetividad vincular", "pruebas en pareja", "integración social"],
+          "opportunity": "Construir relaciones más maduras, honestas y estables separando con claridad lo propio de lo ajeno.",
+          "challenge": "Evitar la frialdad, el distanciamiento defensivo o permanecer en vínculos por mera obligación."
+        },
+        "8": {
+          "summary": "Impone disciplina sobre los deseos, los lazos emocionales profundos, la sexualidad y el manejo de finanzas compartidas. Pueden presentarse restricciones económicas en pareja o sociedad, necesidad de saldar deudas, ahorrar con rigor u ordenar seguros y acuerdos patrimoniales. A nivel interno invita a refinar el uso del poder y a mirar con realismo los procesos de pérdida y transformación.",
+          "keywords": ["disciplina financiera", "deudas y acuerdos", "profundidad", "autocontrol"],
+          "opportunity": "Sanear compromisos económicos conjuntos y madurar en el manejo consciente del poder y los vínculos íntimos.",
+          "challenge": "Evitar la frustración por contención emocional o sexual y las cargas generadas por desorden financiero previo."
+        },
+        "9": {
+          "summary": "Consolida los estudios formales, la enseñanza organizada y la construcción de una filosofía de vida basada en experiencia real más que en creencias heredadas. Puede traer dudas saludables o mayor escepticismo frente a viejas certezas para encontrar principios verdaderos y coherentes. Es un excelente período para capacitaciones exigentes, docencia o formación profesional que dará frutos a futuro.",
+          "keywords": ["formación rigurosa", "criterio propio", "enseñanza", "propósito"],
+          "opportunity": "Estructurar un cuerpo sólido de conocimientos y dar una dirección realista y coherente a tus ideales.",
+          "challenge": "Evitar la rigidez dogmática, la crítica hacia las creencias ajenas o la pérdida de fe ante la exigencia."
+        },
+        "10": {
+          "summary": "Enfatiza las metas de largo plazo, la estructura profesional y la cosecha realista de lo sembrado en tu carrera y vida pública. Puede consolidar un lugar de prestigio y mayor responsabilidad, o bien señalar límites, cambios de etapa laboral o retiro si las metas previas no eran genuinas. También suelen cobrar peso las responsabilidades vinculadas a padres o figuras de autoridad.",
+          "keywords": ["consolidación profesional", "responsabilidad", "metas reales", "autoridad"],
+          "opportunity": "Alcanzar prestigio y estabilidad mediante disciplina, redefiniendo pasos prácticos hacia tu verdadera vocación.",
+          "challenge": "Evitar sentir la profesión como una carga opresiva, resistirte a asumir deberes o descuidar lo construido."
+        },
+        "11": {
+          "summary": "Lleva a replantear tus metas futuras y tu función dentro de la sociedad para volverlas más prácticas, realistas y acordes a tu etapa actual. Pueden asumirse responsabilidades exigentes en grupos, establecerse vínculos más profesionales que lúdicos o cerrarse amistades que ya cumplieron su ciclo. El trabajo disciplinado en comunidad fortalece tu capacidad organizativa.",
+          "keywords": ["metas realistas", "responsabilidad grupal", "amistades maduras", "rol social"],
+          "opportunity": "Depurar tus proyectos a futuro y construir alianzas serias y duraderas con personas afines.",
+          "challenge": "Evitar la disconformidad social, desacuerdos rígidos con líderes grupales o el aislamiento por frustración."
+        },
+        "12": {
+          "summary": "Marca el cierre de un ciclo completo de casi treinta años donde se disuelven viejas estructuras, prioridades y mecanismos que ya no sostienen tu vida. Puede traer sensación de vacío, cansancio, miedos inconscientes, culpa o deberes ineludibles de cuidado hacia otros, invitando a enfrentar lo evitado con desapego. Es un tiempo valioso de retiro consciente para investigar, meditar, crear y despejar el camino hacia un nuevo comienzo.",
+          "keywords": ["fin de ciclo", "disolución", "retiro consciente", "maduración interna"],
+          "opportunity": "Soltar estructuras agotadas, cultivar una orientación espiritual o artística y preparar un renacimiento personal.",
+          "challenge": "Evitar la angustia por culpa, la autoexigencia que impide delegar o el aislamiento desorientado."
+        }
+      }
+    },
+    "uranus": {
+      "tier": "transpersonal",
+      "nameEs": "Urano",
+      "role": "Despierta, electrifica y renueva el sector que transita, trayendo necesidad de libertad, originalidad y cambios que actualizan estructuras caducas. Su efecto liberador y mental impulsa a innovar, aunque la rigidez frente al cambio puede vivirse como ansiedad o cortes bruscos.",
+      "retrogradeNote": "Retrograda varios meses cada año brindando una pausa para procesar la inquietud, reflexionar y diseñar estrategias ante los cambios que se revelan necesarios. Al volver al movimiento directo, resulta el momento propicio para accionar y concretar la renovación.",
+      "houses": {
+        "1": {
+          "summary": "Renueva profundamente la identidad, despertando una fuerte necesidad de libertad, cambio y autenticidad frente a formas de vida que se sienten agotadas. Al cruzar el Ascendente pueden darse giros súbitos y decisiones intrépidas para expresar tu creatividad y atreverte a ser diferente. Al ser un eje angular, el cambio personal repercute directamente en tu manera de vincularte en pareja.",
+          "keywords": ["renovación personal", "libertad", "autenticidad", "cambios súbitos"],
+          "opportunity": "Liberarte de moldes estrechos, incorporar ideas originales y expresar con valentía quién eres realmente.",
+          "challenge": "Evitar cortes impulsivos sin dirección, nerviosismo extremo o rebeldía que caotice tu entorno."
+        },
+        "2": {
+          "summary": "Produce un cambio profundo en tus valores y en tu relación con los recursos materiales, impulsándote a materializar tu creatividad de formas nuevas. Favorece liberarte de dependencias económicas respecto a otras personas y explorar fuentes de ingreso más originales o independientes. Si te aferras a viejos esquemas financieros sin actualizarte, pueden surgir imprevistos o altibajos materiales.",
+          "keywords": ["cambio de valores", "independencia económica", "innovación material", "imprevistos"],
+          "opportunity": "Renovar tu forma de generar recursos aprovechando talentos originales y mayor autonomía financiera.",
+          "challenge": "Evitar la inestabilidad económica por rigidez ante el cambio o por decisiones financieras precipitadas."
+        },
+        "3": {
+          "summary": "Trae experiencias inesperadas de apertura que renuevan tus ideas, amplían tu mente y llenan de movimiento la rutina cotidiana. Favorece viajes imprevistos, cambios en el entorno cercano y el aprendizaje de disciplinas innovadoras como la tecnología o la astrología. La comunicación se vuelve más libre, ágil y dispuesta a cuestionar conceptos heredados.",
+          "keywords": ["mente abierta", "ideas nuevas", "movimiento", "aprendizaje innovador"],
+          "opportunity": "Incorporar nuevos métodos de estudio, tecnologías y formas originales de comunicarte con tu entorno.",
+          "challenge": "Evitar la inestabilidad mental, el estrés por sobrecarga cotidiana o rupturas bruscas con personas cercanas."
+        },
+        "4": {
+          "summary": "Remueve profundamente las seguridades emocionales, las ataduras familiares y el ámbito del hogar para dar forma a una mayor libertad interior. Puede coincidir con mudanzas, cambios en la composición familiar o giros en la vocación que te permitan vivir con mayor autenticidad. La sensación inicial de quedar sin sostén conocido abre paso a una independencia emocional genuina.",
+          "keywords": ["liberación emocional", "mudanzas", "cambio en raíces", "independencia"],
+          "opportunity": "Soltar dependencias familiares antiguas y construir una base de vida más libre y acorde a tu verdad.",
+          "challenge": "Evitar el desarraigo ansioso, la frialdad afectiva o la inestabilidad doméstica por cortar de golpe."
+        },
+        "5": {
+          "summary": "Despierta una creatividad original y el impulso de manifestarte como un individuo libre haciendo algo verdaderamente propio y distinto. En el terreno afectivo suele traer sorpresas, romances poco convencionales o acontecimientos inesperados vinculados a los hijos. La clave del período reside en canalizar esa chispa inventiva en creaciones y formas auténticas de disfrute.",
+          "keywords": ["creatividad original", "sorpresas afectivas", "libertad expresiva", "innovación"],
+          "opportunity": "Expresar tus talentos de manera innovadora y vivir el amor y la recreación con mayor frescura.",
+          "challenge": "Evitar la frialdad afectiva, los romances inestables por evasión o los impulsos temerarios."
+        },
+        "6": {
+          "summary": "Impulsa a renovar los métodos de trabajo, incorporar tecnología o disciplinas creativas y encontrar formas más libres de cooperar y servir. Pueden producirse cambios en el empleo, irregularidades con colaboradores o alteraciones inesperadas en la salud que señalan exceso de tensión nerviosa. Atreverse a modificar la rutina vuelve liberadora un área que antes parecía restrictiva.",
+          "keywords": ["cambios laborales", "innovación cotidiana", "libertad en rutinas", "tensión nerviosa"],
+          "opportunity": "Rediseñar tus procesos de trabajo con creatividad, herramientas modernas y horarios más flexibles.",
+          "challenge": "Evitar el estrés laboral, síntomas imprevistos de salud o sensación de ahogo por no actualizar tus hábitos."
+        },
+        "7": {
+          "summary": "Introduce aires de renovación y necesidad de libertad en la pareja y las sociedades, atrayendo personas distintas con propuestas fuera de lo común. Las relaciones existentes que están estancadas experimentan tensión para actualizar sus acuerdos o dar paso a formas más auténticas de vincularse. Otros llegan desde afuera como espejo de facetas nuevas de ti mismo que aún no conocías.",
+          "keywords": ["renovación vincular", "libertad en pareja", "personas originales", "cambio de acuerdos"],
+          "opportunity": "Actualizar tus relaciones incorporando aire fresco, respeto mutuo y formas de encuentro más auténticas.",
+          "challenge": "Evitar rupturas reactivas por intolerancia o vínculos usados solo para evadir el compromiso."
+        },
+        "8": {
+          "summary": "Remueve viejos conflictos psicológicos y ofrece la posibilidad de atravesarlos con mayor desapego y lucidez repentina. Puede traer cambios inesperados en finanzas compartidas, herencias o acuerdos económicos, invitando a renovar cómo compartes bienes e intimidad. También despierta fuerte atracción por lo oculto, lo esotérico y experiencias intuitivas profundas.",
+          "keywords": ["desapego", "cambio en bienes conjuntos", "intuición profunda", "renovación interna"],
+          "opportunity": "Liberarte de viejos nudos emocionales y actualizar con claridad tus acuerdos financieros compartidos.",
+          "challenge": "Evitar decisiones abruptas sobre dinero compartido o una desconexión afectiva excesiva en la intimidad."
+        },
+        "9": {
+          "summary": "Amplía y flexibiliza la mente para liberarte de condicionamientos antiguos, creencias rígidas y explicaciones que quedaron chicas. Suele estimular viajes inesperados, estudios vanguardistas y el contacto con ideas o culturas que transforman tu visión del mundo. La búsqueda de novedad intelectual y espiritual renueva el sentido de tu camino.",
+          "keywords": ["apertura mental", "ruptura de dogmas", "viajes", "nuevos estudios"],
+          "opportunity": "Ensanchar tu panorama mediante viajes, aprendizajes poco convencionales y pensamiento independiente.",
+          "challenge": "Evitar el hiperracionalismo, la intolerancia hacia visiones tradicionales o la dispersión ideológica."
+        },
+        "10": {
+          "summary": "Marca un punto de inflexión vocacional y pública en el que se trastocan los viejos ideales impuestos para expresar ante el mundo tu autenticidad. Suele traer cambios de dirección laboral, proyectos independientes y una imagen más libre y creativa, impactando también en la vida familiar y la relación con los padres. La flexibilidad frente a lo nuevo evita shocks y abre un camino más propio.",
+          "keywords": ["giro vocacional", "independencia profesional", "autenticidad pública", "culminación"],
+          "opportunity": "Reorientar tu carrera hacia actividades innovadoras que reflejen tu verdadera individualidad.",
+          "challenge": "Evitar quiebres bruscos o frustración por aferrarte con rigidez a metas laborales que ya no te representan."
+        },
+        "11": {
+          "summary": "Renueva profundamente tus amistades, redes y grupos, alejando vínculos superficiales para conectarte con personas más afines a tu propósito esencial. Es común conocer amigos originales o liberadores que amplían tu mirada social y te impulsan hacia nuevos proyectos colectivos. Invita a abrirte a la comunidad desde tu singularidad sin perder independencia.",
+          "keywords": ["renovación de amistades", "redes afines", "grupos liberadores", "futuro"],
+          "opportunity": "Integrarte en comunidades innovadoras y rodearte de amistades que resuenen con tu evolución interna.",
+          "challenge": "Evitar cortes repentinos por intolerancia grupal o actitudes extremas frente al entorno social."
+        },
+        "12": {
+          "summary": "Desencadena una transformación profunda y silenciosa en el mundo inconsciente, destrabando viejas cargas y patrones del pasado mediante comprensiones súbitas. Cuando cuesta asumir la necesidad de cambiar, pueden aparecer sucesos externos inesperados que empujan a soltar lo que asfixia. El trabajo interior, la terapia o un guía ayudan a integrar estos despertares con flexibilidad.",
+          "keywords": ["despertar inconsciente", "liberación del pasado", "insights", "cambio sutil"],
+          "opportunity": "Limpiar condicionamientos ocultos y abrir espacios profundos de libertad interior mediante autoconocimiento.",
+          "challenge": "Evitar la negación obstinada del cambio, la ansiedad difusa o crisis abruptas por resistencia interna."
+        }
+      }
+    },
+    "neptune": {
+      "tier": "transpersonal",
+      "nameEs": "Neptuno",
+      "role": "Aporta una influencia silenciosa, sutil y prolongada que sensibiliza, inspira y eleva el área que transita hacia lo creativo, empático o espiritual. Al mismo tiempo disuelve límites rígidos y puede generar incertidumbre o idealización hasta que decanta la claridad.",
+      "retrogradeNote": "Sus retrogradaciones anuales y estacionamientos suelen acompañar momentos decisivos de toma de conciencia sobre expectativas o ilusiones acumuladas. Sostener la incertidumbre durante estas pausas permite reconocer los verdaderos sentimientos y abrirse con discernimiento sin caer en engaños.",
+      "houses": {
+        "1": {
+          "summary": "Abre un largo proceso de sensibilización, imaginación y apertura interior donde conviven una notable inspiración creativa y momentos de confusión sobre qué deseas. Invita a mirar hacia adentro, explorar disciplinas sutiles o artísticas y tomarte tiempo antes de definir decisiones drásticas. Al cruzar el Ascendente vuelve más porosa tu identidad y tu presencia ante los demás.",
+          "keywords": ["apertura", "sensibilidad", "inspiración", "incertidumbre"],
+          "opportunity": "Desarrollar tu creatividad, empatía y conexión espiritual escuchando tu mundo interior con paciencia.",
+          "challenge": "Evitar la evasión, la falta de claridad personal o el idealismo utópico que dificulte sostener límites."
+        },
+        "2": {
+          "summary": "Vuelve más fluidas y a veces confusas las cuestiones económicas, invitándote a concretar ideales y generar recursos desde actividades creativas, espirituales o de servicio. Pueden presentarse entradas de dinero inesperadas junto con salidas poco claras si no se lleva un control realista de las cuentas. Pide discernimiento práctico para no sufrir errores de cálculo ni engaños financieros.",
+          "keywords": ["economía fluida", "concreción de ideales", "discernimiento", "valores sutiles"],
+          "opportunity": "Alinear tus ingresos con vocaciones artísticas, terapéuticas o solidarias sin perder claridad práctica.",
+          "challenge": "Evitar confusiones en cuentas, desorden financiero, engaños o promesas económicas poco realistas."
+        },
+        "3": {
+          "summary": "Sensibiliza la mente, la comunicación y el aprendizaje, volviendo tu pensamiento más imaginativo, receptivo e intuitivo. Favorece la escritura poética, la música, las lecturas espirituales y los viajes a lugares inspiradores o cercanos al agua. Sin embargo, exige atención especial en trámites, papeles y diálogos con hermanos o entorno cercano para prevenir malentendidos.",
+          "keywords": ["mente receptiva", "imaginación", "sensibilidad comunicativa", "cuidado en trámites"],
+          "opportunity": "Potenciar la creatividad en tu forma de comunicarte y abrir tu pensamiento a percepciones más sutiles.",
+          "challenge": "Evitar líos de documentos, distracciones, confusiones verbales o engaños en el trato cotidiano."
+        },
+        "4": {
+          "summary": "Disuelve antiguos cimientos emocionales y genera gran sensibilidad en el hogar y la familia, como si el suelo firme se volviera más fluido. Pueden surgir momentos de nostalgia, confusión afectiva o situaciones poco claras en la vivienda y los vínculos familiares que requieren compasión y límites sanos. Invita a cultivar una paz espiritual interior en lugar de buscar refugios ilusorios.",
+          "keywords": ["sensibilidad hogareña", "disolución de bases", "compasión familiar", "confusión emocional"],
+          "opportunity": "Sanar memorias familiares con empatía y convertir tu hogar en un espacio de calma e inspiración.",
+          "challenge": "Evitar apegos regresivos, engaños domésticos o quedarte estancado en dinámicas familiares confusas."
+        },
+        "5": {
+          "summary": "Estimula intensamente la inspiración artística, musical y creativa, y tiñe la vida afectiva de romanticismo e idealización. En el amor despierta el anhelo de una unión espiritual profunda, con riesgo de caer en dinámicas de salvar o ser salvado si no se ve al otro con realismo. También sensibiliza el vínculo con los hijos y advierte contra evasiones o fantasías especulativas.",
+          "keywords": ["inspiración artística", "idealismo romántico", "sensibilidad afectiva", "fantasía"],
+          "opportunity": "Canalizar tu imaginación en el arte, la música y formas de afecto compasivas y creativas.",
+          "challenge": "Evitar desilusiones amorosas, conductas evasivas con sustancias o fantasías de ganancia rápida."
+        },
+        "6": {
+          "summary": "Introduce sensibilidad, intuición y vocación de servicio en la vida laboral, favoreciendo tareas creativas, terapéuticas, espirituales o humanitarias. Puede traer incertidumbre en el trabajo, desgano ante rutinas rígidas o desinterés por metas puramente materiales. En la salud acentúa la vulnerabilidad a alergias, medicamentos o cuadros de diagnóstico difuso, valorando enfoques integrales.",
+          "keywords": ["servicio sensible", "incertidumbre laboral", "salud sutil", "intuición"],
+          "opportunity": "Orientar tu labor cotidiana hacia el acompañamiento, el arte o prácticas de bienestar integral.",
+          "challenge": "Evitar el desgano ante responsabilidades, permitir que abusen de tu ayuda o descuidar señales de salud."
+        },
+        "7": {
+          "summary": "Atrae vínculos de gran empatía, afinidad espiritual o fuerte carga simbólica, donde los demás reflejan aspectos inconscientes propios. Es frecuente idealizar a la pareja o entrar en dinámicas simbióticas y confusas si no se expresan los sentimientos con claridad. Trabajado con honestidad, eleva la compasión y la entrega madura en las relaciones.",
+          "keywords": ["empatía vincular", "idealización", "simbiosis", "afinidad espiritual"],
+          "opportunity": "Cultivar relaciones compasivas y espiritualmente enriquecedoras desde la sinceridad emocional.",
+          "challenge": "Evitar engaños, silencios confusos, victimización o proyectar ideales imposibles sobre tu pareja."
+        },
+        "8": {
+          "summary": "Aclara progresivamente las vivencias vinculares de la etapa anterior mientras disuelve de manera sutil viejas formas de vida y conflictos antiguos. Aumenta la intuición, las percepciones profundas, el interés por lo oculto y el retorno de lazos del pasado para su cierre. En finanzas compartidas, impuestos o herencias pide máxima cautela frente a confusiones o manipulaciones.",
+          "keywords": ["disolución sutil", "intuición mística", "cierre de lazos", "cautela financiera"],
+          "opportunity": "Integrar comprensiones psicológicas y espirituales profundas soltando antiguos apegos emocionales.",
+          "challenge": "Evitar decepciones en bienes compartidos o dejarte atrapar por grupos o personas manipuladoras."
+        },
+        "9": {
+          "summary": "Lleva la sensibilidad neptuniana al plano de la conciencia, despertando mayor compromiso con la espiritualidad, el misticismo y los mundos subjetivos. Se suavizan las estructuras mentales rígidas para pensar en imágenes, valorar sueños y meditaciones y vivir viajes memorables o transformadores. Invita a abrir tu filosofía de vida a una comprensión más compasiva y amplia.",
+          "keywords": ["misticismo", "conciencia ampliada", "sueños", "viajes inspiradores"],
+          "opportunity": "Profundizar en estudios espirituales, meditación y experiencias culturales que enriquezcan tu sentido vital.",
+          "challenge": "Evitar creencias confusas, fanatismos difusos o perder el criterio práctico al tomar decisiones legales o de viaje."
+        },
+        "10": {
+          "summary": "Disuelve ideales profesionales rígidos impuestos desde afuera para dar paso a metas más fluidas, creativas, intuitivas o de servicio. Puede generar desconcierto respecto al rumbo laboral cuando se intenta sostener un control estricto, o despertar fantasías de éxito sin base práctica. Comprometido con tu sensibilidad auténtica, permite elevar y humanizar tu proyección pública.",
+          "keywords": ["vocación inspirada", "metas fluidas", "confusión profesional", "sensibilidad pública"],
+          "opportunity": "Integrar imaginación, arte o propósito humanitario en tu profesión soltando mandatos externos.",
+          "challenge": "Evitar actitudes poco realistas en tu carrera, desorientación laboral o engaños en acuerdos públicos."
+        },
+        "11": {
+          "summary": "Despierta la compasión y el deseo de participar en grupos espirituales, artísticos o solidarios donde circule una afinidad profunda. Favorece aportar sensibilidad y ayuda a los demás, encontrando personas que comparten ideales elevados. Al mismo tiempo advierte contra la idealización excesiva de amistades, vínculos simbióticos o decepciones dentro de entornos grupales.",
+          "keywords": ["grupos afines", "compasión social", "ideales compartidos", "amistades sensibles"],
+          "opportunity": "Colaborar en proyectos artísticos, espirituales o humanitarios junto a personas de genuina afinidad.",
+          "challenge": "Evitar desilusiones o engaños por parte de amigos y vínculos grupales que confundan tus metas."
+        },
+        "12": {
+          "summary": "Profundiza el contacto con el inconsciente, la espiritualidad, el arte y el servicio compasivo hacia quienes sufren, disolviendo viejas cargas del pasado. Suele despertar necesidad de retiro silencioso para descubrir talentos ocultos y nutrir la imaginación creativa. Si se ignora esta dimensión interior, pueden aparecer síntomas psicosomáticos, vacío o distorsiones emocionales sin base racional.",
+          "keywords": ["disolución del pasado", "imaginación profunda", "compasión", "retiro"],
+          "opportunity": "Explorar tu inconsciente mediante meditación, arte o servicio para descubrir dones antes ocultos.",
+          "challenge": "Evitar la melancolía, la evasión o la sensación de vacío por no atender tu mundo espiritual."
+        }
+      }
+    },
+    "pluto": {
+      "tier": "transpersonal",
+      "nameEs": "Plutón",
+      "role": "Promueve transformaciones radicales, purificación, duelos y renacimiento, llevando a soltar estructuras agotadas para recuperar poder personal auténtico. Aunque permanece muchos años en una casa, su impacto más decisivo ocurre al entrar en ella, cruzar ángulos y tocar planetas.",
+      "retrogradeNote": "Retrograda alrededor de cinco meses al año profundizando el proceso subterráneo y provocando comprensiones o hechos decisivos en sus estacionamientos. Mientras permanece en orbe mantiene activo un clima transformador que suele decantar en sucesos concretos al recibir el impulso de planetas más rápidos.",
+      "houses": {
+        "1": {
+          "summary": "Marca una profunda purificación y transformación de la identidad, la imagen personal y la voluntad, liberándote de patrones heredados que ya no te representan. Permite sacar a la luz talentos ocultos y ganar dominio sobre motivaciones inconscientes que antes actuaban como compulsiones. Al cruzar el Ascendente produce un cambio de gran envergadura que también transforma el eje de tus relaciones.",
+          "keywords": ["renacimiento personal", "empoderamiento", "purificación", "voluntad"],
+          "opportunity": "Soltar viejas máscaras, descubrir recursos profundos y ejercer una voluntad más auténtica y consciente.",
+          "challenge": "Evitar luchas de poder, obsesiones de control o resistencia dramática ante cierres inevitables."
+        },
+        "2": {
+          "summary": "Transforma de raíz tu escala de valores y tu relación con el dinero, las posesiones y la seguridad material. Puede traer cambios extremos en la economía o abrir posibilidades de generar recursos mediante actividades de investigación, transformación o gestión profunda. Pide revisar cualquier apego desmedido a lo material para construir una autovaloración genuina.",
+          "keywords": ["transformación de valores", "cambios económicos", "poder material", "regeneración"],
+          "opportunity": "Renovar tu economía desde la raíz y descubrir recursos propios que fortalezcan tu autonomía.",
+          "challenge": "Evitar la obsesión por el dinero, el temor extremo a perder o la manipulación a través de lo económico."
+        },
+        "3": {
+          "summary": "Vuelve mucho más intensos y significativos la comunicación, los estudios, los viajes y los vínculos cotidianos del entorno cercano. Abre un período de profunda autocrítica constructiva y regeneración mental para desarmar condicionamientos antiguos y descubrir el verdadero poder de tus palabras. Favorece investigaciones psicológicas o estudios que penetren en el fondo de las cosas.",
+          "keywords": ["regeneración mental", "poder de la palabra", "investigación", "cambio cotidiano"],
+          "opportunity": "Profundizar tus estudios, transformar hábitos mentales y comunicarte con autenticidad transformadora.",
+          "challenge": "Evitar pensamientos obsesivos, palabras hirientes o conflictos intensos con hermanos y entorno cercano."
+        },
+        "4": {
+          "summary": "Moviliza y transforma contenidos emocionales profundos, la historia familiar y la estructura misma de tu hogar y tus raíces. Suelen emerger memorias de la infancia y hábitos repetitivos para sanarlos desde la raíz, coincidiendo a veces con mudanzas, nacimientos, duelos o cambios importantes en la familia. Al impactar este ángulo, renueva simultáneamente tu sostén privado y tu rumbo público.",
+          "keywords": ["transformación familiar", "sanación de raíces", "renovación emocional", "hogar"],
+          "opportunity": "Comprender y transformar patrones heredados para construir una base emocional más honesta y fuerte.",
+          "challenge": "Evitar luchas de control en la familia o resistirte a elaborar duelos y cierres domésticos necesarios."
+        },
+        "5": {
+          "summary": "Aporta una intensidad magnética a los romances, la creatividad y la forma en que te valoras y expresas. Las relaciones afectivas atraviesan pasiones y transformaciones profundas que sacan a la luz temas de celos, apego o control para sanarlos. También puede señalar cambios decisivos ligados a la llegada de un hijo o a una fase muy influyente en el vínculo con ellos.",
+          "keywords": ["pasión profunda", "transformación afectiva", "creatividad intensa", "autovaloración"],
+          "opportunity": "Canalizar tu intensidad emocional en creaciones poderosas y amar con mayor verdad y profundidad.",
+          "challenge": "Evitar dinámicas de posesividad, celos o luchas por quién domina en el romance o con los hijos."
+        },
+        "6": {
+          "summary": "Impulsa cambios profundos en el trabajo, la rutina cotidiana y los hábitos de salud, siendo una etapa excelente para terapias regenerativas físicas o psicológicas y para abandonar costumbres nocivas. En lo laboral favorece tareas de investigación, curación, reserva o reconstrucción de estructuras viejas en algo nuevo. Invita a orientar tu esfuerzo hacia un servicio significativo más allá del ego.",
+          "keywords": ["regeneración de salud", "transformación laboral", "investigación", "hábitos profundos"],
+          "opportunity": "Renovar por completo tus hábitos de cuidado y apasionarte por un oficio con propósito transformador.",
+          "challenge": "Evitar la obsesión laboral que desgasta el cuerpo, situaciones de riesgo o luchas de poder entre colegas."
+        },
+        "7": {
+          "summary": "Transforma intensamente la pareja, las sociedades y los vínculos significativos al sacar a la luz tensiones ocultas y dinámicas de poder. Lejos de separar por sí mismo, genera lazos apasionados y encuentros con personas movilizadoras que actúan como espejo de impulsos profundos propios. Cuando se suelta el intento de controlar al otro, el vínculo se regenera y alcanza una unión más genuina.",
+          "keywords": ["transformación vincular", "espejo profundo", "pasión", "compromiso intenso"],
+          "opportunity": "Reconocer aspectos ocultos de ti mismo a través del vínculo y construir una relación más profunda y honesta.",
+          "challenge": "Evitar la manipulación, la sumisión o las luchas de control en la pareja y en sociedades laborales."
+        },
+        "8": {
+          "summary": "Cierra definitivamente aspectos anticuados de la vida para abrir procesos de renacimiento, confrontándote con el sentido profundo de las pérdidas y la finitud. Agudiza la intuición, la percepción de las motivaciones ajenas, el impulso sexual y el interés por ciencias ocultas o psicología profunda. En el plano material exige sumo cuidado y orden frente a deudas, hipotecas, herencias, seguros y recursos conjuntos.",
+          "keywords": ["renacimiento", "percepción aguda", "finanzas compartidas", "duelo y cierre"],
+          "opportunity": "Trabajar bloqueos inconscientes, desarrollar tu intuición y transformar de raíz tus recursos compartidos.",
+          "challenge": "Evitar deudas fuera de control, deseos compulsivos o aferrarte a etapas que ya cumplieron su ciclo."
+        },
+        "9": {
+          "summary": "Transforma profundamente tus creencias, filosofía de vida y cosmovisión mediante experiencias directas, viajes movilizadores o contactos intensos con otras culturas y maestros. Invita a soltar viejas formas de pensar heredadas de la familia o el entorno para alcanzar una liberación mental genuina. También puede traer asuntos trascendentes con el extranjero, cambios de residencia o debates intensos en ámbitos académicos.",
+          "keywords": ["cambio de creencias", "viajes transformadores", "liberación mental", "extranjero"],
+          "opportunity": "Renovar tu filosofía de vida desde vivencias profundas y abrirte a culturas o estudios que te transformen.",
+          "challenge": "Evitar el fanatismo, la obsesión por convencer a otros o exponerte a riesgos innecesarios en viajes."
+        },
+        "10": {
+          "summary": "Despierta una fuerte ambición de autorrealización y marca decisiones de destino que transforman tu carrera, tus metas de vida y tu imagen pública. Pueden darse desafíos con figuras de autoridad, cambios profundos en tu sector laboral o movimientos decisivos en la relación con los padres y la vida familiar. El aprendizaje clave consiste en poner tu voluntad al servicio de algo mayor soltando el afán de dominio.",
+          "keywords": ["destino profesional", "ambición profunda", "autoridad", "cambio de rumbo"],
+          "opportunity": "Redefinir tus metas más auténticas y ejercer un liderazgo transformador con impacto duradero.",
+          "challenge": "Evitar el deseo de controlar todo, choques de poder con autoridades o crisis por aferrarte al estatus."
+        },
+        "11": {
+          "summary": "Depura tus amistades y grupos, impulsando a soltar entornos que ya no resuenan para acercarte a personas influyentes o comunidades con alto poder transformador. Permite reconocer dinámicas ocultas de celos, posesividad o manipulación dentro de amistades y equipos, renovando profundamente tus ideales. Favorece liderar o participar en grupos dedicados al cambio social o psicológico profundo.",
+          "keywords": ["grupos transformadores", "cambio de ideales", "amistades intensas", "liderazgo colectivo"],
+          "opportunity": "Rodearte de alianzas poderosas y participar en proyectos colectivos orientados a una transformación real.",
+          "challenge": "Evitar luchas de poder en grupos, celos entre amigos o relaciones de manipulación disfrazadas de afinidad."
+        },
+        "12": {
+          "summary": "Saca a la superficie contenidos enterrados en el inconsciente, traumas antiguos y patrones infantiles para enfrentarlos, sanarlos y alcanzar mayor madurez interior. Favorece la meditación, la terapia profunda y la investigación reservada que conecta con una gran fortaleza espiritual y resiliencia. Aunque puede generar ansiedad temporal al revelar complejos ocultos, conduce a una profunda liberación interna.",
+          "keywords": ["inconsciente profundo", "sanación de traumas", "fortaleza interior", "investigación"],
+          "opportunity": "Reconocer y sanar complejos psicológicos antiguos para acceder a una poderosa resiliencia interior.",
+          "challenge": "Evitar la angustia por evasión, secretos dañinos o temores inconscientes sin acompañamiento adecuado."
+        }
+      }
+    }
+  }
+}

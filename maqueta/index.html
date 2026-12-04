@@ -122,12 +122,14 @@
                   <button type="button" class="chart-type-pill" data-charttype="solar_return" aria-pressed="false">
                     <span>Revolución Solar</span>
                   </button>
-                  <button type="button" class="chart-type-pill" data-charttype="solar_progressed" disabled>
-                    <span>Revolución Solar Progresada</span>
-                    <small class="soon-tag">Próximamente</small>
+                  <button type="button" class="chart-type-pill" data-charttype="solar_return_composite" aria-pressed="false">
+                    <span>Revolución Solar Compuesta</span>
                   </button>
                   <button type="button" class="chart-type-pill" data-charttype="synastry" aria-pressed="false">
                     <span>Sinastría de Parejas</span>
+                  </button>
+                  <button type="button" class="chart-type-pill" data-charttype="transits" aria-pressed="false" style="grid-column:1/-1;">
+                    <span>Tránsitos</span>
                   </button>
                 </div>
               </div>
@@ -150,9 +152,9 @@
               </div>
 
               <div id="synOptionsBox" class="sr-options-box" style="display:none;">
-                <div class="kicker" style="margin-bottom:8px;">SELECCIÓN DE PAREJA (CARTAS NATALES)</div>
+                <div id="synOptionsKicker" class="kicker" style="margin-bottom:8px;">SELECCIÓN DE PAREJA (CARTAS NATALES)</div>
                 <div id="synNeedTwoWarn" class="warn-inline" style="display:none;">
-                  Necesitas al menos <strong>2 cartas natales guardadas</strong> para comparar en una sinastría. Crea y guarda primero las cartas de ambas personas.
+                  Necesitas al menos <strong>2 cartas natales guardadas</strong> para comparar. Crea y guarda primero las cartas de ambas personas.
                 </div>
                 <div id="synPickersGrid" class="syn-pickers-grid">
                   <div class="field-group">
@@ -163,6 +165,16 @@
                     <label for="synPersonBSelect"><span class="syn-dot amethyst"></span> Persona 2 (anillo exterior)</label>
                     <select id="synPersonBSelect"></select>
                   </div>
+                </div>
+              </div>
+
+              <div id="transitOptionsBox" class="sr-options-box" style="display:none;">
+                <div class="kicker" style="margin-bottom:8px;">FECHA DE TRÁNSITOS</div>
+                <div class="sr-year-row">
+                  <div class="field-group" style="flex:1;margin:0;">
+                    <input id="transitDateInput" type="date" />
+                  </div>
+                  <button type="button" id="transitTodayBtn" class="sr-step-btn" style="width:auto;padding:0 12px;font-size:11px;">Hoy</button>
                 </div>
               </div>
 
@@ -339,7 +351,7 @@
               <div class="segmented-tabs" style="grid-template-columns:repeat(3,1fr);">
                 <button type="button" class="seg-btn active" data-syntab="affinity">Afinidad</button>
                 <button type="button" class="seg-btn" data-syntab="aspects">Aspectos</button>
-                <button type="button" class="seg-btn" data-syntab="styles">Estilos y Vínculo</button>
+                <button type="button" class="seg-btn" data-syntab="styles">Dinámica Vincular</button>
               </div>
 
               <div id="synpane-affinity" class="syn-subpane">
@@ -350,6 +362,42 @@
               </div>
               <div id="synpane-styles" class="syn-subpane" style="display:none;">
                 <div id="synStylesMount" class="interp-list"></div>
+              </div>
+            </div>
+
+            <div id="trAnalysisWrap" style="display:none;">
+              <div class="segmented-tabs" style="grid-template-columns:repeat(3,1fr);">
+                <button type="button" class="seg-btn active" data-trtab="major">Mayores</button>
+                <button type="button" class="seg-btn" data-trtab="personal">Personales</button>
+                <button type="button" class="seg-btn" data-trtab="houses">Casas</button>
+              </div>
+
+              <div id="trpane-major" class="tr-subpane">
+                <div id="trMajorMount" class="interp-list"></div>
+              </div>
+              <div id="trpane-personal" class="tr-subpane" style="display:none;">
+                <div id="trPersonalMount" class="interp-list"></div>
+              </div>
+              <div id="trpane-houses" class="tr-subpane" style="display:none;">
+                <div id="trHousesMount" class="interp-list"></div>
+              </div>
+            </div>
+
+            <div id="compSrAnalysisWrap" style="display:none;">
+              <div class="segmented-tabs" style="grid-template-columns:repeat(3,1fr);">
+                <button type="button" class="seg-btn active" data-compsr="climate">Clima del Año</button>
+                <button type="button" class="seg-btn" data-compsr="aspects">Aspectos</button>
+                <button type="button" class="seg-btn" data-compsr="bridge">Puente Natal</button>
+              </div>
+
+              <div id="compsrp-climate" class="compsr-subpane">
+                <div id="compSrClimateMount" class="interp-list"></div>
+              </div>
+              <div id="compsrp-aspects" class="compsr-subpane" style="display:none;">
+                <div id="compSrAspectsMount" class="interp-list"></div>
+              </div>
+              <div id="compsrp-bridge" class="compsr-subpane" style="display:none;">
+                <div id="compSrBridgeMount" class="interp-list"></div>
               </div>
             </div>
           </section>

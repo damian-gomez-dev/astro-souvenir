@@ -81,6 +81,16 @@
       "covers": ["Dinámicas psicológicas de Saturno, Plutón, Neptuno, Urano y Quirón", "Elementos faltantes y proyección", "Aspectos tensos como crecimiento"]
     }
   ],
+  "active_transits_sources": [
+    {
+      "id": "modulo_transitos",
+      "file": "Bibliografia/Cuadernillo Tránsitos.docx",
+      "author": "Módulo Tránsitos (Clases 1–9 y Cuadernillo)",
+      "title": "Tránsitos Planetarios y Técnicas Dinámicas",
+      "module": "transits",
+      "covers": ["Aspectos en tránsito (Conjunción, Trígono, Sextil, Cuadratura, Oposición)", "Tránsitos de Planetas Transpersonales, Sociales y Personales", "Tránsitos por las 12 Casas Natales", "Tránsitos Retrógrados"]
+    }
+  ],
   "cataloged_for_future_instances": {
     "transits": [
       "Clase 1 - Introducción a Técnicas dinámicas.pdf",

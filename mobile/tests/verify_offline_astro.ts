@@ -1,5 +1,17 @@
-import { calculateOfflineRawChart, calculateOfflineSolarReturnChart, calculateOfflineSynastryChart } from "../src/core/ephemeris";
-import { buildOfflineCuratedAnalysis, buildOfflineSolarReturnAnalysis, buildOfflineSynastryAnalysis } from "../src/core/interpreter";
+import {
+  calculateOfflineCompositeSolarReturnChart,
+  calculateOfflineRawChart,
+  calculateOfflineSolarReturnChart,
+  calculateOfflineSynastryChart,
+  calculateOfflineTransitsChart,
+} from "../src/core/ephemeris";
+import {
+  buildOfflineCompositeSolarReturnAnalysis,
+  buildOfflineCuratedAnalysis,
+  buildOfflineSolarReturnAnalysis,
+  buildOfflineSynastryAnalysis,
+  buildOfflineTransitsAnalysis,
+} from "../src/core/interpreter";
 import { BirthProfileInput } from "../src/types/astrology";
 
 function assertEq<T>(actual: T, expected: T, msg = ""): void {
@@ -149,7 +161,40 @@ assertTrue(synAna.stylesAndDynamicsCards.length >= 2, `Expected >=2 synastry sty
 const synCurated = buildOfflineCuratedAnalysis(rawSyn, "bridge_3");
 assertEq(synCurated.chartType, "synastry", "Curated synastry chartType");
 assertTrue(Boolean(synCurated.synastryAnalysis), "Curated synastryAnalysis attached");
+// Verificar enfoque 100% vincular (sin tarjetas individuales "Estilo Vincular de ...")
+assertTrue(
+  synAna.stylesAndDynamicsCards.every((c) => !c.title.startsWith("Estilo Vincular de ")),
+  "Synastry must focus on relational dynamics, not individual chart bios"
+);
+
+// 8. Validar Tránsitos Astrológicos (cielo actual cruzado sobre Carta Natal)
+const rawTr = calculateOfflineTransitsChart(aikaInput, "2026-12-04");
+assertEq(rawTr.chartType, "transits", "Transits chartType");
+assertTrue(Boolean(rawTr.transits), "Transits payload present");
+assertTrue(rawTr.transits!.transitsInHouses.length >= 10, "Transits in natal houses populated");
+const trAna = buildOfflineTransitsAnalysis(rawTr);
+assertTrue(
+  trAna.majorTransitsCards.length + trAna.personalTransitsCards.length > 0,
+  "At least one active transit aspect interpreted"
+);
+assertTrue(trAna.housesActivatedCards.length >= 10, "Transits through natal houses explained");
+
+// 9. Validar Revolución Solar Compuesta (sinastría entre RS de A y RS de B con puente natal)
+const rawCompSr = calculateOfflineCompositeSolarReturnChart(aikaInput, partnerInput, { targetYear: 2026 });
+assertEq(rawCompSr.chartType, "solar_return_composite", "Composite SR chartType");
+assertTrue(Boolean(rawCompSr.compositeSolarReturn), "Composite SR payload present");
+const compSrAna = buildOfflineCompositeSolarReturnAnalysis(rawCompSr);
+assertTrue(compSrAna.climateCards.length >= 2, "Composite SR climate cards populated");
+assertTrue(compSrAna.natalBridgeCards.length >= 2, "Composite SR natal bridge cards populated");
+
+// 10. Validar análisis real de aspectos y retrógrados en Carta Natal (Aika tiene Mercurio retrógrado)
+const mercAika = anaAika.planetsInHouses.find((p) => p.planetKey === "mercury")!;
+assertTrue(Boolean(mercAika.primaryBlock.aspectBalanceNote), "Mercury has real aspect balance note");
+assertTrue(
+  !mercAika.retrograde || Boolean(mercAika.primaryBlock.retrogradeNote),
+  "Retrograde planet includes bibliographic retrograde note"
+);
 
 console.log(
-  `ALL TESTS PASSED! Aika relevance filter: ${anaAika.relevanceStats.matchedCount} matched, ${anaAika.relevanceStats.filteredOutCount} irrelevant passages filtered out. SR 2026 UTC: ${sr2026.metadata.utcDateTime} (AC ${sr2026.houses[0].formatted}). Synastry aspects: ${rawSyn.synastry!.interAspects.length} (${synAna.aspectCards.length} interpreted).`
+  `ALL 10 TESTS PASSED! Aika relevance: ${anaAika.relevanceStats.matchedCount} matched / ${anaAika.relevanceStats.filteredOutCount} filtered. SR 2026 UTC: ${sr2026.metadata.utcDateTime}. Synastry: ${rawSyn.synastry!.interAspects.length} aspects. Transits (2026-12-04): ${rawTr.transits!.transitAspects.length} active. CompSR 2026: ${rawCompSr.compositeSolarReturn!.interSynastry.interAspects.length} inter-SR aspects.`
 );

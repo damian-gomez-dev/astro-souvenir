@@ -1,0 +1,113 @@
+{
+  "natalRetrogrades": {
+    "mercury": {
+      "badge": "✦ Movimiento retrógrado",
+      "summary": "Al nacer con Mercurio retrógrado, la mente tiende a volcarse hacia adentro para reflexionar, revisar y organizar la información con criterio propio y menor dependencia de ideas ajenas. El pensamiento suele ser más profundo e introspectivo, procesando datos y palabras internamente antes de expresarlos hacia afuera. Su ritmo comunicativo madura en tiempos personales, favoreciendo la investigación, la relectura y la elaboración silenciosa."
+    },
+    "venus": {
+      "badge": "✦ Movimiento retrógrado",
+      "summary": "Con Venus retrógrada natal, la evaluación de los deseos, los afectos, el gusto estético y la escala de valores se procesa primero en el plano interior. Las definiciones vinculares y la entrega emocional suelen madurar con reserva y a un ritmo propio, priorizando la profundidad de los valores internos por sobre las apariencias externas. El contacto con el arte, el placer y la autovaloración se vive como una búsqueda íntima que se afina a través de la revisión personal."
+    },
+    "mars": {
+      "badge": "✦ Movimiento retrógrado",
+      "summary": "Con Marte retrógrado de nacimiento, el impulso de acción y autoafirmación se repliega primero hacia adentro, llevando a recalibrar cómo y hacia dónde se canaliza la energía. En lugar de lanzarse de inmediato, necesita revisar motivaciones, delinear estrategias y medir el rumbo para evitar arranques apresurados o sensación de freno. Cuando logra alinear el deseo con una dirección clara, despliega una fuerza perseverante que corrige errores y consolida iniciativas a su propio compás."
+    },
+    "jupiter": {
+      "badge": "✦ Movimiento retrógrado",
+      "summary": "Con Júpiter retrógrado natal, la búsqueda de expansión, sentido y aprendizaje se orienta hacia la reflexión interna antes de proyectarse en metas externas. En lugar de dar por sentadas las creencias del entorno, tiende a revisar sus objetivos a largo plazo y poner en perspectiva sus propios deseos y valores filosóficos. Su confianza y crecimiento maduran a través de la indagación personal, decantando claridad sobre qué horizonte merece realmente su entusiasmo."
+    },
+    "saturn": {
+      "badge": "✦ Movimiento retrógrado",
+      "summary": "Con Saturno retrógrado en la carta natal, la función de evaluación, orden y responsabilidad opera principalmente como una exigencia interna frente al paso del tiempo. La construcción de estructuras sólidas, límites y autoridad propia se desarrolla de forma pausada y reflexiva, revisando métodos antes de comprometerse hacia afuera. A medida que cultiva paciencia y criterio realista, transforma la autocrítica o el temor al bloqueo en una madurez firme y autónoma."
+    },
+    "uranus": {
+      "badge": "✦ Movimiento retrógrado",
+      "summary": "Con Urano retrógrado natal —un rasgo frecuente porque retrograda varios meses cada año—, la necesidad de libertad, originalidad y renovación se gesta primero como un replanteo interno. Antes de manifestar cambios visibles afuera, cuestiona silenciosamente las estructuras que ya no están vigentes y diseña estrategias propias desde la independencia mental. Su impulso innovador cobra mayor relieve personal en la casa que ocupa y en los aspectos con planetas personales, expresándose cuando el cambio responde a su verdadera individualidad."
+    },
+    "neptune": {
+      "badge": "✦ Movimiento retrógrado",
+      "summary": "Con Neptuno retrógrado natal —una condición habitual dado que retrograda cerca de cinco meses al año—, la imaginación, la sensibilidad y el anhelo espiritual actúan como una corriente silenciosa y profundamente interior. Permite percibir matices emocionales sutiles y cultivar creatividad o empatía en reserva, invitando a distinguir con calma entre expectativas idealizadas y sentimientos genuinos. Su matiz individual se aprecia sobre todo a través de su casa natal y de los vínculos con planetas personales."
+    },
+    "pluto": {
+      "badge": "✦ Movimiento retrógrado",
+      "summary": "Con Plutón retrógrado natal —muy frecuente porque retrograda unos cinco meses cada año—, los procesos de transformación, duelo y regeneración operan con gran intensidad bajo la superficie y con marcada reserva. Las dinámicas de poder, control y desapego de patrones arraigados se elaboran primero en las profundidades del psiquismo antes de reflejarse en cambios externos. Su impacto más personal se revela por la casa que ocupa y los aspectos con los planetas personales, fortaleciendo una resiliencia silenciosa."
+    },
+    "chiron": {
+      "badge": "✦ Movimiento retrógrado",
+      "summary": "Con Quirón retrógrado natal, la vivencia de la vulnerabilidad y los procesos de duelo tiende a metabolizarse en silencio, a menudo buscando momentos de repliegue para elaborar lo sentido. La búsqueda de respuestas y recursos internos frente a las heridas se desarrolla de manera íntima y gradual, integrando aprendizaje y resiliencia desde adentro. Con el tiempo, esa indagación profunda afina la empatía y la capacidad de acompañar y comprender el dolor ajeno con realismo."
+    }
+  },
+  "transitRetrogrades": {
+    "mercury": "Durante su retrogradación (alrededor de 21 días), Mercurio vuelve sobre sus pasos invitando a revisar, repensar y completar asuntos pendientes, trámites o conversaciones inconclusas mientras pueden surgir demoras o malentendidos. Es un tramo propicio para dirigir la mente hacia adentro, ordenar información y planear próximos pasos antes de tomar decisiones definitivas al retomar el movimiento directo.",
+    "venus": "Al retrogradar (entre 40 y 45 días), Venus recorre nuevamente el mismo sector para abrir una fase de revisión profunda en vínculos, deseos, autoestima, estética y finanzas, a menudo acompañada de demoras o desencuentros. Conviene postergar definiciones afectivas apresuradas o nuevas inversiones y aprovechar este segundo paso para reevaluar valores internos, renegociar acuerdos y profundizar en lo ya existente.",
+    "mars": "Cuando Marte retrograda (durante 60 a 80 días) vuelve a pasar por los mismos grados, potenciando su impacto mediante trabas, demoras o una merma en el empuje cotidiano que frena los inicios apresurados. Es una fase de elaboración estratégica para revisar acciones pasadas, corregir errores, cerrar tareas pendientes y recalibrar objetivos antes de accionar con fuerza cuando retoma el movimiento directo.",
+    "jupiter": "Durante los cuatro meses en que Júpiter retrograda, el impulso expansivo se retrae hacia adentro y los planes o expectativas pueden desacelerarse para ser revisados con mayor perspectiva. Esta fase de segundo paso invita a cuestionar metas a largo plazo y depurar excesos, preparando mayor claridad sobre hacia dónde continuar creciendo cuando vuelve a avanzar directo.",
+    "saturn": "Al retrogradar (alrededor de cuatro meses y medio), Saturno desacelera el ritmo de los asuntos que activa, generando una sensación de pausa o estancamiento que sensibiliza frente al paso del tiempo. Funciona como una etapa de elaboración y ajuste interno para revisar métodos, responsabilidades y estructuras hasta ver con mayor claridad cómo consolidar los proyectos al ponerse directo.",
+    "uranus": "Cuando Urano transita retrógrado, la inquietud renovadora del primer contacto se vuelve hacia adentro para elaborar los cambios que ya se revelaron necesarios. Es un tramo propicio para pensar estrategias, cuestionar viejas rutinas y madurar internamente una visión más libre y auténtica antes de concretar el giro definitivo cuando retoma su marcha directa.",
+    "neptune": "En su fase retrógrada, Neptuno profundiza un procesamiento silencioso que favorece momentos de toma de conciencia sobre ilusiones, expectativas o confusiones en el área activada. Sostener esa pausa sin apuro permite decantar cuáles son los verdaderos sentimientos y dónde abrir la sensibilidad con mayor claridad y límites sanos.",
+    "pluto": "Al retrogradar durante unos cinco meses al año, Plutón prolonga su clima de transformación y vuelve sobre el punto activado haciendo que emerjan a la conciencia patrones muy arraigados o procesos subterráneos. Es una etapa de intensa elaboración psíquica y depuración interna, cuyos cambios de dirección suelen precipitar tomas de conciencia clave antes del cierre definitivo en su paso directo.",
+    "chiron": "Durante su retrogradación (cerca de cinco meses), Quirón abre una etapa para metabolizar las heridas o síntomas despertados en el primer contacto, combinando momentos de comprensión interna con necesidad de repliegue. En este segundo paso se gestan la búsqueda interior y los primeros indicios de reparación, preparando el sentido más claro y resiliente que aflorará al retomar su marcha directa."
+  },
+  "houseThemes": {
+    "1": {
+      "shortName": "identidad y proyección personal",
+      "areaDescription": "la identidad, el cuerpo físico, la iniciativa propia y la manera de encarar el mundo",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa I de la otra, despiertan un impacto inmediato en su imagen, vitalidad y manera de mostrarse, impulsándola a afirmarse."
+    },
+    "2": {
+      "shortName": "recursos, valores y autovalía",
+      "areaDescription": "los recursos propios, la estabilidad material, los talentos personales y la escala de valores y autovalía",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa II de la otra, activan temas de seguridad material, administración de recursos y autovaloración, poniendo a prueba qué valoran y cómo construyen sostén concreto."
+    },
+    "3": {
+      "shortName": "mente, comunicación y entorno cercano",
+      "areaDescription": "el pensamiento, la comunicación cotidiana, el aprendizaje, el criterio propio y el vínculo con hermanos y el entorno inmediato",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa III de la otra, estimulan el diálogo cotidiano, el intercambio de ideas y la curiosidad intelectual, dinamizando la forma de pensar y comunicarse."
+    },
+    "4": {
+      "shortName": "hogar, raíces y mundo interior",
+      "areaDescription": "el hogar, las raíces familiares, la historia heredada, la pertenencia y la intimidad del mundo interior",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa IV de la otra, tocan fibras íntimas ligadas al hogar, las raíces emocionales y la sensación de refugio, despertando memorias familiares y deseos de convivencia."
+    },
+    "5": {
+      "shortName": "creatividad, romance y disfrute",
+      "areaDescription": "la autoexpresión creativa, el juego, el placer, el romance, los hijos y la alegría de vivir",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa V de la otra, encienden el entusiasmo, el juego, el atractivo romántico y la inspiración creativa, invitando a disfrutar y expresarse con autenticidad."
+    },
+    "6": {
+      "shortName": "trabajo cotidiano, hábitos y salud",
+      "areaDescription": "las rutinas diarias, el trabajo concreto, el servicio útil, los hábitos y el cuidado del cuerpo y la salud",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa VI de la otra, inciden en la organización cotidiana, la cooperación práctica, el trabajo compartido y el cuidado mutuo de los hábitos y la salud."
+    },
+    "7": {
+      "shortName": "pareja, alianzas y espejo vincular",
+      "areaDescription": "la pareja, las asociaciones significativas, los acuerdos con un igual y el reflejo de uno mismo en el otro",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa VII de la otra, actúan como un fuerte espejo vincular que atrae hacia el compromiso, la complementariedad y el aprendizaje mutuo en pareja o sociedad."
+    },
+    "8": {
+      "shortName": "intimidad, crisis y transformación",
+      "areaDescription": "la intimidad profunda, los recursos compartidos, las crisis emocionales, la regeneración y los terrenos ocultos de la psique",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa VIII de la otra, intensifican la atracción, la entrega emocional y los asuntos de recursos compartidos, catalizando transformaciones profundas y sacando a la luz dinámicas ocultas."
+    },
+    "9": {
+      "shortName": "horizontes, filosofía y búsqueda de sentido",
+      "areaDescription": "la cosmovisión, la búsqueda de sentido, la filosofía de vida, los estudios superiores, la enseñanza y los viajes que amplían horizontes",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa IX de la otra, expanden su mirada del mundo mediante ideales compartidos, aprendizajes, viajes o debates filosóficos que renuevan la inspiración vital."
+    },
+    "10": {
+      "shortName": "vocación, autoridad y proyección pública",
+      "areaDescription": "la vocación, la carrera profesional, el logro público, la reputación y el ejercicio de la autoridad en sociedad",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa X de la otra, influyen directamente en su ambición, imagen pública y metas profesionales, pudiendo impulsar su crecimiento vocacional o activar desafíos de autoridad."
+    },
+    "11": {
+      "shortName": "amistades, grupos y metas futuras",
+      "areaDescription": "las amistades, la pertenencia a grupos, los proyectos comunitarios, los ideales colectivos y las metas a futuro",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa XI de la otra, fomentan la camaradería, el estímulo intelectual en grupo y la sintonía alrededor de ideales, causas sociales o proyectos futuros en común."
+    },
+    "12": {
+      "shortName": "inconsciente, retiro y trascendencia",
+      "areaDescription": "el mundo inconsciente, la vida espiritual, la necesidad de retiro, la sensibilidad receptiva, la sanación y el servicio compasivo",
+      "synastryOverlay": "Cuando los planetas de una persona caen en la Casa XII de la otra, despiertan una resonancia sutil, empática y a menudo inconsciente que puede inspirar sanación y cercanía espiritual, pero pide cuidar límites claros para evitar confusiones."
+    }
+  }
+}
