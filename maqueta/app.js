@@ -4,6 +4,7 @@
     searchOfflineCities,
     calculateOfflineRawChart,
     calculateOfflineSolarReturnChart,
+    calculateOfflineSynastryChart,
     buildOfflineCuratedAnalysis,
   } = window.AstroOfflineEngine;
 
@@ -33,6 +34,8 @@
     chartType: "natal",
     srYear: new Date().getFullYear(),
     srLocation: null,
+    synAId: null,
+    synBId: null,
     selectedPlanetKey: null,
     showMinorInWheel: true,
     aspectFilter: "all",
@@ -117,7 +120,49 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedProfiles));
     } catch (_) {}
     renderSavedProfilesStrip();
+    syncSynastryPickers();
     updateNavLockState();
+  }
+
+  function syncSynastryPickers() {
+    const warn = document.getElementById("synNeedTwoWarn");
+    const grid = document.getElementById("synPickersGrid");
+    const selA = document.getElementById("synPersonASelect");
+    const selB = document.getElementById("synPersonBSelect");
+    if (!warn || !grid || !selA || !selB) return;
+
+    if (state.savedProfiles.length < 2) {
+      warn.style.display = "block";
+      grid.style.display = "none";
+      selA.innerHTML = "";
+      selB.innerHTML = "";
+      state.synAId = state.savedProfiles[0] ? state.savedProfiles[0].id : null;
+      state.synBId = null;
+      return;
+    }
+
+    warn.style.display = "none";
+    grid.style.display = "grid";
+
+    const ids = state.savedProfiles.map((p) => p.id);
+    if (!state.synAId || !ids.includes(state.synAId)) {
+      state.synAId = state.savedProfiles[0].id;
+    }
+    if (!state.synBId || !ids.includes(state.synBId) || state.synBId === state.synAId) {
+      const other = state.savedProfiles.find((p) => p.id !== state.synAId);
+      state.synBId = other ? other.id : state.savedProfiles[1].id;
+    }
+
+    const optsHtml = state.savedProfiles
+      .map(
+        (p) =>
+          `<option value="${escapeHtml(p.id)}">${escapeHtml(p.fullName)} (${fmtSlashDate(p.birthDate)})</option>`
+      )
+      .join("");
+    selA.innerHTML = optsHtml;
+    selB.innerHTML = optsHtml;
+    selA.value = state.synAId;
+    selB.value = state.synBId;
   }
 
   function showNavGuard(msg) {
@@ -176,13 +221,46 @@
     const srBox = document.getElementById("srOptionsBox");
     if (srBox) srBox.style.display = state.chartType === "solar_return" ? "block" : "none";
 
+    const synBox = document.getElementById("synOptionsBox");
+    if (synBox) synBox.style.display = state.chartType === "synastry" ? "block" : "none";
+
+    const saveBtn = document.getElementById("saveProfileBtn");
+    if (saveBtn) saveBtn.style.display = state.chartType === "synastry" ? "none" : "block";
+
     const submitBtn = document.getElementById("birthSubmitBtn");
     if (submitBtn) {
-      submitBtn.textContent = state.chartType === "solar_return" ? "Crear Revolución Solar" : "Crear Carta Natal";
+      submitBtn.textContent =
+        state.chartType === "synastry"
+          ? "Crear Sinastría de Parejas"
+          : state.chartType === "solar_return"
+          ? "Crear Revolución Solar"
+          : "Crear Carta Natal";
     }
+    syncSynastryPickers();
   }
 
   function recomputeAll() {
+    if (state.chartType === "synastry") {
+      syncSynastryPickers();
+      if (state.savedProfiles.length < 2) {
+        updateNavLockState();
+        updateChartTypeUI();
+        return;
+      }
+      const profA = state.savedProfiles.find((p) => p.id === state.synAId) || state.savedProfiles[0];
+      const profB =
+        state.savedProfiles.find((p) => p.id === state.synBId && p.id !== profA.id) ||
+        state.savedProfiles.find((p) => p.id !== profA.id);
+      if (!profA || !profB) return;
+      state.rawChart = calculateOfflineSynastryChart(profA, profB);
+      state.analysis = buildOfflineCuratedAnalysis(state.rawChart, "bridge_3", 3.0);
+      renderRawChart();
+      renderAnalysis();
+      updateNavLockState();
+      updateChartTypeUI();
+      return;
+    }
+
     if (!state.savedProfiles.length || !state.currentInput || !state.currentInput.fullName) {
       state.rawChart = null;
       state.analysis = null;
@@ -238,6 +316,13 @@
     document.querySelectorAll("[data-srtab]").forEach((b) => b.classList.toggle("active", b.dataset.srtab === target));
     document.querySelectorAll(".sr-subpane").forEach((p) => {
       p.style.display = p.id === `srpane-${target}` ? "block" : "none";
+    });
+  }
+
+  function switchSynTab(target) {
+    document.querySelectorAll("[data-syntab]").forEach((b) => b.classList.toggle("active", b.dataset.syntab === target));
+    document.querySelectorAll(".syn-subpane").forEach((p) => {
+      p.style.display = p.id === `synpane-${target}` ? "block" : "none";
     });
   }
 
@@ -345,6 +430,7 @@
       btn.addEventListener("click", () => {
         const found = state.savedProfiles.find((x) => x.id === btn.dataset.loadid);
         if (found) {
+          if (state.chartType === "synastry") state.chartType = "natal";
           state.activeProfileId = found.id;
           state.editingId = undefined;
           state.savedDropdownOpen = false;
@@ -434,9 +520,190 @@
 
   function renderRawChart() {
     const raw = state.rawChart;
+    if (!raw) return;
     const meta = raw.metadata;
     const isSR = raw.chartType === "solar_return";
+    const isSyn = raw.chartType === "synastry" && Boolean(raw.synastry);
     const srInfo = raw.solarReturn;
+    const syn = raw.synastry;
+
+    const housesTabBtn = document.querySelector('[data-rawtab="houses"]');
+    if (housesTabBtn) housesTabBtn.textContent = isSyn ? "Aspectos" : "Casas";
+
+    const minorToggleBtn = document.getElementById("wheelMinorToggle");
+    if (minorToggleBtn) minorToggleBtn.style.display = isSyn ? "none" : "";
+
+    const synLegendEl = document.getElementById("synLegendRow");
+
+    if (isSyn && syn) {
+      const nameA = syn.personA.metadata.fullName;
+      const nameB = syn.personB.metadata.fullName;
+
+      document.getElementById("rawChartKicker").textContent = "SINASTRÍA DE PAREJAS";
+      document.getElementById("rawPersonName").textContent = `${nameA} ✦ ${nameB}`;
+      document.getElementById("anaPersonName").textContent = `${nameA} ✦ ${nameB}`;
+
+      document.getElementById("rawMetaLine").textContent = `${nameA}: Sol en ${syn.personA.metadata.sunSignEs} · Luna en ${syn.personA.metadata.moonSignEs}${
+        syn.personA.metadata.ascendantSignEs ? ` · AC ${syn.personA.metadata.ascendantSignEs}` : ""
+      }`;
+      document.getElementById("rawLocLine").textContent = `${nameB}: Sol en ${syn.personB.metadata.sunSignEs} · Luna en ${syn.personB.metadata.moonSignEs}${
+        syn.personB.metadata.ascendantSignEs ? ` · AC ${syn.personB.metadata.ascendantSignEs}` : ""
+      }`;
+
+      const srDetEl = document.getElementById("rawSrDetailLine");
+      srDetEl.style.display = "block";
+      srDetEl.textContent = `Comparación entre cartas natales · ${syn.interAspects.length} aspectos clave`;
+
+      document.getElementById("triadMount").innerHTML = `
+        <div class="triad-medallion"><span class="syn-dot gold" style="margin:0;"></span><div><small>CONJUNCIONES</small><strong>${syn.conjunctionCount}</strong></div></div>
+        <div class="triad-medallion"><span style="color:#75A3E0;font-size:14px;">△</span><div><small>ARMÓNICOS</small><strong>${syn.harmoniousCount}</strong></div></div>
+        <div class="triad-medallion"><span style="color:#E0755C;font-size:14px;">□</span><div><small>TENSOS</small><strong>${syn.tenseCount}</strong></div></div>
+      `;
+
+      const rawWarnBox = document.getElementById("rawUnknownWarnBanner");
+      if (syn.personA.metadata.unknownTime || syn.personB.metadata.unknownTime) {
+        rawWarnBox.style.display = "block";
+        rawWarnBox.innerHTML = `<strong>Observación sin hora exacta</strong><br/>Una o ambas cartas no tienen hora exacta: se omiten contactos al Ascendente correspondiente y la Luna puede variar ±6.5°.`;
+      } else {
+        rawWarnBox.style.display = "none";
+      }
+
+      document.getElementById("wheelTitleSpan").textContent = "BI-RUEDA DE SINASTRÍA";
+
+      window.renderNatalWheel(
+        document.getElementById("wheelSvgMount"),
+        raw,
+        state.selectedPlanetKey,
+        (newKey) => {
+          state.selectedPlanetKey = state.selectedPlanetKey === newKey ? null : newKey;
+          renderRawChart();
+        },
+        false
+      );
+
+      if (synLegendEl) {
+        synLegendEl.style.display = "flex";
+        synLegendEl.innerHTML = `
+          <span class="syn-legend-item"><i class="syn-dot gold"></i> Interior: ${escapeHtml(nameA)}</span>
+          <span class="syn-legend-item"><i class="syn-dot amethyst"></i> Exterior: ${escapeHtml(nameB)}</span>
+        `;
+      }
+
+      const personalKeys = ["sun", "moon", "mercury", "venus", "mars"];
+      const pStrip = document.getElementById("planetStripMount");
+      const chipsA = syn.personA.planets
+        .filter((p) => personalKeys.includes(p.key))
+        .map((p) => {
+          const id = `A:${p.key}`;
+          const act = state.selectedPlanetKey === id;
+          return `<button type="button" class="pstrip-btn ${act ? "active" : ""}" data-pstrip="${id}">
+            <span class="syn-dot gold" style="margin:0;width:6px;height:6px;"></span>
+            ${window.astroGlyphHtml(p.key, 12, act ? "#F4E0B5" : "#D9B774")}
+            <span>${p.nameEs} (${escapeHtml(nameA.split(" ")[0])})</span>
+          </button>`;
+        });
+      const chipsB = syn.personB.planets
+        .filter((p) => personalKeys.includes(p.key))
+        .map((p) => {
+          const id = `B:${p.key}`;
+          const act = state.selectedPlanetKey === id;
+          return `<button type="button" class="pstrip-btn ${act ? "active" : ""}" data-pstrip="${id}">
+            <span class="syn-dot amethyst" style="margin:0;width:6px;height:6px;"></span>
+            ${window.astroGlyphHtml(p.key, 12, act ? "#F4E0B5" : "#B99DF2")}
+            <span>${p.nameEs} (${escapeHtml(nameB.split(" ")[0])})</span>
+          </button>`;
+        });
+      pStrip.innerHTML = [...chipsA, ...chipsB].join("");
+      pStrip.querySelectorAll("[data-pstrip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedPlanetKey = state.selectedPlanetKey === btn.dataset.pstrip ? null : btn.dataset.pstrip;
+          renderRawChart();
+        });
+      });
+
+      renderPlanetInspector(raw);
+
+      document.getElementById("planetsTableHead").innerHTML = `<tr><th>Astro</th><th><span class="syn-dot gold"></span>${escapeHtml(nameA)}</th><th><span class="syn-dot amethyst"></span>${escapeHtml(nameB)}</th></tr>`;
+      const pRows = syn.personA.planets.map((pA, idx) => {
+        const pB = syn.personB.planets[idx];
+        return `
+          <tr>
+            <td><span class="cell-flex">${window.astroGlyphHtml(pA.key, 14, "#D9B774")}<strong>${pA.nameEs}</strong></span></td>
+            <td><span class="cell-flex">${window.astroGlyphHtml(pA.signKey, 12, "#F4E0B5")}${pA.signEs} <span class="mono-deg">${pA.degree}°</span></span></td>
+            <td><span class="cell-flex">${window.astroGlyphHtml(pB.signKey, 12, "#B99DF2")}${pB.signEs} <span class="mono-deg">${pB.degree}°</span></span></td>
+          </tr>`;
+      });
+      if (!syn.personA.metadata.unknownTime || !syn.personB.metadata.unknownTime) {
+        const acA = syn.personA.houses[0];
+        const acB = syn.personB.houses[0];
+        pRows.push(`
+          <tr>
+            <td><strong>Ascendente</strong></td>
+            <td>${acA ? `${acA.signEs} <span class="mono-deg">${acA.formatted}</span>` : "Sin hora"}</td>
+            <td>${acB ? `${acB.signEs} <span class="mono-deg">${acB.formatted}</span>` : "Sin hora"}</td>
+          </tr>`);
+      }
+      document.getElementById("planetsTableBody").innerHTML = pRows.join("");
+
+      const synAspectRowsHtml = (list) =>
+        list.length
+          ? list
+              .map(
+                (a) => `
+              <tr>
+                <td><span class="syn-dot gold"></span>${a.pointAEs}</td>
+                <td style="font-family:var(--font-body);font-weight:600;font-size:11.5px;color:${
+                  a.nature === "tense" ? "#E0755C" : a.nature === "harmonious" ? "#75A3E0" : "#F6E5BF"
+                }">${a.aspectGlyph} ${a.aspectEs}</td>
+                <td><span class="syn-dot amethyst"></span>${a.pointBEs}</td>
+                <td class="mono-deg">${a.orb.toFixed(1)}°</td>
+              </tr>`
+              )
+              .join("")
+          : `<tr><td colspan="4" style="color:var(--text-secondary);padding:12px;">No hay aspectos en este filtro.</td></tr>`;
+
+      document.getElementById("housesTableHead").innerHTML = `<tr><th>${escapeHtml(nameA)}</th><th>Aspecto</th><th>${escapeHtml(nameB)}</th><th>Orbe</th></tr>`;
+      document.getElementById("housesTableBody").innerHTML = synAspectRowsHtml(syn.interAspects);
+
+      document.getElementById("elementsKicker").textContent = "ELEMENTOS DE LA PAREJA";
+      const elNames = { fire: "Fuego", earth: "Tierra", air: "Aire", water: "Agua" };
+      const compHtml = ["fire", "earth", "air", "water"]
+        .map(
+          (elKey) => `
+          <div class="syn-el-compare">
+            <span style="font-family:var(--font-display);font-size:11px;font-weight:700;color:${EL_COLOR[elKey]}">${elNames[elKey]}</span>
+            <div class="syn-el-pill gold"><span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(nameA.split(" ")[0])}</span><strong style="color:#F4E0B5;">${syn.elementsA[elKey]}</strong></div>
+            <div class="syn-el-pill amethyst"><span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(nameB.split(" ")[0])}</span><strong style="color:#B99DF2;">${syn.elementsB[elKey]}</strong></div>
+          </div>`
+        )
+        .join("");
+      const compNote =
+        syn.complementaryElements && syn.complementaryElements.length
+          ? `<div style="margin-top:8px;font-size:11.5px;color:var(--gold-accent);">✦ Complementariedad elemental: ${syn.complementaryElements.map((e) => elNames[e] || e).join(", ")}.</div>`
+          : "";
+      document.getElementById("elementBarsMount").innerHTML = compHtml + compNote;
+
+      const filteredSynAspects = syn.interAspects.filter((a) => {
+        if (state.aspectFilter === "tense") return a.nature === "tense";
+        if (state.aspectFilter === "harmonious") return a.nature === "harmonious";
+        if (state.aspectFilter === "conjunction") return a.nature === "conjunction";
+        return true;
+      });
+      document.getElementById("aspectsTableHead").innerHTML = `<tr><th>${escapeHtml(nameA)}</th><th>Aspecto</th><th>${escapeHtml(nameB)}</th><th>Orbe</th></tr>`;
+      document.getElementById("aspectsTableBody").innerHTML = synAspectRowsHtml(filteredSynAspects);
+
+      document.getElementById("rawCtaTitle").textContent = "Desvelar la lectura del vínculo";
+      document.getElementById("rawCtaDesc").textContent =
+        "Explora la afinidad de elementos, los aspectos entre ambas cartas natales y el estilo afectivo de cada uno.";
+      document.getElementById("goToAnalysisBtn").textContent = "Explorar Sinastría →";
+      return;
+    }
+
+    if (synLegendEl) synLegendEl.style.display = "none";
+    document.getElementById("elementsKicker").textContent = "ALQUIMIA DE ELEMENTOS";
+    document.getElementById("planetsTableHead").innerHTML = `<tr><th>Astro</th><th>Signo</th><th>Grado</th><th>Casa</th></tr>`;
+    document.getElementById("housesTableHead").innerHTML = `<tr><th>Casa</th><th>Signo</th><th>Cúspide</th><th>Regente</th></tr>`;
+    document.getElementById("aspectsTableHead").innerHTML = `<tr><th>Astro 1</th><th>Aspecto</th><th>Astro 2</th><th>Orbe</th></tr>`;
 
     document.getElementById("rawChartKicker").textContent = isSR
       ? `REVOLUCIÓN SOLAR${srInfo ? ` ${srInfo.targetYear}` : ""}`
@@ -596,6 +863,52 @@
 
   function renderPlanetInspector(raw) {
     const box = document.getElementById("planetInspectorBox");
+    if (raw.chartType === "synastry" && raw.synastry) {
+      const syn = raw.synastry;
+      const nameA = syn.personA.metadata.fullName;
+      const nameB = syn.personB.metadata.fullName;
+      if (!state.selectedPlanetKey || (!state.selectedPlanetKey.startsWith("A:") && !state.selectedPlanetKey.startsWith("B:"))) {
+        box.innerHTML = `<div style="color:var(--text-secondary);font-size:13px;">Toca cualquier planeta de <strong style="color:#F4E0B5;">${escapeHtml(nameA)}</strong> (anillo interior) o de <strong style="color:#B99DF2;">${escapeHtml(nameB)}</strong> (anillo exterior) para iluminar sus contactos en la pareja.</div>`;
+        return;
+      }
+      const side = state.selectedPlanetKey.startsWith("A:") ? "A" : "B";
+      const key = state.selectedPlanetKey.slice(2);
+      const ownerChart = side === "A" ? syn.personA : syn.personB;
+      const ownerName = side === "A" ? nameA : nameB;
+      const partnerName = side === "A" ? nameB : nameA;
+      const p = ownerChart.planets.find((x) => x.key === key);
+      if (!p) return;
+
+      const contacts = syn.interAspects
+        .filter((a) => (side === "A" ? a.pointAKey === key : a.pointBKey === key))
+        .slice(0, 7)
+        .map((a) => `${a.aspectEs} ${side === "A" ? a.pointBEs : a.pointAEs} de ${partnerName} (${a.orb.toFixed(1)}°)`);
+
+      box.innerHTML = `
+        <div class="planet-inspector-head">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span class="syn-dot ${side === "A" ? "gold" : "amethyst"}" style="margin:0;"></span>
+            ${window.astroGlyphHtml(p.key, 18, side === "A" ? "#F4E0B5" : "#B99DF2")}
+            <div>
+              <div class="planet-inspector-title">${p.nameEs} de ${escapeHtml(ownerName)} en ${p.signEs}</div>
+              <div class="mono-deg">${p.formatted}</div>
+            </div>
+          </div>
+          <button type="button" class="jump-btn" id="jumpToPlanetAnaBtn">Leer →</button>
+        </div>
+        <div style="margin-top:6px;font-size:12.5px;color:var(--text-body);line-height:1.5;">
+          <strong style="color:var(--gold-accent);">Contactos con ${escapeHtml(partnerName)}:</strong> ${
+            contacts.length ? contacts.join(" · ") : "Sin aspectos mayores dentro de orbe"
+          }
+        </div>
+      `;
+      document.getElementById("jumpToPlanetAnaBtn").addEventListener("click", () => {
+        switchScreen("analysis");
+        switchSynTab("aspects");
+      });
+      return;
+    }
+
     if (!state.selectedPlanetKey) {
       box.innerHTML = `<div style="color:var(--text-secondary);font-size:13.5px;">Toca un astro en el astrolabio para iluminar sus vínculos y explorar su significado.</div>`;
       return;
@@ -693,9 +1006,9 @@
       </div>`;
   }
 
-  function renderSrCardsHtml(cards) {
+  function renderSrCardsHtml(cards, adviceLabel = "Aprendizaje del año") {
     if (!cards.length) {
-      return `<div class="warn-inline">No hay elementos disponibles en esta sección sin hora de nacimiento exacta.</div>`;
+      return `<div class="warn-inline">No hay elementos disponibles en esta sección.</div>`;
     }
     return cards
       .map(
@@ -725,7 +1038,7 @@
             }
             ${card.light && card.light.length ? `<div class="polarity-box polarity-light"><h5 style="color:var(--elem-earth)">Expresión favorable</h5><ul>${card.light.map((l) => `<li>${l}</li>`).join("")}</ul></div>` : ""}
             ${card.shadow && card.shadow.length ? `<div class="polarity-box polarity-shadow"><h5 style="color:var(--elem-fire)">Recaudos y desafíos</h5><ul>${card.shadow.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
-            ${card.growthAdvice ? `<div class="advice-box"><strong>Aprendizaje del año:</strong> ${card.growthAdvice}</div>` : ""}
+            ${card.growthAdvice ? `<div class="advice-box"><strong>${adviceLabel}:</strong> ${card.growthAdvice}</div>` : ""}
           </div>
         </article>`
       )
@@ -735,12 +1048,35 @@
   function renderAnalysis() {
     const ana = state.analysis;
     const raw = state.rawChart;
+    if (!ana || !raw) return;
     const isSR = ana.chartType === "solar_return" && ana.solarReturnAnalysis;
+    const isSyn = ana.chartType === "synastry" && ana.synastryAnalysis;
 
     const natalWrap = document.getElementById("natalAnalysisWrap");
     const srWrap = document.getElementById("srAnalysisWrap");
+    const synWrap = document.getElementById("synAnalysisWrap");
     const kickerEl = document.getElementById("anaKicker");
     const subEl = document.getElementById("anaSubLine");
+
+    if (isSyn) {
+      const synAna = ana.synastryAnalysis;
+      kickerEl.textContent = "LECTURA DE SINASTRÍA DE PAREJAS";
+      document.getElementById("anaPersonName").textContent = `${synAna.nameA} ✦ ${synAna.nameB}`;
+      subEl.style.display = "block";
+      subEl.textContent = `Comparación entre cartas natales · ${synAna.subtitle}`;
+      natalWrap.style.display = "none";
+      srWrap.style.display = "none";
+      synWrap.style.display = "block";
+
+      document.getElementById("synAffinityMount").innerHTML = renderSrCardsHtml(synAna.affinityCards, "Clave para la pareja");
+      document.getElementById("synAspectsMount").innerHTML = renderSrCardsHtml(synAna.aspectCards, "Clave para la pareja");
+      document.getElementById("synStylesMount").innerHTML = renderSrCardsHtml(synAna.stylesAndDynamicsCards, "Clave para la pareja");
+
+      document.querySelectorAll("#synAnalysisWrap .interp-header").forEach((btn) => {
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+      });
+      return;
+    }
 
     if (isSR) {
       const srAna = ana.solarReturnAnalysis;
@@ -749,6 +1085,7 @@
       subEl.textContent = `${srAna.exactMomentLabel} · ${srAna.locationName}`;
       natalWrap.style.display = "none";
       srWrap.style.display = "block";
+      synWrap.style.display = "none";
 
       const srUnk = document.getElementById("srUnknownNotice");
       if (srAna.unknownTimeNotice) {
@@ -758,9 +1095,9 @@
         srUnk.style.display = "none";
       }
 
-      document.getElementById("srOverviewMount").innerHTML = renderSrCardsHtml(srAna.overviewCards);
-      document.getElementById("srPlanetsMount").innerHTML = renderSrCardsHtml(srAna.planetsCards);
-      document.getElementById("srComparisonMount").innerHTML = renderSrCardsHtml(srAna.comparisonCards);
+      document.getElementById("srOverviewMount").innerHTML = renderSrCardsHtml(srAna.overviewCards, "Aprendizaje del año");
+      document.getElementById("srPlanetsMount").innerHTML = renderSrCardsHtml(srAna.planetsCards, "Aprendizaje del año");
+      document.getElementById("srComparisonMount").innerHTML = renderSrCardsHtml(srAna.comparisonCards, "Aprendizaje del año");
 
       document.querySelectorAll("#srAnalysisWrap .interp-header").forEach((btn) => {
         btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
@@ -772,6 +1109,7 @@
     subEl.style.display = "none";
     natalWrap.style.display = "block";
     srWrap.style.display = "none";
+    synWrap.style.display = "none";
 
     // 1. SIGNOS (Ascendente primero + Planetas en Signos + Interceptados si existen)
     let signsHtml = "";
@@ -1131,6 +1469,10 @@
     });
 
     document.getElementById("newChartBtn").addEventListener("click", () => {
+      if (state.chartType === "synastry") {
+        state.chartType = "natal";
+        updateChartTypeUI();
+      }
       resetFormToEmpty();
       renderSavedProfilesStrip();
     });
@@ -1183,12 +1525,50 @@
       btn.addEventListener("click", () => {
         if (btn.disabled) return;
         state.chartType = btn.dataset.charttype;
+        showFormError(null);
         updateChartTypeUI();
+        if (state.chartType === "synastry") {
+          if (state.savedProfiles.length >= 2) {
+            state.selectedPlanetKey = null;
+            recomputeAll();
+          }
+          return;
+        }
         if (hasSavedCharts()) {
           state.selectedPlanetKey = null;
           recomputeAll();
         }
       });
+    });
+
+    document.getElementById("synPersonASelect").addEventListener("change", (ev) => {
+      const val = ev.target.value;
+      if (val === state.synBId) {
+        state.synBId = state.synAId;
+      }
+      state.synAId = val;
+      syncSynastryPickers();
+      if (state.chartType === "synastry" && state.savedProfiles.length >= 2) {
+        state.selectedPlanetKey = null;
+        recomputeAll();
+      }
+    });
+
+    document.getElementById("synPersonBSelect").addEventListener("change", (ev) => {
+      const val = ev.target.value;
+      if (val === state.synAId) {
+        state.synAId = state.synBId;
+      }
+      state.synBId = val;
+      syncSynastryPickers();
+      if (state.chartType === "synastry" && state.savedProfiles.length >= 2) {
+        state.selectedPlanetKey = null;
+        recomputeAll();
+      }
+    });
+
+    document.querySelectorAll("[data-syntab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchSynTab(btn.dataset.syntab));
     });
 
     document.getElementById("srYearMinusBtn").addEventListener("click", () => {
@@ -1213,6 +1593,22 @@
 
     document.getElementById("birthForm").addEventListener("submit", (ev) => {
       ev.preventDefault();
+      if (state.chartType === "synastry") {
+        syncSynastryPickers();
+        if (state.savedProfiles.length < 2) {
+          showFormError("Necesitas guardar al menos 2 cartas natales en 'Mis Cartas' para calcular una Sinastría de Parejas.");
+          return;
+        }
+        if (!state.synAId || !state.synBId || state.synAId === state.synBId) {
+          showFormError("Selecciona dos personas distintas para calcular la sinastría.");
+          return;
+        }
+        showFormError(null);
+        state.selectedPlanetKey = null;
+        recomputeAll();
+        switchScreen("raw");
+        return;
+      }
       const valid = readValidatedFormInput();
       if (!valid) return;
       const yVal = Number(document.getElementById("srYearInput").value);
@@ -1244,6 +1640,7 @@
     document.getElementById("favoriteQuickBtn").addEventListener("click", () => {
       const favProf = getFavoriteProfile();
       if (!favProf) return;
+      if (state.chartType === "synastry") state.chartType = "natal";
       state.activeProfileId = favProf.id;
       state.editingId = undefined;
       state.currentInput = { ...favProf };
@@ -1256,7 +1653,8 @@
 
     document.getElementById("goToAnalysisBtn").addEventListener("click", () => {
       switchScreen("analysis");
-      if (state.chartType === "solar_return") switchSrTab("overview");
+      if (state.chartType === "synastry") switchSynTab("affinity");
+      else if (state.chartType === "solar_return") switchSrTab("overview");
       else switchAnaTab("signs");
     });
 
