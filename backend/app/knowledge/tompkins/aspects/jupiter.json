@@ -1,0 +1,114 @@
+{
+  "primary_planet": "jupiter",
+  "source": {
+    "author": "Sue Tompkins",
+    "title": "Los Aspectos en Astrología",
+    "chapter": "Aspectos de Júpiter"
+  },
+  "pairs": {
+    "jupiter_saturn": {
+      "title": "Júpiter – Saturno",
+      "core": "Saturno tiende a definir, restringir, limitar e introducir precaución o temor en cualidades jupiterianas como la fe, el entusiasmo y la alegría, mientras que Júpiter amplifica y expande principios saturninos como el orden, la responsabilidad, la disciplina y la cautela. Como resultado, la voz interna de exigencia y deber puede hipertrofiarse en un superyó muy estricto o en una moralidad rígida que genera culpa cuando se siente que no se alcanza un estándar ideal; al mismo tiempo, este contacto favorece la madurez temprana y la aspiración a ocupar posiciones de autoridad, leyes, educación o manejo responsable de bienes y dinero, pudiendo coexistir la inclinación al materialismo práctico con el temor tanto a la escasez como a la abundancia.\n\nEn el plano de las creencias, suele existir un trasfondo educativo severo —religioso, moral, político o filosófico—, a menudo asociado a la figura paterna o a una imagen rigurosa de la autoridad. La persona anhela encontrar un significado real y definible para su vida y soporta mal la incertidumbre o la duda, oscilando entre mostrar seguridad exuberante y cuestionarlo todo; su meta profunda consiste en superar el miedo a la duda para descubrir por experiencia propia aquello en lo que verdaderamente cree, integrando disciplina y visión.",
+      "conjunction": "Suele compartir con los aspectos armónicos la capacidad de aportar gran persistencia, paciencia, perseverancia, perspicacia, un optimismo precavido y un criterio juicioso capaz de llevar las ideas a la práctica. Al mismo tiempo, al igual que en los aspectos tensos, hallar un sentido personal y espiritual auténtico para la propia vida puede convertirse en uno de los objetivos centrales de la persona.",
+      "harmonious": "Tiende a expresar con mayor fluidez el lado constructivo del contacto: aporta gran persistencia, paciencia, perseverancia, perspicacia y un optimismo mesurado y realista. Quienes tienen trígono o sextil suelen destacarse por su buen juicio —capacidad crítica, prudencia y habilidad práctica para concretar ideas— y alcanzan con mayor facilidad una posición segura y éxito material.",
+      "tense": "Intensifica la oscilación entre el optimismo desbordante (creer que todo es posible) y el pesimismo o la desvalorización (sentir que la vida carece de sentido o conformarse con lo mínimo). El éxito material y el criterio equilibrado requieren mayor esfuerzo, y suele haber conflicto frente a las oportunidades: se alterna entre una cautela excesiva que paraliza y una temeridad compensatoria —como apostar en exceso o asumir riesgos desmedidos— para llenar un vacío existencial, pudiendo aparecer culpa si se logran ventajas sin esfuerzo propio. También es frecuente alejarse de la fe recibida en la infancia para reconstruir o adoptar otra convicción tras crisis vitales, o sentir inseguridad académica compensada con sabiduría práctica que luego puede sanarse retomando estudios.",
+      "keywords": [
+        "fe y duda",
+        "éxito material",
+        "superyó exigente",
+        "prudencia y riesgo",
+        "sentido de vida",
+        "autoridad moral"
+      ],
+      "light": [
+        "Persistencia, paciencia y criterio juicioso para concretar proyectos en la realidad",
+        "Optimismo equilibrado con disciplina, previsión y sentido de la responsabilidad",
+        "Construcción de una fe o filosofía propia forjada a través de la experiencia madura"
+      ],
+      "shadow": [
+        "Oscilación entre fantasías de grandeza y desaliento o sensación de inutilidad",
+        "Moralidad rígida, culpa severa y miedo tanto a la pobreza como a la abundancia",
+        "Alternancia entre inmovilidad por temor al riesgo y apuestas impulsivas para compensarlo"
+      ],
+      "pdf_page": 325
+    },
+    "jupiter_uranus": {
+      "title": "Júpiter – Urano",
+      "core": "Tanto Júpiter como Urano representan impulsos psíquicos que reclaman amplio espacio y libertad, por lo que su combinación genera una marcada necesidad de independencia en los planos físico, emocional e intelectual. Júpiter expande los rasgos individualistas, obstinados e inconformistas de Urano, favoreciendo ideas libres, progresistas o radicales y un impulso a rebelarse contra creencias o estructuras anticuadas —políticas, religiosas, educativas o sociales— para promover visiones renovadoras.\n\nEsta combinación busca unir el concepto de fe con el de verdad personal: rara vez se acomoda a los códigos morales o religiosos heredados, percibe con rapidez la hipocresía o estrechez institucional y tiende a descubrir el sentido de la vida mediante vías poco ortodoxas, aunque corre el riesgo de volverse dogmática respecto a sus nuevas convicciones. Asimismo, despierta un vivo interés por culturas diversas, atrae viajes repentinos y estimulantes a lugares remotos, amor por los espacios abiertos y golpes de suerte súbitos o liberaciones inesperadas de tensión.",
+      "conjunction": "Al igual que en los aspectos tensos, suele manifestarse mediante una marcada originalidad y un fuerte espíritu de contradicción frente a lo establecido.",
+      "harmonious": null,
+      "tense": "Acentúa una notable originalidad y un fuerte espíritu de contradicción que lleva a cuestionar y desafiar con intensidad el orden o las creencias vigentes.",
+      "keywords": [
+        "libertad radical",
+        "verdad personal",
+        "rebeldía ideológica",
+        "viajes súbitos",
+        "originalidad",
+        "golpes de suerte"
+      ],
+      "light": [
+        "Pensamiento independiente y progresista capaz de renovar ideas obsoletas",
+        "Apertura genuina hacia distintas culturas, reformas sociales y horizontes amplios",
+        "Capacidad para aprovechar giros inesperados y liberar tensiones de forma creativa"
+      ],
+      "shadow": [
+        "Espíritu de contradicción sistemático y rechazo impulsivo a toda estructura",
+        "Fanatismo o intolerancia al defender convicciones propias poco convencionales",
+        "Olvidar que la verdad personal no necesariamente es válida para todos los demás"
+      ],
+      "pdf_page": 331
+    },
+    "jupiter_neptune": {
+      "title": "Júpiter – Neptuno",
+      "core": "Une el afán de expansión y sentido con la sensibilidad ilimitada de Neptuno, dando lugar a un temperamento profundamente filantrópico, compasivo y altruista, muy receptivo al sufrimiento del mundo y movido por el deseo de ayudar o trascender las limitaciones cotidianas. Quien posee este contacto experimenta intensos anhelos místicos o espirituales, concibiendo lo divino o lo absoluto como una presencia infinita que impregna toda la existencia, y suele sentirse atraído por los viajes largos —físicos o mentales—, el mar y las visiones inspiradoras.\n\nNo obstante, la libertad buscada por este par oscila entre la trascendencia genuina y el escapismo: la fantasía, la experiencia mística o la búsqueda de placer paradisíaco pueden emplearse para eludir la dureza de la vida diaria. También existe propensión a la credulidad, la imprecisión, las ilusiones desmedidas, la intuición especulativa (incluso en ámbitos financieros) y el orgullo espiritual basado en una idea exagerada de la propia virtud, por lo que requiere cierto anclaje realista para no perderse en quimeras.",
+      "conjunction": null,
+      "harmonious": null,
+      "tense": "Presenta una acusada tendencia a sufrir grandes decepciones y desilusiones cuando sueños poco realistas o expectativas místicas e idealizadas chocan con la realidad y se desvanecen. Es frecuente en quienes buscan escapar del mundo material o persiguen un estado de éxtasis ya sea en la espiritualidad o en apuestas arriesgadas, teniendo como desafío central lograr que sus sueños se traduzcan en algo real sin evadir la realidad.",
+      "keywords": [
+        "idealismo compasivo",
+        "anhelo místico",
+        "grandes sueños",
+        "escapismo",
+        "viajes lejanos",
+        "desilusión"
+      ],
+      "light": [
+        "Altruismo, compasión genuina y sensibilidad hacia el sufrimiento ajeno",
+        "Inspiración espiritual, fe en lo intangible y aspiración a una realidad superior",
+        "Imaginación fértil canalizada hacia vocaciones humanitarias, el mar o grandes viajes"
+      ],
+      "shadow": [
+        "Evasión de la vida cotidiana mediante fantasías poco realistas o misticismo ingenuo",
+        "Orgullo espiritual y creencia desmesurada en la propia pureza o santidad",
+        "Credulidad, confusión práctica y desengaños al inflar expectativas irreales"
+      ],
+      "pdf_page": 333
+    },
+    "jupiter_pluto": {
+      "title": "Júpiter – Plutón",
+      "core": "Este contacto gira en torno al eje de «la riqueza de lo oculto», tanto en el plano tangible —recursos subterráneos como minería o petróleo, grandes flujos financieros invisibles al público en bancos o aseguradoras y el aprovechamiento o reciclaje de materiales desechados— como en el plano psicológico, al descubrir fuerza y tesoros fértiles en las capas más oscuras e inconscientes de la psique, como ocurre en la labor terapéutica o defensora que regenera lo rechazado.\n\nJuntos, Júpiter y Plutón señalan gran poder, secretos importantes, ambición de lograr metas de gran alcance y una intensa necesidad de reforma política, jurídica, religiosa o humana para transformar la vida y el bienestar. Confiere una convicción casi inquebrantable —«la fe que mueve montañas»— según la cual todo puede conseguirse si se concentra la voluntad, despertando a veces interés por el poder de la mente sobre la materia o la magia; sin embargo, esta filosofía puede volverse despiadada e implacable si justifica medios extremos en nombre de un supuesto bien general.",
+      "conjunction": null,
+      "harmonious": null,
+      "tense": null,
+      "keywords": [
+        "riqueza oculta",
+        "gran poder",
+        "regeneración",
+        "reforma profunda",
+        "fe inquebrantable",
+        "ambición"
+      ],
+      "light": [
+        "Capacidad de regenerar recursos descartados y transformar sombras psicológicas en fortaleza",
+        "Impulso reformador orientado a perfeccionar estructuras sociales, legales o humanas",
+        "Determinación y fe profunda en la propia voluntad para alcanzar logros ambiciosos"
+      ],
+      "shadow": [
+        "Ambición despiadada, secretismo y deseo de poder o control sobre grandes recursos",
+        "Crueldad o intransigencia que justifica daños o castigos en aras de un fin superior",
+        "Tentación de manipular fuerzas mentales, financieras o institucionales para imponerse"
+      ],
+      "pdf_page": 336
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "primary_planet": "saturn",
+  "source": {
+    "author": "Sue Tompkins",
+    "title": "Los Aspectos en Astrología",
+    "chapter": "Aspectos de Saturno"
+  },
+  "pairs": {
+    "saturn_uranus": {
+      "title": "Saturno – Urano",
+      "core": "Este contacto reúne dos principios opuestos: la exigencia saturnina de tradición, autoridad, deber, disciplina y estructura frente al impulso uraniano de individualismo, cambio inesperado, progreso y rebeldía. En el plano personal, suele generar un fuerte conflicto interno en el que coexisten una postura radical y progresista con un marcado temor al cambio y una inclinación a respetar las costumbres establecidas. A menudo la persona es conservadora y conformista en su juventud y se vuelve más rebelde con el paso de los años, o bien permanece aferrada a formas del pasado hasta parecer excéntrica; incluso al impulsar reformas nuevas puede actuar de manera inflexible o autocrática.\n\nCon frecuencia se asocia a haber percibido una figura de autoridad (especialmente al padre) como tiránica o bien marcadamente poco convencional, oscilando luego entre desafiar a quienes detentan el control o reproducir ese mismo patrón de rigidez. En su expresión madura, otorga el don de abordar lo antiguo de un modo totalmente novedoso, dar forma concreta e institucionalizar ideas progresistas, y aporta gran determinación, perseverancia y fuerza de voluntad, tanto para llevar a cabo reformas prudentes como para resistir cambios precipitados.",
+      "conjunction": "En la conjunción se crea una tensión especialmente intensa entre el respeto a la autoridad, la tradición y el deber (Saturno) y el impulso rebelde, imprevisto e individualista (Urano). El texto también señala que en momentos de contacto estrecho de conjunción pueden presentarse impedimentos bruscos o frenos concretos en el plano físico o práctico.",
+      "harmonious": null,
+      "tense": "En los aspectos tensos (cuadratura y oposición) el choque entre principios opuestos produce una fricción particularmente acusada. Cuando Saturno predomina en un aspecto inarmónico, la persona tiende a asustarse ante los cambios, recelar de toda novedad e impedir que personas o enfoques poco convencionales entren en su vida, intentando bloquear cualquier forma de progreso.",
+      "keywords": [
+        "reforma prudente",
+        "miedo al cambio",
+        "rebeldía controlada",
+        "autoridad y tradición",
+        "perseverancia",
+        "impedimentos inesperados"
+      ],
+      "light": [
+        "Dar forma concreta, estable y duradera a ideas innovadoras y progresistas.",
+        "Renovar lo antiguo o tradicional desde una perspectiva original y constructiva.",
+        "Sostener reformas prudentes o límites necesarios con determinación, perseverancia y fuerza de voluntad."
+      ],
+      "shadow": [
+        "Miedo intenso a los cambios que lleva a recelar de la novedad y resistirse rígidamente al progreso.",
+        "Inflexibilidad y actitudes tiránicas o dictatoriales incluso al intentar imponer reformas.",
+        "Conflicto persistente con figuras de autoridad o sensación de estar atrapado por impedimentos súbitos."
+      ],
+      "pdf_page": 338
+    },
+    "saturn_neptune": {
+      "title": "Saturno – Neptuno",
+      "core": "Este contacto entrelaza los límites, el orden y la responsabilidad concreta (Saturno) con la disolución, la imaginación, los ideales y la compasión (Neptuno). La persona suele temer la pérdida de control y, al mismo tiempo, puede exagerar o idealizar el peso de las obligaciones materiales hasta sentirse incapaz de afrontarlas, intentando evadir responsabilidades o experimentando el deber cotidiano como un sacrificio de sus sueños. Cuando actúa como significador paterno o familiar, a menudo remite a una figura poco vinculada con la realidad práctica, enferma, débil o esquiva ante sus deberes, lo que impulsa al individuo a buscar autoridad fuera o a construirla dentro de sí.\n\nEs habitual la presencia de un sentimiento de culpa vivido como una deuda continua por pagar, junto con una imaginación inclinada a anticipar lo peor o a adoptar un papel de mártir. Sin embargo, conscientemente integrado, es el contacto del asceta y del idealista práctico: alguien que ejerce una estricta autodisciplina, renuncia o purificación para entregarse a un ideal, dedicarse a los demás y dar forma y estructura (por ejemplo, mediante la vida espiritual, el servicio o el arte, la música y el cine) a los sueños y anhelos colectivos dentro de un estilo de vida austero.",
+      "conjunction": "En la conjunción puede hacerse especialmente patente la dificultad de integrar la faceta material, concreta y mundana de la vida con la dimensión compasiva, espiritual e idealista.",
+      "harmonious": null,
+      "tense": "En los aspectos tensos (cuadratura y oposición) resulta particularmente difícil conciliar las exigencias prácticas y materiales del mundo real con la inclinación compasiva e idealista.",
+      "keywords": [
+        "miedo a perder el control",
+        "idealización de la autoridad",
+        "culpa y sacrificio",
+        "purificación y renuncia",
+        "idealista práctico",
+        "evasión de responsabilidades"
+      ],
+      "light": [
+        "Convertir ideales, sueños y visiones en realidades concretas mediante autodisciplina y sentido de los límites.",
+        "Dar estructura artística o espiritual a anhelos colectivos desde una entrega generosa a los demás.",
+        "Cultivar un estilo de vida austero, refinado y compasivo sin caer en el exceso."
+      ],
+      "shadow": [
+        "Rehuir responsabilidades y compromisos cotidianos por sentirlos abrumadores o temer que anulen los propios sueños.",
+        "Culpa persistente, victimismo o inclinación a asumir un rol de mártir.",
+        "Miedo a perder el control, parálisis psicológica o imaginación propensa a esperar siempre lo peor."
+      ],
+      "pdf_page": 343
+    },
+    "saturn_pluto": {
+      "title": "Saturno – Plutón",
+      "core": "Por tratarse de planetas lentos, su combinación tiene un trasfondo generacional salvo cuando se vincula con planetas personales o ángulos de la carta. Une la estructura, los límites y el control (Saturno) con la intensidad, el poder profundo, la crisis y la supervivencia (Plutón). Suele manifestarse como un miedo al poder —tanto al propio como al potencial destructivo del poder colectivo—, acompañado de una profunda desconfianza hacia quienes ejercen la autoridad y de reticencia a asumirla. Paradójicamente, la persona puede mostrarse muy responsable y respetuosa del orden, pero reaccionar de manera violenta o defensiva si siente que intentan imponerle una ideología o controlar sus límites, llegando a sabotear a las figuras de autoridad.\n\nCon frecuencia aparece un sentimiento de persecución o una fuerte identificación con quienes sufren exclusión, crueldad o persecución social, mientras se rechaza conscientemente cualquier papel opresor. El contacto también remite a las secuelas psicológicas de crisis colectivas y a lecciones profundas de supervivencia, por lo que a menudo conlleva miedo a la aniquilación y desconfianza hacia los contenidos más oscuros del propio inconsciente. Trabajado con conciencia, permite derribar defensas y estructuras caducas para que surja algo nuevo, otorgando temple en situaciones límite y capacidad para ejercer un poder controlado, firme y responsable.",
+      "conjunction": null,
+      "harmonious": null,
+      "tense": null,
+      "keywords": [
+        "uso controlado del poder",
+        "sabotaje de la autoridad",
+        "miedo a la aniquilación",
+        "supervivencia",
+        "obsesión por el orden",
+        "autodefensa"
+      ],
+      "light": [
+        "Ejercer el poder de manera controlada, íntegra y responsable al servicio de la colectividad o la transformación profunda.",
+        "Sostener una gran capacidad de resistencia y supervivencia para superar crisis y derribar estructuras opresivas.",
+        "Defender activamente a personas o colectivos vulnerables, marginados o perseguidos."
+      ],
+      "shadow": [
+        "Actitud fuertemente defensiva, desconfianza hacia la autoridad y necesidad de sabotear cualquier control externo.",
+        "Miedo intenso a la aniquilación, a pérdidas masivas o a confrontar las zonas oscuras del propio inconsciente.",
+        "Sensación persistente de persecución, obsesión por el orden o carga inconsciente por opresiones pasadas."
+      ],
+      "pdf_page": 348
+    }
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "planet": "moon",
+  "planet_es": "La Luna",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "La Luna y Cáncer a través de las casas",
+    "pdf_pages": [14, 23]
+  },
+  "intro": {
+    "summary": "A diferencia del Sol, que demanda un esfuerzo consciente para forjar la individualidad, la Luna refleja la luz ajena y señala el área de la vida donde existe una inclinación espontánea a fusionarse y amoldarse al entorno. En su casa natal se manifiesta una gran sensibilidad e implicación frente a las necesidades e influencias de los demás, y es allí donde los hábitos, la memoria y los condicionamientos familiares o culturales moldean la conducta con mayor facilidad. Este ámbito funciona también como un refugio al que se acude en busca de pertenencia, consuelo y descanso frente a las exigencias del crecimiento individual.\n\nAl igual que los ciclos lunares en el cielo, la experiencia en esta casa suele atravesar fases alternantes de apertura vulnerable y repliegue defensivo, acompañando los vaivenes del estado de ánimo. En su faceta difícil puede dar lugar a reacciones infantiles, regresivas o de inseguridad, así como a quedar atado a mandatos del pasado que frenan lo nuevo. En su expresión más saludable, mantiene viva la conexión con el mundo emocional e instintivo, aportando recuerdos nutritivos e inclinaciones que sostienen la vida cotidiana.\n\nEn este sector de la carta aparece representada o vivenciada la figura materna —y, de modo más amplio, las mujeres significativas o el principio femenino y del «anima»—, ya sea porque allí se busca amparo y contención o porque se ofrece cuidado a otros. Además, la casa que tenga a Cáncer en su cúspide o en su interior opera de manera análoga a la Luna emplazada en una casa y establece un vínculo significativo con el área donde se encuentra la Luna natal.",
+    "keywords": [
+      "seguridad emocional",
+      "pertenencia",
+      "adaptación",
+      "condicionamiento",
+      "figura materna",
+      "fluctuación",
+      "instinto",
+      "refugio"
+    ],
+    "sign_analogy": "La casa con el signo de Cáncer en la cúspide o contenido dentro de ella ejerce una influencia similar a la de la Luna en esa casa, y queda vinculada de algún modo con la casa donde se ubica la Luna natal."
+  },
+  "houses": {
+    "1": {
+      "title": "La Luna en la Casa I",
+      "summary": "Todo planeta ubicado en la Casa I ve amplificada su presencia, y en el caso de la Luna esto intensifica la vida emocional, instintiva y sensorial. Quien tiene este emplazamiento suele proyectar hacia el afuera rasgos lunares muy visibles: receptividad, ternura, sensibilidad y una espontaneidad casi infantil que despierta atracción en los demás. Mientras una postura solar en esta casa busca imponerse activamente sobre el ambiente, la energía lunar prefiere sintonizar y mantenerse unida al entorno.\n\nEsta disposición se asemeja al instinto temprano de supervivencia por el cual un niño aprende a complacer a quien lo cuida para asegurar su afecto. Incluso en la vida adulta, quien posee la Luna aquí puede actuar como si su bienestar dependiera de responder a las expectativas ajenas, desarrollando una especie de «radar» para captar señales del entorno. Sin embargo, esa percepción suele estar teñida por una fuerte subjetividad: cuando predominan los propios complejos o necesidades emocionales, cuesta mirar con objetividad a las personas y situaciones, llegando en extremos a dar solo aquello que coincide con lo que uno mismo desea.\n\nAl mismo tiempo, este emplazamiento otorga una lucidez instintiva muy aguda para leer los acontecimientos y decidir qué hacer en el momento justo, permitiendo «olfatear» oportunidades, intuir riesgos y anticipar dificultades antes de que se hagan evidentes.",
+      "keywords": [
+        "receptividad",
+        "sensibilidad visible",
+        "adaptación al entorno",
+        "radar emocional",
+        "subjetividad",
+        "inteligencia instintiva",
+        "apertura"
+      ],
+      "light": [
+        "Gran capacidad para captar necesidades y climas emocionales ajenos",
+        "Inteligencia instintiva para detectar oportunidades y anticipar peligros",
+        "Calidez, sensibilidad y una apertura espontánea que atrae a los demás",
+        "Creatividad receptiva capaz de nutrir la expresión personal"
+      ],
+      "shadow": [
+        "Vivir pendiente de ser lo que otros esperan por miedo a perder afecto",
+        "Exceso de subjetividad que distorsiona la lectura objetiva de la realidad",
+        "Quedar atrapado en las propias necesidades y complejos emocionales",
+        "Dificultad para ofrecer algo que no responda al propio interés afectivo"
+      ],
+      "growth_advice": "Conviene aprender a distinguir entre la percepción intuitiva real y las proyecciones subjetivas propias, cultivando cierta objetividad sin perder la sensibilidad instintiva.",
+      "aspect_notes": "La intensidad y el tono de las respuestas emocionales dependen del signo lunar y de si otros aspectos modifican fuertemente la carta; además, la casa que tenga a Cáncer en la cúspide o interceptado quedará conectada con la Luna en la Casa I.",
+      "conditional_notes": [],
+      "pdf_page": 14
+    },
+    "2": {
+      "title": "La Luna en la Casa II",
+      "summary": "Quien tiene la Luna en la Casa II busca ante todo tranquilidad y respaldo emocional a través del dinero, los recursos y las pertenencias. A diferencia de la búsqueda de prestigio o afirmación personal mediante lo material, aquí prevalece la necesidad de sentirse a salvo y contenido. Por eso también es frecuente incorporar sin demasiado cuestionamiento la escala de valores transmitida por la familia de origen o por el entorno cercano.\n\nExiste una tendencia a proyectar afecto y recuerdos sobre los objetos que se poseen. Se desarrolla un fuerte apego sentimental hacia cosas heredadas o ligadas a vínculos y etapas significativas del pasado, lo que suele despertar interés por las antigüedades, las reliquias familiares o todo aquello que conserve historia.\n\nEn el plano económico, la situación financiera puede atravesar altibajos y fases cambiantes, reflejando el carácter variable de la Luna. Los ingresos suelen favorecerse mediante oficios vinculados al cuidado y la atención de necesidades colectivas o domésticas —como la gastronomía, la hotelería, el alojamiento, el cuidado infantil, el sector inmobiliario o actividades ligadas al mar—, apoyándose en el recurso interno de intuir con rapidez qué necesita la gente.",
+      "keywords": [
+        "seguridad material",
+        "apego sentimental",
+        "valores heredados",
+        "fluctuación económica",
+        "reliquias",
+        "cuidado público",
+        "recursos internos"
+      ],
+      "light": [
+        "Talento instintivo para percibir y satisfacer necesidades materiales del público",
+        "Capacidad de adaptación frente a recursos cambiantes",
+        "Valoración afectiva de las raíces, la memoria y los objetos con historia",
+        "Aptitud natural para profesiones de hospitalidad, cuidado o bienes raíces"
+      ],
+      "shadow": [
+        "Aceptación acrítica de los valores familiares o del entorno",
+        "Apego excesivo a posesiones por inseguridad emocional",
+        "Inestabilidad o fluctuaciones frecuentes en la economía personal",
+        "Confundir la valía o la seguridad interior con la acumulación material"
+      ],
+      "growth_advice": "Es importante revisar si los valores propios fueron heredados sin filtro y apoyarse en la capacidad interna de adaptación más que en la mera retención de bienes para sentirse seguro.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 15
+    },
+    "3": {
+      "title": "La Luna en la Casa III",
+      "summary": "En la Casa III, la Luna tiende a absorber el clima mental inmediato y a moldearse según el ambiente que la rodea, en lugar de buscar imponerse intelectualmente. Quien tiene esta posición percibe con facilidad lo que otros piensan, pero a veces le cuesta diferenciar sus propias ideas de las ajenas. También puede creer que está razonando con total frialdad objetiva cuando, en el fondo, reacciona desde un sesgo o complejo emocional, coloreando los hechos según su humor del momento.\n\nA la vez, se trata de una mente imaginativa, adaptable a contextos diversos y con muy buena memoria, aunque propensa a dispersarse o saltar de un interés a otro. La curiosidad intelectual responde aquí a la necesidad de sentirse seguro sabiendo cómo funcionan realmente las cosas, con una inclinación habitual hacia temas ligados al pasado, como la historia, la genealogía o la arqueología.\n\nEn el plano vincular, la relación con hermanos y parientes cercanos —sobre todo figuras femeninas como hermanas, tías o primas— aporta claves centrales sobre su mundo emocional: es común buscar amparo en ellos, haber asumido un rol protector hacia niños de la familia o haber vivido a la madre más como una hermana mayor. En la comunicación, suele haber facilidad para escribir desde la vivencia íntima, conmover a una audiencia al hablar o enseñar sintonizando con las necesidades profundas de quienes escuchan.",
+      "keywords": [
+        "mente receptiva",
+        "memoria retentiva",
+        "estado de ánimo",
+        "hermanos",
+        "comunicación emotiva",
+        "historia",
+        "dispersión"
+      ],
+      "light": [
+        "Imaginación fértil, memoria sólida y gran empatía comunicativa",
+        "Capacidad para escribir, enseñar o hablar tocando la fibra emocional del público",
+        "Adaptabilidad mental ante entornos cambiantes",
+        "Interés profundo por comprender el funcionamiento de las cosas y sus orígenes"
+      ],
+      "shadow": [
+        "Dificultad para distinguir pensamientos propios de influencias del entorno",
+        "Subjetividad encubierta bajo una apariencia de objetividad racional",
+        "Divagación mental o inconstancia entre múltiples intereses",
+        "Interpretación cambiante de los hechos según vulnerabilidades anímicas"
+      ],
+      "growth_advice": "Conviene observar cuándo el ánimo está tiñendo el juicio intelectual y diferenciar las ideas propias de las opiniones absorbidas del ambiente cercano.",
+      "aspect_notes": "A menos que la Luna esté ubicada en un signo de Aire, la escritura tiende a transmitir emociones intensas o a centrarse en recuerdos y experiencias personales.",
+      "conditional_notes": [
+        {
+          "label": "Luna en signo de Aire en Casa III",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "moon",
+            "element": "air"
+          },
+          "text": "Con la Luna ubicada en un signo de Aire, se atenúa la tendencia habitual de esta posición a centrar la escritura en emociones intensas, recuerdos o experiencias personales."
+        }
+      ],
+      "pdf_page": 16
+    },
+    "4": {
+      "title": "La Luna en la Casa IV",
+      "summary": "La Luna en la Casa IV encuentra su base de seguridad y pertenencia en el ámbito familiar y en el hogar, el cual funciona como un santuario imprescindible cuando arrecian las tensiones externas. Incluso después de formar una vida independiente, quien tiene esta ubicación puede sentir el impulso de replegarse hacia la familia de origen o hacia conductas aprendidas en la infancia cuando se siente desbordado, buscando una pausa frente a las demandas adultas. Esta necesidad de resguardo vuelve a la persona muy perceptiva ante los cambios sutiles de atmósfera dentro de la casa, aunque no siempre logre expresar con claridad lo que siente.\n\nEn el plano de las figuras parentales, se da a veces una inversión o desplazamiento: puede ser el padre quien haya brindado mayor sensación de amparo y cuidado que la madre, lo que en la adultez puede traducirse en seguir buscando una figura protectora externa hasta que se logra integrar internamente ese sostén materno y paterno.\n\nTambién pueden darse mudanzas frecuentes o una búsqueda inquieta de un hogar o país donde sentir verdadero arraigo, así como altibajos en la estabilidad doméstica. Es habitual el interés por las raíces familiares, los bienes inmuebles, la arqueología y el deseo de habitar cerca del agua.",
+      "keywords": [
+        "hogar santuario",
+        "raíces familiares",
+        "pertenencia",
+        "regresión",
+        "protección paterna",
+        "linaje",
+        "inestabilidad doméstica"
+      ],
+      "light": [
+        "Fina sintonía con la atmósfera emocional del hogar y la intimidad familiar",
+        "Capacidad de crear espacios de calma, refugio y contención",
+        "Interés genuino por la genealogía, la historia familiar y los bienes raíces",
+        "Fuerte sensibilidad para percibir lo que ocurre bajo la superficie doméstica"
+      ],
+      "shadow": [
+        "Tendencia a refugiarse en conductas infantiles o en la familia de origen ante crisis",
+        "Dificultad para comunicar con claridad los propios sentimientos en la intimidad",
+        "Desarraigo o búsqueda incesante de un lugar donde sentirse a salvo",
+        "Dependencia prolongada de figuras parentales que garanticen seguridad"
+      ],
+      "growth_advice": "La tarea evolutiva consiste en construir dentro de uno mismo las cualidades arquetípicas de protección y cuidado, en lugar de esperarlas indefinidamente de la familia o del exterior.",
+      "aspect_notes": "Según los aspectos que reciba la Luna en esta casa, es posible que el cuidado y la contención se hayan aprendido del padre más que de la madre; esos mismos aspectos también suelen reflejar las condiciones del final de la vida. Cáncer en el Fondo del Cielo refuerza la necesidad basal de paz y tranquilidad.",
+      "conditional_notes": [
+        {
+          "label": "Cáncer en el Fondo del Cielo (IC) o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "cancer",
+            "house": 4
+          },
+          "text": "Con Cáncer en el Fondo del Cielo (cúspide de la Casa IV), la vida entera se apoya en un profundo anhelo de paz, calma, tranquilidad y resguardo."
+        }
+      ],
+      "pdf_page": 16
+    },
+    "5": {
+      "title": "La Luna en la Casa V",
+      "summary": "Para quien tiene la Luna en la Casa V, la creatividad, el romance, el juego y las aficiones personales representan espacios de distensión, bienestar y seguridad emocional. Más que luchar por demostrar originalidad, la expresión creativa brota de manera espontánea y natural, acompañada de una sensación interna de valía que permite disfrutar del propio talento sin necesidad de probar nada.\n\nEn el vínculo con la descendencia suele existir un deseo genuino de tener hijos, y en la crianza tienden a reaparecer las huellas de la relación temprana con la madre: por ejemplo, quien temió no ser aceptado por su madre de niño puede temer no gustarles a sus propios hijos o no saber quererlos. Del mismo modo, viejos asuntos emocionales ligados a la figura materna pueden reactivarse a través de los enamoramientos y las historias románticas.\n\nEn el plano social y público, esta posición suele otorgar un gran atractivo: la persona se muestra amable, cercana y poco amenazante, despertando una sensación de familiaridad en la gente común, lo que favorece la conexión con audiencias amplias.",
+      "keywords": [
+        "creatividad natural",
+        "disfrute",
+        "hijos",
+        "romance",
+        "atractivo público",
+        "memorias infantiles",
+        "calidez"
+      ],
+      "light": [
+        "Expresión artística y lúdica fluida, sin esfuerzo forzado",
+        "Carisma cálido y accesible que genera cercanía inmediata en el público",
+        "Sensación serena de valor personal al crear y disfrutar",
+        "Disposición afectuosa hacia los hijos y la vida romántica"
+      ],
+      "shadow": [
+        "Repetir con los hijos dinámicas conflictivas vividas con la propia madre",
+        "Proyectar heridas maternas no resueltas en los vínculos amorosos",
+        "Buscar romances o distracciones únicamente como refugio ante la incomodidad",
+        "Temor a ser rechazado o no despertar agrado en quienes se ama"
+      ],
+      "growth_advice": "Conviene reconocer los recuerdos y pautas heredadas de la infancia que reaparecen en el amor y la crianza para no reproducirlos automáticamente.",
+      "aspect_notes": "Los aspectos de la Luna indican con cuánta facilidad o traba fluye el impulso creativo; además, el deseo habitual de tener hijos puede verse inhibido o complejizado cuando existen aspectos difíciles con Saturno o con planetas exteriores.",
+      "conditional_notes": [
+        {
+          "label": "Luna con aspectos tensos en Casa V",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "tense"
+          },
+          "text": "Cuando existen aspectos difíciles hacia la Luna —en especial con Saturno o con los planetas exteriores—, el deseo habitual de tener hijos puede verse inhibido o complejizado."
+        }
+      ],
+      "pdf_page": 17
+    },
+    "6": {
+      "title": "La Luna en la Casa VI",
+      "summary": "Quien posee la Luna en la Casa VI halla estabilidad emocional en el orden cotidiano, los pequeños rituales diarios y la atención a las necesidades del cuerpo. Hábitos sencillos como preparar una bebida a la mañana o mantener horarios regulares para descansar aportan una valiosa sensación de continuidad y calma.\n\nEl estado físico y la eficacia para resolver las tareas de todos los días varían estrechamente según el humor, y suele existir un paralelismo entre cómo afrontaba el estrés cotidiano la madre y cómo lo hace la propia persona. En épocas de tensión afectiva pueden aparecer desórdenes ligados a la alimentación o al consumo excesivo de alcohol, además de convenir precaución frente a dolencias de tendencia familiar. Sin embargo, el cuerpo posee aquí una notable sabiduría instintiva: al prestar atención a las sensaciones físicas frente a un lugar o una persona, se obtiene información intuitiva muy certera.\n\nEn el trabajo se necesita implicación emocional y trato con otras personas antes que aislamiento; es común involucrarse en la vida personal de colegas o empleados y sentirse a gusto en ocupaciones donde se cuide o asista a otros de manera práctica. También los animales domésticos ocupan un lugar relevante: aunque puedan recibir proyecciones de asuntos maternos pendientes, cuidar a una mascota fortalece de forma genuina la salud física y psíquica.",
+      "keywords": [
+        "rutina cotidiana",
+        "somatización",
+        "sabiduría corporal",
+        "trabajo servicial",
+        "alimentación",
+        "mascotas",
+        "estrés diario"
+      ],
+      "light": [
+        "Capacidad intuitiva para leer situaciones a través de las sensaciones del cuerpo",
+        "Talento para trabajos de cuidado, servicio práctico e interacción humana",
+        "Bienestar sostenido mediante hábitos cotidianos estables",
+        "Vínculo terapéutico y afectuoso con animales domésticos"
+      ],
+      "shadow": [
+        "Fluctuación de la salud y el rendimiento laboral según los altibajos anímicos",
+        "Descargas emocionales mediante excesos con la comida o la bebida",
+        "Involucramiento excesivo en los asuntos privados de compañeros o subordinados",
+        "Reproducir la forma estresante en que la madre lidiaba con la vida diaria"
+      ],
+      "growth_advice": "Resulta fundamental aprender a escuchar y respetar las señales del cuerpo, sosteniendo rutinas saludables que contengan las ansiedades diarias antes de que se traduzcan en malestar físico.",
+      "aspect_notes": "Los aspectos lunares muestran la capacidad para contener la ansiedad cotidiana: un trígono con Saturno sugiere un cuerpo firme que soporta presiones sin desbordarse, mientras que una cuadratura con Marte indica dificultad para contener el estrés con calma y tendencia a manifestar físicamente hasta las inquietudes menores.",
+      "conditional_notes": [
+        {
+          "label": "Luna con aspectos armónicos en Casa VI",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "harmonious"
+          },
+          "text": "Los aspectos armónicos hacia la Luna —como un trígono con Saturno— sugieren un cuerpo firme capaz de contener la ansiedad cotidiana y soportar presiones sin desbordarse."
+        },
+        {
+          "label": "Luna con aspectos tensos en Casa VI",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "tense"
+          },
+          "text": "Los aspectos tensos hacia la Luna —como una cuadratura con Marte— indican dificultad para contener el estrés cotidiano con calma y tendencia a manifestar físicamente hasta las inquietudes menores."
+        }
+      ],
+      "pdf_page": 18
+    },
+    "7": {
+      "title": "La Luna en la Casa VII",
+      "summary": "Con la Luna en la Casa VII, la necesidad de seguridad y pertenencia se canaliza principalmente a través de la pareja y las asociaciones cercanas. Quien tiene este emplazamiento puede volverse hipersensible frente al compañero o amoldarse tanto a sus deseos que termina perdiendo claridad sobre su propia identidad. El matrimonio o la convivencia suelen buscarse por el amparo de formar un hogar cálido y por la tranquilidad de seguir un camino socialmente compartido.\n\nAl igual que en otras casas, aquí se activa con fuerza el patrón materno: existe el riesgo de buscar en la pareja a una madre que proteja y cuide, o de proyectar sobre el otro expectativas infantiles que nublan la percepción de quien realmente se tiene delante. Confundir al cónyuge con la figura materna genera tensiones inevitables, incluso en el plano de la intimidad sexual, o bien convierte a la relación en un vínculo que exige atenciones constantes como las de un bebé.\n\nLa variabilidad lunar puede reflejarse en oscilaciones emocionales dentro de la relación o en la elección de una pareja inquieta, cambiante o emocionalmente particular. Por eso resulta valioso preguntarse qué cualidades propias no asumidas está expresando el otro en nombre de uno.",
+      "keywords": [
+        "pareja",
+        "adaptación excesiva",
+        "proyección materna",
+        "seguridad vincular",
+        "inestabilidad emocional",
+        "pertenencia",
+        "espejo"
+      ],
+      "light": [
+        "Gran sensibilidad y receptividad hacia las necesidades de la pareja",
+        "Capacidad para construir vínculos cercanos cálidos y protectores",
+        "Disposición natural al compromiso y la vida compartida",
+        "Oportunidad de integrar aspectos emocionales propios a través del encuentro con el otro"
+      ],
+      "shadow": [
+        "Diluir la propia identidad por adaptarse en exceso a lo que la pareja espera",
+        "Buscar una madre en el compañero o proyectarle modelos emocionales precoces",
+        "Confusión entre el rol de cuidado maternal y el deseo erótico en la pareja",
+        "Atraer vínculos cambiantes o sufrir constantes vaivenes anímicos en la relación"
+      ],
+      "growth_advice": "Conviene indagar qué parte del propio mundo emocional se proyecta sobre la pareja o se delega en ella, asumiendo esas cualidades en uno mismo para vincularse con mayor objetividad.",
+      "aspect_notes": "Los aspectos tensos de Saturno o los planetas exteriores a la Luna en esta casa pueden obstaculizar la concreción del deseo de pareja y hogar, revelando otras partes de la psique que se resisten a la entrega vincular.",
+      "conditional_notes": [
+        {
+          "label": "Luna con aspectos tensos en Casa VII",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "tense"
+          },
+          "text": "Los aspectos tensos hacia la Luna en esta casa —especialmente de Saturno o de los planetas exteriores— pueden obstaculizar la concreción del deseo de pareja y hogar, revelando otras partes de la psique que se resisten a la entrega vincular."
+        }
+      ],
+      "pdf_page": 19
+    },
+    "8": {
+      "title": "La Luna en la Casa VIII",
+      "summary": "La Luna en la Casa VIII confiere una apertura profunda hacia dinámicas psicológicas y corrientes colectivas que operan por debajo de la superficie visible. En el plano práctico, esto puede manifestarse como un fino instinto para percibir hacia dónde evolucionan las tendencias sociales, comerciales o financieras. En el plano íntimo, sin embargo, pueden activarse complejos inconscientes muy intensos que por momentos abruman a la persona. Desde la infancia suele haber existido una extrema sensibilidad ante las tensiones ocultas del hogar y, en especial, frente a las frustraciones y estados de ánimo no dichos de la madre, cargas que a menudo se siguen arrastrando.\n\nLas experiencias tempranas vinculadas al sexo o a la muerte suelen dejar una marca duradera. En la vida adulta, el contacto sexual puede buscarse ante todo como fuente de consuelo emocional o vía de escape frente a las exigencias externas, mostrando al mismo tiempo una gran capacidad para responder y adaptarse a los deseos emocionales y eróticos de la pareja. Asimismo, las relaciones íntimas tienden a reactivar viejas pautas emocionales que impulsan a investigar las raíces del propio pasado.\n\nEsta posición otorga además un don especial para acompañar a otros en crisis o transiciones dolorosas, ayudándoles a recuperar su sentido de dignidad, así como aptitud para administrar recursos o dinero ajenos. En un plano más concreto, puede asociarse a herencias de tierras o propiedades vinculadas a la familia de la pareja o a la figura materna.",
+      "keywords": [
+        "inconsciente profundo",
+        "intensidad emocional",
+        "intimidad sexual",
+        "crisis",
+        "recursos compartidos",
+        "transformación",
+        "herencias"
+      ],
+      "light": [
+        "Capacidad compasiva para sostener a otros en momentos traumáticos o de cambio",
+        "Olfato agudo para percibir corrientes colectivas, económicas o psicológicas ocultas",
+        "Habilidad para administrar bienes ajenos y ayudar a otros a descubrir su propio valor",
+        "Profunda entrega y sintonía emocional en la intimidad compartida"
+      ],
+      "shadow": [
+        "Sentirse desbordado por complejos inconscientes difíciles de controlar",
+        "Cargar indefinidamente con los dolores o frustraciones emocionales de la madre",
+        "Usar la sexualidad como anestesia o simple refugio de seguridad",
+        "Reactivación dolorosa de heridas tempranas en los vínculos profundos"
+      ],
+      "growth_advice": "Es necesario explorar el propio pasado y las raíces inconscientes de las reacciones emocionales para transformar las crisis y cargas heredadas en recursos internos de fortaleza.",
+      "aspect_notes": "Cuando la Luna recibe aspectos difíciles en esta casa pueden producirse divorcios, separaciones o cierres cargados de angustia, aunque esas mismas crisis permiten descubrir dones y fortalezas hasta entonces ignorados.",
+      "conditional_notes": [
+        {
+          "label": "Luna con aspectos tensos en Casa VIII",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "tense"
+          },
+          "text": "Cuando la Luna recibe aspectos difíciles en la Casa VIII pueden producirse divorcios, separaciones o cierres cargados de angustia, aunque esas mismas crisis permiten descubrir dones y fortalezas hasta entonces ignorados."
+        }
+      ],
+      "pdf_page": 19
+    },
+    "9": {
+      "title": "La Luna en la Casa IX",
+      "summary": "Quien tiene la Luna en la Casa IX suele poseer una intuición llamativa para presentir hacia dónde se encaminan los acontecimientos, junto con una receptividad natural frente a los símbolos, la filosofía y lo espiritual. Aquí el sentimiento abre puertas que el análisis puramente racional no alcanza a comprender. Aunque es común adherir inicialmente a las creencias heredadas de la familia o la cultura de origen, existe flexibilidad para ir adaptando la propia cosmovisión a nuevas experiencias. Con frecuencia la noción de lo divino adquiere rasgos maternales o nutricios.\n\nLa vida emocional mantiene un lazo estrecho con los viajes, el extranjero y la búsqueda de sentido: puede haber etapas residiendo fuera del país natal o un fuerte apego hacia una cultura distante que se siente como un verdadero «hogar espiritual». No obstante, los viajes, las ensoñaciones y la especulación filosófica también pueden utilizarse como vía de escape frente a los roces de la vida cotidiana. La persona suele sentirse plenamente en su elemento al reflexionar sobre el sentido de la existencia, en espacios de recogimiento espiritual o al emprender una nueva aventura.\n\nSu modo de cuidar a otros se expresa compartiendo visiones inspiradoras que ofrecen orientación y esperanza, y en la comunicación escrita suele haber sensibilidad literaria. En la carta de un hombre, además, puede señalar vínculos íntimos con mujeres extranjeras o que amplían su horizonte vital.",
+      "keywords": [
+        "intuición filosófica",
+        "hogar espiritual",
+        "viajes",
+        "creencias heredadas",
+        "expansión",
+        "evasión",
+        "inspiración"
+      ],
+      "light": [
+        "Comprensión intuitiva de símbolos, filosofías y corrientes de futuro",
+        "Capacidad de inspirar esperanza, sentido y visión a otras personas",
+        "Apertura afectiva hacia culturas lejanas y horizontes amplios",
+        "Flexibilidad para renovar la propia fe y cosmovisión ante nuevas vivencias"
+      ],
+      "shadow": [
+        "Usar viajes, fantasías o especulaciones filosóficas para evadir responsabilidades diarias",
+        "Aferrarse sin examen a creencias familiares o culturales heredadas",
+        "Desarraigo emocional por buscar siempre sentido lejos de lo cotidiano",
+        "Idealización excesiva de tierras lejanas o sistemas de creencias"
+      ],
+      "growth_advice": "Conviene integrar la sensibilidad intuitiva y el anhelo de sentido con la vida cotidiana, evitando convertir la búsqueda espiritual o la distancia en una fuga frente a los conflictos cercanos.",
+      "aspect_notes": "La imagen de Dios de corte matriarcal varía fuertemente según el signo y los aspectos de la Luna; por otro lado, los aspectos tensos pueden señalar conflictos con mujeres vinculadas por parentesco político.",
+      "conditional_notes": [
+        {
+          "label": "Luna con aspectos tensos en Casa IX",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "tense"
+          },
+          "text": "Los aspectos tensos hacia la Luna en la Casa IX pueden señalar conflictos con mujeres vinculadas por parentesco político."
+        }
+      ],
+      "pdf_page": 20
+    },
+    "10": {
+      "title": "La Luna en la Casa X",
+      "summary": "En la Casa X, las necesidades infantiles de afecto y seguridad se proyectan sobre el mundo público, la carrera y el estatus social. Quien tiene este emplazamiento es muy sensible a su imagen pública, a su reputación y a la opinión ajena: detrás de una fachada madura o autosuficiente suele latir una parte infantil que busca la aprobación y el amor del mundo como si este fuera la madre. Las cuestiones laborales remueven profundamente sus emociones, y las figuras de autoridad o jefes pueden convertirse en blanco de conflictos no resueltos con la madre o la familia.\n\nSuele existir una marcada identificación temprana con la figura materna —reflejada incluso en gestos o modales— y una gran permeabilidad infantil a su estado físico y anímico; con el paso del tiempo, algunas personas terminan ocupando un lugar protector frente a su propia madre.\n\nEn el terreno vocacional se destacan las tareas orientadas a cuidar, alimentar, alojar o atender necesidades del público, así como una fina percepción de los cambios de humor colectivos y potencial para movilizar masas. En algunos casos también aparece la expectativa de que el Estado o la sociedad provean amparo maternal.",
+      "keywords": [
+        "imagen pública",
+        "aprobación social",
+        "vocación de cuidado",
+        "identificación materna",
+        "sensibilidad colectiva",
+        "autoridad",
+        "estatus"
+      ],
+      "light": [
+        "Fino olfato para captar los estados de ánimo del público y conmover audiencias",
+        "Vocación genuina para profesiones de servicio, cuidado, alimentación o asistencia",
+        "Capacidad de nutrir y sostener a otros desde un rol visible o profesional",
+        "Sensibilidad receptiva aplicada a la proyección social"
+      ],
+      "shadow": [
+        "Vulnerabilidad extrema frente a la crítica, la reputación y la mirada ajena",
+        "Desplazar conflictos maternos pendientes hacia jefes o figuras de autoridad",
+        "Dependencia emocional del reconocimiento público para sentirse valioso o seguro",
+        "Dificultad para diferenciar la propia identidad física y personal de la madre"
+      ],
+      "growth_advice": "Resulta clave delimitar con claridad dónde termina la madre y dónde empieza la propia realidad personal, construyendo una valía interna que no dependa por completo de la aprobación pública.",
+      "aspect_notes": "Las cuadraturas y oposiciones a la Luna en la Casa X señalan facetas internas que boicotean o dificultan obtener la aprobación buscada; Cáncer en el Medio Cielo o en esta casa comparte un significado equivalente.",
+      "conditional_notes": [
+        {
+          "label": "Luna con aspectos tensos en Casa X",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "tense"
+          },
+          "text": "Las cuadraturas y oposiciones a la Luna en la Casa X señalan facetas internas que boicotean o dificultan obtener la aprobación pública buscada."
+        },
+        {
+          "label": "Cáncer en el Medio Cielo (MC) o Casa X",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "cancer",
+            "house": 10
+          },
+          "text": "Cáncer en el Medio Cielo o dentro de la Casa X comparte un significado equivalente al de la Luna emplazada en esta casa."
+        }
+      ],
+      "pdf_page": 21
+    },
+    "11": {
+      "title": "La Luna en la Casa XI",
+      "summary": "La Luna en la Casa XI impulsa a buscar consuelo, contención y sentido de pertenencia en amistades, grupos y proyectos compartidos. Quien tiene esta posición puede entablar lazos casi familiares con sus amigos, conservando a veces amistades desde la infancia y disfrutando de las reuniones sociales como una forma de aliviar tensiones cotidianas. Es frecuente asumir un papel maternal dentro del grupo —velando por el bienestar de todos u ofreciendo la propia casa como punto de encuentro—, esperando a cambio recibir apoyo afectivo cuando hace falta.\n\nTambién existe afinidad por causas colectivas que despiertan una fuerte adhesión emocional, así como potencial para conmover el ánimo de grandes grupos. A menudo la propia madre fue vivenciada más como una amiga que desde un rol materno tradicional.\n\nComo contracara, la permeabilidad emocional puede hacer que la persona sea muy impresionable ante su círculo social, dejando que sus metas y proyectos fluctúen según el humor del momento o las opiniones ajenas, por lo que necesita elegir con criterio con quién se rodea.",
+      "keywords": [
+        "familia de amigos",
+        "grupos",
+        "pertenencia social",
+        "causas emotivas",
+        "impresionabilidad",
+        "objetivos cambiantes",
+        "cuidado grupal"
+      ],
+      "light": [
+        "Capacidad para crear una verdadera «familia de amigos» con lazos profundos",
+        "Calidez anfitriona y actitud protectora dentro de grupos y comunidades",
+        "Compromiso afectivo genuino con causas e ideales compartidos",
+        "Facilidad para sintonizar con distintos círculos y relajar tensiones en compañía"
+      ],
+      "shadow": [
+        "Dejarse influir en exceso por opiniones grupales al definir las propias metas",
+        "Inconstancia en objetivos y ambiciones según los vaivenes del ánimo",
+        "Falta de discernimiento al elegir amistades o círculos poco convenientes",
+        "Proyectar conflictos maternos pendientes sobre amigas o compañeras"
+      ],
+      "growth_advice": "Conviene ejercer discernimiento al elegir grupos y amistades, y revisar posibles heridas tempranas con pares para no proyectar en ellos ni en las amigas asuntos sin resolver con la madre.",
+      "aspect_notes": "Salvo que la Luna esté muy fija, facilita adaptarse a grupos variados; en signo mutable tiende a traer vínculos numerosos pero más pasajeros. Los aspectos difíciles invitan a revisar decepciones tempranas con amigos y, especialmente en mujeres, suelen generar roces con otras mujeres por proyección materna, mientras que una Luna bien aspectada favorece amistades femeninas enriquecedoras.",
+      "conditional_notes": [
+        {
+          "label": "Luna con aspectos tensos en Casa XI",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "tense"
+          },
+          "text": "Los aspectos difíciles a la Luna en la Casa XI invitan a revisar decepciones tempranas con amigos y, especialmente en mujeres, suelen generar roces con otras mujeres por proyección materna."
+        },
+        {
+          "label": "Luna con aspectos armónicos en Casa XI",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "harmonious"
+          },
+          "text": "Una Luna bien aspectada en la Casa XI favorece amistades femeninas enriquecedoras."
+        }
+      ],
+      "pdf_page": 21
+    },
+    "12": {
+      "title": "La Luna en la Casa XII",
+      "summary": "En la Casa XII, la Luna otorga una apertura psíquica muy sutil que vuelve difusa la frontera entre las emociones propias y las del entorno. Como una «aspiradora psíquica», quien tiene esta posición absorbe climas afectivos ajenos y puede confundirlos con sentimientos personales; por ello necesita períodos de retiro para recuperar el equilibrio y fortalecer los límites del yo sin perder su receptividad. Aunque su vida interior y onírica sea muy intensa, suele ocultar sus emociones tras un halo de reserva o misterio, pudiendo vivir incluso afectos o vínculos en secreto.\n\nLas raíces emocionales se hunden en estratos inconscientes profundos, ligados a la primera infancia, a vivencias prenatales o a experiencias tempranas en instituciones como hospitales u hogares infantiles. La relación con la madre suele ser compleja o fuera de lo común: dada la ausencia de límites propia de esta casa, puede persistir una conexión psíquica muy intensa con ella aun en la distancia o tras su muerte, expresada en sueños o percepciones sutiles. También puede existir un anhelo latente de regresar a la paz indiferenciada previa al nacimiento.\n\nCuando las fobias o complejos inconscientes pesan demasiado, cuesta sostener la rutina diaria e incluso una institución puede llegar a ocupar un rol sustitutivo de amparo. Sin embargo, en su expresión luminosa, este emplazamiento brinda compasión hacia quienes sufren limitaciones, acceso directo a una profunda sabiduría intuitiva y la capacidad de canalizar imágenes míticas y arquetípicas.",
+      "keywords": [
+        "porosidad psíquica",
+        "inconsciente",
+        "límites del yo",
+        "retiro",
+        "vínculo prenatal",
+        "compasión",
+        "sabiduría intuitiva"
+      ],
+      "light": [
+        "Acceso profundo a la intuición, los sueños y recursos interiores en momentos críticos",
+        "Compasión natural por personas vulnerables, aisladas o limitadas",
+        "Capacidad de mediar imágenes arquetípicas, artísticas o simbólicas para otros",
+        "Sensibilidad espiritual y conexión sutil más allá de lo tangible"
+      ],
+      "shadow": [
+        "Absorber emociones ajenas confundiéndolas con las propias por falta de límites",
+        "Sentirse paralizado o abrumado en la vida cotidiana por fobias y complejos ocultos",
+        "Nostalgia regresiva de escapar del mundo hacia un estado prenatal sin demandas",
+        "Tendencia al secreto emocional o a sostener vínculos ocultos complejos"
+      ],
+      "growth_advice": "Es esencial fortalecer los límites del ego para manejar la sensibilidad sin quedar a su merced y, cuando existan heridas prenatales o privaciones tempranas, sanarlas para poder aceptar plenamente la vida cotidiana.",
+      "aspect_notes": "Desde una perspectiva reencarnacionista, los aspectos difíciles a la Luna en la Casa XII sugieren asuntos emocionales no resueltos en vidas pasadas que pueden reflejarse en tensiones con la madre, los hijos, las mujeres o la casa que contenga a Cáncer.",
+      "conditional_notes": [
+        {
+          "label": "Luna con aspectos tensos en Casa XII",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "moon",
+            "nature": "tense"
+          },
+          "text": "Desde una perspectiva reencarnacionista, los aspectos difíciles a la Luna en la Casa XII sugieren asuntos emocionales no resueltos en vidas pasadas que pueden reflejarse en tensiones con la madre, los hijos, las mujeres o en el área de vida de la casa que contenga a Cáncer."
+        }
+      ],
+      "pdf_page": 22
+    }
+  }
+}

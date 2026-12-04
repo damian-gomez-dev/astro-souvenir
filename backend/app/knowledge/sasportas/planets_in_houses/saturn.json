@@ -1,0 +1,430 @@
+{
+  "planet": "saturn",
+  "planet_es": "Saturno",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "Saturno y Capricornio a través de las casas",
+    "pdf_pages": [76, 91]
+  },
+  "intro": {
+    "summary": "Mientras Júpiter despierta confianza y sensación de amplitud allí donde se ubica, Saturno provoca la vivencia contraria: en la casa que ocupa suelen anticiparse trabas, desilusiones y límites, lo que lleva a acercarse a esa área vital con temor y extrema cautela. Es el ámbito en el que pesan el deber, las obligaciones y la necesidad de seguridad, de modo que, por miedo a equivocarse o a lo desconocido, la persona tiende a aferrarse a lo conocido y a frenar sus propios impulsos creativos mediante la autocrítica y la inhibición.\n\nAl mismo tiempo, Saturno encarna una justicia exacta vinculada a la idea de cosechar lo que se siembra. Evitar las demandas de esa casa o restarles importancia no calma la inquietud, sino que agudiza el sentimiento de insuficiencia. Sin embargo, bajo la figura del «Viejo Sabio», el malestar actúa como señal de aquello que requiere trabajo y maduración: al aceptar el desafío con paciencia, tacto y constancia, la inseguridad inicial se transforma en solidez, integridad y verdadera maestría en ese mismo terreno.\n\nComo la cabra montañesa que asciende paso a paso asegurándose de tener firme apoyo antes de avanzar, Saturno exige aceptar la realidad y sostener esfuerzos prolongados. Quien integra sus lecciones suele alcanzar logros duraderos y convertirse en referente en el área de la vida que al principio le resultó más ardua.",
+    "keywords": [
+      "restricción",
+      "temor y cautela",
+      "deber y responsabilidad",
+      "autocrítica",
+      "maduración",
+      "perseverancia",
+      "maestría",
+      "realismo"
+    ],
+    "sign_analogy": "La influencia de Saturno en una casa equivale a la presencia de Capricornio en la cúspide o dentro de esa misma casa, y el sector donde se ubica Saturno repercute sobre cualquier casa regida o ocupada por Capricornio. Además, Saturno es corregente de Acuario y puede teñir la casa donde se encuentre este signo, aunque la impronta de Urano sobre Acuario suele ser predominante."
+  },
+  "houses": {
+    "1": {
+      "title": "Saturno en la Casa I",
+      "summary": "Quien tiene a Saturno en la primera casa suele enfrentar la vida con cautela y desconfianza, esperando contratiempos y temiendo el fracaso antes de actuar. A menudo percibe la mirada ajena como un juicio constante, aunque el verdadero origen de esa presión es una voz interior sumamente exigente y autocrítica que nunca queda conforme con lo logrado.\n\nEsta inseguridad puede manifestarse en una relación incómoda con el propio cuerpo —sentido como torpe o poco agraciado— o en la sensación de carecer de soltura social. Para protegerse de quedar en ridículo, estas personas adoptan con frecuencia un porte serio, digno o reservado; incluso cuando aparentan ligereza, suelen esconder dudas profundas, y su timidez puede ser malinterpretada por los demás como frialdad o distancia.\n\nEn el trasfondo suele haber una infancia marcada por restricciones, falta de apoyo a la espontaneidad o responsabilidades prematuras. Sin embargo, la necesidad de probarse y ser aceptados alimenta una fuerte ética de trabajo, ambición y determinación. Si Saturno se ubica cerca del grado del Ascendente, es posible que el propio nacimiento y cada nuevo comienzo vital se vivan con especial aprensión; aun así, con metas realistas y esfuerzo sostenido, logran consolidar lo que se proponen y recuperar más adelante la alegría que faltó en la niñez.",
+      "keywords": [
+        "cautela vital",
+        "autocrítica",
+        "dignidad y reserva",
+        "incomodidad corporal",
+        "responsabilidad temprana",
+        "esfuerzo y ambición",
+        "determinación"
+      ],
+      "light": [
+        "Gran sentido de la responsabilidad y capacidad de trabajo sostenido",
+        "Determinación firme para superar obstáculos y alcanzar metas realistas",
+        "Porte digno, madurez y seriedad que inspiran respeto",
+        "Capacidad de rescatar en la adultez la espontaneidad postergada"
+      ],
+      "shadow": [
+        "Expectativa pesimista ante cualquier experiencia o comienzo nuevo",
+        "Juez interno implacable proyectado como crítica de los demás",
+        "Rigidez, retraimiento o apariencia fría por miedo a quedar expuesto",
+        "Inseguridad respecto del cuerpo o del desenvolvimiento social"
+      ],
+      "growth_advice": "Quien tiene esta posición necesita atenuar la exigencia del crítico interior y fijarse objetivos sensatos que le permitan afirmarse sin esperar aprobación externa, habilitando espacios de juego y espontaneidad.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 77
+    },
+    "2": {
+      "title": "Saturno en la Casa II",
+      "summary": "En la segunda casa, los temores de limitación e insuficiencia recaen sobre el dinero, las posesiones, los recursos propios y la autovaloración. Quien tiene este emplazamiento siente una fuerte necesidad de valerse por sí mismo en el plano material; incluso si hereda bienes o cuenta con apoyo económico ajeno, solo obtiene verdadera satisfacción con lo que genera mediante su propio esfuerzo, y suele sentirse examinado en su capacidad de administrar.\n\nLas restricciones financieras, cuando aparecen, funcionan muchas veces como un estímulo que obliga a desarrollar habilidades prácticas que de otro modo permanecerían dormidas. En el polo opuesto, la angustia ante la escasez puede llevar a acumular riqueza de manera defensiva o avara, sin lograr nunca una sensación genuina de tranquilidad.\n\nEn un nivel más hondo, existe duda sobre el propio valor personal y sobre la capacidad de manejarse en el mundo concreto. Algunos intentan compensar esa inseguridad exhibiendo símbolos tradicionales de éxito material, mientras que otros aparentan desinterés por el dinero para disimular su preocupación. Al cultivar la planificación prudente, la paciencia y la perseverancia, transforman las pruebas económicas en una fuente sólida de autoestima y en una valoración más profunda de la vida.",
+      "keywords": [
+        "autosuficiencia económica",
+        "inseguridad material",
+        "autovaloración",
+        "administración prudente",
+        "miedo a la carencia",
+        "perseverancia",
+        "recursos propios"
+      ],
+      "light": [
+        "Administración sensata, previsora y disciplinada de los recursos",
+        "Capacidad de desarrollar talentos valiosos a partir de restricciones iniciales",
+        "Independencia y orgullo genuino por los logros construidos con esfuerzo propio"
+      ],
+      "shadow": [
+        "Angustia persistente por la seguridad financiera incluso en la abundancia",
+        "Tendencia al acaparamiento o a la avaricia por temor a perder lo obtenido",
+        "Medir la valía personal mediante símbolos externos de estatus o negar la importancia de lo material"
+      ],
+      "growth_advice": "El aprendizaje consiste en enfrentar los desafíos del mundo material con paciencia y método para descubrir que el verdadero valor no depende de las posesiones ni del juicio externo, sino de la propia capacidad construida.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 78
+    },
+    "3": {
+      "title": "Saturno en la Casa III",
+      "summary": "Quien tiene a Saturno en la tercera casa suele experimentar dificultades para comunicarse con fluidez y hacerse entender. Es probable que haya percibido su entorno cercano inicial como poco seguro o poco receptivo a intercambios espontáneos, por lo que tiende a callar lo que piensa o siente por miedo a ser malinterpretado o criticado. Desde afuera puede parecer tímido, distante o poco ágil, cuando en realidad lidia con una traba expresiva.\n\nPara compensar esta inseguridad intelectual, muchas personas con este emplazamiento desarrollan un pensamiento lógico, estructurado y preciso, mientras que otras rechazan el ámbito intelectual y descalifican a quienes consideran demasiado cerebrales. También les cuesta sostener conversaciones ligeras o hablan con rapidez e imprecisión para no dejar al descubierto sus verdaderas ideas. Asimismo, suele haber inhibición en la movilidad y en la curiosidad exploratoria, a veces por un control excesivo durante la crianza.\n\nEn el vínculo con hermanos puede haber sentimientos de carencia, soledad o la vivencia de tener que asumir responsabilidades y dar ejemplo desde muy temprano. Con frecuencia se presentan trabas en la etapa escolar inicial y demoras o contratiempos en traslados cotidianos, lo que impulsa a planificar cada paso al detalle. El potencial de esta posición reside en forjar una mente seria, rigurosa y clara, capaz de disfrutar del estudio profundo.",
+      "keywords": [
+        "comunicación cautelosa",
+        "pensamiento lógico",
+        "inhibición expresiva",
+        "hermanos y deber",
+        "adaptación escolar",
+        "planificación en viajes",
+        "mente profunda"
+      ],
+      "light": [
+        "Rigor mental, lógica ordenada y precisión en el lenguaje",
+        "Capacidad de concentración para el estudio serio y el aprendizaje duradero",
+        "Previsión y responsabilidad en gestiones cotidianas y desplazamientos"
+      ],
+      "shadow": [
+        "Temor a ser malinterpretado que lleva al silencio, la evasión o la verborragia defensiva",
+        "Inseguridad intelectual encubierta con actitudes antiintelectuales o rigidez mental",
+        "Sensación de soledad o carga excesiva en la relación con hermanos y en el entorno cercano"
+      ],
+      "growth_advice": "La tarea evolutiva pasa por superar el miedo a expresarse y el bloqueo de la curiosidad temprana, afinando la claridad comunicativa y reconociendo el placer de aprender sin temor al error.",
+      "aspect_notes": "Cuando Saturno en esta casa recibe buenos aspectos, la persona tiende a manifestar con mayor naturalidad una mente sólida y precisa y encuentra menos obstáculos internos para integrar la disciplina comunicativa y de aprendizaje.",
+      "conditional_notes": [
+        {
+          "label": "Saturno bien aspectado en Casa III",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "saturn",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Saturno en la tercera casa recibe aspectos armónicos, resulta más natural desplegar una mente sólida y precisa, con menos bloqueos internos para integrar la disciplina comunicativa y el aprendizaje."
+        }
+      ],
+      "pdf_page": 79
+    },
+    "4": {
+      "title": "Saturno en la Casa IV (Capricornio en el IC)",
+      "summary": "En la cuarta casa, las restricciones y pruebas de Saturno afectan las raíces, el hogar de origen y la sensación básica de pertenencia. Es habitual que durante la infancia el ambiente familiar se haya sentido frío, falto de contención afectiva o atravesado por carencias materiales. Al no ver satisfechas con naturalidad sus necesidades de amparo, el niño tiende a concluir que algo anda mal en él y construye una identidad íntima marcada por la idea de no ser lo suficientemente bueno.\n\nLa figura paterna suele resultar problemática: puede haber estado ausente física o emocionalmente, haberse mostrado rígida, crítica o materialista, o haber representado una carga por enfermedad u otras dificultades. Esto genera con frecuencia culpa y resentimiento contenido hacia quien no supo brindar apoyo, un nudo emocional que requiere tiempo desatar. En el plano adulto, se anhela estabilidad y permanencia —a veces buscando seguridad en propiedades o bienes raíces—, aunque convivan la desconfianza hacia los demás y los deberes domésticos pesados.\n\nSin embargo, al no poder apoyarse fácilmente en la seguridad externa, quien tiene este emplazamiento se ve impulsado a edificar desde adentro su propia fuerza, dignidad y valía. Se trata de un proceso lento que suele dar sus mejores frutos en la segunda mitad de la vida, cuando muchas personas descubren una vocación o proyecto auténtico al que se entregan con solidez y convicción.",
+      "keywords": [
+        "raíces e infancia",
+        "frialdad familiar",
+        "figura paterna",
+        "culpa y resentimiento",
+        "necesidad de estabilidad",
+        "fuerza interior",
+        "madurez tardía"
+      ],
+      "light": [
+        "Construcción de una solidez interior y un sentido de valía que nadie externo puede arrebatar",
+        "Perseverancia para sostener responsabilidades familiares y consolidar un hogar propio",
+        "Hallazgo de una misión o proyecto vital profundo en la madurez"
+      ],
+      "shadow": [
+        "Sensación arraigada de insuficiencia afectiva o de no merecer cariño",
+        "Desconfianza hacia los demás unida a rabia y culpa reprimidas respecto del origen familiar",
+        "Compensación de la inseguridad emocional mediante el apego rígido a bienes o propiedades"
+      ],
+      "growth_advice": "El desafío consiste en dejar de esperar validación de figuras parentales o externas, identificar las propias necesidades genuinas y construir desde adentro los cimientos de seguridad, dignidad y propósito.",
+      "aspect_notes": "Si Saturno se encuentra bien emplazado o favorecido en la cuarta casa, la figura del padre puede actuar como un ejemplo positivo de fortaleza, profundidad, paciencia y manejo realista del mundo material.",
+      "conditional_notes": [
+        {
+          "label": "Capricornio en el IC o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "capricorn",
+            "house": 4
+          },
+          "text": "Capricornio en el Fondo del Cielo (IC) o en la Casa IV comparte la búsqueda de cimientos firmes y la necesidad de construir un sentido de valoración propia desde el interior."
+        },
+        {
+          "label": "Saturno bien aspectado en Casa IV",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "saturn",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Saturno en la cuarta casa recibe aspectos armónicos o está bien favorecido, la figura paterna puede operar como un referente positivo de fortaleza, profundidad, paciencia y manejo realista del mundo material."
+        }
+      ],
+      "pdf_page": 80
+    },
+    "5": {
+      "title": "Saturno en la Casa V",
+      "summary": "Quien tiene a Saturno en la quinta casa aborda el juego, la creatividad y la expresión personal con vacilación y miedo al rechazo. Antes de crear o mostrarse, tiende a dudar de su capacidad, a compararse con los demás y a exigir garantías y métodos previos, al punto de perder el disfrute del presente. En el fondo desea ser amado por su singularidad, pero teme que mostrarse distinto aleje a los otros.\n\nEsta inhibición suele originarse cuando el «niño juguetón» interior fue desalentado o solo recibió aceptación al cumplir expectativas ajenas. Al adaptarse a una imagen externa de lo que debía ser, la persona se desconecta de su espontaneidad auténtica y vive observándose con rigidez y duda. Por ello, es común que descuide pasatiempos placenteros y que en el romance actúe a la defensiva, frenada por el temor a hacer el ridículo o a salir herida: divertirse puede sentirse como un deber agotador.\n\nAsimismo, existe aprensión frente a todo lo que nace de sí, lo que lleva a recomendar prudencia al planificar cuándo formar una familia; en la relación con los hijos, estos nativos pueden aprender tanto de ellos como enseñarles. (Nota: en la fuente original falta un fragmento de texto en la transición sobre la paternidad/maternidad). Muchos profesionales del arte o la actuación con esta posición convierten su creatividad en trabajo disciplinado, o se orientan hacia la gestión cultural y labores vinculadas con niños y jóvenes.",
+      "keywords": [
+        "creatividad inhibida",
+        "miedo al rechazo",
+        "espontaneidad bloqueada",
+        "cautela romántica",
+        "autoexigencia lúdica",
+        "trabajo creativo",
+        "paternidad consciente"
+      ],
+      "light": [
+        "Capacidad de transformar la expresión creativa en una labor seria, organizada y profesional",
+        "Aprendizaje mutuo y profundo en el vínculo con los hijos o en tareas con jóvenes",
+        "Talento para la administración y estructuración de proyectos artísticos"
+      ],
+      "shadow": [
+        "Bloqueo de la espontaneidad por vivir pendiente de la mirada y aprobación ajenas",
+        "Dificultad para relajarse en el ocio y en el romance por temor a parecer ridículo",
+        "Sensación de enajenación respecto del propio deseo genuino y exceso de autocontrol"
+      ],
+      "growth_advice": "La tarea evolutiva es reconocer que las antiguas figuras vigilantes ya no gobiernan el presente y darse permiso para liberar el espíritu creativo y el niño lúdico interior sin miedo a ser diferente.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 82,
+      "incomplete": true
+    },
+    "6": {
+      "title": "Saturno en la Casa VI",
+      "summary": "Saturno en la sexta casa suele otorgar capacidad organizativa, sentido administrativo y atención minuciosa al detalle. Sin embargo, detrás de una necesidad compulsiva de ordenar el entorno pueden ocultarse temores profundos y desconfianza ante la imprevisibilidad de la vida. Las tareas cotidianas, el mantenimiento del hogar o las exigencias diarias tienden a vivirse como una carga pesada y agobiante; aunque la persona necesita rutinas y rituales para sentirse segura, corre el riesgo de quedar atrapada en las propias estructuras que diseña.\n\nEn el plano físico y de la salud, esta posición suele señalar restricciones o cuidados especiales que obligan a atender el funcionamiento del cuerpo. Los síntomas aparecen aquí como señales simbólicas que exigen conciencia y cambio cuando el estilo de vida general está desequilibrado, afectando con frecuencia zonas asociadas a Saturno como la piel, los huesos, las rodillas y las articulaciones, o cuadros ligados a la contención de impulsos y temores. Algunos caen en una preocupación obsesiva por la dieta y la higiene, mientras otros canalizan esta energía en profesiones vinculadas a la salud y la curación.\n\nEn el ámbito laboral, quienes tienen este emplazamiento encuentran su lugar perfeccionando habilidades concretas y útiles, lo cual suele requerir dedicación y un aprendizaje humilde. También puede revestir gran relevancia emocional la relación con mascotas y animales pequeños, cuya pérdida llega a despertar crisis psicológicas o existenciales profundas.",
+      "keywords": [
+        "organización y detalle",
+        "peso de la rutina",
+        "salud y límites",
+        "aprendizaje laboral",
+        "rigidez cotidiana",
+        "cuidado corporal",
+        "animales domésticos"
+      ],
+      "light": [
+        "Capacidad notable de organización, método y precisión en el trabajo diario",
+        "Disposición para perfeccionar destrezas prácticas mediante aprendizaje paciente",
+        "Prudencia y fortaleza adquiridas al escuchar las señales del cuerpo y cuidar la salud"
+      ],
+      "shadow": [
+        "Vivencia opresiva de las obligaciones cotidianas y trampa en rutinas compulsivas",
+        "Somatización de actitudes rígidas o miedos reprimidos en dolencias físicas",
+        "Obsesión controladora con la salud, la alimentación o el orden"
+      ],
+      "growth_advice": "Quien tiene esta posición debe atender el cuerpo con hábitos saludables y, al mismo tiempo, flexibilizar las actitudes psicológicas rígidas o temerosas que generan malestar físico y agotamiento en lo cotidiano.",
+      "aspect_notes": "Si Saturno recibe malos aspectos, suelen surgir fricciones en el entorno laboral: exceso de crítica hacia compañeros o subordinados, temor a mostrarse incompetente ante jefes o colegas, y proyección de rasgos propios no integrados sobre quienes trabajan con la persona.",
+      "conditional_notes": [
+        {
+          "label": "Saturno con aspectos tensos en Casa VI",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "saturn",
+            "nature": "tense"
+          },
+          "text": "Si Saturno en la sexta casa recibe aspectos tensos, suelen aparecer fricciones laborales: actitud hipercrítica hacia compañeros o subordinados, temor a parecer incompetente frente a jefes o colegas y proyección de rasgos propios no integrados sobre el entorno de trabajo."
+        }
+      ],
+      "pdf_page": 83
+    },
+    "7": {
+      "title": "Saturno en la Casa VII",
+      "summary": "Las relaciones de pareja y asociaciones representan un terreno exigente pero central para el autoconocimiento cuando Saturno ocupa la séptima casa. En lugar de asumir ese desafío, la persona puede quejarse de su mala suerte afectiva o culpar a pequeños defectos del otro, cuando el origen del bloqueo suele hallarse en el propio miedo a la intimidad profunda, al compromiso y a la vulnerabilidad de depender emocionalmente.\n\nEstas aprensiones suelen remitir a experiencias tempranas: haberse sentido rechazado tras abrirse a un progenitor, o haber presenciado un matrimonio infeliz en el hogar de origen. A veces se elige inconscientemente a parejas dominantes o limitantes para proyectar en ellas los propios frenos internos y evitar el crecimiento personal; otras veces se opta por vínculos «seguros» pero sin pasión, o por compañeros con fallas evidentes o iguales debilidades, para protegerse del abandono o criticar en el otro lo que cuesta aceptar en uno mismo.\n\nTambién es frecuente buscar estabilidad y protección a través de una pareja mayor o de rol parental, lo cual puede funcionar al costo de sostener cierta dependencia. En otros casos, este emplazamiento conlleva un matrimonio tardío o una realización afectiva plena recién en la madurez. En asuntos legales y litigios, los procesos suelen ser largos y complejos, por lo que conviene buscar acuerdos antes de llegar a juicio.",
+      "keywords": [
+        "miedo a la intimidad",
+        "compromiso y pareja",
+        "proyección en el otro",
+        "búsqueda de seguridad",
+        "vínculos tardíos",
+        "aprendizaje relacional",
+        "acuerdos legales"
+      ],
+      "light": [
+        "Capacidad de construir relaciones serias, estables y recíprocas tras madurar",
+        "Profundo autoconocimiento alcanzado al examinar los propios patrones afectivos",
+        "Responsabilidad y compromiso consciente en la vida compartida"
+      ],
+      "shadow": [
+        "Evasión de la vulnerabilidad emocional por temor al rechazo o a la dependencia",
+        "Culpar a la pareja de limitaciones que en realidad son bloqueos internos",
+        "Elección de vínculos rígidos, desiguales o poco apasionados como defensa"
+      ],
+      "growth_advice": "La tarea evolutiva consiste en dejar de responsabilizar al destino o a la pareja por los fracasos afectivos, revisar los temores internos heredados de la infancia y desarrollar una seguridad propia que permita relaciones maduras e igualitarias.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 84
+    },
+    "8": {
+      "title": "Saturno en la Casa VIII",
+      "summary": "En la octava casa, Saturno despierta recelo y dificultad frente a la intimidad profunda, el acto de compartir y los recursos en común. Quien tiene este emplazamiento puede dudar de lo que es capaz de ofrecer o resistirse a recibir lo que otros le brindan. Entregarse y fundirse con otra persona implica simbólicamente perder los límites del yo individual, algo que asusta a quienes necesitan conservar el control y aferrarse a lo propio.\n\nAdemás, relajarse en un vínculo íntimo abre la puerta a emociones intensas y primitivas —como la ira, los celos o la envidia— que la persona intenta mantener bajo estricto dominio. De ese tironeo entre el deseo de unión y el pánico a ser desbordado pueden derivar inhibiciones o dificultades en la vida sexual. También suelen aparecer desacuerdos sobre valores o recursos compartidos, parejas que implican una carga económica o emocional, y demoras o complicaciones en herencias, impuestos, contratos o divorcios; en el plano vocacional, algunos se dedican a administrar dinero ajeno en bancos, inversiones o contabilidad.\n\nPor otra parte, quienes procuran controlarlo todo suelen sentir gran temor frente a la muerte física y a explorar lo que yace bajo la superficie de la existencia. Sin embargo, indagar en esas inhibiciones y misterios con seriedad es precisamente lo que permite madurar, profundizar y transformar el miedo en comprensión.",
+      "keywords": [
+        "intimidad y entrega",
+        "miedo a perder el control",
+        "bienes compartidos",
+        "inhibición sexual",
+        "pasiones reprimidas",
+        "muerte y transformación",
+        "finanzas ajenas"
+      ],
+      "light": [
+        "Capacidad seria y responsable para administrar recursos, finanzas o patrimonios de otros",
+        "Madurez psicológica obtenida al investigar a fondo las propias inhibiciones y tabúes",
+        "Crecimiento personal genuino a través del compromiso con el bienestar ajeno"
+      ],
+      "shadow": [
+        "Resistencia a compartir emocional o materialmente por temor a perder la autonomía",
+        "Represión rígida de pasiones instintivas que genera tensión o bloqueos sexuales",
+        "Trabas en herencias, impuestos o separaciones, y angustia ante la muerte o lo desconocido"
+      ],
+      "growth_advice": "El aprendizaje pasa por atreverse a explorar lo que se oculta bajo la superficie —emociones intensas, sexualidad y finitud— y aceptar el intercambio y la colaboración sin aferrarse a un control defensivo.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 85
+    },
+    "9": {
+      "title": "Saturno en la Casa IX",
+      "summary": "Quien tiene a Saturno en la novena casa aborda la religión, la filosofía, los estudios superiores y los viajes largos con seriedad, método y cierta aprensión. Suele existir una fuerte necesidad de hallar respuestas concretas y definidas sobre el sentido de la existencia. A diferencia de la visión indulgente de Júpiter, aquí lo divino tiende a percibirse bajo el rostro severo de la autoridad: un orden estricto de reglas claras cuyo incumplimiento acarrea castigo, fruto muchas veces de una crianza religiosa ortodoxa y un «superyó espiritual» rígido.\n\nEsto puede llevar a apegarse en exceso a las formas externas y normas de una doctrina olvidando su sentido interno, o bien, en el extremo contrario, a refugiarse en el escepticismo y el cinismo por temor a lo que no puede probarse ni demostrarse. Otros canalizan esta energía en estudios rigurosos de filosofía, teología, metafísica o ciencia, buscando clasificar y asir las leyes que rigen la vida. También puede aparecer la sensación de cargar con una responsabilidad moral excesiva, tanto ante lo trascendente como frente a la familia política.\n\nEn el plano de los proyectos amplios y los desplazamientos, este emplazamiento puede generar «el miedo a volar»: temor a arriesgarse y a desplegar el propio potencial, junto con incomodidad ante los viajes frecuentes o imprevistos. Aunque prefieren tener el futuro minuciosamente planificado, avanzan con persistencia a través de sus dudas y llegan a metas sólidas, encontrando sus mayores oportunidades de crecimiento cuando la vida los obliga a confiar sin tenerlo todo agendado.",
+      "keywords": [
+        "filosofía práctica",
+        "superyó espiritual",
+        "escepticismo o dogma",
+        "estudios profundos",
+        "miedo a volar",
+        "viajes planificados",
+        "búsqueda de sentido"
+      ],
+      "light": [
+        "Rigor intelectual para el estudio serio de la filosofía, la ciencia o la metafísica",
+        "Perseverancia realista que permite concretar metas de largo alcance pese a las dudas",
+        "Visión práctica y ética que busca dar forma tangible a los principios de vida"
+      ],
+      "shadow": [
+        "Visión punitiva de lo divino o apego rígido a normas externas sin vivencia espiritual",
+        "Cinismo o materialismo cerrado que solo acepta lo comprobable por miedo a lo amplio",
+        "Temor a arriesgarse, expandirse o viajar sin control ni agenda previa"
+      ],
+      "growth_advice": "La tarea evolutiva es soltar el control rígido sobre el futuro y las creencias, atreverse a confiar en lo imprevisto y transformar la duda en una búsqueda paciente pero abierta del sentido vital.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 86
+    },
+    "10": {
+      "title": "Saturno en la Casa X (Capricornio en el MC)",
+      "summary": "En su casa natural, Saturno adquiere enorme fuerza e influencia sobre la vocación, el estatus y la imagen pública. Quien tiene este emplazamiento es muy sensible a cómo lo percibe la sociedad y desea ser reconocido como alguien sólido, respetable y perdurable. El éxito suele medirse según pautas tradicionales de carrera, posición y prestigio, lo que puede volverlo severo e intolerante hacia quienes viven al margen de las convenciones, sintiendo hacia ellos una mezcla de envidia y enojo.\n\nPor contraste, algunas personas reaccionan contra el peso de las normas sociales rebelándose y desafiando la autoridad o la ley para demostrar que no están sometidas a ellas, aunque acaban comprobando que la verdadera libertad requiere disciplina e integridad.\n\nEn la historia infantil, esta casa refleja con frecuencia a una madre vivida como estricta agente socializadora, fría, crítica o exigente, cuyas reglas se interiorizan luego como las exigencias del mundo entero; en otros casos, la madre es percibida como una carga de la que el hijo debe ocuparse. De forma constructiva, estas personas destacan como organizadores, administradores, ejecutivos, científicos, constructores y maestros.",
+      "keywords": [
+        "ambición y estatus",
+        "imagen pública",
+        "valores tradicionales",
+        "autoridad y normas",
+        "figura materna",
+        "disciplina profesional",
+        "responsabilidad social"
+      ],
+      "light": [
+        "Gran capacidad organizativa, pragmática y ejecutiva para puestos de responsabilidad",
+        "Construcción sólida y respetada de la carrera mediante paciencia y esfuerzo",
+        "Integridad y disciplina que sostienen una autoridad legítima y duradera"
+      ],
+      "shadow": [
+        "Obsesión por el estatus y juicio severo hacia quienes se apartan de lo convencional",
+        "Abuso de poder o atajos oportunistas que derivan en caídas abruptas",
+        "Rebeldía compulsiva contra la autoridad o interiorización de una exigencia materna implacable"
+      ],
+      "growth_advice": "El desafío consiste en distinguir las propias metas de las imposiciones maternas o sociales, edificando el lugar en el mundo con honestidad, disciplina y respeto por los límites sin usar atajos ni buscar validación a cualquier precio.",
+      "aspect_notes": "Con buenos aspectos, Saturno en la décima permite alcanzar los objetivos profesionales paso a paso mediante dedicación y ascenso lógico. Si está difícilmente aspectado, pueden surgir abundantes demoras y obstáculos, o la tentación de recurrir a concesiones éticas y manipulaciones para subir, exponiéndose a bloqueos o derrumbes tan rápidos como el ascenso.",
+      "conditional_notes": [
+        {
+          "label": "Capricornio en el MC o Casa X",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "capricorn",
+            "house": 10
+          },
+          "text": "Con Capricornio en el Medio Cielo (MC) o en la Casa X, aumenta la sensibilidad hacia la percepción social y el deseo de ser reconocido como alguien sólido, respetable y perdurable, midiendo a menudo el éxito según pautas tradicionales de carrera, posición y prestigio."
+        },
+        {
+          "label": "Saturno bien aspectado en Casa X",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "saturn",
+            "nature": "harmonious"
+          },
+          "text": "Con aspectos armónicos, Saturno en la décima casa favorece el logro gradual de las metas profesionales mediante dedicación constante y un ascenso sólido y lógico."
+        },
+        {
+          "label": "Saturno con aspectos tensos en Casa X",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "saturn",
+            "nature": "tense"
+          },
+          "text": "Si Saturno en la Casa X está difícilmente aspectado, pueden presentarse demoras y obstáculos frecuentes, o la tentación de apelar a concesiones éticas y manipulaciones para escalar posiciones, con el riesgo de sufrir bloqueos o caídas tan veloces como el ascenso."
+        }
+      ],
+      "pdf_page": 87
+    },
+    "11": {
+      "title": "Saturno en la Casa XI",
+      "summary": "En la undécima casa, Saturno manifiesta una clara ambivalencia frente a la pertenencia social y la proyección hacia el futuro. Aunque existe un deseo genuino de integrarse en grupos y contar con amigos, estos ámbitos suelen vivirse con incomodidad o sensación de amenaza, porque exigen abrir fronteras personales que la persona resguarda con celo. Quien evita el contacto social por prudencia se priva de valiosas oportunidades de aprendizaje.\n\nIncluso cuando se eligen pocas amistades muy seleccionadas, los vínculos fraternos o grupales tienden a actuar como espejos de conflictos internos no resueltos. Algunos se muestran demasiado formales, rígidos o desconfiados por temor a equivocarse o a ser aprovechados, o sienten a los amigos como una carga y una crítica potencial, aunque también pueden volverse fríos e intolerantes. En otros casos, prefieren rodearse de personas mayores o más maduras que funcionen como guías o modelos.\n\nDentro de clubes, asociaciones o equipos, es común que terminen asumiendo pesadas tareas administrativas o sintiendo restringida su libertad. Respecto de los objetivos e ideales de vida, oscilan entre atarse a metas rígidas de perfección y temer comprometerse con un propósito por miedo a quedar limitados; cuando la frustración los tienta a abandonarlo todo, la clave es recordar el avance paciente y sostenido de la cabra montañesa.",
+      "keywords": [
+        "ambivalencia grupal",
+        "amistades selectivas",
+        "reserva y formalidad",
+        "responsabilidad en grupos",
+        "amistades mayores",
+        "ideales rígidos",
+        "perseverancia en metas"
+      ],
+      "light": [
+        "Capacidad para forjar amistades leales, serias y duraderas tras superar la desconfianza",
+        "Compromiso responsable y dotes administrativas dentro de organizaciones o proyectos colectivos",
+        "Constancia gradual para revisar y alcanzar ideales y objetivos a largo plazo"
+      ],
+      "shadow": [
+        "Aislamiento social o distancia fría por miedo al rechazo o a perder el control",
+        "Vivencia de los amigos o grupos como cargas, obligaciones o fuentes de crítica",
+        "Rigidez frente a los propios ideales o temor a comprometerse con metas definidas"
+      ],
+      "growth_advice": "La tarea evolutiva es atravesar la incomodidad que producen los grupos y amistades para aprender a cooperar con otros, flexibilizar ideales rígidos y sostener objetivos con paciencia constante.",
+      "aspect_notes": "Un Saturno mal aspectado en la undécima casa señala de manera especial la necesidad de aprender lecciones sobre cómo colaborar y trabajar en equipo con otras personas, encontrando el propio lugar y aporte dentro de la comunidad humana.",
+      "conditional_notes": [
+        {
+          "label": "Saturno con aspectos tensos en Casa XI",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "saturn",
+            "nature": "tense"
+          },
+          "text": "Cuando Saturno en la undécima casa recibe aspectos tensos, se acentúa la necesidad de aprender a colaborar y trabajar en equipo, encontrando el propio lugar y aporte dentro de la comunidad."
+        }
+      ],
+      "pdf_page": 88
+    },
+    "12": {
+      "title": "Saturno en la Casa XII",
+      "summary": "Quien tiene a Saturno en la duodécima casa suele temer lo que habita bajo la superficie de la conciencia: teme que, si suelta el control, sea arrastrado por emociones abrumadoras o impulsos inaceptables. Más allá de la represión habitual, muchas veces se inhibe el impulso natural de fundirse con algo más vasto que el ego individual, fenómeno denominado «la represión de lo sublime», por terror a disolver la propia identidad.\n\nEste divorcio respecto del inconsciente puede traducirse en culpa difusa, sensación de inadecuación o temor paranoico a ataques externos: los llamados «enemigos secretos» de la tradición suelen ser, en realidad, aspectos propios negados que reclaman atención. A veces estas ansiedades tienen raíces en un período prenatal o gestacional difícil, dejando una inquietud vaga y la impresión de cargar con una deuda hacia la vida o la sociedad. Por ello, es frecuente canalizar ese deber en el servicio dentro de hospitales, prisiones, beneficencia u organismos públicos, aunque en casos difíciles la persona pueda acabar recluida en una institución.\n\nEl miedo a ser devorado en la intimidad lleva a evitar apegos y refugiarse en la racionalidad o el aislamiento, o en una visión puramente materialista que niega el mundo interior. Sin embargo, cuando una crisis obliga a pedir ayuda o a mirar hacia adentro, se descubre un sostén mayor del esperado. Asumir el deber con sentido común y emprender una exploración psicológica seria permite reintegrar las partes escindidas y recuperar la conexión perdida con la totalidad de la vida.",
+      "keywords": [
+        "temor al inconsciente",
+        "represión de lo sublime",
+        "culpa y deuda",
+        "servicio e instituciones",
+        "aislamiento defensivo",
+        "raíces prenatales",
+        "integración psíquica"
+      ],
+      "light": [
+        "Vocación de servicio comprometido en instituciones, hospitales o tareas de ayuda social",
+        "Sentido común, sobriedad y aceptación de límites que sostienen en momentos de crisis",
+        "Profunda reconexión con uno mismo y con la totalidad de la vida al explorar el inconsciente"
+      ],
+      "shadow": [
+        "Miedo intenso a perder la autonomía que lleva a evitar la intimidad y refugiarse en lo mental",
+        "Culpa difusa, sensación de futilidad o paranoia frente a «enemigos secretos» internos",
+        "Aislamiento compulsivo o negación materialista de los conflictos psicológicos profundos"
+      ],
+      "growth_advice": "La tarea evolutiva consiste en tomar en serio el mundo inconsciente y las emociones evitadas, animándose a emprender una indagación psicológica sincera para reconciliarse con las partes rechazadas de sí mismo.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 90
+    }
+  }
+}

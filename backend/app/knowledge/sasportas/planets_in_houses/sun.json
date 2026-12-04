@@ -1,0 +1,451 @@
+{
+  "planet": "sun",
+  "planet_es": "El Sol",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "El Sol y Leo a través de las casas",
+    "pdf_pages": [2, 13]
+  },
+  "intro": {
+    "summary": "El glifo solar —un círculo con un punto central— simboliza la relación entre lo infinito e ilimitado (el círculo) y el individuo como entidad singular con identidad propia dentro de un todo mayor (el punto). Mientras que el Ascendente señala el camino que recorremos para descubrir quiénes somos, el Sol representa aquello que descubrimos o aspiramos a llegar a ser. Al desarrollar las cualidades de su signo y afrontar las experiencias de su casa natal, la persona consolida un sentido más firme de propósito, dirección y poder personal.\n\nLa casa ocupada por el Sol indica el ámbito de la vida donde necesitamos diferenciarnos, brillar, irradiar influencia y sentirnos únicos. Allí se produce la separación de la fusión originaria con la \"Madre arquetípica\" para afirmar la propia individualidad. Frente a la Luna —ligada a los instintos y a los hábitos del pasado—, el Sol aporta la capacidad de iniciar cambios, elegir caminos nuevos y actuar de manera causal en lugar de limitarse a reaccionar. Como centro del sistema, muestra dónde hay que cultivar una fuerza autogeneradora.\n\nDe forma similar al viaje mítico del héroe, la casa del Sol es el escenario donde toca enfrentar obstáculos, vencer resistencias internas o externas y sostener una lucha de crecimiento. Cuando ese desafío se atraviesa con éxito, emerge una identidad más sólida, coherente y consciente.",
+    "keywords": [
+      "identidad",
+      "individuación",
+      "propósito",
+      "poder personal",
+      "autogeneración",
+      "creatividad",
+      "diferenciación",
+      "reconocimiento"
+    ],
+    "sign_analogy": "La influencia del Sol en una casa equivale a la presencia de Leo en esa misma casa, ya sea en la cúspide, interceptado en su interior o completando una casa con Cáncer en la cúspide. Además, la casa que contiene a Leo queda vinculada dinámicamente con la casa donde se ubica el Sol natal."
+  },
+  "houses": {
+    "1": {
+      "title": "El Sol en la Casa I",
+      "summary": "Quien nace con el Sol en la Primera casa llega al mundo cerca del amanecer, cuando la luz comienza a imponerse sobre la oscuridad y todo entra en movimiento. Esa cualidad estimulante se traslada a su presencia: son personas que difícilmente pasan inadvertidas y que atraen a los demás por su calidez, vitalidad y empuje. Encaran la existencia con vigor, entusiasmo y una clara determinación de construirse por sí mismas.\n\nEn lugar de apoyarse en el prestigio o el trasfondo familiar para validar quiénes son, necesitan conquistar su propio \"lugar bajo el sol\" y ser valoradas por lo que logran, crean o impulsan por mérito propio. Buscan contextos donde ejercer autoridad natural y recibir reconocimiento genuino. Su vitalidad física suele ser notable, aunque modulada por el signo y los aspectos solares.\n\nCuando esta energía no encuentra un cauce constructivo, puede derivar en una actitud dominante, egocéntrica o excesivamente orgullosa. Si sienten que el entorno no reconoce su valía sin condiciones, corren el riesgo de volverse amargadas o cínicas.",
+      "keywords": [
+        "vitalidad",
+        "presencia",
+        "autoafirmación",
+        "liderazgo",
+        "visibilidad",
+        "independencia",
+        "reconocimiento"
+      ],
+      "light": [
+        "Irradiar energía, entusiasmo y calidez que inspiran a quienes las rodean",
+        "Forjar una identidad propia basada en el mérito personal y no en el linaje",
+        "Ejercer autoridad natural con vigor y determinación",
+        "Hacerse visibles y dejar una huella clara en su entorno"
+      ],
+      "shadow": [
+        "Tendencia a dominar a los demás y caer en el egocentrismo",
+        "Exceso de orgullo o exigencia de admiración incondicional",
+        "Amargura y cinismo cuando su poder o autoridad no encuentran cauce sano"
+      ],
+      "growth_advice": "En lugar de resentirse cuando su valor no es reconocido automáticamente, debe comprender que la admiración y el respeto se ganan mediante acciones genuinas.",
+      "aspect_notes": "La fortaleza física y la forma de expresarse dependen en gran medida del signo y de los aspectos del Sol. Si el Sol y el Ascendente comparten signo (\"doble\" signo), la persona encarna de modo muy marcado las cualidades de ese signo. Con buenos aspectos, el ambiente temprano suele respaldar su individualidad y rodear su nacimiento de atención.",
+      "conditional_notes": [
+        {
+          "label": "Sol y Ascendente en el mismo signo",
+          "condition": {
+            "type": "sun_same_sign_as_ac"
+          },
+          "text": "Cuando el Sol y el Ascendente coinciden en el mismo signo (\"doble\" signo), la persona encarna de manera muy acentuada las cualidades y el estilo de ese signo."
+        },
+        {
+          "label": "Sol con aspectos armónicos",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "sun",
+            "nature": "harmonious"
+          },
+          "text": "Si el Sol recibe aspectos armónicos en la Casa I, el entorno temprano tiende a respaldar el desarrollo de su individualidad y rodear su nacimiento de atención favorable."
+        }
+      ],
+      "pdf_page": 3
+    },
+    "2": {
+      "title": "El Sol en la Casa II",
+      "summary": "Con el Sol en la Segunda casa, la construcción de la identidad pasa por abordar con vitalidad y eficacia el terreno de los recursos, las habilidades y los valores propios. Quien tiene esta posición siente la necesidad apremiante de definir qué significa la seguridad para sí mismo, sin esperar que otras personas le resuelvan el sustento, el dinero o la estabilidad material.\n\nEl sentido de dignidad y poder personal suele vincularse con la capacidad de generar ingresos, adquirir bienes y administrar con destreza el mundo práctico. Pueden mostrarse muy generosas con su dinero y sus posesiones, aunque por lo general esperan algún reconocimiento a cambio, dado que el ego busca validación en la casa donde brilla el Sol.\n\nEl riesgo aparece cuando intentan apuntalar una autoestima vacilante a través del estatus, la ostentación o la extravagancia. Sin embargo, cualquier planeta en la Casa II señala cualidades que otorgan verdadero respaldo interno: aquí la estabilidad más profunda surge al cultivar rasgos solares independientemente del saldo bancario.",
+      "keywords": [
+        "recursos propios",
+        "autovalía",
+        "seguridad",
+        "talentos",
+        "administración",
+        "generosidad",
+        "dignidad"
+      ],
+      "light": [
+        "Construir autonomía material mediante el desarrollo de habilidades propias",
+        "Organizar y gestionar con eficacia los asuntos prácticos y financieros",
+        "Practicar la generosidad material desde un sentido firme de valía",
+        "Hallar seguridad interior en la fuerza, el coraje y la nobleza de carácter"
+      ],
+      "shadow": [
+        "Buscar estatus, exhibicionismo o extravagancia para compensar dudas internas",
+        "Medir el propio valor exclusivamente por el dinero o las posesiones",
+        "Dar con generosidad esperando aplauso o reconocimiento a cambio"
+      ],
+      "growth_advice": "Cultivar cualidades internas como la entereza, la valentía, la nobleza y el sentido de singularidad, sabiendo que allí reside la verdadera seguridad más allá de lo material.",
+      "aspect_notes": null,
+      "conditional_notes": [
+        {
+          "label": "Leo en la Casa II",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "leo",
+            "house": 2
+          },
+          "text": "La presencia de Leo en la Segunda casa refuerza la temática solar en este ámbito: la construcción de la identidad y el sentido de dignidad personal se vinculan directamente con el desarrollo de los recursos propios, los talentos y la capacidad de autovalerse materialmente."
+        }
+      ],
+      "pdf_page": 4
+    },
+    "3": {
+      "title": "El Sol en la Casa III",
+      "summary": "Para quien tiene el Sol en la Tercera casa, diferenciarse implica no limitarse a absorber y repetir las ideas del entorno inmediato, sino desarrollar criterios, pensamientos y puntos de vista propios. Su sentido de poder, dignidad y valía se fortalece al cultivar el intelecto y la capacidad comunicativa. Se sienten plenamente vivas cuando aprenden algo nuevo o intercambian ideas y saberes con otras personas.\n\nNecesitan sentir que en su círculo cercano se las escucha y se las tiene en cuenta. Por eso es habitual que aparezcan dinámicas de rivalidad con hermanos o de competencia con pares, e incluso la tendencia a proyectar sobre un hermano o hermana la propia necesidad de autoridad. A veces el conocimiento mismo se convierte en objeto de veneración.\n\nPese a lo lúcidas o elocuentes que puedan parecer desde afuera, estas personas suelen conservar la sensación íntima de que aún podrían saber más o expresarse mejor.",
+      "keywords": [
+        "intelecto",
+        "comunicación",
+        "aprendizaje",
+        "criterio propio",
+        "hermanos",
+        "entorno cercano",
+        "intercambio"
+      ],
+      "light": [
+        "Desarrollar una voz y una forma de pensar originales e independientes",
+        "Sentir entusiasmo vital al aprender, investigar y compartir ideas",
+        "Ejercer influencia positiva a través de la palabra y la claridad mental"
+      ],
+      "shadow": [
+        "Competitividad intensa con pares o rivalidades no resueltas con hermanos",
+        "Proyectar la propia necesidad de poder y autoridad sobre un hermano o hermana",
+        "Inseguridad intelectual persistente pese a contar con gran capacidad expresiva"
+      ],
+      "growth_advice": "Reconocer y validar la propia voz intelectual sin entrar en competencias estériles con el entorno ni depender de saberlo todo para sentirse digna de ser escuchada.",
+      "aspect_notes": "Los aspectos tensos al Sol en la Casa III pueden señalar tropiezos o dificultades en la escolarización temprana que conviene revisar y sanar para destrabar el proceso de aprendizaje.",
+      "conditional_notes": [
+        {
+          "label": "Leo en la Casa III",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "leo",
+            "house": 3
+          },
+          "text": "Tener a Leo en la Tercera casa acentúa el enfoque solar en el plano mental y comunicativo: refuerza la necesidad de forjar un criterio propio, hacerse escuchar en el entorno cercano y hallar vitalidad a través del aprendizaje y el intercambio de ideas."
+        },
+        {
+          "label": "Sol con aspectos tensos",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "sun",
+            "nature": "tense"
+          },
+          "text": "Si el Sol en la Casa III recibe aspectos tensos, pueden presentarse tropiezos o dificultades en la escolarización temprana que conviene revisar y sanar para destrabar el proceso de aprendizaje."
+        }
+      ],
+      "pdf_page": 4
+    },
+    "4": {
+      "title": "El Sol en la Casa IV",
+      "summary": "Con el Sol en la Cuarta casa, la búsqueda de identidad se libra en el mundo interior. Los logros externos suelen pesar menos que el crecimiento anímico, el autoconocimiento profundo y el desarrollo espiritual íntimo. Es fundamental tener un hogar propio donde ejercer autoridad e influencia, aunque encontrar el lugar adecuado para echar raíces puede llevar tiempo.\n\nLa tarea central consiste en construir una identidad individual diferenciada de la familia sin negar la pertenencia a ella. Existen dos extremos peligrosos: identificarse en exceso con el linaje hasta convertirse en una réplica de lo heredado, perdiendo originalidad; o rechazar de plano las raíces biológicas y psicológicas en busca de libertad, negando la propia historia.\n\nSi se asocia esta casa con el padre, el principio solar puede vivirse o proyectarse a través de él: ya sea como una figura tan autoritaria que deja un sentimiento de inferioridad contra el cual hay que luchar, o como un padre física o emocionalmente ausente que obliga a buscar internamente las cualidades paternas. Esta posición también anuncia la posibilidad de volverse más auténticamente uno mismo y recuperar vitalidad creativa en la segunda mitad de la vida.",
+      "keywords": [
+        "raíces",
+        "familia",
+        "hogar",
+        "interioridad",
+        "figura paterna",
+        "linaje",
+        "madurez"
+      ],
+      "light": [
+        "Alcanzar un profundo conocimiento interior y madurez anímica",
+        "Honrar la herencia familiar mientras se la expresa con un estilo propio",
+        "Crear un hogar propio donde irradiar calidez y estabilidad",
+        "Florecer con renovada potencia creativa y alegría en la segunda mitad de la vida"
+      ],
+      "shadow": [
+        "Convertirse en una mera copia de los mandatos y tradiciones familiares",
+        "Rechazar por completo las propias raíces para intentar liberarse",
+        "Sentirse empequeñecido ante un padre dominante o buscar indefinidamente al padre ausente"
+      ],
+      "growth_advice": "Integrar la pertenencia al linaje con la singularidad personal y desarrollar dentro de sí las cualidades solares o paternas en lugar de proyectarlas afuera.",
+      "aspect_notes": null,
+      "conditional_notes": [
+        {
+          "label": "Leo en el IC o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "leo",
+            "house": 4
+          },
+          "text": "Con Leo en el Fondo del Cielo (IC) o dentro de la Cuarta casa se intensifica el paralelo solar en el mundo íntimo: la búsqueda de identidad, autoridad personal y calidez creativa se enraíza profundamente en el hogar, la interioridad y la diferenciación frente al linaje familiar."
+        }
+      ],
+      "pdf_page": 5
+    },
+    "5": {
+      "title": "El Sol en la Casa V",
+      "summary": "El Sol se halla sumamente cómodo en la Quinta casa, su territorio natural. Aquí la identidad, el propósito y la fuerza vital nacen de entregarse de lleno a actividades que generen alegría de vivir. Expresar el propio yo resulta indispensable para la salud física y emocional: tanto la falta de entusiasmo vital como el exceso de exigencia pueden derivar en malestar. Importa más la calidad del compromiso y el disfrute que la cantidad de cosas producidas.\n\nLa creación artística, los pasatiempos, el deporte, el juego y el disfrute cultural liberan el espíritu y permiten dar cauce a emociones desde adentro. El \"niño juguetón\" busca expresarse libremente, aunque la naturaleza expansiva del Sol haga sentir a estas personas que siempre podrían superarse en lo que hacen.\n\nEl romance, las experiencias amorosas y los hijos también refuerzan su sensación de ser especiales e intensifican su participación en la vida. No obstante, necesitan ser el centro de atención y toleran mal pasar desapercibidas, además de correr el riesgo de proyectar sus anhelos frustrados de gloria sobre sus hijos.",
+      "keywords": [
+        "creatividad",
+        "autoexpresión",
+        "juego",
+        "romance",
+        "hijos",
+        "placer",
+        "protagonismo"
+      ],
+      "light": [
+        "Canalizar emociones y liberar el espíritu mediante la expresión creativa",
+        "Vivir el juego, el arte y el ocio con entusiasmo contagioso",
+        "Sentirse viva y especial a través del amor y la entrega apasionada",
+        "Ampliar la propia capacidad expresiva con generosidad vital"
+      ],
+      "shadow": [
+        "No tolerar situaciones en las que no se es el centro de las miradas",
+        "Vivir vicariamente a través de los hijos o exhibirlos como trofeos propios",
+        "Agotarse por intentar abarcar demasiado o deprimirse ante la falta de inspiración"
+      ],
+      "growth_advice": "Priorizar el disfrute genuino y la autenticidad creativa sobre la necesidad de aplauso, evitando cargar a los hijos o vínculos afectivos con expectativas propias de gloria.",
+      "aspect_notes": "Cuando el Sol en la Casa V recibe aspectos difíciles, la persona puede recurrir a conductas manipuladoras, retorcidas o exageradas para captar la atención, prefiriendo incluso una mirada desaprobatoria antes que la indiferencia.",
+      "conditional_notes": [
+        {
+          "label": "Sol con aspectos tensos",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "sun",
+            "nature": "tense"
+          },
+          "text": "Cuando el Sol en la Casa V recibe aspectos difíciles o tensos, puede aparecer la tendencia a recurrir a conductas manipuladoras, retorcidas o exageradas para captar la atención, prefiriendo incluso una mirada desaprobatoria antes que la indiferencia."
+        }
+      ],
+      "pdf_page": 5
+    },
+    "6": {
+      "title": "El Sol en la Casa VI",
+      "summary": "Quien tiene el Sol en la Sexta casa consolida su identidad a través de la salud, los hábitos cotidianos y el trabajo. Sin caer en obsesiones, necesita prestar cuidadosa atención al mejoramiento personal; a menudo sus puntos débiles físicos o psicológicos se hacen notar precisamente para impulsar ajustes necesarios. Aprender a respetar y cuidar el cuerpo es una lección ineludible que, incluso cuando llega tras un descuido o enfermedad, impulsa el proceso de individuación y puede capacitarla para orientar a otros en el cuidado de la salud.\n\nEn el plano laboral, busca desarrollar destrezas concretas que le aseguren un rol útil. Su sentido de dignidad, distinción y valor profesional surge cuando presta un servicio efectivo a los demás.\n\nTambién requiere rituales y rutinas diarias bien organizadas que ordenen la existencia práctica. Lejos de ser un emplazamiento meramente contemplativo, aquí la lucidez aparece en los gestos simples del día a día: aceptar límites y perfeccionar las tareas cotidianas refina el arte de vivir con una elegancia discreta.",
+      "keywords": [
+        "salud",
+        "cuerpo",
+        "trabajo",
+        "servicio",
+        "rutina",
+        "hábitos",
+        "perfeccionamiento"
+      ],
+      "light": [
+        "Establecer una relación respetuosa y consciente con el propio cuerpo",
+        "Encontrarse a sí misma a través de un trabajo útil y el servicio a los demás",
+        "Refinar la vida cotidiana mediante rutinas eficaces y presencia en lo práctico",
+        "Ayudar a otras personas a comprender y sostener mejores hábitos de salud"
+      ],
+      "shadow": [
+        "Descuidar el cuerpo hasta que las fallas se manifiesten como enfermedad",
+        "Volverse excesivamente obsesiva con el orden, la salud o la autocrítica",
+        "Sentir que el valor personal depende únicamente de rendir o ser útil"
+      ],
+      "growth_advice": "Cuidar el vehículo físico desde el respeto y aceptar los límites de la rutina cotidiana como un camino silencioso de perfeccionamiento interior.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 6
+    },
+    "7": {
+      "title": "El Sol en la Casa VII",
+      "summary": "Con el Sol en la Séptima casa, la persona descubre su propósito, singularidad y poder a través del encuentro con el otro. Como en la idea filosófica de que el \"Yo\" se vuelve real mediante un \"Tú\", su personalidad cobra nitidez en el contraste y la dinámica de las asociaciones. Los desafíos, acuerdos y altibajos de las alianzas sinceras actúan como el espejo donde forja y afirma quién es.\n\nDado que esta casa rige también el trato con la sociedad en general, necesita contacto constante con la gente para avanzar en su individuación. Muchas veces este impulso se orienta hacia profesiones centradas en los vínculos, como el asesoramiento de parejas, la mediación, el arbitraje o la diplomacia.\n\nSin embargo, existe la tentación de ceder el propio centro solar: buscar una pareja fuerte y protectora que decida su rumbo, o adherirse al entorno de alguien influyente para obtener prestigio prestado en lugar de desarrollarlo desde adentro.",
+      "keywords": [
+        "pareja",
+        "asociaciones",
+        "alteridad",
+        "relaciones",
+        "diplomacia",
+        "proyección",
+        "espejo"
+      ],
+      "light": [
+        "Clarificar y fortalecer la propia identidad en el intercambio con un igual",
+        "Construir alianzas vitales, honestas y mutuamente enriquecedoras",
+        "Destacar en tareas de mediación, asesoramiento, arbitraje y trato social"
+      ],
+      "shadow": [
+        "Proyectar el principio solar sobre la pareja buscando una figura protectora",
+        "Adoptar la identidad ajena o buscar prestigio a la sombra de alguien poderoso",
+        "Dependencia afectiva que impide descubrir el propio centro sin otro que dirija"
+      ],
+      "growth_advice": "Usar los vínculos como un espejo que revela quién es en lugar de delegar en la pareja o en figuras admiradas la responsabilidad de encarnar su propia fuerza solar.",
+      "aspect_notes": null,
+      "conditional_notes": [
+        {
+          "label": "Leo en el Descendente o Casa VII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "leo",
+            "house": 7
+          },
+          "text": "Leo en el Descendente o en la Séptima casa refuerza el reflejo de la identidad en los vínculos: acentúa la necesidad de encontrar un centro propio en el trato con la pareja y las asociaciones, evitando delegar el brillo o la autoridad personal en el otro."
+        }
+      ],
+      "pdf_page": 7
+    },
+    "8": {
+      "title": "El Sol en la Casa VIII",
+      "summary": "Quien posee el Sol en la Octava casa siente, aunque no siempre sea consciente de ello, un profundo impulso a trascender los límites del yo aislado mediante la unión y el intercambio intenso con otras personas. En un nivel tangible, esto suele expresarse a través de recursos compartidos: atraer bienes ajenos, recibir herencias, regalos o becas, o bien volcar su energía en negocios conjuntos, finanzas, banca o seguros.\n\nPero lo material es solo la capa superficial. La verdadera transformación ocurre en las corrientes emocionales subterráneas de la intimidad. Las relaciones profundas sacan a la luz pasiones ocultas y activan complejos infantiles sin resolver; lejos de ser un castigo gratuito, esas crisis liberan de conductas repetitivas del pasado y promueven regeneración y cambio. Evitar el compromiso emocional por temor equivale a renunciar a evolucionar.\n\nAdemás, esta posición despierta fascinación por lo oculto, lo misterioso, la muerte y todo aquello que la sociedad suele considerar tabú.",
+      "keywords": [
+        "transformación",
+        "intimidad",
+        "crisis",
+        "recursos compartidos",
+        "profundidad",
+        "tabú",
+        "regeneración"
+      ],
+      "light": [
+        "Atravesar crisis emocionales con capacidad de renacer y renovarse",
+        "Atraer apoyo material y prosperar en proyectos o finanzas compartidas",
+        "Indagar con lucidez en los misterios de la psique y los temas profundos de la vida"
+      ],
+      "shadow": [
+        "Manipular o especular premeditadamente para obtener dinero o recursos de otros",
+        "Rehuir la intimidad auténtica por miedo a perder el control emocional",
+        "Quedar atrapada en dinámicas de poder o fascinación malsana por lo destructivo"
+      ],
+      "growth_advice": "Sumergirse con valentía en las aguas profundas de la intimidad y del intercambio real con el otro, aceptando las crisis emocionales como motores de regeneración.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 8
+    },
+    "9": {
+      "title": "El Sol en la Casa IX",
+      "summary": "Con el Sol en la Novena casa, la identidad se vitaliza al ampliar el horizonte mental y espiritual mediante viajes, lecturas diversas, imaginación y reflexión filosófica sobre el sentido de la existencia. Percibir los grandes patrones que rigen tanto la vida personal como la colectiva llena de energía a quien tiene este emplazamiento, que vive la existencia como una peregrinación donde el recorrido importa tanto como la meta.\n\nEn lugar de aceptar dogmas de forma acrítica, tiende a investigar distintas corrientes filosóficas, culturales o religiosas para destilar una verdad propia, afinando su singularidad al debatirla y compartirla con los demás. Necesita sostener alguna creencia o ideal que dé dirección a sus pasos.\n\nEn el plano vocacional, brilla inspirando a otros: en relaciones públicas, enseñanza, escritura, edición o gestión y dirección de equipos hacia objetivos comunes. Su gran trampa radica en perderse tanto en abstracciones o planes futuros que descuide la realidad cotidiana y se olvide de habitar el presente.",
+      "keywords": [
+        "cosmovisión",
+        "filosofía",
+        "búsqueda",
+        "viajes",
+        "enseñanza",
+        "ideales",
+        "horizonte"
+      ],
+      "light": [
+        "Sintetizar una filosofía de vida propia a partir de experiencias y saberes diversos",
+        "Contagiar entusiasmo, visión e ideales inspiradores a otras personas",
+        "Destacar en la docencia, la publicación, la dirección de equipos o la comunicación de ideas"
+      ],
+      "shadow": [
+        "Desconectarse de la vida cotidiana por vivir inmersa en abstracciones teóricas",
+        "Obsesionarse con planificar el futuro descuidando el presente inmediato",
+        "Repartir excelentes consejos ajenos que no logra aplicar a su propia vida"
+      ],
+      "growth_advice": "Bajar su visión e ideales al plano concreto del aquí y ahora, practicando en lo cotidiano la sabiduría que tanto le entusiasma explorar y transmitir.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 9
+    },
+    "10": {
+      "title": "El Sol en la Casa X",
+      "summary": "El Sol en la Décima casa liga estrechamente la identidad con la vocación, la carrera y el logro público. Representa el anhelo profundo de ser admirado como \"Alguien\" y reconocido por irradiar poder y autoridad. Para realizarse, estas personas necesitan asumir y dar cauce a su ambición profesional en lugar de reprimirla o delegarla en una pareja exitosa.\n\nEl esfuerzo perseverante por escalar posiciones puede entrar en tensión con la vida íntima y familiar, además de restringir la espontaneidad para explorar rumbos alternativos. Existe también el peligro de identificar toda la valía personal con un cargo o estatus social, quedando devastada si llega a perderlo.\n\nAsociada tradicionalmente con la madre, esta casa vuelve muy influyente el vínculo materno: el hijo puede proyectar su poder sobre ella adoptando sus deseos, o bien la madre puede exigirle que cumpla sus propios sueños frustrados, creando un pacto silencioso de lucimiento mutuo que tarde o temprano deberá revisarse.",
+      "keywords": [
+        "vocación",
+        "ambición",
+        "logro público",
+        "autoridad",
+        "estatus",
+        "madre",
+        "reputación"
+      ],
+      "light": [
+        "Asumir la propia ambición con perseverancia para alcanzar logros significativos",
+        "Proyectar autoridad, liderazgo y competencia en el ámbito profesional",
+        "Diferenciar el deseo auténtico propio de las expectativas familiares o maternas"
+      ],
+      "shadow": [
+        "Aferrar la identidad a un título o posición social hasta sentirse anulada sin ellos",
+        "Sacrificar la vida personal, el hogar o la espontaneidad en pos del éxito",
+        "Delegar la ambición en una pareja prestigiosa o vivir para cumplir sueños de la madre"
+      ],
+      "growth_advice": "Honrar su impulso de logro profesional revisando honestamente en qué medida actúa por convicción propia y en qué medida lo hace para ganar la aprobación materna o sostener una imagen externa.",
+      "aspect_notes": "El modo en que busca reconocimiento público depende del signo solar (por ejemplo, en Géminis desea reconocimiento intelectual; en Piscis, por su capacidad de sanar, inspirar o fascinar). Las oposiciones desde la Casa IV al Sol en la X ponen en primer plano el conflicto entre el hogar y la carrera profesional.",
+      "conditional_notes": [
+        {
+          "label": "Leo en el MC o Casa X",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "leo",
+            "house": 10
+          },
+          "text": "Con Leo en el Medio Cielo o dentro de la Décima casa se potencia el vínculo entre identidad, vocación y visibilidad pública: intensifica la ambición de destacar por mérito propio, ejercer liderazgo y ser reconocido en el ámbito profesional."
+        },
+        {
+          "label": "Sol con aspectos tensos (desde Casa IV)",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "sun",
+            "nature": "tense"
+          },
+          "text": "Las oposiciones desde la Casa IV y otros aspectos tensos al Sol en la Casa X ponen en primer plano el conflicto entre las exigencias del hogar y la vida privada frente a la carrera profesional."
+        }
+      ],
+      "pdf_page": 10
+    },
+    "11": {
+      "title": "El Sol en la Casa XI",
+      "summary": "Quien nace con el Sol en la Undécima casa construye una identidad más firme al vincularse con actividades sociales, humanitarias o políticas. Aquí el yo necesita integrarse en una unidad más amplia que el individuo aislado: el reconocimiento suele llegar mediante la pertenencia a grupos u organizaciones, donde puede alcanzar posiciones influyentes o servir de canal para nuevas corrientes colectivas.\n\nLas amistades desempeñan un papel decisivo en su evolución. Estas personas ejercen un fuerte influjo sobre sus amigos cercanos y, recíprocamente, encuentran en ellos el estímulo que les abre nuevos horizontes y colabora con sus metas.\n\nNo obstante, el mayor riesgo radica en asumir una identidad prefabricada al adherirse sin filtro a un grupo, ideología o causa, o bien proyectar un poder casi divino sobre sus amistades. Para consolidarse, necesita definir metas personales claras y alcanzables.",
+      "keywords": [
+        "grupos",
+        "amistad",
+        "ideales colectivos",
+        "causas sociales",
+        "metas",
+        "pertenencia",
+        "influencia"
+      ],
+      "light": [
+        "Liderar o aportar valor en organizaciones, causas sociales y proyectos comunitarios",
+        "Actuar como canal de ideas renovadoras para la mentalidad colectiva",
+        "Construir amistades estimulantes que amplíen horizontes y potencien objetivos"
+      ],
+      "shadow": [
+        "Adoptar en bloque las ideas del grupo anulando el criterio individual",
+        "Idealizar en exceso a los amigos proyectando sobre ellos un poder desmesurado",
+        "Diluir la propia identidad si no se fijan metas personales concretas"
+      ],
+      "growth_advice": "Distinguir con lucidez las convicciones propias de lo que dicta el grupo y fijarse objetivos personales factibles que den solidez y propósito al sentido de identidad.",
+      "aspect_notes": "La facilidad o dificultad para integrarse, adaptarse y desenvolverse dentro de los entornos grupales se refleja en los aspectos que recibe el Sol en esta casa.",
+      "conditional_notes": [],
+      "pdf_page": 10
+    },
+    "12": {
+      "title": "El Sol en la Casa XII",
+      "summary": "Entre el Sol —que busca afirmar y delimitar una identidad separada— y la Duodécima casa —que tiende a disolver y desdibujar las fronteras del ego— existe una tensión arquetípica profunda. Resolverla implica ampliar el sentido del yo más allá de la conciencia ordinaria y poner el ego al servicio del alma. El desafío consiste en transitar el límite entre lo consciente y lo inconsciente, lo personal y lo universal, con la flexibilidad suficiente para recibir lo profundo sin verse desbordado.\n\nSi la persona intenta blindarse levantando murallas racionales contra todo lo místico o irracional, los contenidos reprimidos acaban filtrándose de todos modos y consumen enorme energía psíquica en luchas internas, malestares o aislamiento. En cambio, cuando el ego y las profundidades psíquicas cooperan, florece la capacidad de canalizar imágenes míticas o colectivas mediante el arte, la música, la danza, la poesía o la sanación, actuando como servidor sensible ante el dolor ajeno.\n\nPor su alta receptividad al entorno, necesita períodos frecuentes de retiro y soledad para limpiar influencias absorbidas y recuperar sus límites; a veces las crisis y el aislamiento preceden a un despertar. También son habituales los vínculos con instituciones (hospitales, prisiones, bibliotecas o museos), cierta confusión o lazo psíquico intenso con el padre y los varones, y la advertencia tradicional de evitar un orgullo soterrado o una sensación inconsciente de merecimiento especial.",
+      "keywords": [
+        "alma",
+        "inconsciente",
+        "trascendencia",
+        "soledad",
+        "servicio",
+        "receptividad",
+        "sanación",
+        "límites"
+      ],
+      "light": [
+        "Poner la identidad personal al servicio del alma y de causas compasivas",
+        "Canalizar contenidos arquetípicos a través del arte, la música o la sanación",
+        "Usar la soledad y el retiro para depurar influencias y alcanzar claridad espiritual"
+      ],
+      "shadow": [
+        "Erigir defensas rígidas contra lo inconsciente que agotan la energía vital",
+        "Sentirse abrumada o confundida por fuerzas internas hasta dificultar la vida cotidiana",
+        "Arrastrar un orgullo oculto, sensación de deuda del mundo o confusión frente al padre"
+      ],
+      "growth_advice": "Amigar el ego consciente con el ámbito inconsciente y ofrecer la propia fuerza de voluntad al servicio compasivo, equilibrando la entrega con momentos de retiro reparador.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 12
+    }
+  }
+}

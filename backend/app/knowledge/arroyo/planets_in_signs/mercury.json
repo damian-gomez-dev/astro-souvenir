@@ -1,0 +1,266 @@
+{
+  "planet": "mercury",
+  "planet_es": "Mercurio",
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Manual de Interpretación de la Carta Natal",
+    "chapter": "Mercurio en los signos"
+  },
+  "signs": {
+    "aries": {
+      "title": "Mercurio en Aries",
+      "summary": "Quien tiene a Mercurio en Aries se expresa con seguridad, ímpetu, franqueza y un tono combativo. Su manera enérgica de hablar y el aprovechamiento creativo de sus capacidades se apoyan en un dinamismo constante orientado a la acción.\n\nPara incorporar conocimientos necesita del debate directo y de una descarga activa de energía, contando con la facultad de captar de forma intuitiva el núcleo de las cuestiones. Su razonamiento, impulsado con tenacidad hacia lo inédito, se inclina por planteos originales y arriesgados, aunque una autoafirmación poco considerada o insensible puede entorpecer el intercambio recíproco con los demás.",
+      "keywords": [
+        "comunicación directa",
+        "ímpetu mental",
+        "comprensión intuitiva",
+        "ideas audaces",
+        "autoafirmación"
+      ],
+      "light": [
+        "Capacidad de captar intuitivamente lo esencial de una situación",
+        "Expresión confiada, vigorosa y franca que dinamiza el uso creativo de sus habilidades",
+        "Predilección y empuje para explorar ideas nuevas y audaces"
+      ],
+      "shadow": [
+        "Tono agresivo o confrontativo en el intercambio cotidiano",
+        "Autoafirmación desconsiderada e insensible que dificulta el dar y recibir en los vínculos",
+        "Obstinación al dirigir el razonamiento hacia nuevas experiencias"
+      ],
+      "pdf_page": 36
+    },
+    "taurus": {
+      "title": "Mercurio en Tauro",
+      "summary": "Quien tiene a Mercurio en Tauro se comunica de forma prudente y pausada, ponderando cada palabra antes de decirla. Su mente es juiciosa, con gran capacidad de retención y enfocada en afianzar los conceptos para llevarlos al plano concreto y darles una utilidad práctica.\n\nA la vez, experimenta el impulso de traducir en palabras lo que percibe a través de los sentidos físicos, al punto de paladear de manera casi tangible lo que expresa. Sin embargo, su ritmo lento y reflexivo al aprender puede acotar la amplitud de sus perspectivas, y la resistencia a mostrarse de manera abierta y espontánea puede restringir su acercamiento a los demás.",
+      "keywords": [
+        "cautela verbal",
+        "pensamiento práctico",
+        "mente retentiva",
+        "percepción sensorial",
+        "lentitud reflexiva"
+      ],
+      "light": [
+        "Mente sensata y con sólida capacidad de retención y consolidación de ideas",
+        "Habilidad para bajar los conceptos a tierra y darles aplicación práctica",
+        "Expresión cuidada que conecta con la percepción tangible de las sensaciones físicas"
+      ],
+      "shadow": [
+        "Ritmo lento y demasiado reflexivo que puede restringir la variedad de percepciones",
+        "Renuencia a compartir su interioridad de modo libre y espontáneo con los demás"
+      ],
+      "pdf_page": 36
+    },
+    "gemini": {
+      "title": "Mercurio en Géminis",
+      "summary": "Con Mercurio en Géminis, la comunicación resulta ágil, fluida, lúcida e inteligente, con una urgencia natural por verbalizar de inmediato aquello que se percibe. Su mente inquieta, curiosa y versátil aprende tendiendo puentes y reconociendo vínculos entre personas e ideas, lo cual se manifiesta en un trato afable y en una formulación incesante de preguntas.\n\nAsimismo, canaliza un elevado caudal de energía nerviosa a través de la conversación, la escritura u otras expresiones de habilidad mental o manual, aunque la rapidez de su ritmo puede volverlo en ocasiones superficial.",
+      "keywords": [
+        "fluidez verbal",
+        "curiosidad",
+        "conexión de ideas",
+        "energía nerviosa",
+        "destreza mental"
+      ],
+      "light": [
+        "Comunicación rápida, lúcida y fluida con facilidad para establecer vínculos entre ideas y personas",
+        "Mente curiosa y amigable que se nutre del diálogo y la indagación constante",
+        "Canalización de su energía en la palabra, la escritura y habilidades mentales o manuales"
+      ],
+      "shadow": [
+        "Tendencia a comunicarse de manera superficial por el apuro de expresar lo percibido",
+        "Inquietud mental y alto nivel de energía nerviosa con pensamiento cambiante"
+      ],
+      "pdf_page": 36
+    },
+    "cancer": {
+      "title": "Mercurio en Cáncer",
+      "summary": "Quien posee a Mercurio en Cáncer se expresa desde la sensibilidad, el instinto y el plano emocional, resguardando con celo sus propios pensamientos. Su aprendizaje se da por asimilación gradual, apoyándose en el sentir para enlazar fragmentos dispersos de información, proceso respaldado por una notable memoria y capacidad de retención.\n\nTiene la facultad de nutrir y madurar ideas incipientes hasta convertirlas en aportes creativos; no obstante, los temores y prejuicios de origen subconsciente pueden restarle objetividad y cerrarle la escucha frente a propuestas nuevas.",
+      "keywords": [
+        "comunicación sensible",
+        "aprendizaje por absorción",
+        "buena memoria",
+        "protección mental",
+        "nutrición creativa"
+      ],
+      "light": [
+        "Excelente memoria y retención que fortalecen el aprendizaje por asimilación",
+        "Capacidad para nutrir ideas nuevas hasta que maduran como un don creativo",
+        "Percepción instintiva que enlaza detalles de información a través del sentir"
+      ],
+      "shadow": [
+        "Prejuicios subconscientes y miedos que obstaculizan la objetividad",
+        "Actitud defensiva hacia los propios pensamientos que dificulta atender ideas nuevas"
+      ],
+      "pdf_page": 36
+    },
+    "leo": {
+      "title": "Mercurio en Leo",
+      "summary": "Quien tiene a Mercurio en Leo se expresa de forma enérgica, luminosa y orgullosa, impulsado a vincularse desde la calidez, el afecto y una firme fuerza de voluntad. Su comunicación suele estar marcada por el sentido teatral, el humor y una notable aptitud creativa, mientras que el orgullo y el anhelo de reconocimiento alientan el modo en que comparte lo que percibe.\n\nSu aprendizaje requiere una implicación creativa genuina, ya que su pensamiento procede mediante saltos intuitivos más que por encadenamientos lógicos. Sin embargo, cuando el ego se involucra en exceso en su actividad mental, puede perder objetividad y ver reducidas tanto su flexibilidad como su capacidad para retener información.",
+      "keywords": [
+        "expresión radiante",
+        "creatividad",
+        "teatralidad",
+        "saltos intuitivos",
+        "orgullo"
+      ],
+      "light": [
+        "Comunicación cálida, afectuosa, entusiasta y dotada de humor y sentido creativo",
+        "Capacidad de aprendizaje cuando asume un compromiso creativo personal",
+        "Mente que alcanza comprensiones mediante saltos intuitivos"
+      ],
+      "shadow": [
+        "Excesiva implicación del ego en los procesos mentales que destruye la objetividad",
+        "Rigidez mental y menor retención de datos por orgullo o afán de reconocimiento"
+      ],
+      "pdf_page": 37
+    },
+    "virgo": {
+      "title": "Mercurio en Virgo",
+      "summary": "Con Mercurio en Virgo, la persona se comunica con lógica, espíritu crítico, disposición de servicio y humildad, aunque por momentos puede adoptar un tono negativo o escéptico. Tiende a expresar sus observaciones de forma llana y concreta para poner de manifiesto su capacidad de análisis, y necesita distinguir las ideas y organizarlas en un orden lógico y secuencial para poder asimilarlas.\n\nSus planteos prácticos y útiles favorecen el intercambio con los demás; no obstante, detenerse demasiado en los pormenores puede impedirle abarcar miradas más amplias, con sus interconexiones y alcances generales.",
+      "keywords": [
+        "análisis lógico",
+        "espíritu crítico",
+        "sentido práctico",
+        "orden secuencial",
+        "atención al detalle"
+      ],
+      "light": [
+        "Expresión clara, lógica y servicial que aporta ideas prácticas y útiles",
+        "Destreza analítica para distinguir conceptos y organizarlos en secuencia para aprender",
+        "Humildad y rigor al ordenar y comunicar las propias percepciones"
+      ],
+      "shadow": [
+        "Tendencia ocasional al escepticismo, la negatividad o la crítica excesiva",
+        "Enfoque desmedido en los detalles que bloquea la visión global y sus interconexiones"
+      ],
+      "pdf_page": 37
+    },
+    "libra": {
+      "title": "Mercurio en Libra",
+      "summary": "Quien posee a Mercurio en Libra se expresa con inteligencia, amabilidad, tacto diplomático y elegancia, procurando transmitir sus ideas con armonía, objetividad e imparcialidad para conciliar posturas opuestas. Su forma de hablar refleja sensibilidad estética y artística, y en el trato con otros considera indispensable mantener la equidad y la delicadeza.\n\nEn sus intercambios personales persigue el equilibrio y necesita dialogar o contrastar sus ideas con un interlocutor para terminar de aclararlas; sin embargo, contemplar simultáneamente todos los ángulos posibles puede volverle difícil tomar decisiones.",
+      "keywords": [
+        "diplomacia",
+        "armonía verbal",
+        "imparcialidad",
+        "sentido estético",
+        "indecisión"
+      ],
+      "light": [
+        "Comunicación elegante, amable y diplomática que busca equilibrar polaridades",
+        "Esfuerzo genuino por sostener la objetividad, el tacto y la imparcialidad en el vínculo",
+        "Expresión verbal enriquecida por una sensibilidad artística y estética",
+        "Clarificación de las propias ideas mediante el intercambio y la retroalimentación"
+      ],
+      "shadow": [
+        "Dificultad para decidirse al tener presentes todos los puntos de vista al mismo tiempo",
+        "Dependencia del contraste con otros para terminar de definir las propias ideas"
+      ],
+      "pdf_page": 37
+    },
+    "scorpio": {
+      "title": "Mercurio en Escorpio",
+      "summary": "Con Mercurio en Escorpio, la comunicación posee intensidad, vigor y pasión —expresándose con frecuencia incluso en el plano no verbal— y es capaz de forjar lazos profundamente íntimos. Cada vez que habla, lo hace desde lo más hondo de sí mismo, alejado de toda banalidad, impulsado por una aguda necesidad de aprender indagando hasta el fondo de la realidad con rigor investigativo y escrupulosidad.\n\nSu inteligencia y habilidad mental están fuertemente teñidas por pasiones profundas, deseos intensos y el afán de descifrar los móviles ocultos en otras personas. Como contrapartida, la carga emocional, la intensidad desmedida y la terquedad mental pueden interferir con una mirada objetiva, y su inclinación hacia la reserva y el silencio puede frenar su acercamiento a los demás.",
+      "keywords": [
+        "profundidad mental",
+        "investigación",
+        "intensidad",
+        "reserva",
+        "motivaciones ocultas"
+      ],
+      "light": [
+        "Comunicación honda y apasionada capaz de generar vínculos de gran intimidad",
+        "Mente inquisitiva y escrupulosa orientada a investigar y penetrar el núcleo de la realidad",
+        "Capacidad para captar lo que se expresa más allá de las palabras y los motivos subyacentes"
+      ],
+      "shadow": [
+        "Obstinación, exceso de intensidad y carga emocional que dificultan la objetividad",
+        "Tendencia a la reserva y al silencio que puede inhibir el contacto con los demás"
+      ],
+      "pdf_page": 37
+    },
+    "sagittarius": {
+      "title": "Mercurio en Sagitario",
+      "summary": "Quien tiene a Mercurio en Sagitario se comunica con franqueza, entusiasmo, optimismo, apertura y tolerancia, orientando su trato con los demás desde la sinceridad directa y el respeto. Su afán de conocimiento responde a una aspiración inquieta hacia algún ideal, de modo que su razonamiento prioriza las metas de largo alcance por encima de los detalles menores.\n\nSiente un vivo interés por transmitir a otros aquello que descubre, entendiendo el aprendizaje y la enseñanza como procesos inseparables; no obstante, el impulso idealista puede llevarlo a generalizar en exceso y volver menos coherente o preciso su pensamiento.",
+      "keywords": [
+        "sinceridad",
+        "optimismo",
+        "visión amplia",
+        "enseñanza",
+        "generalización"
+      ],
+      "light": [
+        "Expresión abierta, entusiasta, tolerante y honesta en el vínculo con los demás",
+        "Razonamiento guiado por ideales elevados y objetivos a largo plazo",
+        "Vocación natural por enseñar y compartir lo aprendido"
+      ],
+      "shadow": [
+        "Exceso de generalización derivado del idealismo que puede difuminar la coherencia del pensamiento",
+        "Desatención hacia los detalles cotidianos por priorizar únicamente la gran perspectiva"
+      ],
+      "pdf_page": 37
+    },
+    "capricorn": {
+      "title": "Mercurio en Capricornio",
+      "summary": "Con Mercurio en Capricornio, la expresión es seria, prudente y respaldada por un firme sentido de autoridad. Su deseo de aprender encuentra satisfacción en la constancia, la ambición y el avance sostenido, orientando de manera controlada su inteligencia hacia el dominio del mundo material y la obtención de frutos concretos a partir de las ideas teóricas.\n\nEmplea el discernimiento y la razón como herramientas para alcanzar sus metas; sin embargo, su inclinación a pensar en esquemas rígidos, junto con la reserva, la autosuficiencia y el formalismo, puede enfriar o limitar el intercambio con otras personas, mientras que su foco agudo en la realidad tangible corre el riesgo de fijarse más en los obstáculos que en las oportunidades.",
+      "keywords": [
+        "seriedad",
+        "sentido práctico",
+        "discernimiento",
+        "formalismo",
+        "persistencia"
+      ],
+      "light": [
+        "Uso disciplinado de la razón y el discernimiento para alcanzar objetivos concretos",
+        "Aprendizaje sostenido por la persistencia, la ambición y el progreso continuo",
+        "Capacidad para traducir teorías en resultados prácticos y tangibles"
+      ],
+      "shadow": [
+        "Tendencia a clasificar el pensamiento en categorías rígidas",
+        "Reserva, formalismo y autosuficiencia que inhiben la comunicación fluida",
+        "Enfoque centrado en las limitaciones prácticas más que en las posibilidades"
+      ],
+      "pdf_page": 37
+    },
+    "aquarius": {
+      "title": "Mercurio en Acuario",
+      "summary": "Quien posee a Mercurio en Acuario se comunica con franqueza, lucidez intelectual, idealismo y desapego. En sus relaciones busca intercambios singulares con cada persona desde una postura individualista, aunque mantiene al mismo tiempo una clara percepción de cómo fluye la comunicación en los grupos, expresando su pensamiento con independencia y, en ocasiones, con cierto extremismo.\n\nSu mente, proyectada hacia el futuro, es innovadora y experimental: disfruta explorando alternativas de cambio y poniendo a prueba nuevas hipótesis en contacto con los demás, apoyándose en su inventiva, autonomía y distancia intelectual para aprender. Como dificultad, su manera de exponer lo que piensa puede resultar entrecortada o irregular debido a saltos imprevistos entre nociones aparentemente inconexas.",
+      "keywords": [
+        "pensamiento innovador",
+        "desapego intelectual",
+        "independencia",
+        "visión futura",
+        "comunicación grupal"
+      ],
+      "light": [
+        "Mente experimental, inventiva y orientada al futuro que explora posibilidades de cambio",
+        "Comunicación abierta, inteligente y consciente tanto del individuo como de la dinámica grupal",
+        "Independencia y desapego intelectual que favorecen el aprendizaje autónomo"
+      ],
+      "shadow": [
+        "Expresión irregular o fragmentada por asociaciones imprevisibles entre ideas inconexas",
+        "Tendencia a cierto extremismo al defender la libertad individualista de sus percepciones"
+      ],
+      "pdf_page": 38
+    },
+    "pisces": {
+      "title": "Mercurio en Piscis",
+      "summary": "Con Mercurio en Piscis, la comunicación es sensible, imaginativa, poética e idealista, aunque también puede volverse evasiva. Movido por la compasión, comparte su inteligencia y percepciones con cercanía y simpatía, estableciendo lazos tanto en el plano tangible como en el espiritual y captando la comunicación en múltiples niveles.\n\nSu palabra se nutre de una notable plasticidad y capacidad de síntesis; no obstante, la claridad racional y el discernimiento pueden empañarse ante la confusión, la ensoñación y la propensión al autoengaño.",
+      "keywords": [
+        "sensibilidad poética",
+        "compasión",
+        "síntesis",
+        "percepción multinivel",
+        "confusión"
+      ],
+      "light": [
+        "Expresión poética, imaginativa y compasiva que transmite simpatía",
+        "Capacidad de percibir la comunicación en múltiples niveles, físicos y espirituales",
+        "Flexibilidad verbal y talento para la síntesis de ideas"
+      ],
+      "shadow": [
+        "Tono evasivo o falta de claridad ante situaciones concretas",
+        "Oscurecimiento de la razón y del discernimiento por la confusión, los ensueños y el autoengaño"
+      ],
+      "pdf_page": 38
+    }
+  }
+}

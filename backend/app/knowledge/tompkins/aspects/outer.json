@@ -1,0 +1,33 @@
+{
+  "primary_planet": "outer",
+  "source": {
+    "author": "Sue Tompkins",
+    "title": "Los Aspectos en Astrología",
+    "chapter": "Aspectos de Planetas Exteriores (Urano, Neptuno, Plutón)"
+  },
+  "pairs": {
+    "uranus_pluto": {
+      "title": "Urano – Plutón",
+      "core": "Sue Tompkins señala en la breve sección dedicada a los aspectos entre los planetas exteriores (Urano, Neptuno y Plutón) que, debido a su lento movimiento, estos contactos se prolongan durante largos períodos de tiempo y describen grandes transformaciones físicas, políticas y psicológicas a escala mundial que configuran la historia del planeta, cuyo estudio detallado excede el propósito del libro.\n\nDentro de este marco colectivo, destaca de manera específica los contactos fuertes entre Urano y Plutón, señalando que bajo esta combinación suelen producirse casi todos los desastres ligados a crisis inesperadas, muertes repentinas o violentas y acontecimientos que conmocionan y horrorizan a la colectividad, con el Sol u otro factor relevante situado exactamente en su punto medio.",
+      "conjunction": null,
+      "harmonious": null,
+      "tense": null,
+      "keywords": [
+        "ciclos históricos",
+        "cambios colectivos",
+        "crisis inesperadas",
+        "conmoción colectiva",
+        "punto medio solar"
+      ],
+      "light": [
+        "Comprensión de los grandes ciclos de transformación física, política y psicológica a escala mundial",
+        "Lectura histórica y mundana de los períodos que reconfiguran la colectividad"
+      ],
+      "shadow": [
+        "Crisis súbitas e inesperadas que conmocionan y horrorizan a la sociedad",
+        "Asociación con desastres y muertes repentinas o violentas cuando contactos fuertes son activados en el punto medio por el Sol u otro factor clave"
+      ],
+      "pdf_page": 353
+    }
+  }
+}

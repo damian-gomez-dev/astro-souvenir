@@ -1,0 +1,715 @@
+{
+  "planet": "mercury",
+  "planet_es": "Mercurio",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "Mercurio, Géminis y Virgo a través de las casas",
+    "pdf_pages": [24, 38]
+  },
+  "intro": {
+    "summary": "En la tradición mitológica griega y romana, Hermes-Mercurio cumplía el rol de mensajero divino encargado de reunir datos y transmitir información. Al trasladarse a la carta natal, simboliza la actividad de la mente y del intelecto, así como todo intercambio comunicativo —la palabra hablada y escrita, la docencia y los desplazamientos—. Como el dios recién nacido que abandonó su cuna por aburrimiento y siempre fue retratado joven, la casa donde se ubica Mercurio señala el ámbito vital en el que predomina la inquietud, la curiosidad y el deseo de investigar cómo funciona el mundo, además del espacio donde resulta posible conservar una mirada fresca, abierta y eternamente juvenil.\n\nSu faceta mitológica de mediador, negociador, ladrón y \"mimo cósmico\" refleja tanto la enorme plasticidad y versatilidad mental como el riesgo de inconstancia, volubilidad y autoengaño: la razón puede ser lúcida y objetiva, pero también hábil para acomodar los hechos a lo que conviene justificar. En un plano más profundo, tal como señalaban los alquimistas medievales y luego sugirió la física moderna con el principio de incertidumbre, la observación mental participa en la configuración de lo que percibimos; no siempre se pueden modificar los hechos externos, pero sí la perspectiva desde la cual se los interpreta.\n\nAl actuar como puente entre la comprensión superior y la vida cotidiana, entre lo consciente y lo inconsciente, y entre el individuo y su entorno, Mercurio muestra dónde la mente puede encerrarse en posturas rígidas o abrirse al diálogo y a la interconexión. Asimismo, la casa ocupada por Mercurio guarda un vínculo directo con las casas donde se encuentren los signos que rige, integrando sus temáticas en la dinámica mental de la persona.",
+    "keywords": [
+      "mente",
+      "intelecto",
+      "comunicación",
+      "curiosidad",
+      "adaptabilidad",
+      "juventud",
+      "discernimiento",
+      "percepción"
+    ],
+    "sign_analogy": "Mercurio se expresa a través de dos signos complementarios: Géminis y Virgo. Géminis en una casa o en su cúspide activa el polo curioso, comunicativo, ágil y cambiante del planeta —la búsqueda de conocimiento variado, el enlace de ideas y el riesgo de dispersión—. Virgo en una casa o cúspide activa el polo preciso, analítico, crítico y detallista, orientado a saber mucho sobre temas específicos para darles un uso práctico y constructivo. Además, la casa de Mercurio queda conectada con las casas ocupadas por Géminis y Virgo en la carta."
+  },
+  "houses": {
+    "1": {
+      "title": "Mercurio en la Primera",
+      "summary": "Quien tiene a Mercurio en la Primera casa adquiere conciencia de sí mismo y de su entorno a través de la curiosidad constante y la formulación de preguntas. Suelen ser personas naturalmente dotadas para actuar como portavoces, difusoras de ideas o puentes que conectan distintas disciplinas entre sí, además de poseer una marcada inclinación a analizarse tanto a sí mismas como a quienes las rodean.\n\nDado su carácter camaleónico, Mercurio adopta con facilidad el matiz del signo que ocupa y de los planetas con los que forma aspectos estrechos, lo cual tiñe directamente la forma de hablar, actuar y presentarse ante el mundo. Al mismo tiempo, estas personas construyen el sentido de la realidad a partir de sus propios pensamientos: cuando el afuera les resulta insatisfactorio, el verdadero punto de inflexión consiste en revisar y modificar su actitud mental antes de volver a mirar su entorno.\n\nEs habitual que quienes nacen con este emplazamiento conserven un aire o aspecto juvenil a lo largo de toda su vida. En muchos casos, la infancia o los primeros años estuvieron marcados por cambios frecuentes de ambiente, lo que los llevó desde muy temprano a observar la realidad desde múltiples perspectivas.",
+      "keywords": [
+        "curiosidad",
+        "autoanálisis",
+        "comunicación",
+        "portavoz",
+        "actitud mental",
+        "aspecto juvenil",
+        "adaptabilidad"
+      ],
+      "light": [
+        "Mente despierta que aprende mediante el diálogo y el cuestionamiento",
+        "Capacidad para conectar ideas, saberes y disciplinas diversas",
+        "Flexibilidad para renovar la propia mirada y conservar vitalidad juvenil",
+        "Lucidez analítica para comprenderse y comprender a los demás"
+      ],
+      "shadow": [
+        "Tendencia a hablar o actuar impulsivamente sin medir consecuencias",
+        "Exceso de racionalización o juicio crítico hacia sí y hacia otros",
+        "Atribuir al mundo externo el malestar generado por la propia actitud mental"
+      ],
+      "growth_advice": "Tomar conciencia de cómo los propios pensamientos dan forma a la experiencia cotidiana y animarse a transformar la actitud mental cuando el entorno parece adverso.",
+      "aspect_notes": "En signos de fuego o en conjunción con Marte genera impulsividad verbal y conductual; en tierra o con Saturno vuelve la evaluación más cauta y necesitada de bases firmes; en agua o aspectado con Neptuno lleva a filtrar la percepción mediante emociones y sentimientos; en aire o con Urano favorece una respuesta veloz, objetiva y de visión global.",
+      "conditional_notes": [
+        {
+          "label": "Mercurio en signo de fuego",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mercury",
+            "element": "fire"
+          },
+          "text": "En signos de fuego, Mercurio en la Primera casa tiende a generar impulsividad verbal y conductual."
+        },
+        {
+          "label": "Mercurio en signo de tierra",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mercury",
+            "element": "earth"
+          },
+          "text": "En un signo de tierra, vuelve la evaluación más cauta y necesitada de bases firmes."
+        },
+        {
+          "label": "Mercurio en signo de agua",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mercury",
+            "element": "water"
+          },
+          "text": "En un signo de agua, lleva a filtrar la percepción del entorno mediante emociones y sentimientos."
+        },
+        {
+          "label": "Mercurio en signo de aire",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mercury",
+            "element": "air"
+          },
+          "text": "En un signo de aire, favorece una respuesta mental veloz, objetiva y con visión global."
+        }
+      ],
+      "pdf_page": 26
+    },
+    "2": {
+      "title": "Mercurio en la Segunda",
+      "summary": "Con Mercurio en la Segunda casa, la agilidad mental se orienta hacia la administración de recursos, los negocios y el mundo material. Quienes poseen esta posición suelen destacarse en la negociación, la mediación comercial, las ventas, la docencia, la escritura, las conferencias, el trabajo administrativo o el rubro del transporte y la distribución, interesándose también por optimizar métodos de producción o perfeccionar bienes existentes.\n\nEntre los recursos personales más valiosos a desarrollar figuran el ingenio, la habilidad manual o técnica, la flexibilidad y el dominio de la palabra. En un nivel más sutil, existe una viva curiosidad por descifrar cómo funciona el mundo físico —incluso en sus detalles mínimos y cotidianos—, ya que comprender el mecanismo de las cosas les brinda una genuina sensación de seguridad y estabilidad.\n\nNo obstante, al hallarse en una casa de naturaleza terrena, la experiencia suele requerir un tiempo de decantación para transformarse en conocimiento sólido y duradero.",
+      "keywords": [
+        "finanzas",
+        "negociación",
+        "recursos innatos",
+        "mundo físico",
+        "seguridad",
+        "destreza",
+        "ingenio"
+      ],
+      "light": [
+        "Talento para la mediación, el comercio y la gestión práctica de recursos",
+        "Capacidad de generar valor mediante la palabra, la enseñanza o la inventiva",
+        "Búsqueda de seguridad a través del conocimiento real de cómo funcionan las cosas",
+        "Ingenio aplicado a mejorar procesos y productos concretos"
+      ],
+      "shadow": [
+        "Dispersión de intereses materiales o fascinación pasajera por detalles menores",
+        "Lentitud o dificultad inicial para asimilar la experiencia si no se le da tiempo",
+        "Excesiva preocupación o cálculo rígido en torno al dinero y las posesiones"
+      ],
+      "growth_advice": "Cultivar el ingenio, la destreza y el talento verbal como activos propios, dándose el tiempo necesario para convertir la experiencia concreta en sabiduría práctica.",
+      "aspect_notes": "Bien aspectado aporta gran destreza financiera y para cerrar acuerdos; salvo que esté en un signo de fuego, necesita tiempo para asimilar lo vivido. Géminis en la casa Dos sugiere múltiples fuentes de ingreso, monetización del ingenio y posible trabajo con familiares. Virgo en la Dos enfatiza la precisión, el cuidado del detalle, la cautela económica priorizando calidad sobre cantidad, y la valoración de la salud corporal como principal patrimonio.",
+      "conditional_notes": [
+        {
+          "label": "Mercurio bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mercury",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Mercurio está bien aspectado en la Segunda casa, aporta gran destreza financiera y habilidad para cerrar acuerdos."
+        },
+        {
+          "label": "Mercurio en signo de fuego",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mercury",
+            "element": "fire"
+          },
+          "text": "A diferencia de la tendencia más pausada de esta casa, con Mercurio en un signo de fuego la experiencia se asimila con mayor rapidez sin requerir tanta decantación."
+        },
+        {
+          "label": "Géminis en la Casa II",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 2
+          },
+          "text": "Géminis en la Segunda casa sugiere múltiples fuentes de ingreso, monetización del ingenio y la posibilidad de trabajar con familiares."
+        },
+        {
+          "label": "Virgo en la Casa II",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 2
+          },
+          "text": "Virgo en la Segunda casa enfatiza la precisión, el cuidado del detalle, la cautela económica priorizando calidad sobre cantidad y la valoración de la salud corporal como principal patrimonio."
+        }
+      ],
+      "pdf_page": 26
+    },
+    "3": {
+      "title": "Mercurio en la Tercera",
+      "summary": "La Tercera es una casa natural de Mercurio, por lo que el planeta se expresa aquí con particular fuerza, describiendo —junto con su signo y aspectos— el estilo particular de pensar, aprender y asimilar las vivencias diarias. Aunque suele asociarse una buena mente únicamente con la lógica estricta, esta posición muestra que existen formas de inteligencia igualmente válidas que operan por fuera de los moldes escolares tradicionales.\n\nPor lo general, este emplazamiento brinda un intelecto ágil, observador e ingenioso, con gran soltura comunicativa, agudeza para la réplica y buena captación de los detalles. Quien tiene a Mercurio en esta casa suele ser muy hábil para seleccionar los argumentos que respaldan su postura y rara vez se queda sin algo para opinar sobre cualquier asunto.\n\nEl vínculo con hermanos, hermanas y el entorno vecinal se refleja con claridad en las configuraciones de Mercurio aquí: las tensiones tempranas entre pares pueden dejar huellas duraderas en los patrones mentales y de conducta que conviene revisar en la vida adulta.",
+      "keywords": [
+        "aprendizaje",
+        "intelecto ágil",
+        "comunicación",
+        "hermanos",
+        "vecindario",
+        "argumentación",
+        "observación"
+      ],
+      "light": [
+        "Mente viva, ingeniosa y atenta a los detalles del entorno cercano",
+        "Facilidad para expresarse, debatir y articular ideas con rapidez",
+        "Capacidad de reconocer y honrar estilos de aprendizaje no convencionales"
+      ],
+      "shadow": [
+        "Tendencia a opinar de más o a hablar sin contar con toda la información",
+        "Uso selectivo de los datos para ganar discusiones en lugar de buscar la verdad",
+        "Conflictos o culpas profundas originadas en la relación con hermanos"
+      ],
+      "growth_advice": "Comprender y respetar la propia manera de procesar el conocimiento, revisando al mismo tiempo antiguos patrones comunicativos heredados del vínculo con hermanos o pares.",
+      "aspect_notes": "En aire o fuego, o en aspecto con Marte, Júpiter o Urano, da una mente rápida y extrovertida; en tierra o con Saturno, profundiza y vuelve más pausado el pensamiento; en agua o con la Luna o Neptuno, aprende por absorción emocional y estética. Aspectos con Urano, Neptuno o Plutón pueden señalar dificultades escolares por choque con la enseñanza convencional; aspectos tensos con Saturno o Plutón indican conflictos arraigados con hermanos. Géminis aquí aporta rapidez mental y facilidad para idiomas, aunque con riesgo de indiscreción; Virgo brinda eficiencia cotidiana, cautela y precisión milimétrica al elegir las palabras.",
+      "conditional_notes": [
+        {
+          "label": "Mercurio en signo de aire",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mercury",
+            "element": "air"
+          },
+          "text": "Con Mercurio en un signo de aire en la Tercera casa, da una mente rápida y extrovertida."
+        },
+        {
+          "label": "Mercurio en signo de fuego",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mercury",
+            "element": "fire"
+          },
+          "text": "Con Mercurio en un signo de fuego en la Tercera casa, da una mente rápida y extrovertida."
+        },
+        {
+          "label": "Mercurio en signo de tierra",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mercury",
+            "element": "earth"
+          },
+          "text": "Con Mercurio en un signo de tierra en la Tercera casa, profundiza y vuelve más pausado el pensamiento."
+        },
+        {
+          "label": "Mercurio en signo de agua",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mercury",
+            "element": "water"
+          },
+          "text": "Con Mercurio en un signo de agua en la Tercera casa, se aprende principalmente por absorción emocional y estética."
+        },
+        {
+          "label": "Géminis en la Casa III",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 3
+          },
+          "text": "Géminis en la Tercera casa aporta rapidez mental y facilidad para los idiomas, aunque con riesgo de indiscreción."
+        },
+        {
+          "label": "Virgo en la Casa III",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 3
+          },
+          "text": "Virgo en la Tercera casa brinda eficiencia cotidiana, cautela y precisión milimétrica al elegir las palabras."
+        }
+      ],
+      "pdf_page": 27
+    },
+    "4": {
+      "title": "Mercurio en la Cuarta (Géminis y Virgo en el IC)",
+      "summary": "Mercurio en la Cuarta casa suele remitir a un ambiente familiar de origen intelectual o académico, donde se privilegiaban la sensatez y el razonamiento, en ocasiones dejando en segundo plano la ternura, los afectos y la cercanía física. La agudeza mental puede percibirse como parte del legado familiar, y es frecuente que la persona continúe estudiando, leyendo o formándose dentro del hogar incluso bien entrada la madurez.\n\nSi esta casa se vincula con la figura paterna, dicha figura puede haber sido vivida como comunicativa, elocuente o crítica, pero también como alguien cambiante, esquivo o difícil de asir —o bien haber coexistido más de una figura paterna en la historia familiar—. Asimismo, las actitudes mentales del individuo pueden quedar muy entretejidas con las del padre.\n\nLos cambios tempranos de domicilio suelen despertar una notable capacidad de adaptación y flexibilidad, pudiendo incluso derivar en una preferencia por estilos de vida móviles o poco sedentarios.",
+      "keywords": [
+        "hogar",
+        "raíces",
+        "entorno intelectual",
+        "padre",
+        "mudanzas",
+        "aprendizaje continuo",
+        "adaptabilidad"
+      ],
+      "light": [
+        "Hogar concebido como espacio vivo de lectura, estudio e intercambio de ideas",
+        "Flexibilidad y soltura para adaptarse a distintos lugares de residencia",
+        "Impulso constante por comprender y ordenar la propia historia y mundo interior"
+      ],
+      "shadow": [
+        "Racionalización excesiva de los vínculos familiares en detrimento de la calidez afectiva",
+        "Discusiones verbales, reproches o clima tenso dentro del hogar",
+        "Sensación de raíces superficiales o confusión entre ideas propias y mandatos familiares"
+      ],
+      "growth_advice": "Integrar la curiosidad intelectual y la necesidad de movimiento con una base emocional genuina, manteniendo el hábito de aprender sin descuidar la intimidad afectiva.",
+      "aspect_notes": "Mal aspectado puede intensificar las disputas verbales y represalias en el hogar de origen o actual. Géminis en el IC sugiere una naturaleza inquieta y dual con raíces múltiples pero poco profundas, riesgo de enredarse en pensamientos contradictorios, tendencia a usar la casa como punto de encuentro intelectual y posibilidad de tener dos viviendas. Virgo en el IC denota autocrítica profunda, búsqueda de perfeccionamiento mediante mejoras domésticas o eficiencia hogareña, uso del hogar como base laboral y atención necesaria a temas de salud familiar.",
+      "conditional_notes": [
+        {
+          "label": "Mercurio mal aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mercury",
+            "nature": "tense"
+          },
+          "text": "Cuando Mercurio está mal aspectado en la Cuarta casa, puede intensificar las disputas verbales y represalias en el hogar de origen o actual."
+        },
+        {
+          "label": "Géminis en el IC o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 4
+          },
+          "text": "Géminis en el IC o en la Cuarta casa sugiere una naturaleza inquieta y dual con raíces múltiples pero poco profundas, riesgo de enredarse en pensamientos contradictorios, tendencia a usar la casa como punto de encuentro intelectual y posibilidad de tener dos viviendas."
+        },
+        {
+          "label": "Virgo en el IC o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 4
+          },
+          "text": "Virgo en el IC o en la Cuarta casa denota autocrítica profunda, búsqueda de perfeccionamiento mediante mejoras domésticas o eficiencia hogareña, uso del hogar como base laboral y atención necesaria a temas de salud familiar."
+        }
+      ],
+      "pdf_page": 28
+    },
+    "5": {
+      "title": "Mercurio en la Quinta",
+      "summary": "Quien tiene a Mercurio en la Quinta casa se conoce a sí mismo y procesa sus vivencias a través de la creatividad, los pasatiempos y la expresión artística. Escribir, componer, dibujar o expresarse corporalmente permite digerir la experiencia con mayor riqueza y transmitir conocimiento de una generación a otra. La mente también disfruta poniéndose a prueba en juegos de ingenio y estrategia, así como en actividades deportivas o sociales que exigen precisión y coordinación.\n\nEn el terreno amoroso, la inquietud mercurial busca variedad y estímulo intelectual: la atracción se sostiene cuando existe diálogo vibrante, agudeza y admiración mutua por la inteligencia y la elocuencia del otro.\n\nEn la relación con hijos o jóvenes, se tiende a fomentar activamente su desarrollo intelectual, estableciendo un intercambio en el que adultos y chicos aprenden unos de otros; el vínculo suele florecer a medida que los hijos crecen y pueden conversar de igual a igual. También indica gran aptitud para enseñar y trabajar con adolescentes.",
+      "keywords": [
+        "creatividad",
+        "expresión artística",
+        "juego",
+        "romance intelectual",
+        "hijos",
+        "docencia",
+        "ingenio"
+      ],
+      "light": [
+        "Canalización brillante de ideas y vivencias mediante el arte o el juego",
+        "Vínculos afectivos vivos basados en el estímulo mental y el humor",
+        "Capacidad inspiradora para educar y dialogar con niños y adolescentes"
+      ],
+      "shadow": [
+        "Inconstancia o dispersión afectiva por búsqueda continua de novedad",
+        "Intelectualización del placer o necesidad excesiva de halagos al propio ingenio",
+        "Falta de constancia cuando una actividad creativa deja de resultar estimulante"
+      ],
+      "growth_advice": "Cultivar la autoexpresión creativa y el intercambio intelectual con autenticidad, permitiendo que la mente disfrute del juego sin perder profundidad en los afectos.",
+      "aspect_notes": "En la vida romántica, Virgo en la Quinta prioriza la calidad del vínculo mientras que Géminis puede verse tentado a sostener varias relaciones simultáneas. Géminis en la cúspide o interior de esta casa favorece la expresión oral y escrita junto con la agilidad física y mental; Virgo inclina hacia oficios creativos prácticos y detallistas como la cerámica, la carpintería, la cocina o la confección.",
+      "conditional_notes": [
+        {
+          "label": "Géminis en la Casa V",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 5
+          },
+          "text": "Géminis en la cúspide o interior de la Quinta casa favorece la expresión oral y escrita junto con la agilidad física y mental, aunque en el plano romántico puede verse tentado a sostener varias relaciones simultáneas."
+        },
+        {
+          "label": "Virgo en la Casa V",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 5
+          },
+          "text": "Virgo en la Quinta casa prioriza la calidad del vínculo en la vida romántica e inclina hacia oficios creativos prácticos y detallistas como la cerámica, la carpintería, la cocina o la confección."
+        }
+      ],
+      "pdf_page": 29
+    },
+    "6": {
+      "title": "Mercurio en la Sexta",
+      "summary": "En la Sexta casa, el aprendizaje surge del cuidado cotidiano del cuerpo, la salud y la organización de las tareas diarias. El organismo funciona aquí como un barómetro sensible que traduce mensajes del inconsciente mediante pequeñas molestias físicas; en lugar de acallarlas mecánicamente, conviene preguntarse qué situación o vínculo está generando esa tensión.\n\nLas dolencias más habituales suelen vincularse con el sistema nervioso, el exceso de preocupaciones, la hiperactividad y la falta de descanso. Prácticas como la relajación, la meditación o el trabajo consciente con la respiración ayudan a aliviar la sobrecarga mental y física, demostrando además el fuerte impacto de los pensamientos positivos sobre los procesos de recuperación.\n\nAl marcar cómo se administra el tiempo, este emplazamiento exige mantenerse ocupado, pero plantea el desafío de revisar prioridades para no malgastar energía en detalles interminables e improductivos. El ámbito laboral ideal debe resultar estimulante para la mente y ofrecer cierto dinamismo.",
+      "keywords": [
+        "salud",
+        "psicosomática",
+        "rutina",
+        "trabajo",
+        "nervios",
+        "discernimiento",
+        "hábitos"
+      ],
+      "light": [
+        "Capacidad para descifrar las señales del cuerpo y usar la mente a favor de la sanación",
+        "Atención minuciosa y eficiencia en tareas cotidianas o laborales",
+        "Habilidad analítica aplicada al servicio práctico y al bienestar"
+      ],
+      "shadow": [
+        "Estrés nervioso por exceso de trabajo, preocupación y falta de reposo",
+        "Pérdida de tiempo en minucias y perfeccionismo estéril",
+        "Chismes en el ambiente laboral o repetición de rivalidades con hermanos en la oficina"
+      ],
+      "growth_advice": "Escuchar los mensajes sutiles del cuerpo, ordenar las prioridades diarias para no agotarse en detalles triviales y cultivar hábitos mentales que favorezcan la salud.",
+      "aspect_notes": "La movilidad laboral cobra especial relieve cuando Géminis ocupa la cúspide de la Sexta. Virgo en esta casa destaca en labores de alta precisión, aunque puede volver las rutinas casi obsesivas o ritualistas. Si Mercurio recibe aspectos difíciles aquí, conviene evitar habladurías y murmuraciones entre colegas y observar si conflictos no resueltos con hermanos se reactivan en el trabajo.",
+      "conditional_notes": [
+        {
+          "label": "Géminis en la Casa VI",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 6
+          },
+          "text": "Cuando Géminis ocupa la cúspide de la Sexta casa, la movilidad laboral cobra especial relieve."
+        },
+        {
+          "label": "Virgo en la Casa VI",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 6
+          },
+          "text": "Virgo en la Sexta casa destaca en labores de alta precisión, aunque puede volver las rutinas casi obsesivas o ritualistas."
+        },
+        {
+          "label": "Mercurio con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mercury",
+            "nature": "tense"
+          },
+          "text": "Si Mercurio recibe aspectos difíciles en la Sexta casa, conviene evitar habladurías y murmuraciones entre colegas y observar si conflictos no resueltos con hermanos se reactivan en el trabajo."
+        }
+      ],
+      "pdf_page": 30
+    },
+    "7": {
+      "title": "Mercurio en la Séptima",
+      "summary": "La doble dinámica de Mercurio —recoger y compartir información— se despliega plenamente en los vínculos de pareja y asociaciones. Quien tiene este emplazamiento disfruta observando cómo piensan los demás, intercambiando opiniones con personas diversas y encontrando en el otro un espejo para aprender y enseñar a la vez.\n\nLa búsqueda de pareja prioriza el estímulo intelectual, aunque tanta curiosidad puede dificultar la elección ante múltiples opciones interesantes, o bien generar la sensación de que nadie resulta lo bastante estimulante. También existe el riesgo de proyectar el propio Mercurio: buscar a alguien que piense, hable y decida en lugar de uno, o atraer parejas inconstantes, escurridizas y reacias al compromiso.\n\nAunque es importante no reducir el misterio afectivo a un mero ejercicio racional, cierto grado de objetividad y diálogo abierto permite elaborar y resolver numerosos desacuerdos a largo plazo. Cuando aparece la tendencia a criticar las pequeñas manías del compañero, el sentido del humor resulta el mejor equilibrador.",
+      "keywords": [
+        "pareja",
+        "diálogo",
+        "estímulo mental",
+        "proyección",
+        "objetividad",
+        "crítica",
+        "humor"
+      ],
+      "light": [
+        "Comunicación fluida y capacidad de resolver conflictos conversando con lucidez",
+        "Relaciones enriquecidas por el intercambio de ideas y el aprendizaje mutuo",
+        "Objetividad y humor para relativizar las tensiones cotidianas de la pareja"
+      ],
+      "shadow": [
+        "Abordar la intimidad demasiado \"desde la cabeza\", descuidando la entrega emocional",
+        "Indecisión afectiva o atracción por vínculos poco fiables e inconstantes",
+        "Actitud hipercrítica hacia los pequeños hábitos y defectos de la pareja"
+      ],
+      "growth_advice": "Asumir la propia voz y capacidad de decisión dentro de la pareja, equilibrando el diálogo objetivo y el humor con la apertura al plano afectivo.",
+      "aspect_notes": "Géminis en la casa Siete puede asociarse con más de una relación significativa a lo largo de la vida o con una pareja que atraviesa transformaciones tan profundas que parece renovarse por completo. Virgo en la Séptima otorga mayor cautela y selectividad al elegir compañero, aunque puede inclinarse hacia dinámicas donde uno \"salva\" al otro o busca ser salvado.",
+      "conditional_notes": [
+        {
+          "label": "Géminis en la Casa VII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 7
+          },
+          "text": "Géminis en la Séptima casa puede asociarse con más de una relación significativa a lo largo de la vida o con una pareja que atraviesa transformaciones tan profundas que parece renovarse por completo."
+        },
+        {
+          "label": "Virgo en la Casa VII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 7
+          },
+          "text": "Virgo en la Séptima casa otorga mayor cautela y selectividad al elegir compañero, aunque puede inclinarse hacia dinámicas donde uno \"salva\" al otro o busca ser salvado."
+        }
+      ],
+      "pdf_page": 31
+    },
+    "8": {
+      "title": "Mercurio en la Octava",
+      "summary": "En la Octava casa, la curiosidad mercurial se sumerge en lo oculto, lo profundo y lo tabú. Se desarrolla una mentalidad investigadora y detectivesca, atraída por descifrar secretos, motivaciones ocultas e intercambios profundos entre las personas, ya sea en el ámbito de las finanzas compartidas, la psicología, el ocultismo, la sexualidad o la muerte.\n\nAunque estas personas suelen comunicarse con soltura y disfrutan conversando sobre temas complejos o sutiles, mantienen sus propios pensamientos e intenciones bajo estricta reserva. No viven las experiencias a las apuradas, sino que las saborean y digieren en profundidad.\n\nEn el plano práctico, el autor advierte prudencia al firmar contratos o gestionar testamentos y herencias, ya que pueden surgir malentendidos o desacuerdos familiares. También sugiere explorar vivencias tempranas ligadas a la curiosidad sexual infantil o al primer contacto con la muerte de seres cercanos, así como cuidar especialmente el sistema respiratorio y el sistema nervioso.",
+      "keywords": [
+        "investigación",
+        "misterio",
+        "psicología",
+        "finanzas compartidas",
+        "reserva",
+        "contratos",
+        "transformación"
+      ],
+      "light": [
+        "Agudeza investigadora capaz de penetrar más allá de las apariencias",
+        "Serenidad y desapego para abordar temas intensos como el sexo o la muerte",
+        "Comprensión profunda de las motivaciones humanas y los procesos psicológicos"
+      ],
+      "shadow": [
+        "Curiosidad invasiva o voyeurista y exceso de secretismo personal",
+        "Malentendidos legales o disputas familiares por herencias y acuerdos escritos",
+        "Desgaste nervioso o fijaciones mentales derivadas de tabúes tempranos"
+      ],
+      "growth_advice": "Canalizar la lucidez investigadora hacia la comprensión psicológica y el autoconocimiento, cuidando la claridad en los acuerdos compartidos y la salud nerviosa.",
+      "aspect_notes": "Con aspectos tensos —especialmente con Neptuno— es indispensable revisar minuciosamente todo contrato antes de firmar para evitar lecturas ambiguas. Mercurio, Géminis o Virgo en la Octava favorecen la labor de investigación con calma analítica. En el plano sexual, Virgo tiende a canalizar el deseo hacia un foco muy específico, mientras que Géminis muestra curiosidad persistente y obstinada hacia casi todo.",
+      "conditional_notes": [
+        {
+          "label": "Mercurio con aspectos tensos",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mercury",
+            "nature": "tense"
+          },
+          "text": "Con aspectos tensos en la Octava casa —especialmente con Neptuno—, es indispensable revisar minuciosamente todo contrato antes de firmar para evitar lecturas ambiguas."
+        },
+        {
+          "label": "Géminis en la Casa VIII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 8
+          },
+          "text": "Géminis en la Octava casa favorece la labor de investigación con calma analítica y, en el plano sexual, muestra una curiosidad persistente y obstinada hacia casi todo."
+        },
+        {
+          "label": "Virgo en la Casa VIII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 8
+          },
+          "text": "Virgo en la Octava casa favorece la labor de investigación con calma analítica y, en el plano sexual, tiende a canalizar el deseo hacia un foco muy específico."
+        }
+      ],
+      "pdf_page": 32
+    },
+    "9": {
+      "title": "Mercurio en la Novena",
+      "summary": "Si en la Octava Mercurio examinaba con lupa las profundidades, en la Novena toma altura y utiliza una mirada panorámica para comprender las leyes, principios y patrones generales que ordenan la existencia. Quien posee este emplazamiento confía en que la vida puede ser comprendida intelectualmente y se mantiene en constante movimiento leyendo, estudiando o viajando para ensanchar su horizonte mental.\n\nExiste un fuerte impulso a enseñar, difundir ideas e inspirar a otros con los propios hallazgos, cualidad habitual en docentes, escritores, editores, filósofos, referentes espirituales o comunicadores públicos. En ocasiones, familiares radicados en el exterior o viajes largos provocan un giro decisivo en la manera de pensar.\n\nEntre las dificultades concretas asociadas a esta casa pueden presentarse chismes o roces comunicativos con la familia política.",
+      "keywords": [
+        "filosofía",
+        "estudios superiores",
+        "viajes",
+        "cosmovisión",
+        "enseñanza",
+        "creencias",
+        "expansión mental"
+      ],
+      "light": [
+        "Visión amplia capaz de detectar patrones de sentido en la experiencia humana",
+        "Entusiasmo contagioso por aprender, viajar y compartir conocimiento",
+        "Vocación educativa y comunicativa orientada a inspirar a otros"
+      ],
+      "shadow": [
+        "Fanatismo o apego rígido a una única versión de la verdad",
+        "Sesgo intelectual que ignora los hechos contrarios a las propias creencias",
+        "Conflictos o murmuraciones con parientes políticos"
+      ],
+      "growth_advice": "Expandir la mente mediante el estudio, los viajes y la búsqueda de principios universales, manteniendo la humildad intelectual frente a ideas y verdades distintas de las propias.",
+      "aspect_notes": "Mal aspectado conlleva el riesgo de adherir fanáticamente a una creencia, aceptando solo los datos que la confirman. Géminis en la Novena impulsa a recorrer múltiples culturas y filosofías para saciar la sed de variedad; Virgo prefiere profundizar en tradiciones concretas, pero corre el peligro de aferrarse literalmente a normas o doctrinas, desconfiando de aquello que no puede comprobarse o clasificarse.",
+      "conditional_notes": [
+        {
+          "label": "Mercurio mal aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mercury",
+            "nature": "tense"
+          },
+          "text": "Mal aspectado en la Novena casa, conlleva el riesgo de adherir fanáticamente a una creencia, aceptando solo los datos que la confirman."
+        },
+        {
+          "label": "Géminis en la Casa IX",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 9
+          },
+          "text": "Géminis en la Novena casa impulsa a recorrer múltiples culturas y filosofías para saciar la sed de variedad."
+        },
+        {
+          "label": "Virgo en la Casa IX",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 9
+          },
+          "text": "Virgo en la Novena casa prefiere profundizar en tradiciones concretas, pero corre el peligro de aferrarse literalmente a normas o doctrinas, desconfiando de aquello que no puede comprobarse o clasificarse."
+        }
+      ],
+      "pdf_page": 33
+    },
+    "10": {
+      "title": "Mercurio en la Décima (Géminis y Virgo en el MC)",
+      "summary": "Con Mercurio en la Décima casa, los rasgos intelectuales y comunicativos tienden a definir la vocación y el rumbo profesional: escritura, enseñanza, oratoria, ventas, diseño gráfico, medios de comunicación, administración, tareas de destreza manual o logística y transporte. La carrera se convierte en un escenario permanente para seguir aprendiendo sobre uno mismo y el mundo, y la persona suele desear ser valorada y recordada por su lucidez, inteligencia y capacidad.\n\nSi se toma esta casa como reflejo de la figura materna, la imagen de la madre aparece teñida por cualidades mercuriales. Si fue vivida como despierta, instruida y elocuente, quien tiene este emplazamiento suele emular esos atributos y responder al énfasis puesto en la educación.\n\nSin embargo, también puede haber sido percibida como cambiante, dispersa o ausente en lo mental aunque estuviera físicamente presente, lo que invita a observar cómo influyó esa dinámica en la propia seguridad comunicativa.",
+      "keywords": [
+        "vocación",
+        "carrera",
+        "prestigio intelectual",
+        "comunicación pública",
+        "madre",
+        "destreza",
+        "aprendizaje"
+      ],
+      "light": [
+        "Trayectoria profesional versátil basada en la inteligencia y la comunicación",
+        "Reconocimiento público por la capacidad, el ingenio y la agilidad mental",
+        "Disposición constante a seguir formándose a través del propio oficio"
+      ],
+      "shadow": [
+        "Dependencia excesiva de ser considerado brillante o inteligente ante los demás",
+        "Falta de comunicación o incomprensión profunda con la figura materna o de autoridad",
+        "Inestabilidad o dispersión vocacional si falta continuidad"
+      ],
+      "growth_advice": "Desarrollar una vocación donde la palabra y la mente sigan evolucionando, integrando sin resentimiento las luces y sombras de la comunicación vivida con la figura materna.",
+      "aspect_notes": "Mercurio mal aspectado en la Décima puede asociarse con madres que atravesaron inestabilidad mental o con fallas de entendimiento y valoración mutua entre progenitor e hijo. Géminis en el MC sugiere más de una carrera importante, trabajo junto a familiares o un rol materno compartido entre dos personas. Virgo en la Décima expresa orgullo por la labor rigurosa e impecable, y suele reflejar una madre percibida como trabajadora, ordenada o exigente según los aspectos del planeta.",
+      "conditional_notes": [
+        {
+          "label": "Mercurio mal aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mercury",
+            "nature": "tense"
+          },
+          "text": "Mercurio mal aspectado en la Décima casa puede asociarse con madres que atravesaron inestabilidad mental o con fallas de entendimiento y valoración mutua entre progenitor e hijo."
+        },
+        {
+          "label": "Géminis en el MC o Casa X",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 10
+          },
+          "text": "Géminis en el MC o en la Décima casa sugiere más de una carrera importante, trabajo junto a familiares o un rol materno compartido entre dos personas."
+        },
+        {
+          "label": "Virgo en el MC o Casa X",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 10
+          },
+          "text": "Virgo en la Décima casa expresa orgullo por la labor rigurosa e impecable, y suele reflejar una madre percibida como trabajadora, ordenada o exigente según los aspectos del planeta."
+        }
+      ],
+      "pdf_page": 34
+    },
+    "11": {
+      "title": "Mercurio en la Undécima",
+      "summary": "En la Undécima casa, el conocimiento y la visión de la vida se amplían al entrar en contacto con amistades, grupos y comunidades afines. En lugar de estudiar en aislamiento, quien tiene esta posición aprende mejor rodeado de personas que comparten un interés común, contrastando intuiciones y ampliando su perspectiva gracias al intercambio grupal.\n\nSuele sentirse atraído por agrupaciones orientadas a causas sociales, ideas colectivas o intereses \"mercurianos\" —clubes de debate, asociaciones de escritores o redes de enlace—, reflexionando con frecuencia sobre cómo mejorar la sociedad. Dentro del grupo puede cumplir el rol de portavoz de la mente colectiva, aunque a veces monopolice la palabra y necesite recordar escuchar a los demás, o bien sienta dificultad para hacerse entender.\n\nEn el plano de la amistad, existe la posibilidad de proyectar a Mercurio buscando amigos que decidan por uno, o de toparse con compañeros chismosos y poco confiables. Con frecuencia, un hermano funciona como mejor amigo o se busca en la amistad un lazo fraternal.",
+      "keywords": [
+        "amistades",
+        "grupos",
+        "ideales sociales",
+        "intercambio de ideas",
+        "objetivos",
+        "redes",
+        "fraternidad"
+      ],
+      "light": [
+        "Enriquecimiento intelectual mediante comunidades, redes y proyectos colectivos",
+        "Capacidad de articular y dar voz a ideas compartidas por un grupo",
+        "Amistades basadas en la afinidad mental y el compañerismo fraternal"
+      ],
+      "shadow": [
+        "Dificultad para hacerse escuchar o, a la inversa, monopolizar la conversación grupal",
+        "Delegar decisiones propias en amigos o atraer vínculos chismosos e incoherentes",
+        "Oscilación o indecisión respecto de los propios objetivos y metas a futuro"
+      ],
+      "growth_advice": "Participar activamente en grupos e ideales afines practicando el diálogo recíproco, y definir metas personales claras sin delegar el propio criterio en las amistades.",
+      "aspect_notes": "Géminis en la cúspide de la Once puede dificultar la elección y constancia en un objetivo concreto (cambiando de meta de un día para otro), aunque facilita hacer amigos rápidamente y aportar conversación en grupos. Virgo en esta casa vuelve más selectivo al elegir amistades y agrupaciones, pero favorece compromisos duraderos, el logro metódico de objetivos y el servicio práctico hacia la comunidad.",
+      "conditional_notes": [
+        {
+          "label": "Géminis en la Casa XI",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 11
+          },
+          "text": "Géminis en la cúspide de la Undécima casa puede dificultar la elección y constancia en un objetivo concreto, aunque facilita hacer amigos rápidamente y aportar conversación en grupos."
+        },
+        {
+          "label": "Virgo en la Casa XI",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 11
+          },
+          "text": "Virgo en la Undécima casa vuelve más selectivo al elegir amistades y agrupaciones, pero favorece compromisos duraderos, el logro metódico de objetivos y el servicio práctico hacia la comunidad."
+        }
+      ],
+      "pdf_page": 34
+    },
+    "12": {
+      "title": "Mercurio en la Duodécima",
+      "summary": "Mercurio no entra con paso calculado en la Duodécima casa, sino que cae en ella como en un territorio onírico fascinante e inquietante. Su misión primordial consiste en tender un puente entre lo consciente y lo inconsciente mediante un movimiento doble: descender hacia el mundo interior —a través de la introspección, la psicoterapia, el análisis de sueños o la lectura profunda— para observar qué fuerzas operan allí, y regresar luego con esa comprensión a la superficie sin quedar atrapado.\n\nSi la persona evita mirar hacia adentro, los contenidos reprimidos y los recuerdos que distorsionan la percepción terminan emergiendo por su cuenta como pensamientos intrusivos u obsesivos, pudiendo desbordar la mente. Asimismo, como los límites en esta casa son difusos, cuesta distinguir qué ideas son propias y cuáles captadas de la atmósfera colectiva; por temor a perder el control, algunos se refugian en un racionalismo extremo, o bien mantienen sus pensamientos bajo estricto secreto.\n\nA veces surgen inseguridades respecto de la propia capacidad intelectual o verbal, comprendiendo mucho más de lo que logran expresar; sin embargo, esa misma sensibilidad suele volcarse en ayudar a personas con dificultades del habla, la lectura, la audición o la movilidad, o en sacrificios ligados a hermanos. Como en toda la casa Doce, los pensamientos negativos pueden volverse autodestructivos, mientras que el uso constructivo de la imaginación transforma los obstáculos en dones.",
+      "keywords": [
+        "inconsciente",
+        "introspección",
+        "imaginación",
+        "percepción sutil",
+        "secretismo",
+        "servicio",
+        "pensamiento obsesivo"
+      ],
+      "light": [
+        "Imaginación vívida, sensibilidad psíquica y acceso a una sabiduría profunda",
+        "Capacidad de integrar contenidos inconscientes mediante terapia, sueños o arte",
+        "Vocación compasiva de asistir a quienes enfrentan trabas comunicativas o expresivas"
+      ],
+      "shadow": [
+        "Intrusión de pensamientos obsesivos, confusión mental o ideas paranoides",
+        "Inseguridad al verbalizar ideas o huida hacia un escepticismo ultrarracional",
+        "Autosabotaje provocado por el pensamiento negativo y el exceso de sigilo"
+      ],
+      "growth_advice": "Explorar de manera consciente y acompañada los contenidos del inconsciente para depurar viejas impresiones, cultivando pensamientos constructivos y poniendo la sensibilidad mental al servicio de otros.",
+      "aspect_notes": "Si está mal aspectado puede derivar en paranoia y suspicacias infundadas; si los aspectos son favorables, otorga dotes psíquicas, gran imaginación y acceso fluido al saber acumulado. Géminis en la cúspide advierte que complejos emocionales inconscientes pueden enturbiar la claridad mental, aunque en su polo positivo otorga astucia verbal para salir de apuros. Virgo en la cúspide propicia pensamientos obsesivo-compulsivos, miedo al ridículo, exigencias perfeccionistas muy duras y sentimientos de inadecuación cuya sensibilidad, bien encauzada, sirve para asistir a otros.",
+      "conditional_notes": [
+        {
+          "label": "Mercurio mal aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mercury",
+            "nature": "tense"
+          },
+          "text": "Si Mercurio está mal aspectado en la Duodécima casa, puede derivar en paranoia y suspicacias infundadas."
+        },
+        {
+          "label": "Mercurio bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mercury",
+            "nature": "harmonious"
+          },
+          "text": "Si los aspectos de Mercurio son favorables en la Duodécima casa, otorga dotes psíquicas, gran imaginación y acceso fluido al saber acumulado."
+        },
+        {
+          "label": "Géminis en la Casa XII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "gemini",
+            "house": 12
+          },
+          "text": "Géminis en la cúspide de la Duodécima casa advierte que complejos emocionales inconscientes pueden enturbiar la claridad mental, aunque en su polo positivo otorga astucia verbal para salir de apuros."
+        },
+        {
+          "label": "Virgo en la Casa XII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "virgo",
+            "house": 12
+          },
+          "text": "Virgo en la cúspide de la Duodécima casa propicia pensamientos obsesivo-compulsivos, miedo al ridículo, exigencias perfeccionistas muy duras y sentimientos de inadecuación cuya sensibilidad, bien encauzada, sirve para asistir a otros."
+        }
+      ],
+      "pdf_page": 36
+    }
+  }
+}

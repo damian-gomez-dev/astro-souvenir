@@ -1,0 +1,87 @@
+{
+  "version": "0.2.0",
+  "strict_bibliography_only": true,
+  "conditional_relevance_filtering": true,
+  "bibliography_directory": "Bibliografia/",
+  "active_natal_sources": [
+    {
+      "id": "sasportas_doce_casas",
+      "file": "Bibliografia/Las doce casas - Howard Sasportas.pdf",
+      "author": "Howard Sasportas",
+      "title": "Las doce casas",
+      "module": "planets_in_houses",
+      "covers": ["Planetas en las 12 Casas", "Quirón en Casas", "Nodos Lunares en Casas", "Cúspides por analogía"]
+    },
+    {
+      "id": "arroyo_manual_natal",
+      "file": "Bibliografia/Arroyo Stephen - Manual De Interpretacion De La Carta Natal 2.PDF",
+      "author": "Stephen Arroyo",
+      "title": "Manual de Interpretación de la Carta Natal",
+      "module": "planets_in_signs",
+      "covers": ["Sol a Saturno en los 12 Signos", "Planetas transpersonales (Urano, Neptuno, Plutón)"]
+    },
+    {
+      "id": "carutti_ascendentes",
+      "file": "Bibliografia/carutti eugenio - ascendentes en astrologia 1 y 2.pdf",
+      "author": "Eugenio Carutti",
+      "title": "Ascendentes en Astrología",
+      "module": "ascendants",
+      "covers": ["Los 12 Ascendentes como matriz de destino y aprendizaje"]
+    },
+    {
+      "id": "tompkins_aspectos",
+      "file": "Bibliografia/Los Aspectos en Astrología - Sue Tompkins.pdf",
+      "author": "Sue Tompkins",
+      "title": "Los Aspectos en Astrología",
+      "module": "planetary_aspects",
+      "covers": ["Aspectos mayores diferenciados por Conjunción, Armónicos y Tensos"]
+    },
+    {
+      "id": "vidal_interceptados",
+      "file": "Bibliografia/Alejandra-Vidal-Signos-Intercept-a-Dos.pdf",
+      "author": "Alejandra Vidal",
+      "title": "Signos Interceptados",
+      "module": "intercepted_axes",
+      "covers": ["Los 6 ejes de signos interceptados (solo visibles si existen en la carta)"]
+    }
+  ],
+  "cataloged_for_future_instances": {
+    "transits": [
+      "Clase 1 - Introducción a Técnicas dinámicas.pdf",
+      "Clase 2- Introducción a Tránsitos.pdf",
+      "Clase 4- Tránsitos de Transpersonales- Pluton.pdf",
+      "Clase 5- Tránsitos de Transpersonales- Neptuno.pdf",
+      "Clase 6- Tránsitos de Transpersonales-Urano.pdf",
+      "Clase 7- Tránsitos de Planetas Sociales.pdf",
+      "Clase 8-  Tránsitos de Planetas Personales  .pdf",
+      "Clase 9- Tránsitos de Personales 2 .pdf",
+      "Introducción a Tránsitos.pdf",
+      "Cuadernillo Tránsitos.docx"
+    ],
+    "solar_return_and_atacires": [
+      "Revolucion Solar , un estudio, Marie Shea.pdf",
+      "Revoluciones Solares Volguine.pdf",
+      "Revolución Solar 2 (1).pdf",
+      "Revolución Solar 3.pdf",
+      "Revolución Solar 4.pdf",
+      "Revolución Solar 5.pdf",
+      "Revolución Solar 6.pdf",
+      "Revolución Solar 7.pdf",
+      "Revolución Solar 8.pdf",
+      "Tecnica de interpretación- Rev Solar.txt",
+      "Tito Macia - La revolucion solar y sus atacires.pdf",
+      "Tito Macia - Tecnica de interpretacion revoluciones.pdf"
+    ],
+    "supplementary_natal_references": [
+      "Aspectos del Sol.pdf",
+      "Astrologia Espiritual.pdf",
+      "Astroworld - signos interceptados.pdf",
+      "cada-siete-años-nuestra-vida-cambia.pdf",
+      "Cómo-interpretar-planetas-en-signos-y-casas.pdf",
+      "grafico casas signos y planetas.pdf",
+      "Guia de interpretación de carta natal.pdf",
+      "Nodos Lunares.pdf",
+      "Pluton_en_las_12_casas.pdf"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Manual de Interpretación de la Carta Natal",
+    "pdf_pages": [46, 52]
+  },
+  "general_note": "Arroyo explica que los signos ocupados por Urano, Neptuno y Plutón permanecen invariables durante muchos años, por lo que resultan significativos como indicadores generacionales (reflejan diferencias en la psicología de masas de una época a otra), pero son relativamente poco importantes para el individuo y no definen rasgos claramente individualizados. Para la persona tienen mucha mayor relevancia su posición en las casas, los aspectos que forman con otros planetas —especialmente con los planetas personales, que muestran cómo sintoniza con las fuerzas de cambio de su generación— y su relación con los intereses y actividades reflejados en la carta; en algunos casos actúan como «notas silenciosas» o producen cambios profundos únicamente en un plano interior y personal. La energía de sus signos casi no se manifiesta a nivel individual salvo cuando estos planetas se vinculan de modo estrecho y poderoso con factores mayores de la carta: en conjunción en el mismo signo con alguno de los otros siete planetas (amplificando notablemente ese signo), formando parte de un «Gran Trígono» con dos planetas en los otros dos signos de un mismo elemento (acentuando ese elemento) o situados en el signo del Ascendente, incluso desde la casa XII (reforzando de forma significativa las características del Ascendente). Asimismo, en los signos con regente antiguo y moderno (Escorpio, Acuario y Piscis) debe considerarse la posición por casa de ambos, pero el signo del regente antiguo es siempre más influyente que el del regente moderno salvo que este último esté acentuado por otros factores esenciales.",
+  "planets": {
+    "uranus": {
+      "summary": "Planeta exterior abordado por Arroyo junto con Neptuno y Plutón como indicador generacional por su prolongada estancia en cada signo, con menor peso individual por signo que por casa o aspecto. Su influencia individual se aprecia sobre todo en su casa, en sus aspectos con planetas personales, cuando forma conjunción en el mismo signo con uno de los otros siete planetas, cuando se ubica en el signo del Ascendente (incluso en la casa XII) o cuando acentúa un elemento al integrar un «Gran Trígono» —como en el ejemplo de Urano en Géminis en trígono con el Sol en Acuario y la Luna en Libra, donde amplifica la energía del elemento aire—.",
+      "keywords": [
+        "indicador generacional",
+        "relevancia por casa y aspectos",
+        "aspectos con planetas personales",
+        "amplificación de signo por conjunción",
+        "acentuación de elemento (Gran Trígono)",
+        "ejemplo en aire (Géminis-Acuario-Libra)",
+        "refuerzo del Ascendente"
+      ]
+    },
+    "neptune": {
+      "summary": "Planeta exterior tratado por Arroyo en conjunto con Urano y Plutón como marcador de características generacionales y de psicología de masas más que de rasgos individuales definidos por el signo, debido a los muchos años que permanece en él. Su expresión personal depende principalmente de su posición por casa, de sus aspectos con otros planetas (en particular con los planetas personales) y de los intereses y actividades de la carta; en algunas personas funciona como una «nota silenciosa» o sus cambios profundos ocurren solo en un nivel interior y personal, y amplifica un signo o un elemento cuando se halla en conjunción con alguno de los otros siete planetas, integra un «Gran Trígono» o está en el signo del Ascendente (incluso en la casa XII).",
+      "keywords": [
+        "indicador generacional",
+        "psicología de masas",
+        "relevancia por casa y aspectos",
+        "nota silenciosa o cambio interior",
+        "amplificación de signo por conjunción",
+        "acentuación de elemento (Gran Trígono)",
+        "refuerzo del Ascendente"
+      ]
+    },
+    "pluto": {
+      "summary": "Planeta exterior que, junto con Urano y Neptuno, señala ante todo rasgos generacionales y de psicología de masas por su larga permanencia en un signo, cobrando importancia individual principalmente mediante su casa, sus aspectos (en especial con planetas personales) y su conexión con factores mayores de la carta. Arroyo ejemplifica que amplifica la energía de un signo cuando está en conjunción con otro de los siete planetas (Plutón en conjunción con Venus en Leo intensifica la energía de Leo) o cuando se encuentra en el signo del Ascendente (Plutón y Ascendente en Leo refuerzan ese signo, aunque probablemente refrenados en cierta medida por la reserva y el autocontrol de Plutón). En relación con el Ascendente Escorpio, donde comparte regencia con Marte, se debe atender a la posición por casa de ambos regentes, pero el signo de Marte suele ser mucho más influyente en el carácter que el signo de Plutón si este último no está acentuado por otro factor esencial.",
+      "keywords": [
+        "indicador generacional",
+        "relevancia por casa y aspectos",
+        "amplificación de signo por conjunción",
+        "refuerzo del Ascendente",
+        "reserva y autocontrol",
+        "regente moderno de Escorpio",
+        "subordinación al regente antiguo por signo"
+      ]
+    }
+  }
+}

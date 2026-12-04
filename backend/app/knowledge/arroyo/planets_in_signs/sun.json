@@ -1,0 +1,267 @@
+{
+  "planet": "sun",
+  "planet_es": "Sol",
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Manual de Interpretación de la Carta Natal",
+    "chapter": "Sol en los signos"
+  },
+  "signs": {
+    "aries": {
+      "title": "Sol en Aries",
+      "summary": "Quien tiene el Sol en Aries proyecta una vitalidad segura y llena de empuje. Busca obtener reconocimiento mediante la autoafirmación y una manera de actuar frontal y competitiva, ya que necesita expresar con fuerza su propia individualidad para realizarse plenamente.\n\nSe reconoce en el papel del pionero o el explorador que da el primer paso en una nueva aventura, destacando por su rapidez para captar lo esencial. No obstante, un despliegue excesivo o demasiado impetuoso de su carácter puede llevarlo a oponerse y chocar con otras personas.",
+      "keywords": [
+        "vitalidad vigorosa",
+        "autoafirmación",
+        "iniciativa pionera",
+        "competitividad",
+        "rapidez mental"
+      ],
+      "light": [
+        "Irradiar confianza, energía y vigor en la propia presencia",
+        "Tomar la iniciativa como pionero o explorador ante nuevas experiencias",
+        "Captar con rapidez los puntos esenciales de cada situación"
+      ],
+      "shadow": [
+        "Oponerse a los demás mediante expresiones demasiado vigorosas o impetuosas de su individualidad",
+        "Buscar reconocimiento a través de una actitud excesivamente competitiva o impositiva"
+      ],
+      "pdf_page": 31
+    },
+    "taurus": {
+      "title": "Sol en Tauro",
+      "summary": "La energía vital de quien nace con el Sol en Tauro está firmemente arraigada en el mundo físico y en las sensaciones terrenas concretas. Busca que se reconozca su confiabilidad y su capacidad productiva, por lo que su impulso creativo suele materializarse en objetos tangibles o en la acumulación de recursos.\n\nSiente un orgullo genuino por su estabilidad, sus bienes y lo que posee. Sin embargo, la plena expresión de su individualidad puede verse frenada cuando aparecen las dudas internas o la renuencia frente al cambio.",
+      "keywords": [
+        "estabilidad",
+        "fiabilidad",
+        "productividad tangible",
+        "sensaciones físicas",
+        "recursos"
+      ],
+      "light": [
+        "Sostener una vitalidad firme y conectada con la realidad física y terrena",
+        "Generar resultados tangibles y acumular recursos de forma constante",
+        "Ganarse el reconocimiento ajeno por su confiabilidad y solidez"
+      ],
+      "shadow": [
+        "Obstaculizar la propia autoexpresión debido a dudas persistentes",
+        "Mostrar renuencia al cambio al aferrarse a la estabilidad y lo ya construido"
+      ],
+      "pdf_page": 31
+    },
+    "gemini": {
+      "title": "Sol en Géminis",
+      "summary": "Con el Sol en Géminis, la fuerza creativa se orienta hacia la percepción activa, la recopilación de datos, la formulación de preguntas y el hallazgo de conexiones entre las ideas. Necesita expresarse verbalmente y sentirse valorado por sus capacidades intelectuales, irradiando un dinamismo mental cambiante y locuaz.\n\nPara desenvolverse con plenitud requiere libertad para enlazar ideas y mantener una amplia variedad de contactos sociales. Como contrapartida a esta diversidad de intereses, suele costarle sostener un esfuerzo prolongado en un único campo.",
+      "keywords": [
+        "intelecto",
+        "comunicación verbal",
+        "curiosidad",
+        "conexión de ideas",
+        "versatilidad"
+      ],
+      "light": [
+        "Recoger información, formular preguntas y establecer vínculos ágiles entre ideas",
+        "Irradiar una energía mental viva, locuaz y comunicativa",
+        "Cultivar una amplia variedad de contactos sociales e intereses"
+      ],
+      "shadow": [
+        "Dificultad para mantener un esfuerzo prolongado en un solo ámbito",
+        "Dispersión derivada de una energía mental cambiante y múltiples intereses simultáneos"
+      ],
+      "pdf_page": 32
+    },
+    "cancer": {
+      "title": "Sol en Cáncer",
+      "summary": "Quien tiene el Sol en Cáncer experimenta su propia fortaleza al nutrir y cuidar a los demás mediante su sensibilidad y sus cualidades maternales. Siente un impulso instintivo de proteger su ego, edificando en su interior un refugio seguro desde el cual poder proyectarse.\n\nSu creatividad se expresa a través de las emociones y busca que su sensibilidad sea reconocida, manifestando su individualidad con mayor claridad en ambientes familiares o protectores. No obstante, su grado de vitalidad e impulso creativo varía con sus cambios de humor, lo que vuelve difícil sostenerlos de manera uniforme.",
+      "keywords": [
+        "sensibilidad",
+        "protección",
+        "nutrición emocional",
+        "entorno familiar",
+        "estados de ánimo"
+      ],
+      "light": [
+        "Brindar cuidado, contención y cualidades nutricias a quienes lo rodean",
+        "Canalizar la energía creativa mediante las emociones y la sensibilidad",
+        "Expresar con nitidez su individualidad en ámbitos familiares y protectores"
+      ],
+      "shadow": [
+        "Oscilaciones en la vitalidad y la energía creativa debidas a los cambios de humor",
+        "Tendencia instintiva a replegarse para proteger el ego dentro de un nido seguro"
+      ],
+      "pdf_page": 32
+    },
+    "leo": {
+      "title": "Sol en Leo",
+      "summary": "El Sol en Leo se manifiesta con una vitalidad cálidamente radiante y una marcada necesidad de destacar. Su energía creativa está impregnada de un sentido teatral y de grandeza, y encuentra su motor en el deseo de que los demás aprecien su generosidad.\n\nIrradia seguridad en sí mismo y logra estimular a su entorno, siendo capaz de inyectar vida a cualquier empresa. El orgullo constituye un rasgo dominante de su personalidad, acompañado en todo momento por emociones sinceras aunque de matiz infantil.",
+      "keywords": [
+        "vitalidad radiante",
+        "generosidad",
+        "creatividad teatral",
+        "orgullo",
+        "confianza"
+      ],
+      "light": [
+        "Irradiar calidez, confianza y entusiasmo capaces de dar vida a cualquier proyecto",
+        "Expresar la creatividad con sentido de grandeza y genuina generosidad",
+        "Manifestar sentimientos francos y espontáneos"
+      ],
+      "shadow": [
+        "Predominio del orgullo como rasgo central de la personalidad",
+        "Fuerte necesidad de destacar y obtener aprecio constante por su generosidad",
+        "Reacciones emocionales de corte infantil siempre latentes"
+      ],
+      "pdf_page": 32
+    },
+    "virgo": {
+      "title": "Sol en Virgo",
+      "summary": "La persona con el Sol en Virgo dirige su impulso creativo de forma analítica y con discernimiento. Su motivación principal radica en sentirse útil y prestar un servicio de manera tangible, proyectando inteligencia junto con una vitalidad saludable.\n\nEn lo profundo, sintoniza con los valores esenciales, la vocación de servicio y un afán constante de mejoramiento. Sin embargo, su modo humilde y sin pretensiones de vivir su individualidad puede dificultar que reciba reconocimiento público.",
+      "keywords": [
+        "discernimiento",
+        "análisis",
+        "espíritu de servicio",
+        "mejora continua",
+        "humildad"
+      ],
+      "light": [
+        "Aplicar la mente analítica y el discernimiento para ser servicial de forma práctica",
+        "Irradiar inteligencia, vitalidad sana y sintonía con los valores esenciales",
+        "Mantener una disposición constante hacia el servicio y el perfeccionamiento"
+      ],
+      "shadow": [
+        "Dificultad para alcanzar reconocimiento público por una actitud demasiado humilde y sin pretensiones",
+        "Necesidad incesante de mejorar que puede volver exigente la autoexpresión"
+      ],
+      "pdf_page": 32
+    },
+    "libra": {
+      "title": "Sol en Libra",
+      "summary": "Quien posee el Sol en Libra encamina su energía creativa hacia las relaciones interpersonales y las ideas con iniciativa. Necesita que se reconozcan su imparcialidad, su sentido de justicia, su amabilidad y su destreza para armonizar energías opuestas.\n\nIrradia una vitalidad sociable, grata e intelectual, unida a una refinada sensibilidad ante la belleza, y siente un impulso permanente por generar equilibrio en sus vínculos y en su estilo de vida. No obstante, su sentido de la individualidad puede desdibujarse cuando se esfuerza en exceso por complacer a los demás.",
+      "keywords": [
+        "armonía",
+        "relaciones",
+        "imparcialidad",
+        "sentido estético",
+        "sociabilidad"
+      ],
+      "light": [
+        "Armonizar energías opuestas mediante la justicia, la amabilidad y la imparcialidad",
+        "Irradiar una vitalidad sociable, intelectual y sensible a la belleza",
+        "Impulsar constantemente el equilibrio en las relaciones y el estilo de vida"
+      ],
+      "shadow": [
+        "Desvanecimiento de la propia individualidad por un esfuerzo excesivo por complacer a los demás",
+        "Subordinar la afirmación personal al deseo de mantener la aprobación ajena"
+      ],
+      "pdf_page": 32
+    },
+    "scorpio": {
+      "title": "Sol en Escorpio",
+      "summary": "El Sol en Escorpio utiliza su energía creativa para ir más allá de lo superficial apoyándose en un intenso poder emocional y en la intuición. Necesita expresar su fuerza transformadora, lo que a menudo lo lleva a reformar la situación establecida.\n\nSu anhelo de intensidad y de llegar al núcleo de la experiencia humana suele conducirlo a vínculos profundos, fusionantes y con frecuencia de fuerte carga sexual, mientras su vitalidad permanece conectada con impulsos compulsivos constantes que a veces derivan en obsesiones. El flujo creativo puede trabarse por fijaciones emocionales, renuencia a abrirse y temor a perder el control.",
+      "keywords": [
+        "intensidad emocional",
+        "transformación",
+        "intuición",
+        "profundidad",
+        "deseos compulsivos",
+        "control"
+      ],
+      "light": [
+        "Penetrar más allá de la superficie gracias a su intuición y potencia emocional",
+        "Desplegar una energía transformadora capaz de renovar el estado de cosas",
+        "Establecer vínculos profundos y auténticos orientados al núcleo de la experiencia"
+      ],
+      "shadow": [
+        "Convertir los deseos internos apremiantes en obsesiones o fijaciones emocionales",
+        "Obstaculizar su fluidez creativa por renuencia a abrirse ante los demás",
+        "Aferrarse por miedo a perder el control"
+      ],
+      "pdf_page": 32
+    },
+    "sagittarius": {
+      "title": "Sol en Sagitario",
+      "summary": "Con el Sol en Sagitario, el caudal creativo se orienta hacia los propios ideales y aspiraciones, buscando no solo expresarlos sino también promoverlos. Su sentido de la individualidad está moldeado por sus convicciones esenciales y por una postura filosófica y optimista.\n\nValora ante todo la amplitud de miras mental y la libertad física, irradiando un espíritu amigable, explorador, abierto y liberal que aprecia la franqueza. Necesita que se reconozca su integridad ética y equitativa, aunque sostener ideales muy elevados puede llevarlo en ocasiones a la intolerancia y a la insensibilidad hacia los demás.",
+      "keywords": [
+        "ideales",
+        "optimismo filosófico",
+        "libertad",
+        "sinceridad",
+        "amplitud mental"
+      ],
+      "light": [
+        "Irradiar un espíritu amigable, abierto, explorador y franco",
+        "Mantener una actitud optimista, filosófica y de gran amplitud mental",
+        "Actuar con sentido ético y equitativo promoviendo ideales elevados"
+      ],
+      "shadow": [
+        "Caer en la intolerancia a causa de ideales demasiado exigentes",
+        "Mostrar insensibilidad hacia los demás al aferrarse a sus convicciones"
+      ],
+      "pdf_page": 33
+    },
+    "capricorn": {
+      "title": "Sol en Capricornio",
+      "summary": "En el Sol en Capricornio, la energía creativa está marcada por el autocontrol, la cautela y el tradicionalismo. Valora fundamentalmente el trabajo arduo, la autoridad y el éxito, necesitando obrar con decisión y disciplina hacia objetivos definidos para lograr expresarse por completo.\n\nSu capacidad de hacerse cargo de responsabilidades incide de manera directa en su nivel de vitalidad y consolida su sentido de identidad. Sin embargo, el flujo de su energía creativa puede enfriarse ante el pesimismo, una actitud cínica o una preocupación excesiva por la respetabilidad y las apariencias.",
+      "keywords": [
+        "autocontrol",
+        "disciplina",
+        "responsabilidad",
+        "trabajo duro",
+        "metas definidas"
+      ],
+      "light": [
+        "Trabajar con decisión y disciplina para alcanzar objetivos bien definidos",
+        "Fortalecer la vitalidad y la propia individualidad al asumir responsabilidades",
+        "Sostener una actitud prudente y perseverante frente al esfuerzo"
+      ],
+      "shadow": [
+        "Enfriar el flujo creativo debido al pesimismo o a una postura cínica",
+        "Preocuparse en exceso por guardar las apariencias y la respetabilidad"
+      ],
+      "pdf_page": 33
+    },
+    "aquarius": {
+      "title": "Sol en Acuario",
+      "summary": "El Sol en Acuario dirige su energía creativa hacia el bienestar colectivo y los planteamientos teóricos, recurriendo especialmente a la innovación. Irradia una energía mental cordial y volcada hacia la gente, aunque en ocasiones presenta un sesgo extremista; su afán creador se tiñe de libertad, excentricidad y experimentación.\n\nValora de modo esencial a la humanidad y el ámbito intelectual, sintiendo la necesidad de descubrir aquello que es correcto o verdadero. No obstante, la expresión de su individualidad puede verse trabada por el deseo de pasar inadvertido, una dedicación excesiva a sus deberes o una rebeldía carente de propósito.",
+      "keywords": [
+        "innovación",
+        "bienestar social",
+        "intelecto",
+        "libertad",
+        "experimentación"
+      ],
+      "light": [
+        "Orientar la innovación y las ideas teóricas hacia el bienestar de la sociedad",
+        "Irradiar una energía mental amistosa, abierta a la experimentación y original",
+        "Buscar con honestidad intelectual lo que resulta correcto o verdadero"
+      ],
+      "shadow": [
+        "Incurrir en una rebelión sin objetivo ni dirección",
+        "Frenar su individualidad por querer pasar desapercibido o concentrarse en exceso en los deberes",
+        "Adoptar un matiz de extremismo en sus posturas mentales"
+      ],
+      "pdf_page": 33
+    },
+    "pisces": {
+      "title": "Sol en Piscis",
+      "summary": "Quien tiene el Sol en Piscis expresa su energía creativa mediante la sensibilidad y la inspiración, y necesita que se reconozca su naturaleza compasiva y generosa. A raíz de la profunda empatía que siente hacia la vida y las dificultades de los demás, su sentido de la individualidad no presenta contornos claramente definidos.\n\nIrradia un espíritu compasivo y sanador hacia todo aquel que sufre. Tanto su nivel de vitalidad como su autoexpresión quedan teñidos por los anhelos de su alma, por una vulnerabilidad intensa y por el estado que atraviesa su mundo interior.",
+      "keywords": [
+        "compasión",
+        "sensibilidad",
+        "inspiración",
+        "empatía",
+        "vida interior"
+      ],
+      "light": [
+        "Canalizar la creatividad con profunda sensibilidad e inspiración",
+        "Irradiar una disposición compasiva, generosa y curativa hacia quienes sufren",
+        "Conectar empáticamente con las vivencias de los demás"
+      ],
+      "shadow": [
+        "Contornos difusos o poco definidos en su sentido de la individualidad",
+        "Vulnerabilidad abrumadora frente a las tensiones externas y el estado de su vida interior"
+      ],
+      "pdf_page": 33
+    }
+  }
+}

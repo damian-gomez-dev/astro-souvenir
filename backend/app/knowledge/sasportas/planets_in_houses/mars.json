@@ -1,0 +1,446 @@
+{
+  "planet": "mars",
+  "planet_es": "Marte",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "Marte y Aries a través de las casas",
+    "pdf_pages": [48, 61]
+  },
+  "intro": {
+    "summary": "Howard Sasportas aborda el simbolismo de Marte contrastando sus dos raíces mitológicas: el Ares griego y el Marte romano. Mientras Ares encarnaba la furia ciega, la discordia y la brutalidad torpe —a menudo derrotado, ridiculizado o encerrado en una vasija, imagen de la ira reprimida—, el Marte romano era honrado junto a las deidades del honor y la virtud como fuerza primaveral, generativa y de crecimiento. Esta dualidad revela que la agresión posee tanto un rostro destructivo como una función vital indispensable.\n\nEn términos psicológicos, la «agresión sana» es el empuje natural de todo organismo vivo para expresarse, crecer, defender su territorio, conquistar independencia, tomar decisiones propias y superar obstáculos. Según la casa que ocupe en la carta natal, Marte señala el ámbito donde la persona necesita afrontar la vida de frente, asumir riesgos y afirmar su iniciativa y libertad.\n\nAl mismo tiempo, esa misma área puede volverse propensa a la beligerancia, la impaciencia, la competencia desmedida, los accidentes o las luchas de poder. Cuando la energía marciana queda «embotellada» o reprimida en una casa, suele transformarse en sensación de impotencia, desvalimiento y depresión, o bien manifestarse atrayendo el enojo de los demás.",
+    "keywords": [
+      "agresión sana",
+      "autoafirmación",
+      "iniciativa",
+      "independencia",
+      "deseo",
+      "coraje",
+      "impulsividad",
+      "conflictos de poder"
+    ],
+    "sign_analogy": "Tener a Aries en la cúspide de una casa (o contenido dentro de ella) se interpreta de manera análoga a Marte en esa casa: indica un terreno que exige coraje y energía para desplegar el propio potencial, y al cual conviene acudir para reactivarse cuando el ánimo decae. Asimismo, existe un vínculo dinámico entre la casa con Aries y la casa donde se ubica Marte como su regente. Aunque la tradición asigna a Marte la corregencia de Escorpio, Sasportas considera que Plutón es el único regente adecuado de ese signo."
+  },
+  "houses": {
+    "1": {
+      "title": "Marte en la Primera",
+      "summary": "Al igual que el Ares mítico que brotó ya adulto de su madre, en quien tiene a Marte en la casa Uno el enojo, la impetuosidad y los actos tienden a salir disparados antes de que pueda frenarlos. En su faceta más áspera, puede mostrarse impaciente, estallar ante el menor tropiezo y sentir una necesidad constante de demostrar su fuerza, convirtiendo su cuerpo en un campo de batalla o descargando su irritación sobre quien esté cerca.\n\nEn su expresión constructiva, quienes tienen este emplazamiento resultan personas auténticas, espontáneas, francas y estimulantes. Poseen el coraje necesario para sostener sus propias prioridades sin aceptar moldes ajenos, afrontan la vida de frente y prefieren dar el primer paso antes que esperar pasivamente. Desde etapas muy tempranas suele exigírseles firmeza, empuje, espíritu combativo e independencia para ser dueños de su propio destino.\n\nSi la carta muestra timidez o retraimiento, es señal de que otros factores bloquean esta fuerza. En esos casos, existe el riesgo de caer en manipulaciones sutiles en lugar de expresar abiertamente lo que se busca.",
+      "keywords": [
+        "espontaneidad",
+        "iniciativa directa",
+        "autenticidad",
+        "espíritu combativo",
+        "impaciencia",
+        "autonomía",
+        "descarga física"
+      ],
+      "light": [
+        "Franqueza y autenticidad al defender las propias prioridades sin someterse a mandatos ajenos",
+        "Capacidad de tomar la iniciativa y encarar los desafíos de frente",
+        "Vitalidad y determinación temprana para forjar el propio camino con independencia"
+      ],
+      "shadow": [
+        "Reacciones coléricas o impulsivas que estallan ante obstáculos menores",
+        "Necesidad compulsiva de exhibir poder o imponerse sobre el entorno",
+        "Somatización de la tensión contenida o manipulación encubierta cuando la energía se reprime"
+      ],
+      "growth_advice": "Canalizar la tensión y la ira de forma constructiva mediante ejercicio físico regular, deportes o disciplinas corporales y marciales, y animarse a pedir de modo directo lo que se desea.",
+      "aspect_notes": "Su intensidad se nota más en signos de fuego, aunque incluso en signos de agua como Cáncer o Piscis la persona hace sentir con fuerza su presencia, hable o no. Si quien tiene este emplazamiento parece tímido o retraído, conviene revisar otros aspectos de la carta que inhiben su expresión.",
+      "conditional_notes": [
+        {
+          "label": "Marte en signo de fuego",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mars",
+            "element": "fire"
+          },
+          "text": "Cuando Marte en la Casa I se encuentra en un signo de fuego, su intensidad, empuje y presencia combativa se perciben de manera aún más notoria y directa."
+        },
+        {
+          "label": "Marte en signo de agua",
+          "condition": {
+            "type": "planet_in_element",
+            "planet": "mars",
+            "element": "water"
+          },
+          "text": "Incluso cuando Marte en la Casa I se ubica en un signo de agua (como Cáncer o Piscis), la persona hace sentir con fuerza su presencia en el entorno, hable o no."
+        }
+      ],
+      "pdf_page": 50
+    },
+    "2": {
+      "title": "Marte en la Segunda",
+      "summary": "En la casa de los recursos y los valores, Marte impulsa a actuar con audacia, empuje y autoafirmación para conseguir dinero y bienes materiales. Quien tiene esta posición suele estar dispuesto a asumir riesgos para obtener aquello que desea con intensidad, aunque una actitud demasiado precipitada, brusca o impaciente puede terminar jugándole en contra.\n\nA diferencia de Venus en la Segunda —que seduce y persuade para atraer lo que busca—, Marte opera bajo la consigna de querer las cosas de inmediato. Si no toma la iniciativa de salir a conquistarlas por sus propios medios, puede caer en reclamos insistentes hacia los demás o descargar su frustración contra objetos materiales durante una discusión.\n\nEn su dimensión positiva, estas personas cuentan con valiosos recursos internos basados en la valentía y el espíritu emprendedor, y están preparadas para defender lo que valoran. Para ellas, el dinero y las posesiones funcionan como pruebas tangibles de su fuerza: al demostrar cuán capaces son de movilizarse en el mundo material, en el fondo buscan confirmar su vitalidad y su existencia individual.",
+      "keywords": [
+        "ambición material",
+        "deseo inmediato",
+        "iniciativa económica",
+        "valoración propia",
+        "riesgo",
+        "vitalidad",
+        "impulsividad"
+      ],
+      "light": [
+        "Coraje y empuje emprendedor para generar recursos y abrirse paso en lo material",
+        "Firmeza para defender aquello que se valora y sostener convicciones prácticas",
+        "Capacidad de transformar el deseo en acción productiva que reafirma la propia vitalidad"
+      ],
+      "shadow": [
+        "Impaciencia y precipitación que sabotean las metas económicas o materiales",
+        "Exigencia infantil o reclamo constante hacia otros cuando no se toma iniciativa propia",
+        "Descarga de agresividad sobre objetos o competitividad feroz por posesiones"
+      ],
+      "growth_advice": "Poner el coraje y la iniciativa al servicio de construir y proteger lo que realmente se valora, evitando la prisa destructiva y la dependencia de que otros satisfagan el deseo.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 51
+    },
+    "3": {
+      "title": "Marte en la Tercera",
+      "summary": "Quien tiene a Marte en la casa Tres afirma su poder y vitalidad mediante la palabra, las opiniones, el conocimiento y el intercambio de ideas. Su tarea consiste en animarse a expresar lo que piensa con franqueza, aunque procurando cultivar el tacto para evitar choques innecesarios. Si por temor a parecer grosera reprime lo que siente tras suspiros o indirectas, la presión acumulada termina estallando de golpe.\n\nSuele poseer una mente ágil, respuestas veloces, un intelecto agudo y un vocabulario contundente capaz de movilizar a otros, aunque a veces abrume al interlocutor o discuta tanto con ideas ajenas como con las propias. Se apasiona con facilidad por temas nuevos y siente la necesidad de hablar o escribir sobre lo que la entusiasma; poner sus enojos por escrito puede resultar muy terapéutico.\n\nEn la infancia, el impulso de autoafirmación suele desarrollarse a través de roces y luchas de poder con hermanos, docentes o vecinos, con tendencia a culpar a otros cuando se la sorprende en falta. Debido a su sistema nervioso inquieto y tenso, conviene extremar la prudencia al viajar y descargar el exceso de energía mediante el deporte o tareas mecánicas y manuales.",
+      "keywords": [
+        "mente aguda",
+        "franqueza verbal",
+        "debate",
+        "tensión nerviosa",
+        "conflictos con hermanos",
+        "iniciativa intelectual",
+        "tacto"
+      ],
+      "light": [
+        "Rapidez mental, lucidez y fuerza expresiva capaz de impulsar a otros a la acción",
+        "Capacidad de investigar y defender ideas con entusiasmo y convicción",
+        "Alivio creativo de tensiones mediante la escritura, el deporte o el trabajo manual"
+      ],
+      "shadow": [
+        "Agresividad verbal, discusiones constantes o tendencia a imponer ideas sin escuchar",
+        "Acumulación de reproches no dichos que luego explotan de manera brusca",
+        "Desplazamiento de culpas hacia el entorno, nerviosismo al desplazarse y uso hiriente del intelecto"
+      ],
+      "growth_advice": "Expresar pensamientos y enojos a tiempo y con tacto, descargar la inquietud nerviosa en actividades físicas o manuales, y asumir responsabilidad ética por el filo de las propias palabras.",
+      "aspect_notes": "Más allá de los aspectos que forme Marte en la carta, la persona decide en última instancia si emplea su mente incisiva de modo constructivo o destructivo; el tacto actúa como el principal equilibrador cuando la expresión resulta difícil.",
+      "conditional_notes": [],
+      "pdf_page": 51
+    },
+    "4": {
+      "title": "Marte en la Cuarta (Aries en el IC)",
+      "summary": "Lo que habita en la cuarta casa suele permanecer oculto, pero tarde o temprano la energía de Marte en este sector reclama salir a la superficie. Al principio puede manifestarse como ira reprimida que irrumpe de golpe con fuerza volcánica; sin embargo, cuando la persona logra reconocer, elaborar e integrar esa agresividad, descubre una vitalidad profunda y una capacidad expresiva genuina que vivifica toda su existencia.\n\nMientras mucha gente busca descansar al llegar a casa, quien tiene a Marte en la Cuarta suele activarse justamente en el ámbito doméstico y familiar, donde despliega tanto su empuje emprendedor como sus rasgos más dominantes. Si contiene su frustración en el trabajo o ante el mundo externo, corre el riesgo de descargarla sobre los seres queridos en el hogar, aunque también puede canalizarla mediante arreglos físicos, jardinería o bricolaje.\n\nEn el trasfondo familiar suele aparecer la vivencia de un progenitor —a menudo el padre— percibido como poderoso, dominante, discutidor o potencialmente violento, frente al cual hubo que luchar para conquistar autonomía. Con frecuencia proviene de una estirpe de gran resistencia y siente prisa por fundar su propio hogar para autodefinirse más allá de la tradición familiar, liberando reservas creativas que a veces florecen plenamente en la segunda mitad de la vida.",
+      "keywords": [
+        "ira oculta",
+        "dinámica familiar",
+        "autonomía del origen",
+        "vitalidad interior",
+        "empuje doméstico",
+        "resiliencia",
+        "energía reprimida"
+      ],
+      "light": [
+        "Gran resistencia interna y capacidad de reconstruirse tras las crisis familiares",
+        "Energía activa para transformar el hogar, emprender reformas y sostener la vida privada",
+        "Vitalidad profunda e intacta que emerge al integrar los impulsos ocultos"
+      ],
+      "shadow": [
+        "Erupciones súbitas de rabia contenida o desplazamiento de enojos laborales sobre la familia",
+        "Luchas de poder en la convivencia o conductas autoagresivas y accidentes domésticos",
+        "Sensación de estar sometido a mandatos paternos o familiares que retrasan la propia libertad"
+      ],
+      "growth_advice": "Traer a la conciencia las tensiones y enojos enterrados para canalizarlos de manera creativa, diferenciándose de los modelos familiares para preguntarse con libertad qué desea construir por cuenta propia.",
+      "aspect_notes": "Aries en el IC o en la casa Cuatro se lee de forma equivalente a Marte en este emplazamiento, acentuando la necesidad de definirse por derecho propio más allá de las tradiciones de origen.",
+      "conditional_notes": [
+        {
+          "label": "Aries en el IC o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "aries",
+            "house": 4
+          },
+          "text": "Tener a Aries en el IC o en la Casa IV se interpreta de manera equivalente a Marte en este emplazamiento, acentuando la necesidad de autodefinirse por derecho propio más allá de las tradiciones familiares de origen."
+        }
+      ],
+      "pdf_page": 52
+    },
+    "5": {
+      "title": "Marte en la Quinta",
+      "summary": "En la casa del juego, el romance y la creatividad, Marte imprime una enorme competitividad y el deseo de destacarse con intensidad. Quien tiene este emplazamiento no se conforma con participar a medias: necesita volcar el corazón entero en lo que hace y dejar un sello personal inconfundible. Incluso cuando su obra artística no alcance fama universal, el acto mismo de crear desde adentro fortalece su identidad, poder y vitalidad.\n\nSuele sentir atracción por deportes competitivos que implican riesgo, osadía o gran desgaste físico, y traslada ese mismo ímpetu apasionado al terreno amoroso, buscando romances intensos que enciendan pasiones arrolladoras. No obstante, esa misma vehemencia puede intimidar a posibles parejas si resulta abrumadora.\n\nEn relación con los hijos, proyecta en ellos parte de su fuerza marciana: puede sentir gran entusiasmo inicial por formar familia, pero encontrar pesadas las rutinas y renuncias cotidianas frente a sus múltiples intereses personales. Por ello, sus hijos suelen desarrollar muy rápido una voluntad firme y fuerte independencia para afirmarse frente a las exigencias de un progenitor tan intenso.",
+      "keywords": [
+        "competitividad",
+        "creatividad apasionada",
+        "romance intenso",
+        "deportes de riesgo",
+        "autoexpresión",
+        "entusiasmo",
+        "relación con hijos"
+      ],
+      "light": [
+        "Entusiasmo contagioso y vitalidad creativa que deja huella personal en cada obra",
+        "Valentía y entrega total en el juego, el deporte y la expresión artística",
+        "Pasión romántica viva que aporta dinamismo y calidez al vínculo"
+      ],
+      "shadow": [
+        "Competitividad excesiva y dificultad para aceptar la derrota en juegos o amores",
+        "Intensidad afectiva que puede asustar o desgastar rápidamente las relaciones",
+        "Impaciencia ante los sacrificios diarios de la crianza o choques de voluntad con los hijos"
+      ],
+      "growth_advice": "Disfrutar del impulso creador, lúdico y amoroso con entrega genuina, aprendiendo a moderar el afán de ganar a toda costa y a respetar el espacio y la autonomía de parejas e hijos.",
+      "aspect_notes": "La duración de la llama romántica o la facilidad con que el entusiasmo salte hacia otro interés o persona dependen en gran medida del signo donde se halle Marte y de los aspectos que reciba.",
+      "conditional_notes": [],
+      "pdf_page": 53
+    },
+    "6": {
+      "title": "Marte en la Sexta",
+      "summary": "Sasportas ilustra este emplazamiento comparando al Ares griego con el Marte romano en la vida cotidiana, el trabajo y la salud. En su vertiente más cruda, la persona encara las tareas diarias como un torbellino apurado, descarga frustraciones sobre el entorno o sobre su propio cuerpo, y atrae agotamiento, dolores de cabeza o accidentes por temeridad. En la Sexta, las emociones reprimidas se graban con fuerza en lo físico y buscan salida para no generar cortocircuitos.\n\nEn su expresión constructiva, en cambio, cada tarea pequeña se convierte en un reflejo del orgullo personal: cuida los detalles con esmero, disfruta aprender habilidades nuevas y encuentra gran satisfacción al dominar labores exigentes. Reconoce en el cuerpo el vehículo principal para expresar su fuerza, por lo que tiende a mantenerlo entrenado y en forma, evitando caer en obsesiones.\n\nEn lo laboral suele ser muy autosuficiente, impaciente con compañeros y reacio a aceptar jefes, por lo que a menudo prospera trabajando de modo independiente o liderando su área. Aun así, puede entusiasmarse con proyectos compartidos cuando hay sintonía, y suele defender con firmeza los derechos de colegas, trabajadores o animales frente a injusticias.",
+      "keywords": [
+        "ética de trabajo",
+        "autosuficiencia",
+        "salud física",
+        "somatización",
+        "destreza práctica",
+        "roces laborales",
+        "defensa de causas"
+      ],
+      "light": [
+        "Orgullo artesanal, eficacia y placer al dominar tareas difíciles y adquirir nuevas destrezas",
+        "Cuidado activo de la condición física como canal para expresar energía y poder personal",
+        "Firmeza para luchar por condiciones justas para compañeros, trabajadores o animales"
+      ],
+      "shadow": [
+        "Prisa temeraria, agotamiento y propensión a cefaleas o accidentes por tensión acumulada",
+        "Impaciencia y tendencia a avasallar a colaboradores o chocar con superiores",
+        "Descarga de irritabilidad en las rutinas domésticas o cuidado corporal obsesivo"
+      ],
+      "growth_advice": "Canalizar el empuje cotidiano hacia la maestría práctica y el cuidado saludable del cuerpo, cultivando paciencia en el trabajo en equipo o eligiendo tareas con margen de autonomía.",
+      "aspect_notes": "Bien aspectado, Marte en la Sexta suele expresarse como el Marte romano (dedicación cuidadosa, disciplina y defensa justa). Los aspectos tensos —sobre todo ángulos difíciles con el Sol, Júpiter, Urano o Plutón— tienden a manifestarse, al menos al inicio, como el Ares griego (precipitación, choques y desgaste corporal).",
+      "conditional_notes": [
+        {
+          "label": "Marte bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mars",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Marte en la Casa VI está armónicamente aspectado, tiende a expresarse como el Marte romano: con dedicación cuidadosa en las tareas cotidianas, disciplina práctica y defensa justa."
+        },
+        {
+          "label": "Marte en aspecto tenso",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mars",
+            "nature": "tense"
+          },
+          "text": "Cuando Marte en la Casa VI recibe aspectos tensos —especialmente ángulos difíciles con el Sol, Júpiter, Urano o Plutón—, suele manifestarse inicialmente como el Ares griego, con precipitación, choques laborales y desgaste corporal."
+        }
+      ],
+      "pdf_page": 54
+    },
+    "7": {
+      "title": "Marte en la Séptima",
+      "summary": "En la casa de las asociaciones, Marte genera una intensa urgencia por definir la propia identidad y conquistar poder personal a través del vínculo con otros. Quien tiene este emplazamiento puede precipitarse en compromisos o matrimonios impulsado por la pasión sexual inicial o por el deseo de escapar de un entorno familiar opresivo, descubriendo luego que los juegos de poder persisten aun cuando la atracción primera se atenúa.\n\nAlgunas personas se acercan con tal ímpetu que intimidan a los demás; otras, en cambio, proyectan su Marte en parejas osadas, dinámicas y decididas que las liberen de tomar decisiones propias, aunque con el tiempo terminen resintiendo ese carácter autoritario y luchando por recuperar el poder cedido. También existe la tendencia a descargar irritación sobre los seres más cercanos o a provocar sutilmente el enojo ajeno para justificar el propio, junto a una necesidad recurrente de confirmar que el otro las valora.\n\nSin embargo, este emplazamiento no condena a relaciones conflictivas: en su mejor expresión da lugar a vínculos vivos y estimulantes donde ambos se impulsan mutuamente sin perder la libertad personal, y convierte al nativo en un defensor leal de quien sufre acusaciones injustas.",
+      "keywords": [
+        "dinámica de pareja",
+        "luchas de poder",
+        "proyección marciana",
+        "vínculos estimulantes",
+        "compromiso impulsivo",
+        "defensa del otro",
+        "libertad relacional"
+      ],
+      "light": [
+        "Relaciones vivaces y estimulantes donde ambos miembros se desafían positivamente",
+        "Capacidad de sostener un vínculo apasionado respetando la libertad individual",
+        "Lealtad valiente para defender a la pareja o a terceros ante injusticias"
+      ],
+      "shadow": [
+        "Compromisos apresurados por pasión o huida familiar que derivan en pugnas de control",
+        "Proyección de la propia iniciativa en parejas dominantes seguida de resentimiento",
+        "Provocación sutil de peleas para justificar descargas de ira sobre los seres queridos"
+      ],
+      "growth_advice": "Asumir la propia fuerza y toma de decisiones en lugar de delegarlas en la pareja, construyendo acuerdos donde la franqueza y el dinamismo convivan con la libertad mutua.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 55
+    },
+    "8": {
+      "title": "Marte en la Octava",
+      "summary": "Quien tiene a Marte en la casa Ocho cobra vitalidad en empresas compartidas donde puede entregarse y recibir con intensidad. Aquí la energía marciana suele operar con mayor sutileza que en otras casas, aunque la impulsividad puede llevar a meterse en negocios financieros apresurados. Algunas personas sienten virtud defendiendo con ardor sus valores e intentando convencer a otros, mientras otras pueden verse tentadas a apropiarse de recursos ajenos.\n\nDonde más se percibe este emplazamiento es en la intimidad sexual. Lejos de ser una mera descarga física, la sexualidad suele vivirse como un terreno apasionado de conquista y afirmación de poder e identidad, donde Marte busca llevar las riendas o salir victorioso. Si aparece culpa o ambivalencia, puede culpar al otro de haberlo empujado a situaciones que inconscientemente contribuyó a generar.\n\nPsicológicamente, la persona suele confrontar pasiones intensas y emociones oscuras —lujuria, envidia, celos o codicia— tanto propias como ajenas, además de mostrar una tenacidad casi detectivesca para indagar secretos cuando percibe algo turbio. Ante crisis profundas, muertes o transformaciones vitales, responde con fiereza sin entregarse con docilidad.",
+      "keywords": [
+        "sexualidad intensa",
+        "recursos compartidos",
+        "transformación",
+        "investigación profunda",
+        "celos y poder",
+        "cooperación",
+        "esoterismo"
+      ],
+      "light": [
+        "Entrega apasionada y capacidad de revitalizarse en proyectos cooperativos profundos",
+        "Persistencia aguda e investigadora para sacar a la luz verdades ocultas",
+        "Coraje para enfrentar crisis y atravesar transformaciones psicológicas sin rendirse"
+      ],
+      "shadow": [
+        "Disputas por dinero compartido, herencias, impuestos o sociedades financieras imprudentes",
+        "Vivencia de la intimidad como contienda de dominio o evasión de culpa responsabilizando al otro",
+        "Proyección de la propia ira en experiencias ocultistas que luego se sienten persecutorias"
+      ],
+      "growth_advice": "Transmutar los deseos primarios, celos y luchas de control en una cooperación honesta y consciente, afrontando las transformaciones profundas con responsabilidad propia.",
+      "aspect_notes": "Un Marte mal aspectado puede anunciar conflictos con la pareja por bienes comunes, litigios por herencias, roces fiscales o problemas con socios ambiciosos. La capacidad de sublimar las emociones más crudas depende mucho de los aspectos: si hay ángulos tensos con los planetas exteriores, resulta urgente reencauzar esa fuerza por vías constructivas.",
+      "conditional_notes": [
+        {
+          "label": "Marte mal aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mars",
+            "nature": "tense"
+          },
+          "text": "Cuando Marte en la Casa VIII recibe aspectos tensos, puede anunciar conflictos con la pareja por bienes comunes, litigios por herencias, roces fiscales o problemas con socios ambiciosos. Especialmente si existen ángulos difíciles con los planetas exteriores, resulta urgente sublimar y reencauzar esa fuerza por vías constructivas."
+        }
+      ],
+      "pdf_page": 56
+    },
+    "9": {
+      "title": "Marte en la Novena",
+      "summary": "En la casa de las creencias, la filosofía, los viajes largos y los estudios superiores, Marte convierte la búsqueda de sentido en una verdadera cruzada. Quien tiene este emplazamiento no solo busca lo divino o la verdad: suele salir a cazarlos con convicciones férreas, defendiendo su visión del mundo con fervor proselitista. A veces moldea una idea de Dios o de una ley superior a su propia imagen para legitimar sus pasiones, o bien se enoja directamente con lo divino cuando las cosas no marchan como exige.\n\nSiente un fuerte impulso hacia la aventura y los viajes, pudiendo armar el equipaje y partir de manera repentina. También puede experimentar intensa atracción por personas extranjeras, culturas lejanas o experiencias que amplíen sus horizontes mentales.\n\nEn el plano académico y vocacional, adquirir conocimiento profundo de ciertas disciplinas le otorga autoridad y poder, aunque a veces proyecte rivalidad sobre universidades o profesores. Tiende a inclinarse por ocupaciones donde pueda predicar, enseñar, escribir, editar, dirigir o destacarse en deportes competitivos; en el plano cotidiano, suele señalar vínculos intensos o polémicos con la familia política.",
+      "keywords": [
+        "convicciones férreas",
+        "fanatismo ideológico",
+        "viajes impulsivos",
+        "educación superior",
+        "búsqueda de sentido",
+        "predicación",
+        "parientes políticos"
+      ],
+      "light": [
+        "Entusiasmo intelectual y valentía para explorar culturas lejanas y ampliar horizontes",
+        "Capacidad de enseñar, escribir o liderar defendiendo ideales con fuerza y convicción",
+        "Dominio profundo de conocimientos especializados que brindan autoridad genuina"
+      ],
+      "shadow": [
+        "Intolerancia dogmática y celo de cruzado convencido de poseer la única verdad",
+        "Justificación de conductas crueles o impulsivas bajo el amparo de una supuesta ley superior",
+        "Pugnas con docentes, instituciones académicas o conflictos con parientes políticos"
+      ],
+      "growth_advice": "Poner el ardor filosófico y el deseo de aventura al servicio de la apertura mental y el aprendizaje honesto, sin imponer la propia verdad ni usar ideales elevados para evadir la responsabilidad personal.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 57
+    },
+    "10": {
+      "title": "Marte en la Décima (Aries en el MC)",
+      "summary": "Es uno de los emplazamientos más ambiciosos de la décima casa. Quien lo posee siente la necesidad de ser reconocido como una figura fuerte, enérgica y poderosa, buscando carreras donde esas cualidades brillen y deseando ser recordado por logros notables. En su faceta riesgosa, esa ambición puede volverse despiadada, llevando a trepar a la cima sin reparar en los medios.\n\nDado que la Décima simboliza a la madre —o al progenitor de mayor peso formativo—, los rasgos marcianos suelen transmitirse a través de ese vínculo. En un registro positivo, la madre pudo ser percibida como una figura fuerte y decidida que enseñó a abrirse paso en el mundo; en un clima más conflictivo, como alguien combativo y dominante cuya ira despertaba rechazo o temor.\n\nEsa huella temprana moldea la actitud adulta ante la autoridad: la persona puede ver la sociedad como una arena donde hay que pelear para avanzar, chocar con jefes o buscar la independencia laboral para no someterse. Con frecuencia necesita librar una batalla para emanciparse del control materno, llegando incluso a invertir los roles y dirigir la vida de su madre. Son recomendables trabajos con liderazgo, iniciativa y autonomía.",
+      "keywords": [
+        "ambición profesional",
+        "liderazgo",
+        "autonomía laboral",
+        "figura materna",
+        "choques con autoridad",
+        "reconocimiento público",
+        "competencia"
+      ],
+      "light": [
+        "Gran determinación, empuje y capacidad de liderazgo para alcanzar metas visibles",
+        "Iniciativa emprendedora para abrirse camino con autonomía y coraje profesional",
+        "Integración de un modelo de fortaleza que impulsa a dejar una huella honorable"
+      ],
+      "shadow": [
+        "Ambición desmedida que justifica cualquier medio para llegar a la cima",
+        "Conflictos recurrentes con jefes, figuras de autoridad y estructuras jerárquicas",
+        "Luchas de control no resueltas con la madre o visión hostil del mundo público"
+      ],
+      "growth_advice": "Dirigir la ambición hacia obras honorables en roles con margen de liderazgo propio, resolviendo la necesidad de pelear contra la autoridad o de perpetuar disputas con la figura materna.",
+      "aspect_notes": "Cuando Marte en la Décima recibe aspectos difíciles, sugiere una relación temprana turbulenta con la madre (vivida como ambiciosa o peleadora) y posteriores problemas con jefes y autoridades. Asimismo, si Aries ocupa el MC o la Décima, la posición por casa de Marte muestra qué cualidades exhibe la persona en público.",
+      "conditional_notes": [
+        {
+          "label": "Marte en aspecto tenso",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mars",
+            "nature": "tense"
+          },
+          "text": "Cuando Marte en la Casa X recibe aspectos difíciles, sugiere una relación temprana turbulenta con la madre —vivida como ambiciosa o peleadora— y posteriores roces con jefes y figuras de autoridad."
+        },
+        {
+          "label": "Aries en el MC o Casa X",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "aries",
+            "house": 10
+          },
+          "text": "Cuando Aries ocupa el Medio Cielo o la Casa X, la posición por casa de Marte indica qué cualidades de coraje, iniciativa y poder exhibe la persona en el ámbito público."
+        }
+      ],
+      "pdf_page": 58
+    },
+    "11": {
+      "title": "Marte en la Undécima",
+      "summary": "En la casa Once, la energía, la pasión y el deseo de autoafirmación buscan cauce a través de amistades, grupos y proyectos colectivos. Sin embargo, este emplazamiento plantea un dilema central: unir la esencia individualista y autónoma de Marte con la mentalidad grupal. Aunque la persona defienda con elocuencia el trabajo en equipo, suele costarle adaptarse a las normas del grupo o ceder en sus ideas.\n\nDentro de comunidades unidas por ideales afines es frecuente que estallen disputas ásperas: cuando la identificación grupal amenaza la autonomía personal, Marte irrumpe para diferenciarse, escindirse o imponer su estilo. Al mismo tiempo, posee un notable talento para movilizar a otros hacia la acción y abrazar causas sociales en defensa de quienes considera oprimidos, cuidando que su espíritu combativo no cause más daño que beneficio y evitando ampararse en la masa para hacer lo que no haría a solas.\n\nEn el plano de la amistad personal se repite la dualidad: puede ser el primero en salir a defender a un amigo, pero también el primero en atacarlo o romper el vínculo en nombre de su independencia, oscilando entre intentar dirigir la vida de sus amistades o sentir que ellas intentan manipularlo.",
+      "keywords": [
+        "dinámica grupal",
+        "autonomía vs pertenencia",
+        "causas sociales",
+        "movilización colectiva",
+        "amistades intensas",
+        "metas de vida",
+        "liderazgo en equipo"
+      ],
+      "light": [
+        "Capacidad para movilizar grupos hacia la acción y luchar por causas solidarias",
+        "Valentía para salir en defensa leal de los amigos cuando enfrentan dificultades",
+        "Claridad y determinación para perseguir metas e ideales personales junto a otros"
+      ],
+      "shadow": [
+        "Disputas y rupturas dentro de grupos cuando se busca imponer el propio criterio",
+        "Beligerancia de cruzado que perjudica la causa o dilución de la responsabilidad en la masa",
+        "Actitud despótica con amistades o suspicacia frente a supuestos intentos de control ajeno"
+      ],
+      "growth_advice": "Aprender a colaborar con otros en pos de un objetivo común sin perder la individualidad, manteniendo la responsabilidad personal dentro del grupo y respetando la autonomía de las amistades.",
+      "aspect_notes": "Los aspectos muestran el grado de armonía en el compromiso grupal: bien aspectado, aporta gran claridad para concretar metas. Si Júpiter o Neptuno forman aspectos difíciles, pueden nublar el juicio generando objetivos irreales o dispersión de energía; en tanto que Saturno o Plutón en aspecto señalan obstáculos que deberá aprender a sortear.",
+      "conditional_notes": [
+        {
+          "label": "Marte bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mars",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Marte en la Casa XI está bien aspectado, favorece un compromiso grupal armónico y aporta gran claridad y determinación para concretar metas."
+        },
+        {
+          "label": "Marte en aspecto tenso",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "mars",
+            "nature": "tense"
+          },
+          "text": "Cuando Marte en la Casa XI recibe aspectos difíciles —sobre todo de Júpiter o Neptuno—, puede nublar el juicio generando objetivos irreales o dispersión de energía; en tanto que los aspectos tensos con Saturno o Plutón señalan obstáculos que deberá aprender a sortear."
+        }
+      ],
+      "pdf_page": 59
+    },
+    "12": {
+      "title": "Marte en la Duodécima",
+      "summary": "Es la ubicación más cambiante y paradójica de Marte: por momentos irrumpe con enorme fuerza pública y grandes logros, mientras que otras veces parece invisible o se oculta tras distintas máscaras, adoptando cierta esquivez neptuniana. Con frecuencia la agresión se disfraza de insatisfacción vaga y pasiva, o adopta el papel de quien se queja sin cesar sin hacer nada concreto hasta lograr que otra persona estalle y exprese la rabia por él.\n\nQuien tiene este emplazamiento puede negar conscientemente su enojo y, al mismo tiempo, albergar fantasías violentas o actuar las emociones reprimidas de su entorno, terminando envuelto en batallas ajenas. También es capaz de actuar de modo encubierto o proyectar su hostilidad dentro de instituciones como hospitales, prisiones o centros de servicio.\n\nEn su cara luminosa, logra afirmar su poder consagrando la voluntad a otra persona o a una causa superior: puede competir al más alto nivel y, con la misma elegancia, hacerse a un lado para ayudar a otros bajo una ética de servicio colectivo. No obstante, debe vigilar que esa renuncia a la responsabilidad personal no derive en obediencias ciegas, conductas escapistas o agotamiento por sentir que nunca hace lo suficiente.",
+      "keywords": [
+        "agresión encubierta",
+        "entrega desinteresada",
+        "inconsciente",
+        "escapismo",
+        "actuación de conflictos ajenos",
+        "instituciones",
+        "servicio"
+      ],
+      "light": [
+        "Capacidad noble de poner la propia fuerza y voluntad al servicio de otros o de un fin mayor",
+        "Elegancia para ceder el protagonismo y ayudar desinteresadamente cuando corresponde",
+        "Potencial oculto para logros sobresalientes cuando la energía inconsciente se encauza"
+      ],
+      "shadow": [
+        "Queja pasiva, enojo reprimido que estalla de forma súbita o fantasías destructivas",
+        "Tendencia a librar peleas ajenas o abdicar de la responsabilidad personal tras un ideal",
+        "Evasión de la vida mediante conductas escapistas, autodestructivas o activismo incesante por vacío"
+      ],
+      "growth_advice": "Explorar activamente los sueños y motivaciones inconscientes para reconocer la propia ira y dirigir la fuerza combativa de manera directa y consciente, evitando el escapismo y asumiendo la responsabilidad personal.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 60
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "primary_planet": "venus",
+  "source": {
+    "author": "Sue Tompkins",
+    "title": "Los Aspectos en Astrología",
+    "chapter": "Aspectos de Venus"
+  },
+  "pairs": {
+    "venus_mars": {
+      "title": "Venus – Marte",
+      "core": "En cualquier contacto entre Venus y Marte, Marte aporta vigor y empuje al principio venusino, mientras que Venus suaviza la energía marciana. Quienes poseen esta combinación suelen irradiar encanto, calidez, sensualidad natural y un fuerte magnetismo personal. En el plano creativo, destaca por la capacidad de materializar lo bello mediante trabajos manuales, el manejo de telas, colores y diseño, o bien en el canto, la música y la actuación, con frecuente inclinación a competir artísticamente y luchar por ganarse la vida a través de su talento y por cuestiones económicas.\n\nEn el terreno afectivo, estas personas necesitan vínculos emocional y sexualmente vivos, con afecto explícito, calor y franqueza; un mero compañerismo amable no les basta para sentirse plenas. Suelen enamorarse con facilidad, rehúyen la soledad prolongada y muestran una actitud directa, honesta y poco reprimida ante el cuerpo y la sexualidad. Al mismo tiempo, el amor, el deseo y el conflicto pueden entrelazarse con fuerza desde edades tempranas, haciendo que la dinámica de atracción y disputa («lucha de sexos») aporte intensidad a su vida sentimental.",
+      "conjunction": "Comparte con los aspectos armónicos una notable destreza social: la persona sabe cuándo y cómo mostrarse asertiva y cuándo cooperar, sin renunciar por ello a sus propios principios.",
+      "harmonious": "Suelen describir a personas que aprecian profundamente los talentos creativos o los cultivan como afición o distracción. Además, otorgan una habilidad especial para desenvolverse socialmente, equilibrando la asertividad con la cooperación sin perder sus principios.",
+      "tense": "Acostumbran a ser los más productivos en el plano creativo efectivo, impulsando a realizar obras concretas. En lo relacional, suelen generar mayor competitividad con el propio sexo —a menudo heredada de rivalidades tempranas por el afecto en el hogar— e impulsividad afectiva («enamórate deprisa y arrepiéntete despacio»), con propensión a matrimonios tempranos, asuntos extramatrimoniales o triángulos amorosos ante el temor de quedar solos. También pueden manifestar falta de tacto o brusquedad si predomina Marte, dificultad para dosificar la asertividad frente a la pasividad en los vínculos íntimos y tendencia a confundir el amor con la lujuria o la amistad con la pasión.",
+      "keywords": [
+        "magnetismo personal",
+        "sensualidad",
+        "creatividad manual",
+        "competitividad afectiva",
+        "asertividad",
+        "pasión"
+      ],
+      "light": [
+        "Combinar calidez, encanto y vigor para expresar los sentimientos y el deseo sexual de forma directa y sin tapujos.",
+        "Convertir la energía en belleza tangible mediante trabajos manuales, diseño, textiles, música o artes escénicas.",
+        "Defender activamente los propios valores, el arte y la capacidad de generar recursos sin perder la cordialidad."
+      ],
+      "shadow": [
+        "Confundir el amor con la lujuria o la amistad con la pasión, precipitándose en compromisos impulsivos o triángulos amorosos.",
+        "Oscilar entre una asertividad brusca o falta de tacto y una pasividad conformista cuando correspondería actuar.",
+        "Convertir las relaciones afectivas y el dinero en un terreno constante de rivalidad, lucha de sexos o disputa."
+      ],
+      "pdf_page": 268
+    },
+    "venus_jupiter": {
+      "title": "Venus – Júpiter",
+      "core": "Esta combinación expande y amplifica el principio venusino, describiendo a personas amables, generosas, caritativas y con gran facilidad para disfrutar de la vida social y de los placeres. Suelen buscar la popularidad y el aprecio general evitando herir a nadie, aunque con el tiempo descubren que el afecto basado solo en agradar resulta superficial; ello suele despertar el interés por valores filosóficos o religiosos, vivencias espirituales e imagen de un Dios compasivo, así como la inclinación hacia profesiones de ayuda a los más desprotegidos.\n\nEn la infancia es habitual haber conocido permisibilidad o ausencia de carencias económicas, lo que en la edad adulta asocia el amor con la abundancia, los obsequios, la comodidad y las parejas exitosas o acomodadas. Existe un ansia intensa de afecto y placer que puede llevar a idealizar en exceso al ser amado, a desear siempre lo que aún no se posee («ciento volando» frente al «pájaro en mano»), a sobrevalorar las apariencias o a proyectar ese ímpetu en parejas de espíritu juvenil y poco dadas a las responsabilidades. También son frecuentes los vínculos con personas de otras culturas, filosofías o creencias que amplían el horizonte vital.",
+      "conjunction": null,
+      "harmonious": "Aunque son menos propensos a los excesos extremos de esta combinación, mantienen un marcado gusto por la vida social y por llevar una existencia fácil y llena de comodidades, inclinación que a menudo guía sus elecciones vitales.",
+      "tense": "La dificultad principal radica en no saber cuándo frenar respecto al amor, las diversiones o el dinero, pudiendo derivar —si el resto de la carta lo refuerza— en hedonismo, excesos y superficialidad. En los vínculos aparece con fuerza la expectativa de «si te amo te lo consiento todo y si me amas me colmarás de regalos»; aunque el dinero tienda a llegar con facilidad pese al despilfarro, las circunstancias suelen obligar a aprender que «no todo es oro lo que reluce».",
+      "keywords": [
+        "expansión afectiva",
+        "generosidad",
+        "placer",
+        "abundancia",
+        "popularidad",
+        "búsqueda de sentido"
+      ],
+      "light": [
+        "Irradiar calidez, bondad y generosidad genuina, apoyando con altruismo a quienes lo necesitan.",
+        "Ampliar los horizontes culturales, filosóficos o espirituales a través de relaciones enriquecedoras y diversas.",
+        "Disfrutar de la vida social, la riqueza de sentimientos y el bienestar material con entusiasmo y gratitud."
+      ],
+      "shadow": [
+        "Perder la medida en el placer, el gasto o el afecto, cayendo en la indulgencia excesiva y la superficialidad.",
+        "Decepcionarse continuamente de la pareja real por perseguir ideales desproporcionados o el atractivo de lo inalcanzable.",
+        "Sobrevalorar las apariencias, el estatus o los regalos como sustitutos del amor auténtico y la autoestima."
+      ],
+      "pdf_page": 273
+    },
+    "venus_saturn": {
+      "title": "Venus – Saturno",
+      "core": "Venus y Saturno vinculan el afecto, la belleza y el valor personal con el límite, el deber, el tiempo y la prueba de realidad. Es frecuente arrastrar desde la infancia problemas de autoestima respecto al propio atractivo o feminidad —ya sea por mensajes contra la vanidad o por haber percibido escasez de cariño paterno y una mezcla de amor y disciplina—, lo que lleva a restar importancia a los elogios o, en compensación, a adoptar una imagen hipercontrolada y perfeccionista. El sujeto suele llegar al mundo sintiéndose poco querido, hipersensible al rechazo y atento a cualquier señal de enfriamiento, exigiendo garantías constantes o disculpándose en exceso, mientras teme amar o quedar atrapado en relaciones desiguales mediante mecanismos de proyección.\n\nCon este contacto, el tiempo y la dedicación se convierten en la medida principal del cariño, y el individuo puede intentar volverse indispensable entregando su tiempo o dinero para sostener el control del vínculo, o bien negar sus propias necesidades de placer y remuneración justa. No obstante, Saturno madura lo que toca: superada la ilusión inicial, la persona desarrolla una gran resistencia afectiva y capacidad para sostener relaciones serias, leales y profundas en los momentos difíciles, así como vocación para profesiones que unen estética, tiempo y acompañamiento terapéutico.",
+      "conjunction": "Al igual que los aspectos inarmónicos, en ocasiones dificulta tanto dar como recibir amor o demostraciones físicas de cariño.",
+      "harmonious": null,
+      "tense": "Al sentirse bloqueada la expresión venusina directa, la persona tiende a apoyarse más en su Luna, atrayendo o buscando vínculos basados en la amabilidad, el cuidado y la protección antes que en el atractivo físico. Aumenta la dificultad para dar y recibir afecto —pese a anhelar intensamente los gestos de cariño y la popularidad, o bien negando la importancia de las relaciones— y se acentúa la asociación entre amor, dinero, tiempo, control o castigo.",
+      "keywords": [
+        "autoestima",
+        "amor serio",
+        "miedo al rechazo",
+        "tiempo y afecto",
+        "resistencia",
+        "control emocional"
+      ],
+      "light": [
+        "Construir compromisos sólidos, leales y realistas que perduran y se profundizan más allá del enamoramiento inicial.",
+        "Transformar la propia vivencia de la soledad en empatía madura y capacidad de sostener emocionalmente a otros.",
+        "Integrar disciplina, oficio y sentido del tiempo en profesiones terapéuticas o vinculadas al cuidado y la estética."
+      ],
+      "shadow": [
+        "Levantarse corazas defensivas por miedo al rechazo y luego lamentar la falta de cercanía, o permanecer en vínculos infelices por temor al cambio.",
+        "Medir el amor en términos de deuda, tiempo, dinero o sacrificio, tratando de controlar al otro volviéndose indispensable.",
+        "Negarse el derecho al placer, a la diversión o a cobrar lo justo por el propio trabajo debido a una baja valoración personal."
+      ],
+      "pdf_page": 276
+    },
+    "venus_uranus": {
+      "title": "Venus – Urano",
+      "core": "El eje central de Venus y Urano reside en conciliar la necesidad de amar y vincularse con un imperioso deseo de espacio, libertad e independencia. Sea cual sea el aspecto, estas personas suelen desprender un magnetismo eléctrico e inusual que atrae a los demás sin esfuerzo. Prefieren relaciones abiertas, estimulantes e inconvencionales, libres de ataduras rutinarias, donde ambas partes permanezcan por libre elección; cuando el vínculo se vuelve previsible o asfixiante, tienden a enamorarse y desenamorarse de forma repentina o a proyectar esta energía en parejas inaccesibles o igualmente celosas de su autonomía.\n\nValoran la sinceridad y la amistad abierta por encima de la aprobación social o la cortesía convencional, apreciando la diversidad humana sin prejuicios, aunque a veces rehúsen dar explicaciones sobre sus sentimientos. Ante el temor latente a ser abandonadas de golpe, pueden adoptar una fachada fría, desapegada o imprevisible que acaba precipitando la ruptura que temían, o buscar emociones intensas que deriven en excesos. Tanto en su forma de vestir como en su expresión artística destacan por una originalidad individualista y poco tradicional.",
+      "conjunction": null,
+      "harmonious": null,
+      "tense": "Quienes tienen cuadratura u oposición suelen sentir un miedo intenso al rechazo y a ser heridos, respondiendo con una actitud indiferente, reservada y algo egocéntrica mientras buscan experimentar ampliamente en lo emocional y sexual. Además, su fuerte necesidad de libertad vuelve especialmente difícil cooperar y transigir con la pareja.",
+      "keywords": [
+        "libertad afectiva",
+        "magnetismo eléctrico",
+        "inconvencionalidad",
+        "originalidad",
+        "desapego",
+        "espacio personal"
+      ],
+      "light": [
+        "Vivir relaciones honestas y estimulantes basadas en la libre elección, el respeto mutuo y la apertura humanitaria.",
+        "Renovar los códigos afectivos y aportar originalidad auténtica en el estilo personal y la creación artística.",
+        "Apreciar a las personas por su singularidad sin prejuicios sociales ni hipocresías."
+      ],
+      "shadow": [
+        "Reaccionar con frialdad aparente o cortes bruscos ante el temor de perder la libertad o ser abandonado.",
+        "Mostrar obstinación rebelde, egocentrismo y rechazo a cooperar o adaptarse a las necesidades de la pareja.",
+        "Buscar excitación constante o huir apenas aparece la rutina, dificultando la continuidad del vínculo."
+      ],
+      "pdf_page": 281
+    },
+    "venus_neptune": {
+      "title": "Venus – Neptuno",
+      "core": "Venus y Neptuno despiertan una sensibilidad extrema hacia la belleza, la música, el arte y la armonía, junto con un rechazo instintivo ante la discordia o la fealdad. En el amor prevalece un romanticismo idealista («enamorados del amor») que anhela la fusión de las almas y una vivencia casi celestial o mística, por lo que a menudo cuesta afrontar las imperfecciones cotidianas de una relación real; ante la desilusión, la persona puede refugiarse en fantasías, relaciones platónicas, votos espirituales, vínculos imaginarios o amores clandestinos. Su credulidad y necesidad de afecto la hacen fácil de seducir, a la vez que puede seducir sutilmente encarnando o buscando imágenes de ensueño.\n\nUno de sus principales desafíos es construir relaciones entre iguales, pues tiende a oscilar entre venerar a una figura inaccesible y rescatar a alguien desvalido —o asumir el papel de víctima— desde un amor compasivo y abnegado, con riesgo de poca discriminación y pérdidas económicas. Posee un don singular para el amor universal, compasivo y altruista hacia toda la humanidad, así como una notable inspiración artística y musical que, al canalizarse conscientemente en obras o profesiones de servicio, alivia las tensiones de sus vínculos personales.",
+      "conjunction": null,
+      "harmonious": "Resulta muy sencillo aceptar a las personas y las relaciones tal como son. Aunque el romanticismo y el idealismo siguen presentes, no existe una exigencia tan rígida ni tanta propensión al autoengaño con la gente, manifestándose además una empatía casi intuitiva capaz de captar el interior de los demás.",
+      "tense": "Falta realismo y las expectativas sobre el amor resultan desmedidas, dificultando aceptar a alguien o algo que no alcance un ideal perfecto y olvidando que toda armonía requiere ensayos imperfectos. Esto puede llevar a evitar el compromiso, a encadenar relaciones huyendo sutilmente cuando se disipa el encanto inicial, o a fingir que todo marcha bien para eludir la desilusión.",
+      "keywords": [
+        "romanticismo",
+        "idealización",
+        "compasión",
+        "inspiración musical",
+        "fantasía",
+        "altruismo"
+      ],
+      "light": [
+        "Expresar un amor compasivo, altruista y desinteresado tanto hacia la humanidad como en vocaciones de servicio.",
+        "Canalizar la sensibilidad por lo bello en la música, las artes o medios creativos que inspiren a otros.",
+        "Transformar el anhelo de perfección en aceptación genuina de uno mismo y de la otra persona."
+      ],
+      "shadow": [
+        "Idealizar en exceso a personas inaccesibles, confundir la fantasía con la realidad o refugiarse en amores clandestinos.",
+        "Quedar atrapado en roles desiguales de salvador y víctima, sacrificio desmedido o poca discriminación afectiva y financiera.",
+        "Evadir los conflictos cotidianos fingiendo armonía o retirándose cuando desaparece el encanto inicial."
+      ],
+      "pdf_page": 285
+    },
+    "venus_pluto": {
+      "title": "Venus – Plutón",
+      "core": "Este contacto une el amor, la belleza y los recursos con la intensidad, el poder y la transformación profunda. Las personas Venus-Plutón poseen un fuerte magnetismo y un don persuasivo —muy afín a la diplomacia— para cautivar y hacer sentir único al interlocutor. Solo les interesan vínculos profundos e intensos («todo o nada») y muestran valor y franqueza para afrontar crisis emocionales, aunque a menudo precipiten estallidos o agobien por su insistencia en llegar al fondo de la relación. Sin embargo, debajo suele latir una autoestima frágil y gran dificultad para soltar a quien pierde interés, generando celos velados, posesividad, amores no correspondidos o triángulos amorosos motivados por el miedo a sentirse atrapados, junto a impulsos sexuales intensos que en ocasiones se remontan a vivencias tempranas donde el sexo se asoció al poder.\n\nEn el plano estético y material, destacan por su talento para regenerar y transformar la apariencia física o reutilizar objetos y ropa usada, encontrando gran afinidad con oficios de maquillaje artístico, peluquería, estética o cirugía plástica. Tanto la belleza como el dinero son percibidos como instrumentos de poder: suelen proteger sus recursos evitando la extravagancia, pero pueden intentar «comprar» afecto, sentirse atraídos por personas poderosas o conservar lazos de dependencia económica para mantener el control.",
+      "conjunction": "Comparte con los aspectos inarmónicos un intenso temor al rechazo que puede llevar a recurrir a maquinaciones e intrigas para obtener o retener el afecto y la atención de los demás, mostrando una insaciabilidad emocional y gran capacidad de manipulación.",
+      "harmonious": null,
+      "tense": "Se intensifica el miedo al rechazo y a que la entrega emocional resulte destructiva, alternando entre el control estrecho con distancia emocional, las intrigas para asegurar afecto y la atracción por vínculos tortuosos, inaccesibles o triángulos amorosos. Las exigencias sexuales tienden a ser muy fuertes, buscando probar la propia potencia y romper tabúes; el reto central consiste en confiar y conceder libertad al otro para comprobar que ama de verdad y no por belleza, sexo, dinero o poder.",
+      "keywords": [
+        "intensidad afectiva",
+        "poder y control",
+        "transformación",
+        "celos",
+        "magnetismo",
+        "crisis vincular"
+      ],
+      "light": [
+        "Afrontar con valentía y honestidad las crisis afectivas para construir vínculos profundos, auténticos y transformadores.",
+        "Regenerar y transformar la estética, las prendas usadas o la imagen personal mediante una gran capacidad de improvisación.",
+        "Usar el encanto y la penetración psicológica de manera diplomática para que los demás se sientan verdaderamente valorados."
+      ],
+      "shadow": [
+        "Temer el rechazo y recurrir a manipulaciones, maquinaciones, celos ocultos o deudas materiales para retener el control.",
+        "Involucrarse en pasiones obsesivas, amores imposibles, triángulos afectivos o ruptura compulsiva de tabúes.",
+        "Incapacidad para soltar vínculos agotados o conceder espacio y libertad a la pareja por desconfianza."
+      ],
+      "pdf_page": 292
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "primary_planet": "mercury",
+  "source": {
+    "author": "Sue Tompkins",
+    "title": "Los Aspectos en Astrología",
+    "chapter": "Aspectos de Mercurio"
+  },
+  "pairs": {
+    "mercury_venus": {
+      "title": "Mercurio – Venus",
+      "core": "Por su cercanía orbital, Mercurio y Venus nunca se alejan más de 75 grados entre sí, por lo que solo forman contactos cercanos. Esta combinación aporta amabilidad, encanto y mucho tacto, otorgando una manera agraciada y atractiva de expresarse a través de la palabra, una voz agradable o el uso diestro de las manos en distintas técnicas creativas. Quienes la tienen sienten inclinación por la belleza del lenguaje, la lectura, la música, la danza y la elegancia en los movimientos, además de facilidad para actuar como intermediarios o agentes en ámbitos vinculados al arte o a la estética.\n\nEn el plano vincular y social, el pensamiento tiende a girar en torno al amor, la amistad, la paz, los valores personales y los asuntos económicos. Su estilo diplomático lleva a ponderar cuidadosamente lo que se dice antes de hablar, buscando ser justo, razonable y grato de escuchar. Esta disposición conciliadora resulta muy valiosa en la diplomacia y las relaciones públicas, favoreciendo la popularidad y el establecimiento de vínculos afectivos armoniosos y duraderos.",
+      "conjunction": null,
+      "harmonious": null,
+      "tense": null,
+      "keywords": [
+        "belleza en el lenguaje",
+        "diplomacia y tacto",
+        "voz atractiva",
+        "destreza artística",
+        "pensamientos de paz"
+      ],
+      "light": [
+        "Expresión encantadora, justa y conciliadora que facilita la diplomacia y las relaciones públicas",
+        "Sensibilidad estética aplicada a la voz, la escritura, la música y el movimiento elegante",
+        "Capacidad para construir vínculos afectivos agradables, novelescos y duraderos"
+      ],
+      "shadow": [
+        "Preocupación excesiva por agradar o suavizar lo que se expresa antes de hablar",
+        "Posible enfoque más orientado a la técnica o la forma agradable que a la profundidad académica"
+      ],
+      "pdf_page": 235
+    },
+    "mercury_mars": {
+      "title": "Mercurio – Marte",
+      "core": "Esta combinación describe una mente sumamente rápida, incisiva, competitiva e ingeniosa, que utiliza la palabra y la agilidad intelectual para autoafirmarse y defenderse. El estilo comunicativo es directo, conciso y sincero, sin rodeos ni excesiva delicadeza, valorando el coraje de decir las cosas tal como son. Captan ideas con gran rapidez, pero se aburren con facilidad frente a ritmos más lentos o rutinas meramente académicas; además, cuando la mente avanza más rápido que el habla o la escritura, pueden brotar palabras sin filtro y un tono mordaz o satírico.\n\nCon frecuencia este contacto se relaciona con infancias marcadas por discusiones, rivalidad entre hermanos o poca escucha, lo que genera la necesidad de imponerse verbalmente o una dificultad para canalizar la ira de forma socialmente aceptada. Como consideran que los hechos valen más que las discusiones interminables, su mayor logro consiste en unir las ideas con la acción y defender sus convicciones con firmeza —en el debate, la crítica, la oratoria o la escritura de investigación— sin avasallar a quienes piensan distinto.",
+      "conjunction": null,
+      "harmonious": "El tono de los comentarios tiende a ser menos agresivo, manteniendo el gusto por el lenguaje vigoroso, el debate y la capacidad de expresarse con claridad y concisión. En particular, el sextil otorga una gran agudeza mental y resulta especialmente eficaz para llevar las ideas a la práctica y concretarlas en la realidad.",
+      "tense": "La impaciencia, la irritabilidad y la tensión nerviosa son frecuentes, manifestándose a veces en hábitos ansiosos o desgaste nervioso cuando la cólera desborda la comunicación. En su faceta más conflictiva, puede generar un carácter pendenciero, propenso a buscar fallos en todo, a vivir cada conversación como una lucha o afrenta personal y a reaccionar con excesiva competitividad e impulsividad; en la oposición en particular, es común acusar a los demás de iniciar las disputas sin advertir la propia participación.",
+      "keywords": [
+        "mente rápida e incisiva",
+        "franqueza directa",
+        "espíritu competitivo",
+        "rivalidad entre hermanos",
+        "ideas en acción"
+      ],
+      "light": [
+        "Valentía intelectual para decir la verdad con claridad, ingenio y poder de síntesis",
+        "Capacidad para convertir pensamientos en acciones concretas y defender causas justas",
+        "Agilidad mental y destreza manual aptas para el debate, la crítica y la investigación"
+      ],
+      "shadow": [
+        "Impaciencia ante mentes más lentas y tendencia a interrumpir o dominar verbalmente",
+        "Tensión nerviosa, irritabilidad y respuestas precipitadas o hirientes sin suficiente información",
+        "Actitud poco cooperativa que convierte el intercambio de ideas en una competencia"
+      ],
+      "pdf_page": 237
+    },
+    "mercury_jupiter": {
+      "title": "Mercurio – Júpiter",
+      "core": "Júpiter expande la mente mercurial, despertando una enorme curiosidad intelectual y un enfoque más filosófico e intuitivo que minucioso o pedante. Estas personas priorizan los principios generales, el sentido global y la esencia de los temas antes que los hechos aislados o los detalles prácticos, por lo que pueden mostrarse distraídas en lo cotidiano como el clásico pensador abstraído. Suelen interesarse por una amplia gama de disciplinas —filosofía, religión, educación, leyes, política, astronomía, ciencia ficción y viajes—, y disfrutan aprendiendo, enseñando o comunicando con entusiasmo sobre el futuro.\n\nEn la comunicación alternan entre una actitud afable y reflexiva —que necesita pausarse antes de opinar— y una locuacidad desbordante capaz de abarcar decenas de proyectos a la vez. Sin disciplina complementaria, el conocimiento corre el riesgo de volverse disperso o superficial, con dificultad para fijarse una meta antes de pasar a la siguiente. Al mismo tiempo, la confianza jupiteriana puede volverlos descuidados con los datos concretos o inclinarlos a racionalizar las crisis buscando significados elevados en lugar de actuar de manera pragmática.",
+      "conjunction": "Quienes tienen la conjunción (al igual que en los aspectos tensos) suelen proyectar la impresión de estar mucho mejor informados de lo que realmente están.",
+      "harmonious": "Los aspectos armónicos favorecen un juicio equilibrado y una clara capacidad para ponderar las situaciones en su conjunto sin perder perspectiva.",
+      "tense": "La visión amplia puede volverse problemática al teñirse de arrogancia, exceso de confianza y tendencia a exagerar o distorsionar los hechos y opiniones ajenas para imponer el propio punto de vista. Son frecuentes los malentendidos por precipitación —anticipando lo que el otro dirá sin escuchar con atención—, las declaraciones imprudentes, los errores de cálculo y la impresión de saber más de lo que se domina. En momentos difíciles pueden sobreinterpretar los sucesos buscando significados grandiosos en lugar de responder con sentido práctico; además, estos contactos prominentes son habituales en personas que viajan mucho.",
+      "keywords": [
+        "pensamiento filosófico",
+        "mente expansiva",
+        "pensar a lo grande",
+        "tendencia a exagerar",
+        "interés por el futuro"
+      ],
+      "light": [
+        "Comprensión intuitiva y rápida de la esencia de los asuntos desde múltiples ángulos",
+        "Oratoria y escritura entusiastas e inspiradoras, aptas para enseñar, viajar y proyectar ideas",
+        "Capacidad para encontrar sentido y propósito ante las dificultades de la vida"
+      ],
+      "shadow": [
+        "Dispersión mental, superficialidad y dificultad para ordenar datos o sostener un único objetivo",
+        "Exageración, arrogancia intelectual y descuido frente a los detalles prácticos o minuciosos",
+        "Exceso de confianza que propicia errores tontos o malentendidos al escuchar"
+      ],
+      "pdf_page": 241
+    },
+    "mercury_saturn": {
+      "title": "Mercurio – Saturno",
+      "core": "Esta combinación puede expresarse en dos extremos y toda la gama intermedia: desde una mente seria, cuidadosa, lógica y profundamente disciplinada hasta un miedo paralizante a pensar o expresarse por temor a quedar en ridículo. A menudo se origina en infancias con familias numerosas donde costaba hacerse oír, entornos con pocos libros o diálogo, sistemas escolares rígidos basados en la memorización o barreras idiomáticas, de dialecto o de acento que hicieron sentir al niño excluido. Por ello, ante la necesidad de opinar puede sentirse como si rindiera un examen.\n\nFrente a esa inseguridad, algunas personas acumulan títulos y certificaciones de autoridades externas para validar su intelecto, mientras otras evitan toda prueba por miedo al fracaso, sobrevalorando la voz de la autoridad o desconfiando sistemáticamente de ella hasta convertirse en su propia autoridad. Cuando se canaliza constructivamente, Saturno depura la mente de lo superfluo: otorga extraordinaria concentración, precisión matemática o científica, pensamiento sistemático, buena memoria, preparación meticulosa y la capacidad de aprender con solidez a través de la propia experiencia. También puede inclinarse al pesimismo o oscilar entre hablar muy poco y monopolizar la conversación para controlar el intercambio y asegurarse de ser escuchado.",
+      "conjunction": null,
+      "harmonious": null,
+      "tense": "Los aspectos inarmónicos acentúan la polaridad entre la seriedad meticulosa y el temor a pensar o quedar expuesto, empujando especialmente a quienes tienen la cuadratura a ponerse a prueba de manera constante para vencer ese miedo. El propósito central de estos contactos tensos es alcanzar el dominio profundo y riguroso de una materia mediante el esfuerzo y la autodisciplina.",
+      "keywords": [
+        "mente disciplinada",
+        "cautela verbal",
+        "voz de autoridad",
+        "barreras del lenguaje",
+        "pensamiento sistemático"
+      ],
+      "light": [
+        "Concentración excepcional, lógica rigurosa y capacidad para organizar datos y estructuras complejas",
+        "Expresión clara, concisa y cuidadosamente preparada, ideal para la enseñanza y la investigación",
+        "Madurez intelectual forjada mediante la experiencia directa y el esfuerzo sostenido"
+      ],
+      "shadow": [
+        "Inseguridad intelectual, miedo al error y parálisis en áreas que exigen intuición o riesgo",
+        "Tendencia al pesimismo, pensamientos negativos, rigidez tradicionalista o excesiva preocupación",
+        "Dificultad en la charla cotidiana, oscilar entre el mutismo cauteloso o el monólogo controlador"
+      ],
+      "pdf_page": 246
+    },
+    "mercury_uranus": {
+      "title": "Mercurio – Urano",
+      "core": "Mercurio-Urano vincula la mente con ideas originales, radicales y adelantadas a su tiempo, priorizando la independencia de criterio por encima de la tradición o la popularidad. Estas personas valoran profundamente la libertad de pensamiento y expresión, detestan la hipocresía y la ambigüedad y suelen defender el derecho de cualquiera a manifestar sus ideas, mostrando afinidad por métodos educativos progresistas, antiautoritarios o alternativos. Su inteligencia es rápida, inventiva, intuitiva y dotada de gran memoria para lo que despierta su interés, destacando en ámbitos tecnológicos, electrónicos e informáticos.\n\nSu forma de comunicarse resulta inusual, ingeniosa y estimulante, capaz de aportar perspectivas renovadoras que sacuden creencias estancadas. No obstante, la fuerte tensión nerviosa puede provocar «interferencias» mentales o sobrecarga en los canales de comunicación —quedarse en blanco o sin voz por exceso de excitación— y, en ocasiones, el impulso de rebeldía lleva a provocar o llevar la contraria solo para reafirmar su autonomía frente al grupo.",
+      "conjunction": null,
+      "harmonious": null,
+      "tense": "Las opiniones suelen percibirse como extremistas frente a posturas tradicionales, con poca consideración por la viabilidad práctica o el impacto emocional de las palabras. La persona puede aferrarse obstinadamente a posturas improcedentes solo para demostrar que piensa por sí misma, negarse a suavizar su franqueza y mostrar escasa discreción o capacidad de negociación, lo que a menudo genera impopularidad o aislamiento. Además, sus destellos de intuición y genialidad tienden a ser irregulares si no cuentan con un anclaje estructurador, y su defensa de la libertad de expresión suele verse puesta a prueba con fuerza.",
+      "keywords": [
+        "ideas originales",
+        "libertad de expresión",
+        "mente intuitiva",
+        "franqueza radical",
+        "educación progresista"
+      ],
+      "light": [
+        "Pensamiento independiente, inventivo y capaz de renovar perspectivas colectivas obsoletas",
+        "Honestidad intelectual que despeja hipocresías y aporta destellos lúcidos de comprensión",
+        "Talento para la innovación tecnológica, la memoria ágil y el estímulo intelectual a otros"
+      ],
+      "shadow": [
+        "Brusquedad, falta de tacto e incapacidad para ceder o negociar puntos de vista",
+        "Rebeldía contraria por principio y descuido ante las consecuencias emocionales de lo dicho",
+        "Tensión nerviosa que puede provocar bloqueos o desconexiones repentinas al hablar"
+      ],
+      "pdf_page": 252
+    },
+    "mercury_neptune": {
+      "title": "Mercurio – Neptuno",
+      "core": "Este contacto difumina los límites entre la mente racional y la percepción sutil, potenciando la imaginación, la empatía psicológica y la comunicación no verbal a través de imágenes, poesía, narrativa creativa y, especialmente, la música. Como un receptor de radio hipersensible, capta con facilidad pensamientos, climas y secretos del entorno, absorbiendo las corrientes colectivas para traducirlas en símbolos o relatos conmovedores. Sin embargo, esa apertura dificulta estructurar datos objetivos o cronológicos y aprender de memoria, por lo que necesita métodos imaginativos para estudiar y suele hacer listas para que sus ideas no se disuelvan.\n\nLa frontera entre realidad y ficción es muy tenue: tiende a idealizar o polarizar el mundo entre «buenos» y «malos» y posee un don natural para presentar la información desde su ángulo más seductor, cualidad valiosa en el periodismo, la publicidad, el diseño y el arte. Cuando esta imaginación fértil no halla un cauce creativo en la sociedad, la misma facilidad para moldear la percepción deriva en chismorreo, escándalos —tanto provocados como sufridos— o engaño.",
+      "conjunction": "Al igual que los aspectos tensos, la conjunción otorga una marcada capacidad para distorsionar o moldear la realidad de forma sumamente creativa o engañosa, haciendo que la verdad se adapte según el enfoque deseado.",
+      "harmonious": "Quienes poseen aspectos armónicos suelen mostrar una especial sensibilidad para apreciar y disfrutar de la música y las expresiones simbólicas o artísticas.",
+      "tense": "Además de potenciar la distorsión creativa o engañosa de la realidad, los aspectos inarmónicos suelen acompañarse de inseguridad al expresarse —sobre todo por escrito— y de dificultades con la ortografía, las matemáticas, las fórmulas, los mapas o el aprendizaje escolar convencional. En la infancia puede haber tendencia a fabular o propagar historias escandalosas que reflejan una verdad psíquica interna; en la oposición en particular puede darse la idealización o proyección frente a ciertos saberes. No obstante, estos contactos también impulsan a entregarse de lleno a crear música, poesía o literatura capaz de dar voz tangible a la mitología colectiva.",
+      "keywords": [
+        "mente imaginativa",
+        "inspiración musical",
+        "percepción no racional",
+        "verdad adaptable",
+        "sensibilidad colectiva"
+      ],
+      "light": [
+        "Fértil creatividad poética, musical y visual capaz de inspirar y tocar la sensibilidad colectiva",
+        "Sintonización empática e intuición psicológica para captar lo no dicho",
+        "Habilidad comunicativa para traducir imágenes y estados anímicos en arte o narrativa"
+      ],
+      "shadow": [
+        "Distorsión de los hechos, engaño, chismes o tendencia a verse envuelto en escándalos",
+        "Confusión mental, dispersión frente a datos objetivos y dificultad para estructurar ideas",
+        "Inseguridad en la expresión escrita o en materias que exigen precisión técnica"
+      ],
+      "pdf_page": 258
+    },
+    "mercury_pluto": {
+      "title": "Mercurio – Plutón",
+      "core": "Mercurio-Plutón vive el conocimiento como poder y mecanismo de supervivencia, impulsando una necesidad profunda de investigar, descubrir lo oculto y llegar a la raíz de cualquier asunto. Siente aversión por las respuestas fáciles o superficiales y posee una mirada penetrante para detectar motivaciones humanas, corrientes subterráneas y temas tabú como el sexo, la muerte, lo oculto o la sátira incisiva. Es un contacto muy favorable para investigadores, detectives, terapeutas del habla o la música, estudiosos de la etimología y lenguas muertas, y escritores o comediantes capaces de exponer verdades incómodas que la sociedad prefiere callar.\n\nCon frecuencia se asocia a infancias marcadas por secretos familiares, tabúes o la pérdida de hermanos, donde el sujeto intuyó que las palabras tienen poder de vida o muerte. De allí nace una relación intensa con la voz y el silencio: algunos desarrollan un complejo intelectual que los lleva a investigar sin descanso, mientras otros descubren que callar puede ser una forma tan poderosa de control como hablar con fuerza implacable.",
+      "conjunction": "La necesidad irresistible e imperiosa de comunicarse y expresar sus convicciones suele manifestarse con especial intensidad en la conjunción.",
+      "harmonious": "En algunas ocasiones, los aspectos armónicos también refuerzan esa fuerte necesidad y fluidez para comunicar lo que se investiga o percibe en profundidad.",
+      "tense": "La cuadratura tiende a dificultar la comunicación íntima, llevando a guardar los propios pensamientos bajo reserva; en general, con los aspectos inarmónicos la persona puede brillar hablando en público pero dudar mucho al abrirse en el plano personal de tú a tú. Además, existe el riesgo de volverse excesivamente desconfiado, pensar mal por defecto y ver segundas intenciones donde no las hay, o de hablar con fuerza abrumadora y mordaz anticipando rechazo por sostener verdades incómodas.",
+      "keywords": [
+        "conocimiento es poder",
+        "mente investigadora",
+        "información secreta",
+        "palabras intensas",
+        "temas tabú"
+      ],
+      "light": [
+        "Agudeza psicológica e investigadora para descifrar motivaciones ocultas y llegar al fondo de las cosas",
+        "Oratoria y escritura penetrantes capaces de sacar a la luz verdades reprimidas o tabúes",
+        "Vocación para acompañar o rehabilitar a personas con dificultades en la comunicación"
+      ],
+      "shadow": [
+        "Desconfianza extrema, recelo y propensión a buscar intenciones ocultas en todo",
+        "Uso manipulador del silencio o de la palabra mordaz para controlar o abrumar al otro",
+        "Reserva obsesiva que exige saber los secretos ajenos mientras oculta los propios"
+      ],
+      "pdf_page": 263
+    }
+  }
+}

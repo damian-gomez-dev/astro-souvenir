@@ -1,0 +1,140 @@
+{
+  "primary_planet": "mars",
+  "source": {
+    "author": "Sue Tompkins",
+    "title": "Los Aspectos en Astrología",
+    "chapter": "Aspectos de Marte"
+  },
+  "pairs": {
+    "mars_jupiter": {
+      "title": "Marte – Júpiter",
+      "core": "Esta combinación simboliza el impulso de luchar activamente por las propias creencias, ideales o convicciones políticas y religiosas —o, en su polo inverso, combatir la fe, la religión o la violencia misma— como una auténtica cruzada personal. Aporta un entusiasmo desbordante, coraje y espíritu aventurero que animan a evolucionar, explorar el mundo, viajar o emprender acciones en el extranjero, además de un notable talento para inspirar fe, confianza y ánimo en los demás y para promocionar ideas, productos o proyectos ligados a la libre empresa y las ventas. En lo cotidiano suele asociarse con una gran calidez vital, humor e inclinación al riesgo, que algunos perciben como valentía y otros como temeridad, así como a cierta tendencia a abarcar más compromisos de los que se pueden sostener al sentirse capaz de todo.\n\nEn el plano afectivo y sexual, el par Marte–Júpiter demanda un amplio margen de libertad y espacio propio para explorar tanto la sexualidad como los intereses personales. Como ilustra la dinámica mítica de Zeus y Hera, la monogamia estricta no siempre resulta sencilla y con frecuencia aparecen enredos amorosos o el mecanismo de proyección, mediante el cual una de las partes encarna la inquietud aventurera mientras la otra disfruta indirectamente de mayor autonomía. Aunque es una combinación muy favorable para los deportes, la política y las grandes empresas, en un plano profundo puede ocultar la dificultad de afrontar con humildad las propias dudas internas.",
+      "conjunction": "Al igual que ocurre en los contactos tensos, la conjunción acentúa la propensión a entusiasmarse con demasiada rapidez, promocionar de manera exagerada sus ideas, ideales o proyectos y actuar con menor juicio o prudencia frente al riesgo.",
+      "harmonious": "Los aspectos armónicos favorecen el discernimiento y la prudencia, moderando los impulsos temerarios y reduciendo los peligros de exceso propios de esta combinación.",
+      "tense": "En los contactos tensos —y muy especialmente en la cuadratura— la defensa de las convicciones puede volverse excesivamente vehemente porque en el fondo resulta doloroso confrontar las propias dudas; la oposición, en particular, puede combatir la violencia con una fuerza paradójicamente agresiva. También aumentan la impaciencia, la impulsividad, la incapacidad de actuar con prudencia, la competitividad desmedida y el riesgo de resultar molesto al aferrarse en exceso a las propias creencias o sobrepasar los límites reales.",
+      "keywords": [
+        "entusiasmo",
+        "cruzadas",
+        "libre empresa",
+        "aventura",
+        "imprudencia",
+        "espacio personal"
+      ],
+      "light": [
+        "Entusiasmo contagioso que infunde fe, confianza y valor para emprender grandes proyectos",
+        "Espíritu aventurero y capacidad sobresaliente para promover ideas, causas o iniciativas",
+        "Energía decidida y optimista muy fecunda en el deporte, la política y la exploración de nuevos horizontes"
+      ],
+      "shadow": [
+        "Exageración, fanatismo ideológico o defensa rígida de creencias para eludir dudas íntimas",
+        "Impaciencia, temeridad y tendencia a asumir más responsabilidades o riesgos de los sostenibles",
+        "Inquietud afectiva y dificultad con los límites o la fidelidad por una necesidad extrema de libertad"
+      ],
+      "pdf_page": 297
+    },
+    "mars_saturn": {
+      "title": "Marte – Saturno",
+      "core": "Quienes tienen un contacto entre Marte y Saturno suelen verse atraídos, consciente o inconscientemente, hacia situaciones que exigen y ponen a prueba hasta el límite su capacidad de lucha, aguante y resistencia física, emocional o mental. Toda combinación entre ambos planetas plantea la tarea de integrar fuerzas aparentemente opuestas —miedo y valor, impulso y disciplina, decisión y control— y suele reflejar un vínculo complejo con la autoridad: alternar entre luchar a favor o en contra de ella, caer en el papel de víctima o dominar a otros, hasta madurar una autoridad interior serena que no necesite someter ni ser sometida. Asimismo, es frecuente que cueste expresar la ira y hacerse valer de manera natural; la rabia contenida durante largo tiempo puede derivar en episodios depresivos o estallar con dureza cuando se pierde el control, por lo general frente a quien se percibe más débil.\n\nEn torno a la competencia y la sexualidad suele coexistir un temor profundo a no estar a la altura o a no ganar, que empuja ya sea a evitar los desafíos o a buscar pruebas constantes para demostrar fuerza y prestigio ante los demás. En lo íntimo, el deseo y el control aparecen estrechamente ligados, con oscilaciones entre el ardor y la frialdad, atracción por figuras percibidas como menos amenazantes o tendencia a vivir el sexo como una prueba de resistencia física más que de ternura; disciplinas corporales como el yoga ayudan a canalizar esa energía sin forzarla. Bien integrada, esta combinación otorga una rara mezcla de audacia y cautela, organización, tenacidad y capacidad para sostener esfuerzos prolongados en el deporte de alta exigencia o en oficios duros y técnicos.",
+      "conjunction": "Al igual que los contactos tensos, la conjunción suele asociarse tanto con bloqueos de la voluntad y la autoafirmación como con la obstinación, la temeridad o la agresividad, y puede reflejar un clima familiar temprano tenso y opresivo donde la cólera y el deseo sexual quedaron reprimidos.",
+      "harmonious": "Aunque no quedan completamente exentos de dinámicas de control o dominio en los vínculos, los aspectos armónicos no suelen corresponderse con un trasfondo familiar tan tenso, opresivo ni represivo frente a la ira y la sexualidad como ocurre en la conjunción y los contactos tensos.",
+      "tense": "Los aspectos inarmónicos —y particularmente la cuadratura— intensifican el miedo a no ser lo bastante valiente, empujando a probarse de forma continua o a someterse a grandes esfuerzos físicos y competiciones extremas. Suelen vincularse con mayor frecuencia a infancias marcadas por figuras autoritarias, duras o abusivas y hogares donde el enojo y la curiosidad sexual fueron reprimidos, lo que en la adultez puede traducirse en temor al principio masculino, atracción por dinámicas de dominio o sumisión, o en una lucha entre la parálisis pasiva y la cólera explosiva.",
+      "keywords": [
+        "resistencia",
+        "autoridad",
+        "autodisciplina",
+        "cólera reprimida",
+        "pruebas de valor",
+        "control"
+      ],
+      "light": [
+        "Tenacidad, aguante y valentía serena para perseverar cuando otros abandonan",
+        "Capacidad para dirigir la voluntad con método y cautela hacia logros sólidos y exigentes",
+        "Desarrollo de una autoridad interna firme que no requiere dominar ni dejarse someter"
+      ],
+      "shadow": [
+        "Parálisis ante la competencia, miedo al fracaso y dificultad para expresar la ira de forma sana",
+        "Depresión nacida de la impotencia y la rabia contenida, o estallidos tardíos contra personas más vulnerables",
+        "Conflictos entre sumisión y tiranía, o asociación rígida del sexo con el control y el dominio"
+      ],
+      "pdf_page": 300
+    },
+    "mars_uranus": {
+      "title": "Marte – Urano",
+      "core": "Marte–Urano describe una naturaleza sumamente inquieta, veloz e hiperactiva que parece operar bajo una tensión nerviosa constante y rara vez se concede una pausa. Quienes llevan esta combinación saben con claridad lo que quieren y buscan obtenerlo de inmediato, sin tolerar demoras, rutinas ni normas que frenen su paso; aunque el vigor físico pueda manifestarse por rachas con los años, la agilidad mental se mantiene viva. Su enorme poder de decisión, ingenio y originalidad los vuelve especialmente eficaces en situaciones que exigen reflejos rápidos, acción resolutiva o destreza intuitiva con máquinas y herramientas, aunque su prisa y negativa a escuchar advertencias los exponen a accidentes bruscos vinculados con cortes, metales, armas, electricidad o fuego.\n\nEn el terreno afectivo, sexual y social, necesitan generar y vivir una fuerte excitación, detestan las coacciones y tienden a desafiar la hipocresía y los convencionalismos, optando con valentía por estilos de vida o expresiones sexuales poco tradicionales; su principal dificultad vincular radica en la falta de continuidad cuando la rutina amenaza con apagar el estímulo, o en proyectar esta energía en parejas temerarias que viven al límite. Aman la velocidad y suelen abrazar causas humanitarias, sindicales, reformistas o revolucionarias que exigen cambios inmediatos.",
+      "conjunction": null,
+      "harmonious": "Los aspectos armónicos resultan sensiblemente menos obstinados y sus descargas de energía se manifiestan de un modo bastante menos explosivo.",
+      "tense": "Quienes tienen aspectos inarmónicos tienden a mostrarse especialmente impacientes, tercos y obstinados —rasgos que pueden suavizarse si Venus tiene peso en la carta— y suelen experimentar mayor torpeza o cortes frecuentes con aparatos eléctricos debido a su propia impaciencia y excitabilidad nerviosa.",
+      "keywords": [
+        "originalidad",
+        "decisión rápida",
+        "precipitación",
+        "libertad",
+        "excitación",
+        "rebeldía"
+      ],
+      "light": [
+        "Ingenio y capacidad de acción inmediata y resolutiva frente a urgencias o imprevistos",
+        "Independencia valiente y originalidad para abrir caminos propios lejos de la rutina",
+        "Compromiso enérgico con causas progresistas, reformas sociales y la defensa de la libertad"
+      ],
+      "shadow": [
+        "Impaciencia extrema, terquedad y propensión a accidentes bruscos por desoír precauciones",
+        "Intolerancia a los límites y ruptura abrupta de vínculos cuando desaparece la novedad",
+        "Reacciones repentinas, nerviosas o agresivas ante cualquier intento de coacción"
+      ],
+      "pdf_page": 307
+    },
+    "mars_neptune": {
+      "title": "Marte – Neptuno",
+      "core": "Cuando Neptuno contacta a Marte, el impulso directo de afirmación y conquista se vuelve más sutil, difuso o idealizado. Esta combinación encarna con frecuencia arquetipos colectivos de heroísmo, seducción y romanticismo —como el salvador o el defensor de los débiles— y encuentra un cauce privilegiado en el deporte, las actividades marítimas, el cine, el teatro, la fotografía o el arte corporal, donde la fantasía y los mitos cobran forma. Al mismo tiempo, suele existir una idealización de la fuerza física que puede llevar a cultivar la musculatura o a enamorarse de parejas que proyectan una «ilusión de fuerza» o necesitan ser rescatadas, aunque el verdadero poder de este contacto radica en la empatía, la sensibilidad, la compasión y la imaginación.\n\nEl lado más complejo surge al intentar dirigir la voluntad y poner límites claros: el sujeto puede mostrarse indeciso, sumamente influenciable, blando o propenso a la agresión pasiva y a actitudes masoquistas, evitando el choque frontal hasta perder la noción de lo que realmente desea. La ira tiende a dispersarse sin un blanco preciso o a disolverse en llanto y autocastigo. En el plano erótico, la fantasía, la seducción y el anhelo de fusión mística ocupan un lugar central; una influencia destacada de Saturno en la carta ayuda a contener los desbordes de esta configuración.",
+      "conjunction": "Junto con los aspectos inarmónicos, la conjunción puede dificultar la resistencia física habitual frente a las enfermedades, volviendo al organismo más vulnerable a resfriados, gripes e infecciones virales poco claras.",
+      "harmonious": "Los aspectos armónicos facilitan el acceso a vínculos idílicos y favorecen una actitud más serena y receptiva ante lo que se tiene, manteniendo una tendencia romántica a idealizar la relación afectiva y sexual sin tanta desorientación.",
+      "tense": "En los contactos tensos se acentúan las dudas sobre la propia fuerza y valía —lo que lleva a intentar demostrarlas continuamente— y la dificultad para imponerse, decir «no» o fijar límites claros; la oposición suele verse a sí misma o a otros como víctimas y pensar en términos de «buenos» y «malos», mientras la cuadratura bloquea la autoafirmación por escrúpulos idealistas. En casos extremos aumentan el riesgo de desbordes de ira sin control, enfermedades psicosomáticas, vulnerabilidad frente a drogas o alcohol, enredos legales por falta de rumbo e insatisfacción afectiva al buscar ideales inalcanzables fuera de la pareja, aunque también ofrecen un gran impulso para luchar conscientemente por los más desprotegidos.",
+      "keywords": [
+        "idealismo",
+        "compasión",
+        "seducción",
+        "agresión pasiva",
+        "límites difusos",
+        "fantasía"
+      ],
+      "light": [
+        "Compasión activa y sensibilidad para defender a los vulnerables y luchar por ideales elevados",
+        "Capacidad creativa y carisma para plasmar sueños y mitos mediante el arte, la escena o el deporte",
+        "Búsqueda de unión profunda y entrega empática que suaviza la aspereza del ego"
+      ],
+      "shadow": [
+        "Indecisión, rumbo difuso y vulnerabilidad a la manipulación por no saber fijar límites",
+        "Agresión pasiva, victimismo, somatizaciones o evasión en adicciones al reprimir el enojo",
+        "Idealización engañosa de la fuerza propia o ajena y desengaño romántico por perseguir quimeras"
+      ],
+      "pdf_page": 311
+    },
+    "mars_pluto": {
+      "title": "Marte – Plutón",
+      "core": "Marte–Plutón concentra una energía intensa, implacable y profundamente orientada a la supervivencia, resumida en la convicción interna de luchar, vencer y resistir pase lo que pase. Incluso bajo una apariencia afable, diplomática o serena, late un deseo innato de ganar y una fuerza capaz de sostener situaciones extremas que abrumarían a otros, acompañada por lo general de una notable resistencia física ante dolencias leves. Plutón tiende a ocultar bajo la superficie la cólera, la ambición y un instinto sexual crudo y primario que puede permanecer contenido hasta estallar con enorme potencia cuando es activado, y que suele confrontar a la persona con tabús sexuales o culturales, desconfianza hacia la energía masculina y vivencias ligadas a la idea de «tomar por la fuerza».\n\nAl conocer de cerca los estratos más duros u ocultos de la existencia humana, quienes poseen este contacto suelen sentirse atraídos por el trabajo con personas en crisis, la transformación profunda, el estudio de la muerte o ámbitos de poder y ocultismo. Su canalización más sana pasa por comprometerse con desafíos físicos exigentes —como deportes de descarga, danza o percusión—, vincularse con animales y equilibrar esta doble carga combativa con la apertura afectiva, la música, la aceptación y el perdón.",
+      "conjunction": "Al igual que los contactos tensos, la conjunción suele asociarse a infancias marcadas por «la ley del más fuerte», donde el derecho a afirmar los propios deseos fue severamente reprimido, dejando sentimientos latentes de impotencia o inseguridad; también aumenta la probabilidad de haber atravesado episodios de crueldad, violencia física, abuso sexual o de haber absorbido una intensa rabia del entorno.",
+      "harmonious": null,
+      "tense": "Aunque la necesidad de luchar y sobrevivir es común a todos los aspectos, se vuelve mucho más patente en la cuadratura y la oposición, si bien en ocasiones la fuerza marciana parece quedar anulada en la superficie. Los aspectos inarmónicos —junto con la conjunción— suelen reflejar vivencias tempranas de sometimiento o abuso que generan oscilaciones entre el impulso excesivamente enérgico, la manipulación sutil por temor a no poder vencer de frente y la explosión de una rabia largamente congelada.",
+      "keywords": [
+        "supervivencia",
+        "poder",
+        "cólera reprimida",
+        "intensidad sexual",
+        "resistencia extrema",
+        "transformación"
+      ],
+      "light": [
+        "Coraje emocional y resistencia extraordinaria para atravesar crisis extremas y regenerarse",
+        "Voluntad enfocada para sobresalir en disciplinas físicas exigentes o acompañar procesos humanos límite",
+        "Lucidez y poder transformador cuando la fuerza instintiva se integra con el afecto y el perdón"
+      ],
+      "shadow": [
+        "Rabia congelada que irrumpe de forma desproporcionada o se vuelve crueldad hacia uno mismo",
+        "Luchas de poder, manipulación encubierta y reacción defensiva constante como si la vida estuviera en riesgo",
+        "Vivencia conflictiva o compulsiva de la sexualidad ligada al dominio, la amenaza o heridas de abuso"
+      ],
+      "pdf_page": 319
+    }
+  }
+}
