@@ -1,0 +1,307 @@
+export type HouseSystemCode = "P" | "W" | "E";
+export type CuspRuleMode = "bridge_3" | "shift_3" | "strict";
+export type ElementKey = "fire" | "earth" | "air" | "water";
+export type ModalityKey = "cardinal" | "fixed" | "mutable";
+
+export type ConditionRule =
+  | { type: "sign_in_house"; sign: string; house: number }
+  | { type: "sign_on_cusp"; sign: string; house: number }
+  | { type: "planet_in_sign"; planet: string; sign: string }
+  | { type: "planet_in_element"; planet: string; element: ElementKey }
+  | { type: "planet_in_house"; planet: string; house: number }
+  | { type: "planet_retrograde"; planet: string }
+  | { type: "sun_same_sign_as_ac" }
+  | { type: "planet_aspect_nature"; planet: string; nature: "tense" | "harmonious" | "conjunction" }
+  | { type: "has_aspect_between"; planet1: string; planet2: string; nature?: "tense" | "harmonious" | "conjunction" | "any" };
+
+export interface ConditionalNote {
+  label: string;
+  condition: ConditionRule;
+  text: string;
+}
+
+export interface MatchedConditionalNote {
+  label: string;
+  text: string;
+  matchReason: string;
+}
+
+export interface OfflineCity {
+  id: string;
+  name: string;
+  region: string;
+  country: string;
+  displayName: string;
+  aliases: string[];
+  latitude: number;
+  longitude: number;
+  timezone: string;
+}
+
+export interface BirthProfileInput {
+  id?: string;
+  fullName: string;
+  birthDate: string; // YYYY-MM-DD
+  birthTime: string; // HH:MM
+  unknownTime: boolean;
+  locationName: string;
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  houseSystem: HouseSystemCode;
+  isFavorite?: boolean;
+}
+
+export interface SavedBirthProfile extends BirthProfileInput {
+  id: string;
+  createdAt: string;
+  isFavorite: boolean;
+}
+
+export interface PlanetPosition {
+  key: string;
+  nameEs: string;
+  glyph: string;
+  longitude: number;
+  latitude: number;
+  speed: number;
+  retrograde: boolean;
+  displayRetrograde: boolean;
+  signKey: string;
+  signEs: string;
+  signAbbr: string;
+  signGlyph: string;
+  element: ElementKey;
+  modality: ModalityKey;
+  degree: number;
+  minute: number;
+  second: number;
+  formatted: string;
+  moonUncertaintyDeg?: number;
+  mathematicalHouse: number | null;
+  nextHouse: number | null;
+  distanceToNextCusp: number | null;
+  inCuspOrb3Deg: boolean;
+}
+
+export interface HouseCusp {
+  house: number;
+  label: string;
+  longitude: number;
+  signKey: string;
+  signEs: string;
+  signAbbr: string;
+  signGlyph: string;
+  rulerKey: string;
+  rulerEs: string;
+  degree: number;
+  minute: number;
+  second: number;
+  formatted: string;
+}
+
+export interface InterceptedAxisData {
+  axisKey: string; // ej. "aries_libra"
+  sign1Key: string;
+  sign1Es: string;
+  sign1Glyph: string;
+  house1: number;
+  sign2Key: string;
+  sign2Es: string;
+  sign2Glyph: string;
+  house2: number;
+}
+
+export interface AspectItem {
+  point1Key: string;
+  point1Es: string;
+  point1Glyph: string;
+  point2Key: string;
+  point2Es: string;
+  point2Glyph: string;
+  aspectKey: string;
+  aspectEs: string;
+  glyph: string;
+  exactAngle: number;
+  actualAngle: number;
+  orb: number;
+  signedOrb: number;
+  movement: "A" | "S";
+  nature: "harmonious" | "tense" | "conjunction" | "minor";
+  major: boolean;
+  timeSensitive: boolean;
+}
+
+export interface BalanceCell {
+  items: string[];
+  glyphs: string[];
+  count: number;
+}
+
+export interface RawChartData {
+  metadata: {
+    fullName: string;
+    birthDate: string;
+    birthTimeInput: string;
+    unknownTime: boolean;
+    effectiveLocalTime: string;
+    utcDateTime: string;
+    utcOffset: string;
+    siderealTime: string | null;
+    houseSystem: HouseSystemCode;
+    houseSystemEs: string;
+    sunSignEs: string;
+    moonSignEs: string;
+    ascendantSignEs: string | null;
+    locationName: string;
+    latitude: number;
+    longitude: number;
+    latitudeDms: string;
+    longitudeDms: string;
+    timezone: string;
+    warnings: string[];
+  };
+  planets: PlanetPosition[];
+  houses: HouseCusp[];
+  interceptedAxes: InterceptedAxisData[];
+  aspects: AspectItem[];
+  elementModalityMatrix: Record<ElementKey, Record<ModalityKey, BalanceCell>>;
+  elementTotals: Record<ElementKey, number>;
+  modalityTotals: Record<ModalityKey, number>;
+}
+
+export interface BibliographicCitation {
+  author: string;
+  title: string;
+  chapter: string;
+  pdfPage: number | null;
+}
+
+export interface BibliographicBlock {
+  house: number;
+  houseRoman: string;
+  title: string;
+  summary: string;
+  keywords: string[];
+  light: string[];
+  shadow: string[];
+  growthAdvice: string;
+  aspectNotes: string | null;
+  matchedConditionals: MatchedConditionalNote[];
+  filteredOutConditionalsCount: number;
+  citation: BibliographicCitation;
+}
+
+export interface CuratedPlacementCard {
+  planetKey: string;
+  planetEs: string;
+  planetGlyph: string;
+  signEs: string;
+  formattedPosition: string;
+  retrograde: boolean;
+  mathematicalHouse: number;
+  effectiveHouse: number;
+  distanceToNextCusp: number;
+  inCuspOrb3Deg: boolean;
+  cuspModeApplied: CuspRuleMode;
+  heading: string;
+  cuspBanner: string | null;
+  primaryBlock: BibliographicBlock;
+  bridgeBlock: BibliographicBlock | null;
+}
+
+export interface CuratedHouseCuspCard {
+  house: number;
+  houseLabel: string;
+  signEs: string;
+  signGlyph: string;
+  formattedCusp: string;
+  rulerEs: string;
+  block: BibliographicBlock;
+}
+
+export interface CuratedSignCard {
+  planetKey: string;
+  planetEs: string;
+  planetGlyph: string;
+  signKey: string;
+  signEs: string;
+  signGlyph: string;
+  formattedPosition: string;
+  title: string;
+  summary: string;
+  keywords: string[];
+  light: string[];
+  shadow: string[];
+  isGenerationalNote: boolean;
+  moonUncertaintyNote: string | null;
+  citation: BibliographicCitation;
+}
+
+export interface CuratedAscendantCard {
+  signKey: string;
+  signEs: string;
+  signGlyph: string;
+  formattedAc: string;
+  title: string;
+  summary: string;
+  keywords: string[];
+  light: string[];
+  shadow: string[];
+  growthAdvice: string;
+  citation: BibliographicCitation;
+}
+
+export interface CuratedAspectCard {
+  id: string;
+  point1Key: string;
+  point1Es: string;
+  point1Glyph: string;
+  point2Key: string;
+  point2Es: string;
+  point2Glyph: string;
+  aspectKey: string;
+  aspectEs: string;
+  aspectGlyph: string;
+  orb: number;
+  movement: "A" | "S";
+  nature: "harmonious" | "tense" | "conjunction" | "minor";
+  timeSensitive: boolean;
+  title: string;
+  coreSummary: string;
+  specificNatureLabel: string | null;
+  specificNatureText: string | null;
+  keywords: string[];
+  light: string[];
+  shadow: string[];
+  citation: BibliographicCitation;
+}
+
+export interface CuratedInterceptedCard {
+  axisKey: string;
+  title: string;
+  housesLabel: string;
+  summary: string;
+  keywords: string[];
+  growthAdvice: string;
+  citation: BibliographicCitation;
+}
+
+export interface ChartAnalysisData {
+  housesAvailable: boolean;
+  unknownTimeNotice: string | null;
+  cuspOrbDeg: number;
+  cuspRuleMode: CuspRuleMode;
+  relevanceStats: {
+    evaluatedRules: number;
+    matchedCount: number;
+    filteredOutCount: number;
+  };
+  ascendantCard: CuratedAscendantCard | null;
+  planetsInHouses: CuratedPlacementCard[];
+  planetsInSigns: CuratedSignCard[];
+  aspectsAnalysis: CuratedAspectCard[];
+  housesBySignAnalogy: CuratedHouseCuspCard[];
+  interceptedAxesCards: CuratedInterceptedCard[];
+  interceptedNotice: string;
+}

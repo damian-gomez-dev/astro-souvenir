@@ -1,0 +1,93 @@
+{
+  "source": {
+    "author": "Alejandra Vidal",
+    "title": "Signos Interceptados"
+  },
+  "intro": "En la carta natal, las casas representan las distintas áreas de experiencia vital, los signos describen nuestra manera personal de abordarlas, las cúspides actúan como puertas de entrada hacia cada ámbito y los planetas regentes de esas cúspides funcionan como llaves para abrirlas. Cuando los tamaños desiguales de las casas hacen que dos signos opuestos queden encerrados dentro de un sector sin ocupar ninguna cúspide, hablamos de signos interceptados (y de signos duplicados en cúspides adyacentes). Al no contar con una salida directa por cúspide, el medio ambiente no ofrece los estímulos ni la reacción exterior necesaria para generar objetividad y desarrollar con naturalidad las cualidades de esos signos o de los planetas alojados en ellos, lo que suele percibirse como un bloqueo, una falta de dirección o un rasgo reprimido.\n\nPor ello, los signos interceptados deben interpretarse siempre en pareja —como un eje de polaridad—, ya que el vínculo equilibrador entre los dos signos opuestos se ve interrumpido y sus energías tienden a oscilar entre la inhibición y el exceso. Desde una mirada psicológica y kármica, estas intercepciones señalan capacidades no integradas o experiencias pendientes que exigen una profunda búsqueda interior y soluciones originales, al no recibir respuestas fáciles desde el entorno. El análisis de los planetas regentes de ambos signos interceptados (su signo, su casa y sus aspectos), junto con la maduración previa de los signos que ocupan doble cúspide, constituye la vía principal para destrabar e integrar este potencial.",
+  "axes": {
+    "aries_libra": {
+      "title": "Eje Interceptado Aries – Libra",
+      "summary": "En su expresión armónica, Aries aporta la iniciativa, la espontaneidad y la afirmación individual necesarias para abrir caminos nuevos tras ponderar los pros y contras que ofrece Libra, el cual equilibra el impulso ariano mediante la cooperación y la respuesta social. Cuando el eje está interceptado, la articulación entre el «yo» y el «nosotros» se fractura: en la casa donde Aries queda interceptado (con Piscis en la cúspide), el entorno temprano no brindó el estímulo ni la confianza para consolidar la identidad ni lanzarse de forma autónoma. Aunque hacia afuera la persona se muestre pasiva, idealista, soñadora o conciliadora —evitando confrontaciones y postergando la acción—, por dentro conserva un impulso de liderazgo y deseo de independencia que, al no encontrar cauce, alterna entre la inhibición de la propia voluntad y estallidos impulsivos o inadecuados por acumulación de frustración.\n\nEn la casa opuesta, donde Libra está interceptado (con Virgo en la cúspide), la actitud inicial resulta analítica, minuciosa y autosuficiente, de modo que los demás suelen percibir a alguien que ya tiene todas las respuestas y no le ofrecen espontáneamente su opinión ni apoyo. Esto dificulta construir asociaciones de igual a igual, compartir responsabilidades y tomar decisiones en conjunto: se oscila entre vacilar esperando que otros decidan o avanzar sin considerar cómo afectan los propios actos al entorno, llegando a suprimir necesidades personales en pos de una aparente armonía o a generar desarmonía por falta de equilibrio relacional.",
+      "keywords": [
+        "identidad",
+        "iniciativa",
+        "independencia",
+        "asertividad",
+        "cooperación",
+        "equilibrio yo-nosotros",
+        "asociaciones"
+      ],
+      "growth_advice": "Estudiar la posición por signo, casa y aspectos de Marte y Venus (regentes del eje) para hallar salidas constructivas; animarse a tomar decisiones autónomas y afirmar la propia identidad sin caer en la pasividad pisciana ni en reacciones impulsivas, integrando el liderazgo personal con el diálogo, la cooperación entre pares y el compromiso compartido."
+    },
+    "taurus_scorpio": {
+      "title": "Eje Interceptado Tauro – Escorpio",
+      "summary": "La polaridad Tauro-Escorpio vincula la construcción de la autoestima, los valores personales, la estabilidad y los recursos tangibles (Tauro) con la fusión de energías, los valores compartidos y la capacidad de depurar o eliminar lo obsoleto para regenerarse (Escorpio). Al interceptarse ambos signos, aparece un conflicto entre acumular y soltar. En la casa que contiene a Tauro interceptado (con Aries en la cúspide), la persona exhibe iniciativa para comenzar proyectos, aficiones o vínculos, pero el medio no le facilita la constancia, la rutina ni las condiciones para arraigarse y sostener lo iniciado. Cuesta definir el propio valor y hallar elementos concretos que brinden disfrute y seguridad —como tener dinero en el bolsillo en una ciudad sin tiendas—, lo que favorece el apego, la acumulación y el temor a perder cosas incluso cuando ya cumplieron su propósito.\n\nEn el sector opuesto, donde Escorpio está interceptado (con Libra en la cúspide), el trato exterior busca el encanto, la armonía y la aceptación social, pero la persona reprime su intensidad, su poder personal y sus necesidades profundas porque el ambiente no acoge la expresión de esa fuerza transformadora. Sin el contrapeso de la conciencia de valor taurina, puede terminar destruyendo aquello que todavía es valioso o, por el contrario, quedar atrapada en bloqueos frente al cambio, la intimidad o el manejo de bienes y recursos compartidos, dificultando tanto cerrar ciclos como profundizar de manera auténtica.",
+      "keywords": [
+        "autoestima",
+        "valores personales",
+        "estabilidad",
+        "acumulación y desapego",
+        "poder compartido",
+        "regeneración",
+        "recursos"
+      ],
+      "growth_advice": "Observar el signo, la casa y los aspectos de Venus y Plutón (junto con Marte) para destrabar el eje; cultivar la valoración personal y la perseverancia práctica más allá del impulso inicial, aprender a soltar lo que ya cumplió su ciclo sin destruir lo que aún tiene valor y expresar la intensidad y el poder propio sin anularse por mantener una armonía superficial."
+    },
+    "gemini_sagittarius": {
+      "title": "Eje Interceptado Géminis – Sagitario",
+      "summary": "Este eje une la curiosidad, el intercambio cotidiano y la recopilación de datos concretos (Géminis) con la comprensión global, los ideales, la filosofía y los juicios de valor que dan sentido a la información (Sagitario). Cuando ambos signos están interceptados, se pierde objetividad y se desarticula el puente entre aprender, comunicar y expandirse. En la casa de Géminis interceptado (con Tauro en la cúspide), el entorno percibe una aparente practicidad mental, pero durante la crianza faltó estímulo para la curiosidad, las preguntas y la variedad de experiencias. Al no obtener respuestas por las vías habituales, la persona recurre a caminos más confusos o inusuales y oscila entre hablar de forma indiscriminada —acumulando datos irrelevantes sin evaluar su valor— o guardar silencio por temor al rechazo y a ser malinterpretada.\n\nEn la casa opuesta, Sagitario queda interceptado bajo una cúspide en Escorpio, lo que imprime un acercamiento intenso, profundo y reservado que el entorno reconoce, aunque sin alentar la expansión ni el despliegue entusiasta hacia horizontes amplios. Si bien existen ideales y pensamientos abstractos, sin la objetividad y el detalle de Géminis resulta difícil traducirlos en palabras claras y vivirlos en el aquí y ahora, pudiendo sonar dogmático al no respaldar con razones concretas lo que se afirma. Ante las trabas del medio, se oscila entre rebelarse exigiendo libertad de expansión o reprimir la confianza, el entusiasmo y las metas futuras.",
+      "keywords": [
+        "comunicación",
+        "curiosidad",
+        "aprendizaje",
+        "objetividad mental",
+        "ideales y sabiduría",
+        "expansión",
+        "discernimiento"
+      ],
+      "growth_advice": "Analizar el signo, la casa y los aspectos de Mercurio y Júpiter para integrar esta polaridad; ejercitar el criterio para distinguir la información significativa de lo superfluo antes de comunicar, superar el miedo a la crítica compartiendo las propias ideas con claridad y respaldar los ideales con argumentos concretos y acciones en el presente."
+    },
+    "cancer_capricorn": {
+      "title": "Eje Interceptado Cáncer – Capricornio",
+      "summary": "Cáncer y Capricornio configuran el eje de la seguridad: Cáncer busca contención afectiva, pertenencia y protección íntima, mientras Capricornio persigue estructura, respeto y reconocimiento en el mundo social. En equilibrio, la fortaleza emocional nutre los compromisos públicos; al estar interceptados, ambos signos cardinales ven frenada su capacidad de acción efectiva, resultando más fácil hablar o planificar lo que se hará que llevarlo a cabo. En la casa con Cáncer interceptado (y Géminis en la cúspide), los demás perciben agilidad mental y adaptabilidad, sin advertir la vulnerabilidad ni la necesidad de abrigo emocional. Como el entorno no provee esa seguridad, la persona intelectualiza lo que siente, se aferra a las situaciones hasta sufrir sobrecarga psicológica o descarga sus emociones de manera defensiva y desbordada.\n\nEn el polo opuesto, Capricornio está interceptado con Sagitario en la cúspide: abundan el optimismo, las metas de futuro y el trazo de grandes planes, pero falla la capacidad de organización, control y construcción práctica para materializarlos. Por miedo al ridículo social puede bloquearse la calidez afectiva —levantando muros rígidos que aíslan, o bien careciendo de estructura emocional y quedando a la intemperie—, mientras las ambiciones chocan con las pautas del ambiente. Al representar arquetípicamente a las figuras parentales, el peso de la familia y de los condicionamientos heredados exige una revisión consciente para definir límites y construir un lugar propio.",
+      "keywords": [
+        "seguridad emocional",
+        "raíces familiares",
+        "límites afectivos",
+        "estructura y organización",
+        "reconocimiento social",
+        "construcción práctica",
+        "autonomía"
+      ],
+      "growth_advice": "Revisar la situación de la Luna y Saturno en la carta natal para canalizar el eje; construir bases emocionales propias aprendiendo a fijar límites y soltar antes de la saturación, equilibrar la sensibilidad con una organización realista y desprenderse de condicionamientos familiares o sociales para edificar metas duraderas sobre criterios auténticos."
+    },
+    "leo_aquarius": {
+      "title": "Eje Interceptado Leo – Acuario",
+      "summary": "La polaridad Leo-Acuario armoniza la autoexpresión creativa, el orgullo y el deseo de ocupar un lugar central con propósito definido (Leo) junto con la conciencia colectiva, la originalidad y la libertad frente a los mandatos sociales (Acuario). Cuando estos signos quedan interceptados, el vínculo se rompe: Leo puede quedar atrapado en el ego o en la demanda de aplausos, y Acuario derivar en excentricidad o rebeldía sin causa. En la casa de Leo interceptado (con Cáncer en la cúspide), la presentación inicial es sensible y protectora, ocultando una voluntad fuerte y creativa que el entorno no reconoce ni agradece. Al no encontrar escenarios donde sentirse triunfante y valorado, la persona oscila entre exigir atención con conductas excesivas o cuestionar sus propios talentos hasta suprimirlos.\n\nEn la casa contraria, Acuario está interceptado con Capricornio en la cúspide, por lo que el entorno proyecta sobre la persona una imagen prudente, convencional y preocupada por el respeto y la reputación pública, mientras bajo la superficie laten ideas innovadoras, investigadoras e inconformistas. En los primeros años, los factores externos no facilitaron la inventiva ni la diferenciación individual, generando tensión entre pertenecer a la estructura social o arriesgar el prestigio expresando la propia singularidad. Dado que las cualidades interceptadas suelen despertarse mediante actos de emancipación, el desafío pasa por romper condicionamientos rígidos y encontrar canales grupales genuinos para la creatividad.",
+      "keywords": [
+        "autoexpresión creativa",
+        "reconocimiento",
+        "liderazgo personal",
+        "originalidad",
+        "individualidad",
+        "pertenencia grupal",
+        "libertad"
+      ],
+      "growth_advice": "Explorar al Sol y a Urano por signo, casa y aspectos para liberar esta energía; atreverse a desplegar los talentos creativos sin depender de la validación externa ni inhibirse por inseguridad, y canalizar la originalidad acuariana hacia proyectos colectivos con propósito en lugar de quedar atrapado entre el conservadurismo aparente y la rebeldía aislada."
+    },
+    "virgo_pisces": {
+      "title": "Eje Interceptado Virgo – Piscis",
+      "summary": "Virgo y Piscis integran la asimilación y el discernimiento práctico entre lo valioso y lo superfluo (Virgo) con la visión global, el sentido trascendente, la fe y la aceptación de la imperfección (Piscis). Con ambos signos interceptados, se pierde la perspectiva real del conjunto. En la casa donde Virgo queda interceptado (y Leo ocupa la cúspide), el entorno percibe seguridad, orgullo, generosidad y firmeza, pero en su interior la persona se cuestiona y se critica en exceso, analiza y clasifica cada detalle hasta fragmentar la experiencia y destruir su esencia sin lograr reconstruir la totalidad. Al sentir que los demás no entienden sus preguntas ni pueden responderlas, oscila entre un realismo cínico e hipercrítico o la renuncia a perfeccionar sus aptitudes.\n\nEn el polo opuesto, Piscis se encuentra interceptado bajo una cúspide en Acuario: los otros valoran sus ideas originales, progresistas o humanitarias, pero internamente le falta el criterio práctico virginiano para distinguir entre metas alcanzables y fantasías o autoengaños, así como la tenacidad para materializar sus sueños. Sin esa objetividad, puede entregarse sin medida —cediendo tiempo, recursos o servicios de forma indiscriminada—, aferrarse por apego al pasado a cosas carentes de valor o evadir responsabilidades concretas, necesitando desarrollar desde su interior una fe lúcida que armonice inspiración y realidad.",
+      "keywords": [
+        "discernimiento",
+        "análisis y síntesis",
+        "perfeccionismo",
+        "servicio",
+        "fe y realismo",
+        "idealización",
+        "límites prácticos"
+      ],
+      "growth_advice": "Examinar a Mercurio y Neptuno en la carta natal para equilibrar el eje; evitar que la autocrítica y el exceso de análisis fragmenten la confianza o deriven en cinismo, cultivando una fe interior realista, y aplicar criterio práctico y límites claros a los ideales piscianos para concretar los sueños sin caer en engaños ni en entregas desmedidas."
+    }
+  }
+}

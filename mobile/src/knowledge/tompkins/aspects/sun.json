@@ -1,0 +1,243 @@
+{
+  "primary_planet": "sun",
+  "source": {
+    "author": "Sue Tompkins",
+    "title": "Los Aspectos en Astrología",
+    "chapter": "Aspectos de Sol"
+  },
+  "pairs": {
+    "sun_moon": {
+      "title": "Sol – Luna",
+      "core": "La combinación entre el Sol y la Luna pone en primer plano la relación entre los deseos conscientes y las necesidades emocionales profundas, entre la proyección hacia el futuro (Sol) y la memoria o los hábitos del pasado (Luna), así como entre el carácter y la personalidad.\n\nEn cualquier configuración entre ambas luminarias, la influencia de la familia de origen, las raíces y los modelos parentales —padre y madre— adquiere un peso determinante en el desarrollo de la identidad y en el modo en que la persona busca sentirse segura consigo misma y con los demás.",
+      "conjunction": "Acentúa de forma muy marcada las cualidades del signo, la casa y el elemento en los que se produce, actuando como un punto focal central de la carta. Al no existir distancia entre necesidades y objetivos, la persona muestra un propósito unificado, gran determinación, subjetividad acusada y autosuficiencia, mostrándose reacia a pedir consejo o a captar necesidades ajenas distintas de las propias.\n\nSuele reflejar un entorno temprano en el que padre y madre parecían unificados en actitud u objetivos, fuerte apego a las raíces familiares, fusión de los principios masculino y femenino e impulso iniciador orientado a llevar el pasado a la luz de la conciencia.",
+      "harmonious": "El trígono y el sextil favorecen una sensación natural de comodidad con uno mismo y con la propia vida, sin una contradicción intensa entre lo consciente y lo inconsciente ni entre el pasado y el futuro. La infancia suele percibirse como más estable y segura, con menor fricción hacia los padres y facilidad para expresar sentimientos.\n\nComo contrapartida, especialmente en el trígono, puede aparecer demasiada autocomplacencia o conformismo, dificultando que el individuo se cuestione a sí mismo o trabaje áreas más exigentes de su carta.",
+      "tense": "En la oposición (luna llena) predominan la indecisión, la dispersión y una necesidad intensa de relacionarse, buscando en otros el reflejo necesario para definirse; otorga gran objetividad y conciencia de las paradojas y necesidades ajenas, tras una infancia marcada con frecuencia por padres de actitudes muy opuestas o distanciados entre sí.\n\nEn la cuadratura la tensión es más activa: se libra una lucha entre lo que se desea y lo que se necesita, así como entre adaptarse al entorno familiar o abrirse paso hacia los propios anhelos. Suelen surgir obstáculos ligados a hábitos heredados o conflictos familiares, junto con una fuerte ambición de lograr algo valioso tras sentir en la niñez escasa aprobación parental.",
+      "keywords": [
+        "deseos y necesidades",
+        "futuro y pasado",
+        "consciente e inconsciente",
+        "figuras parentales",
+        "arraigo familiar"
+      ],
+      "light": [
+        "Integrar los propósitos conscientes con las necesidades emocionales profundas",
+        "Aunar la memoria familiar con una dirección vital auténtica",
+        "Comprender tanto la propia perspectiva como las necesidades ajenas"
+      ],
+      "shadow": [
+        "Subjetividad cerrada o dificultad para reconocer necesidades distintas a las propias",
+        "Indecisión o conflicto interno entre lealtades familiares y metas personales",
+        "Autocomplacencia pasiva o inseguridad emocional arraigada en la infancia"
+      ],
+      "pdf_page": 136
+    },
+    "sun_mercury": {
+      "title": "Sol – Mercurio",
+      "core": "Esta combinación vincula estrechamente el sentido de identidad y el ego con la mente racional, los pensamientos, el habla y las opiniones personales. Quien la posee tiende a identificarse con lo que piensa y expresa, otorgando un enorme valor al conocimiento, al aprendizaje continuo y a la capacidad de comunicar sus ideas con convicción y entusiasmo.\n\nEn el mejor de los casos fomenta el criterio propio y la independencia intelectual, además de favorecer actividades ligadas a la comunicación, la enseñanza o el intercambio de ideas y un entorno familiar o fraterno comunicativo. Sin embargo, al no poder tomar distancia de sus propios juicios, corre el riesgo de volverse excesivamente subjetivo y confundir sus opiniones con verdades absolutas.",
+      "conjunction": "Al no superar nunca los 28 grados de distancia entre sí, la conjunción es el único aspecto mayor posible entre el Sol y Mercurio. Aunque la tradición distingue entre Mercurio combusto (a 5 grados o menos del Sol) como mente debilitada y Cazimi (a unos 30 minutos) como intelecto superior, la experiencia práctica muestra que la conjunción tiende sobre todo a dotar de fuerza y protagonismo a la mente.\n\nCuanto más estrecha es la unión, más firme resulta la confianza ciega en los propios puntos de vista, pudiendo llevar a la obstinación o a vivir cualquier desacuerdo ajeno como una ofensa personal si otros factores de la carta no aportan flexibilidad o cautela.",
+      "harmonious": null,
+      "tense": null,
+      "keywords": [
+        "mente racional",
+        "pensador independiente",
+        "opiniones firmes",
+        "valor del conocimiento",
+        "comunicación",
+        "curiosidad"
+      ],
+      "light": [
+        "Formar criterio propio y pensar con independencia intelectual",
+        "Expresar ideas y conocimientos con claridad, entusiasmo y autoridad",
+        "Mantener una curiosidad viva orientada al aprendizaje y la comunicación"
+      ],
+      "shadow": [
+        "Identificación rígida del ego con las propias opiniones y subjetividad extrema",
+        "Obstinación mental y dificultad para aceptar puntos de vista distintos",
+        "Interpretar las diferencias de criterio como ataques personales"
+      ],
+      "pdf_page": 144
+    },
+    "sun_venus": {
+      "title": "Sol – Venus",
+      "core": "El núcleo de este contacto reside en la importancia primordial de los vínculos, el afecto, la popularidad y la búsqueda de paz tanto interior como exterior. La persona desea amar y ser amada, se percibe a sí misma como amable y conciliadora y procura que los demás también la valoren, evitando conflictos o enfrentamientos que alteren la armonía.\n\nAporta calidez, corazón bondadoso, refinamiento y una marcada sensibilidad artística o musical, así como gusto por el confort, la belleza y las comodidades materiales. El desafío central consiste en desarrollar un amor propio genuino que no dependa exclusivamente de la aprobación ajena ni de ceder en exceso para mantener la paz; la figura paterna suele percibirse como cariñosa, refinada o poco propensa a la confrontación.",
+      "conjunction": "Como el Sol y Venus nunca se separan más de 48 grados, la conjunción es el único aspecto mayor posible entre ambos (junto con el semisextil y la semicuadratura, observados con más frecuencia en cantantes). Cuanto más exacta es la conjunción, más difícil resulta sostener un sentido firme de identidad fuera de las relaciones interpersonales y del reconocimiento afectivo recibido.\n\nAunque sugiere cierta satisfacción básica consigo mismo y una infancia en la que el niño suele ser muy apreciado por los padres, también acentúa una actitud pasiva, tolerante o incluso letárgica, muy inclinada a esquivar presiones y dificultades.",
+      "harmonious": null,
+      "tense": null,
+      "keywords": [
+        "relaciones y popularidad",
+        "búsqueda de paz",
+        "amor propio",
+        "corazón bondadoso",
+        "maleabilidad",
+        "sensibilidad artística"
+      ],
+      "light": [
+        "Cultivar trato afectuoso, compasivo, tolerante y conciliador",
+        "Desarrollar amor propio auténtico junto con paz interior y relacional",
+        "Expresar refinamiento estético y aprecio por las artes y la música"
+      ],
+      "shadow": [
+        "Ceder en exceso o evitar decisiones difíciles por miedo a perder popularidad",
+        "Depender de la valoración afectiva ajena para sostener la autoestima",
+        "Inclinación a la pasividad, la autoindulgencia y la búsqueda de la vida fácil"
+      ],
+      "pdf_page": 148
+    },
+    "sun_mars": {
+      "title": "Sol – Marte",
+      "core": "Este contacto otorga una personalidad firme, individualista, enérgica y orientada al liderazgo y a la acción directa. Quien lo posee suele ser participante activo más que espectador, sabe lo que quiere, busca el camino más corto para lograrlo y se enorgullece de su coraje, su osadía y su capacidad para competir y superar obstáculos.\n\nDa lo mejor de sí cuando canaliza su fervor luchando por una causa justa, defendiendo a otros o mediante el deporte y actividades exigentes; sin un cauce claro, la impetuosidad, la frustración o la agresividad pueden derivar en disputas o desgaste físico al olvidar el valor de «ser» frente a la urgencia de «hacer». En la historia temprana suele reflejar competencia, tensión o identificación intensa con una figura paterna combativa o vinculada a oficios de riesgo y valor.",
+      "conjunction": "Quien nace con la conjunción se identifica de forma natural y directa con los rasgos marcianos de valentía, iniciativa y empuje, aunque a menudo muestra poca conciencia de la intensidad o brusquedad de su propia autoafirmación.\n\nEn algunos casos puede asumir activamente combates o posturas de coraje que quedaron pendientes en la historia del padre, y suele asociarse con una audacia poco convencional o rasgos físicos llamativos como el cabello pelirrojo.",
+      "harmonious": null,
+      "tense": "Los aspectos inarmónicos intensifican el espíritu combativo y la necesidad de probarse frente a la resistencia. En la cuadratura suele existir una inseguridad de fondo respecto al propio valor —temor a ser cobarde o parecerlo— que empuja a buscar situaciones arriesgadas para demostrar coraje.\n\nEn la oposición aumenta la propensión a verse envuelto en enfrentamientos, sobre todo en la juventud o provocado por personas más agresivas, además de observarse una mayor vulnerabilidad al estrés cardíaco por mantener un ritmo de vida agitado y sin tregua.",
+      "keywords": [
+        "valor y coraje",
+        "espíritu combativo",
+        "liderazgo activo",
+        "competitividad",
+        "impetuosidad",
+        "lucha con el padre"
+      ],
+      "light": [
+        "Canalizar la energía y la valentía en causas justas y proyectos exigentes",
+        "Asumir iniciativa y liderazgo directo con franqueza y decisión",
+        "Superarse a través del esfuerzo físico, el deporte o metas desafiantes"
+      ],
+      "shadow": [
+        "Impetuosidad, impaciencia y tendencia a provocar peleas por falta de cauce",
+        "Centrarse tanto en los propios objetivos que se descuidan las necesidades ajenas",
+        "Vivir bajo tensión constante o exponerse al riesgo para probar la propia valía"
+      ],
+      "pdf_page": 151
+    },
+    "sun_jupiter": {
+      "title": "Sol – Júpiter",
+      "core": "Cualquiera que sea el contacto, esta combinación inclina al optimismo, la generosidad, la fe en el futuro y la necesidad de crecer más allá de los límites cotidianos. Describe al explorador, investigador y visionario que rehúye la rutina y los detalles menores para enfocarse en metas amplias, viajes físicos o intelectuales, educación, leyes o filosofía, contagiando entusiasmo a quienes le rodean.\n\nEl riesgo de fondo radica en hinchar el orgullo hasta rozar la arrogancia, el paternalismo condescendiente o una seguridad aparente que oculta fragilidad. La figura paterna suele vivirse como inquieta, viajera, moralizadora, distante o idealizada casi como una figura divina cuyas creencias el individuo debe aprender a integrar y transformar.",
+      "conjunction": "Suele alternar entre la confianza amable de los contactos fluidos y la exuberancia desbordante de los tensos. Con frecuencia acompaña a temperamentos muy extrovertidos que confían plenamente en la protección de su buena estrella y asumen riesgos elevados con gran poder de convicción.\n\nAun cuando las cosas salen mal, conserva una notable capacidad para recuperarse pronto y empezar de nuevo, aunque a veces tiende a probar suerte en exceso.",
+      "harmonious": "Canaliza el contacto hacia una complacencia amable, buena fortuna y grandes esperanzas para el porvenir, sin caer en los excesos ni en la imprudencia despreocupada de otras configuraciones.\n\nEn el plano familiar favorece que el padre sea percibido como una figura más filosófica, benévola y generosa, permitiendo expandir horizontes con mayor equilibrio.",
+      "tense": "Acentúa el exceso de confianza, la exuberancia y la tendencia a tentar o abusar de la suerte, lo que puede derivar en imprudencia, accidentes, negligencia o delirios de grandeza al negarse a ver la realidad dura de una situación.\n\nQuienes tienen aspectos inarmónicos son más propensos a accesos de insatisfacción —creyendo que todo irá mejor en otro lugar— y a vivir conflictos morales o religiosos en torno a las creencias paternas, teniendo que elegir entre sus propios objetivos y el código ético heredado.",
+      "keywords": [
+        "explorador y visionario",
+        "optimismo y fe",
+        "amplitud de horizontes",
+        "generosidad",
+        "orgullo y grandeza",
+        "búsqueda de sentido"
+      ],
+      "light": [
+        "Afrontar las crisis con visión positiva y capacidad de alentar a los demás",
+        "Expandir horizontes mediante viajes, conocimiento, filosofía y proyectos ambiciosos",
+        "Ejercer un liderazgo generoso y visionario que inspira confianza"
+      ],
+      "shadow": [
+        "Arrogancia, paternalismo o delirios de grandeza bajo una fachada de certeza",
+        "Imprudencia y negación de los límites reales por confiar ciegamente en salir ileso",
+        "Insatisfacción errante o conflicto entre metas personales y dogmas heredados"
+      ],
+      "pdf_page": 158
+    },
+    "sun_saturn": {
+      "title": "Sol – Saturno",
+      "core": "Esta combinación despierta un profundo anhelo de sentirse importante y reconocido precisamente porque suele partir de una sensación temprana de insignificancia o inferioridad. En la infancia, la individualidad del niño a menudo no fue validada por sí misma, sino vigilada o moldeada según expectativas rígidas de los cuidadores o ante una figura paterna dominante o poco disponible, llevando a adoptar una actitud seria, autodefensiva y reservada.\n\nSuele haber un desfase con la edad cronológica —seriedad prematura en la niñez o espíritu juvenil en la madurez—, y el aprendizaje vital consiste en iluminar los miedos, construir logros tangibles que perduren y desarrollar una confianza realista nacida de la autodisciplina y de convertirse en la propia autoridad interior.",
+      "conjunction": "Destaca de manera especial la tarea de forjar un sentido propio del ser y una identidad sólida aceptando el camino más arduo y exigente.\n\nAsimismo, se observa con notable frecuencia en comediantes y payasos, donde el sentido de la coordinación y la máscara actúan como una doble defensa simbólica para protegerse del temor a quedar emocionalmente desnudos ante los demás.",
+      "harmonious": null,
+      "tense": "En los aspectos inarmónicos se vuelve más agudo el esfuerzo por conquistar una identidad propia frente a resistencias y obstáculos persistentes.\n\nTras decepciones tempranas con los adultos, suelen surgir mayores dificultades y choques con las «autoridades superiores», oscilando entre la desconfianza hacia ellas y el deseo profundo de contar con su respaldo o reconocimiento.",
+      "keywords": [
+        "autodisciplina",
+        "forja de identidad",
+        "autoridad interior",
+        "complejo de inferioridad",
+        "autodefensa",
+        "madurez y tiempo"
+      ],
+      "light": [
+        "Desarrollar autoconfianza realista basada en el esfuerzo, la perseverancia y el conocimiento de los propios límites",
+        "Construir obras tangibles y duraderas con sentido de responsabilidad y autoridad propia",
+        "Iluminar los temores infantiles para vivir con mayor ligereza y autenticidad con los años"
+      ],
+      "shadow": [
+        "Sentimiento persistente de insignificancia, timidez o miedo a exponerse públicamente",
+        "Excesiva actitud defensiva, control sobre los demás y aislamiento emocional",
+        "Desaliento y abandono por no tolerar resultados que parezcan mediocres"
+      ],
+      "pdf_page": 163
+    },
+    "sun_uranus": {
+      "title": "Sol – Urano",
+      "core": "Refleja un temperamento independiente, original, amante de la verdad, las reformas y la libertad individual. La persona necesita diferenciarse de la norma, cuestionar tradiciones caducas o autoridades impuestas y abrir caminos nuevos, mostrando afinidad por la innovación, la tecnología o la defensa de los marginados y los derechos civiles.\n\nParadójicamente, aunque impulsa transformaciones en el mundo exterior, a nivel personal suele resistirse a cambiar o a sentirse manipulada, lo que dificulta la cooperación y puede provocar rupturas repentinas desde fuera. En la infancia, el padre suele percibirse como autoritario, impredecible, distante o muy distinto al resto, alimentando la rebeldía frente a las raíces.",
+      "conjunction": "Acentúa el deseo imperioso de mostrarse diferente, la tendencia a sostener posturas tajantes, obstinadas o impredecibles y una fuerte tensión nerviosa acompañada de dramatización drástica que puede rozar tanto la genialidad como la histeria. En la historia temprana resulta especialmente común haber tenido un padre autoritario o conflictivo.",
+      "harmonious": "Inclina hacia una originalidad e inconformismo mucho más suaves y serenos: la persona se siente tan cómoda y satisfecha sabiéndose diferente que no necesita rebelarse de forma agresiva ni salir a demostrarlo constantemente, evitando gran parte de la obstinación extrema.",
+      "tense": "Los aspectos inarmónicos intensifican la vivencia de sentirse extraño, desplazado y apartado del grupo —aun deseando en el fondo encajar—, la dificultad para cooperar por miedo a perder la individualidad y el impulso de aplicar cambios demasiado drásticos y radicales desde la raíz, lo que despierta resistencia en el entorno.\n\nEn la cuadratura en particular, la persona suele dudar de por qué es tan distinta o de si realmente desea serlo, experimentando una elevada tensión nerviosa y gran resistencia frente a los cambios cotidianos.",
+      "keywords": [
+        "libertad e independencia",
+        "originalidad",
+        "espíritu reformador",
+        "rebeldía ante la autoridad",
+        "resistencia al cambio",
+        "verdad individual"
+      ],
+      "light": [
+        "Cuestionar inercias obsoletas e impulsar reformas y progreso con lucidez pionera",
+        "Defender la verdad personal, la autonomía y causas ligadas a la libertad y los derechos civiles",
+        "Ayudar a otros a descubrir y afirmar su propia singularidad"
+      ],
+      "shadow": [
+        "Obstinación inflexible, respuestas tajantes o cambios bruscos de opinión sin advertirlo",
+        "Aislamiento y rechazo de la cooperación por temor a ser controlado o cambiado",
+        "Tensión nerviosa extrema y crisis repentinas por resistirse al cambio personal"
+      ],
+      "pdf_page": 169
+    },
+    "sun_neptune": {
+      "title": "Sol – Neptuno",
+      "core": "Quien posee este contacto aspira a vivir una existencia idealizada, elevarse por encima de lo ordinario y acercarse a lo espiritual o sublime. Al diluirse las fronteras del ego, la identidad resulta porosa y maleable, otorgando una sensibilidad profunda, compasión por el sufrimiento ajeno y dotes empáticas o «mediúmnicas» para encarnar emociones y realidades de otros en el arte, el teatro, la música, la literatura o la psicología.\n\nComo contrapartida, puede costar consolidar un sentido claro de quién se es, cayendo en la confusión o en la oscilación entre los papeles de víctima y salvador. Suele asociarse a una infancia con límites difusos y un padre psicológicamente ausente, inalcanzable, idealizado o percibido como víctima o buscador espiritual.",
+      "conjunction": "Acentúa el descontento con la propia suerte y la dificultad para comprometerse con una dirección, un oficio o un vínculo concreto, ya que aceptar lo limitado y real se vive a menudo como una renuncia a la visión ideal o como el cierre de otras posibilidades.",
+      "harmonious": null,
+      "tense": "Los aspectos inarmónicos intensifican el riesgo de autoengaño, fantasías sobre uno mismo y descontento ante los aspectos comunes o imperfectos de la vida. La falta de normas o criterios claros sobre lo normal o aceptable se hace más pronunciada, al igual que la idealización temprana del padre antes del inevitable desencanto.\n\nTambién aumenta la tentación del escapismo o la parálisis frente a la realidad cotidiana cuando los ideales resultan demasiado elevados para aterrizarse en lo concreto.",
+      "keywords": [
+        "idealismo y misticismo",
+        "límites difusos del ego",
+        "compasión y empatía",
+        "víctima o salvador",
+        "autoengaño y desencanto",
+        "creatividad inspirada"
+      ],
+      "light": [
+        "Expresar la sensibilidad y la disolución del ego a través del arte, la música, la literatura o la terapia",
+        "Acompañar el sufrimiento ajeno con compasión genuina, escucha y ausencia de prejuicios",
+        "Transformar los ideales elevados en inspiración creativa o espiritual constructiva"
+      ],
+      "shadow": [
+        "Confusión de identidad, escapismo o distorsión de los hechos para sostener fantasías",
+        "Insatisfacción crónica y rechazo de lo cotidiano por perseguir perfecciones inalcanzables",
+        "Quedar atrapado entre el rol de mártir o víctima y el complejo de salvador"
+      ],
+      "pdf_page": 176
+    },
+    "sun_pluto": {
+      "title": "Sol – Plutón",
+      "core": "Esta combinación confiere una presencia intensa y magnética junto con una profunda reserva para proteger la intimidad y ocultar la verdadera identidad frente a posibles invasiones. Suele haber secretos o tabúes en la historia familiar y una figura paterna dominante, vigilante o ligada a los aspectos ocultos de la sociedad, lo que puede dejar al niño cargando con culpas ajenas o temiendo usurpar el poder paternal.\n\nEl desafío vital consiste en integrar las facetas luminosas y oscuras de la psique sin sucumbir a la desconfianza, al afán de manipulación o al autosabotaje por miedo al fracaso. Cuando la persona toma conciencia de su poder interior con humildad, destaca en labores psicológicas, terapéuticas y de transformación profunda.",
+      "conjunction": "Resalta con particular fuerza el empeño —no siempre consciente— por ocultar la propia personalidad detrás de una coraza impenetrable, permitiendo que el entorno perciba su magnetismo sin llegar a conocerla en profundidad.",
+      "harmonious": null,
+      "tense": "En la cuadratura se intensifican el ocultamiento defensivo de la identidad, la autoexigencia extrema que puede llevar a sabotear los propios logros cuando no alcanzan expectativas sobrehumanas y fuertes impulsos autodestructivos cuando la rabia o los celos se vuelven contra uno mismo.\n\nEn la oposición predomina la negativa a reconocer el propio potencial plutoniano, lo que empuja a proyectarlo hacia fuera y a vivirlo en el papel de víctima frente a personas dominantes o brutales, o a través de circunstancias que imponen limitaciones severas.",
+      "keywords": [
+        "personalidad oculta",
+        "poder y control",
+        "tabúes familiares",
+        "transformación profunda",
+        "padre dominante",
+        "intensidad psicológica"
+      ],
+      "light": [
+        "Integrar los aspectos visibles y sombríos de la psique mediante un autoconocimiento honesto",
+        "Ejercer el poder personal con conciencia y humildad para regenerar y sanar",
+        "Sacar a la luz tabúes o verdades enterradas para transformar actitudes propias y colectivas"
+      ],
+      "shadow": [
+        "Hermetismo extremo, paranoia y temor constante a que invadan la intimidad",
+        "Manipulación sutil, luchas encubiertas de poder y autosabotaje ante el éxito",
+        "Cargar con culpas heredadas o exigirse perfección sobrehumana por miedo al fracaso"
+      ],
+      "pdf_page": 185
+    }
+  }
+}

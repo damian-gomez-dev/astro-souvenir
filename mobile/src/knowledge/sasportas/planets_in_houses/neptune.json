@@ -1,0 +1,499 @@
+{
+  "planet": "neptune",
+  "planet_es": "Neptuno",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "Neptuno y Piscis a través de las casas",
+    "pdf_pages": [107, 129]
+  },
+  "intro": {
+    "summary": "Asociado con Poseidón —señor de mares, ríos y corrientes subterráneas que, despechado por no conquistar la tierra, la inundaba o secaba sus cauces—, Neptuno simboliza emociones fluidas e inasibles que anhelan aquello que escapa a nuestro alcance. Cuando emergen a la superficie, estos sentimientos pueden abrirse en calma sublime o arrasar como un maremoto. Al igual que la Luna y Venus, representa una energía receptiva que busca unirse al entorno; sin embargo, mientras la Luna construye identidad reflejando a otro y Venus da esperando reciprocidad, Neptuno aspira a disolver los límites individuales para fundirse con algo superior.\n\nDe ahí nace su tensión estructural con Saturno, el ego aislado y temeroso de desaparecer que intenta reprimir este impulso. Si se entierra en el inconsciente, Neptuno reaparece disfrazado y suele orquestar en su casa situaciones donde resulta forzoso sacrificar deseos personales ante fuerzas incontrolables, rescatado finalmente por el anhelo expansivo jupiteriano. Quien recuerda vagamente un paraíso perdido puede buscar el éxtasis absoluto en los asuntos de esa casa —mediante la meditación, el arte y la devoción, o peligrosamente a través de adicciones y excesos—. La inevitable desilusión frente al mundo externo suele ser el punto de partida para mirar hacia adentro y hallar esa plenitud interior.\n\nEn el área donde se emplaza Neptuno tienden a activarse los roles de víctima y salvador, la proyección de ideales colectivos —que pueden elevar a alguien como ídolo o convertirlo en chivo emisario— y una niebla que dificulta definir metas claras y vuelve tentadora la fantasía rosada frente a los hechos. Vinculado simbólicamente con Dionisos y Cristo, señala el ámbito vital donde la estructura ordinaria del yo puede desmoronarse para renacer abierta a una dimensión espiritual, siempre que medien aceptación, fe y lucidez.",
+    "keywords": [
+      "disolución de límites",
+      "anhelo de unidad",
+      "sacrificio y redención",
+      "idealización y desilusión",
+      "víctima y salvador",
+      "imaginación y arte",
+      "nebulosidad y evasión",
+      "empatía y compasión"
+    ],
+    "sign_analogy": "Piscis en la cúspide de una casa o contenido en ella produce un efecto análogo al de Neptuno en esa posición. Además, la casa donde se ubica Neptuno influye sobre cualquier casa de la carta en la que se encuentre Piscis."
+  },
+  "houses": {
+    "1": {
+      "title": "Neptuno en la Casa I",
+      "summary": "En la Casa I, Neptuno vuelve porosos los límites entre el sentido individual de identidad y las demás personas. En casos extremos, quien tiene este emplazamiento funciona como un espejo que absorbe y refleja a quien tiene delante, adaptándose a lo que el otro quiere o necesita. Esto despierta en los demás la ilusión de haber hallado una comprensión absoluta, aunque el encanto suele quebrarse cuando descubren esa misma apertura hacia cualquiera que se acerque. Pese a poseer una sensibilidad exquisita, le cuesta cristalizar una dirección propia y una noción firme de sí mismo; cada vez que logra edificar una base sólida, suelen surgir circunstancias que la erosionan para pedirle que suelte el ego independiente.\n\nDesde el desarrollo temprano, el autor vincula esta fragilidad con las etapas de simbiosis y separación respecto de la madre: si faltó un vínculo lo bastante seguro para sentirse digno de ser alguien autónomo, la persona teme afirmarse y busca sin cesar una «adecuación perfecta» en otro; si, en cambio, la madre obstaculizó su independencia mediante la culpa, nunca llegó a descubrir quién es por derecho propio. También es frecuente que el nacimiento o los primeros años hayan estado envueltos en misterio, ocultamientos, enfermedades tempranas o una sensación de lazo tenue con el cuerpo y la vida, aunque la terapia y la autoexploración siempre permiten iniciar esa construcción.\n\nEn su manera de presentarse al mundo, puede irradiar un aire misterioso y enigmático, pero también caer en el papel de mártir resentido cuando abusan de su entrega, ser presa fácil de supuestos rescatadores, vagar sin rumbo o volcarse al alcohol y las drogas duras para suavizar la aspereza cotidiana. En su polo constructivo, esa permeabilidad más allá del ego le permite canalizar imágenes y sentimientos colectivos en expresiones artísticas inspiradoras, y lo convierte en un excelente consejero o sanador capaz de sintonizar profundamente con los demás y trabajar por la elevación de su entorno.",
+      "keywords": [
+        "identidad difusa",
+        "efecto espejo",
+        "sensibilidad empática",
+        "simbiosis temprana",
+        "inspiración artística",
+        "rol de mártir",
+        "vocación sanadora"
+      ],
+      "light": [
+        "Exquisita sensibilidad y capacidad de sintonizar empáticamente con otras personas, propia de grandes consejeros y sanadores.",
+        "Talento artístico para dar forma a imágenes y sentimientos colectivos que inspiran a quienes los rodean.",
+        "Apertura natural a experiencias místicas, estados de no-ego y entrega generosa a causas de ayuda y elevación.",
+        "Presencia magnética y receptiva capaz de acoger a los demás sin rigidez."
+      ],
+      "shadow": [
+        "Falta de límites propios que lleva a adoptar la identidad o los deseos de otros como un espejo.",
+        "Tendencia a asumir el rol de mártir resentido o quedar a merced de quienes prometen rescate.",
+        "Erosión recurrente de las estructuras personales, sensación de andar a la deriva y dudas tempranas sobre el propio lugar en la vida.",
+        "Riesgo de buscar alivio en drogas duras o alcohol frente a las exigencias ásperas de la realidad."
+      ],
+      "growth_advice": "Construir a través de la autoexploración o la terapia una identidad individual firme y un vínculo afirmativo con la propia vida, antes de pretender trascender el ego.",
+      "aspect_notes": "Si Neptuno se encuentra próximo al Ascendente, puede existir una resistencia profunda a haber nacido y una nostalgia persistente de volver a la totalidad del útero, por lo que la persona necesita aprender a decirle que sí a la vida; alternativamente, ese anhelo se proyecta hacia adelante como búsqueda mística de estados superiores de conciencia.",
+      "conditional_notes": [],
+      "pdf_page": 109
+    },
+    "2": {
+      "title": "Neptuno en la Casa II",
+      "summary": "En el terreno del dinero, las posesiones y los recursos personales, Neptuno ejerce su efecto disolvente y demanda una comprensión más profunda de lo que da verdadera seguridad. Quien tiene esta posición suele sentir inconscientemente culpa por acumular bienes —creyendo que todo debería ser compartido— o, a la inversa, la convicción de que el mundo le debe lo que otros poseen. En la vida práctica, la fluidez neptuniana puede traducirse en desorden y nebulosidad financiera, inversiones minadas por fraudes, robos inesperados, ingresos repentinos seguidos de facturas idénticas o una generosidad ingenua hacia cualquiera que relate sus desgracias.\n\nAl igual que Poseidón, rico bajo el mar pero ansioso del poder terrenal, estas personas pueden vivir insatisfechas con lo que tienen y desear siempre más, idealizando el dinero como pasaporte hacia el cielo en la tierra o medio para concretar sus fantasías. Sin embargo, aun cuando conquistan el estatus anhelado, descubren que algo sigue faltando. A veces provocan inconscientemente la pérdida de sus ganancias como un intento oscuro de purificación, hasta que reconsideran su escala de valores y vuelven la mirada hacia planos interiores más duraderos.\n\nSuelen dudar de su valía y mérito propios, subestimando dones naturales como la empatía, la imaginación creativa y la capacidad de calmar y sanar. En lo laboral pueden generar ingresos mediante oficios afines a Neptuno —actuación, pintura, modelado, poesía, danza, fotografía, artes curativas, farmacia, marina mercante o el comercio de bebidas y fármacos— y tienden a impregnar el mundo material de un hondo valor simbólico, apreciando los objetos por los sentimientos y la esencia invisible que evocan.",
+      "keywords": [
+        "fluidez financiera",
+        "valor interior",
+        "idealización material",
+        "generosidad ingenua",
+        "talentos creativos",
+        "simbolismo de los objetos",
+        "desapego"
+      ],
+      "light": [
+        "Capacidad de percibir la esencia subyacente y la carga emocional simbólica detrás de los objetos materiales.",
+        "Dones innatos de empatía, creatividad artística y sanación susceptibles de transformarse en sustento.",
+        "Generosidad espontánea y ausencia de apego mezquino frente a los bienes materiales.",
+        "Habilidad para reorientar las crisis o pérdidas económicas hacia valores espirituales más auténticos."
+      ],
+      "shadow": [
+        "Confusión, descuido y falta de claridad en el manejo de finanzas e inversiones, con riesgo de estafas o robos.",
+        "Culpa inconsciente por poseer dinero o, en el extremo opuesto, sentir derecho sobre los recursos ajenos.",
+        "Idealizar la riqueza como fuente de redención y quedar frustrado al obtenerla, o provocar pérdidas de modo inconsciente.",
+        "Inseguridad profunda respecto del propio valor personal y subestimación de los talentos propios."
+      ],
+      "growth_advice": "Valorar los propios dones sensibles y creativos, dejando de buscar la seguridad absoluta en lo material para anclar la autoestima en una riqueza interior genuina.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 111
+    },
+    "3": {
+      "title": "Neptuno en la Casa III",
+      "summary": "Frente a la mentalidad habitual de la Casa III —que analiza, compara y fragmenta—, Neptuno busca reconectar el pensamiento con el alma y la totalidad de la vida. Aunque puede provocar dispersión, vaguedad e imprecisión lógica, también otorga una penetración notable para captar el «metamensaje» y las corrientes ocultas detrás de las palabras, logrando una visión integral del conjunto. Conviene vigilar el riesgo de una percepción selectiva que solo registra lo bello e ignora lo incómodo, o una permeabilidad tan grande que lleva a repetir opiniones ajenas creyéndolas propias. Algunos estudian sin descanso buscando redención en el saber sin sentirse nunca suficientes, o aguardan a alguien que los inspire.\n\nLos canales convencionales de comunicación y la escolaridad temprana suelen resultar incómodos: es común la timidez escolar, se observan casos de dislexia y resulta frecuente confundir fechas de citas, anotar mal direcciones o desorientarse en viajes cortos; en casos extremos, la proyección del mundo interno puede derivar en alucinaciones o paranoia. En contrapartida, la vivencia interior fluye con brillantez mediante lenguajes expresivos como la danza, el canto, la poesía, la pintura o la fotografía, y muchos desarrollan una capacidad docente excepcional, en particular con niños que presentan dificultades de aprendizaje.\n\nEn el vínculo con hermanos y el entorno cercano suelen requerirse adaptaciones o sacrificios: atender a un hermano con dificultades, cargar con el fantasma o la culpa inconsciente por un hermano fallecido, o crecer como hijo único inventando compañeros imaginarios para aliviar la soledad. También aparece en historias de adopción con dudas de pertenencia o en personas que debieron abandonar sus estudios para sostener a la familia. Al difuminar los límites con su ambiente inmediato, el nativo puede sentirse responsable de cuanto sucede alrededor; en la infancia necesita adultos que respeten su imaginación dándole a la vez explicaciones claras y acordes a su edad.",
+      "keywords": [
+        "mente intuitiva",
+        "metamensaje",
+        "comunicación artística",
+        "dispersión mental",
+        "vínculo con hermanos",
+        "imaginación infantil",
+        "docencia empática"
+      ],
+      "light": [
+        "Agudeza intuitiva para captar matices, corrientes ocultas y el «metamensaje» más allá de las palabras literales.",
+        "Expresión elocuente mediante lenguajes poéticos, musicales, visuales o corporales que trascienden la lógica fría.",
+        "Talento sobresaliente para enseñar y comprender a personas o niños con dificultades de aprendizaje."
+      ],
+      "shadow": [
+        "Pensamiento vago o disperso, olvidos en citas y datos, desorientación en traslados cortos o tropiezos escolares tempranos.",
+        "Percepción selectiva que niega realidades molestas o adopción acrítica de puntos de vista del entorno.",
+        "Sentimiento desmedido de culpa frente a lo que ocurre en la familia y con hermanos, o en extremos inestabilidad y proyecciones mentales.",
+        "Sacrificio o interrupción de la propia formación educativa por necesidades familiares."
+      ],
+      "growth_advice": "Integrar la mente intuitiva con la claridad práctica, poniendo el pensamiento al servicio del alma y canalizando la sensibilidad en formas de comunicación creativas o educativas.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 112
+    },
+    "4": {
+      "title": "Neptuno en la Casa IV (Piscis en el IC)",
+      "summary": "Quien tiene Neptuno en la Casa IV absorbe y refleja desde lo más hondo las influencias atmosféricas del lugar donde vive, por lo que debería elegir cuidadosamente su entorno aunque el discernimiento neptuniano no siempre lo facilite. Este emplazamiento se expresa de maneras muy dispares: algunas personas evocan una infancia idílica, cálida y protectora que sirve de sostén posterior, pero corren el riesgo de quedar atrapadas en la nostalgia o fundidas en «familias pegoteadas», sistemas cerrados donde nadie se atreve a diferenciarse para no romper la armonía, pagando el precio de la propia libertad. Otras recuerdan sus primeros años con un optimismo rosado que encubre realidades duras como adicciones, enfermedades, infidelidades o violencia.\n\nA menudo la vida familiar exige sacrificios tempranos: niños obligados a guardar silencio y autocontrol por la enfermedad crónica de un progenitor, crianza en instituciones colectivas como internados u orfanatos, o un hogar que era a la vez el ámbito laboral de los padres, obligando al niño a ver cómo atendían constantemente a otros. Suele asociarse también con secretos familiares —alcoholismo, drogas o trastornos mentales ocultos—, dudas sobre la verdadera paternidad o la proyección de Neptuno sobre el padre: ya sea un padre tierno, romántico e idealizado que luego desilusiona al verlo con realismo, o un padre ausente, vago en el recuerdo o tan absorbido por su vocación pública que obliga al hijo a buscar apoyo dentro de sí.\n\nCon el paso del tiempo afloran hondas nostalgias espirituales, a menudo más nítidas en la segunda mitad de la vida. Muchos buscan una «familia espiritual» más allá de la sangre, convierten su casa en refugio de artistas, músicos o grupos de meditación, y encuentran gran bienestar viviendo junto al mar. Los últimos años pueden transcurrir en un retiro sereno y un desapego apacible, salvo que queden sin elaborar carencias infantiles que empujen a regresar a una postura de desvalimiento.",
+      "keywords": [
+        "atmósfera familiar",
+        "familias pegoteadas",
+        "idealización del hogar",
+        "secretos familiares",
+        "figura paterna difusa",
+        "hogar espiritual",
+        "raíces interiores"
+      ],
+      "light": [
+        "Gran sensibilidad para nutrir un hogar poético, acogedor o abierto a la meditación, el arte y la afinidad espiritual.",
+        "Capacidad de vivenciar la ternura familiar o construir una familia elegida por lazos profundos del alma.",
+        "Despertar espiritual genuino en la madurez y una vejez caracterizada por la paz y el desprendimiento sereno."
+      ],
+      "shadow": [
+        "Fusión con «familias pegoteadas» que exige sacrificar la identidad individual y la autonomía para evitar conflictos.",
+        "Mirar el pasado familiar con lentes rosados negando secretos, adicciones, inestabilidad o abandono afectivo.",
+        "Desilusión con un padre idealizado, ausente o más disponible para el mundo que para el hijo, o confusión sobre los orígenes.",
+        "Aferramiento nostálgico al pasado o regresión a un estado infantil desvalido en la ancianidad si no se sanan heridas tempranas."
+      ],
+      "growth_advice": "Traer a la conciencia los patrones y heridas inconscientes de la infancia para dejar de esperar la salvación del pasado o del clan, edificando la vida sobre una identidad espiritual más amplia.",
+      "aspect_notes": "Incluso independientemente de los aspectos, algunos recuerdan un hogar cálido (lo que suele darse con un Neptuno positivo en la Casa IV), aunque con riesgo de nostalgia; cuando Neptuno recibe aspectos difíciles, puede señalar familias que se desorganizan o disuelven, el sacrificio o abandono de la patria, o la renuncia a las tradiciones familiares. Piscis en el IC o en la Cuarta produce efectos equivalentes.",
+      "conditional_notes": [
+        {
+          "label": "Piscis en el IC o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "pisces",
+            "house": 4
+          },
+          "text": "Piscis en el IC o dentro de la Casa IV produce efectos equivalentes a los de Neptuno en esta casa, haciendo que la persona absorba y refleje desde lo más hondo las atmósferas del hogar y del entorno donde vive."
+        },
+        {
+          "label": "Neptuno bien aspectado en la Casa IV",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "harmonious"
+          },
+          "text": "Con un Neptuno positivo o bien aspectado en la Casa IV, es más habitual recordar un hogar cálido y protector, aunque persiste el riesgo de quedar atrapado en la nostalgia."
+        },
+        {
+          "label": "Neptuno con aspectos difíciles en la Casa IV",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "tense"
+          },
+          "text": "Cuando Neptuno recibe aspectos difíciles en la Casa IV, puede señalar familias que se desorganizan o disuelven, el sacrificio o abandono de la patria, o la renuncia a las tradiciones familiares."
+        }
+      ],
+      "pdf_page": 113
+    },
+    "5": {
+      "title": "Neptuno en la Casa V",
+      "summary": "En la Casa V, Neptuno otorga una imaginación rica y vívida, dotes creativas y facilidad para exteriorizar los sentimientos con generosidad y brillo, pero también impone renuncias en el plano del placer personal. A menudo surgen circunstancias que llevan a dar lo que otros esperan antes que lo que uno desea, o aparece una culpa sutil al salir a jugar, haciendo que el disfrute se vuelva esquivo cuanto más se lo persigue. Algunos sacrifican una vocación artística en favor de una vida estable, mientras otros renuncian a la rutina por el arte; en cualquier caso, contar con canales creativos de esparcimiento resulta vital, y la mayor plenitud llega cuando lo que la persona desea expresar coincide con lo que otros necesitan recibir.\n\nEn el terreno romántico tiende a divinizar al ser amado y embarcarse en grandes historias pasionales, no exentas de complicaciones. Es habitual enamorarse de personas inalcanzables —lo que permite sostener la idealización a distancia o sacrificarse con elegancia dramática— o confundir el amor con una misión de rescate: sentirse llamado a salvar al otro, o esperar que la pareja redima al nativo. En su dimensión más luminosa, su afecto expansivo posee un don natural para animar y curar emocionalmente a los demás.\n\nCon respecto a los hijos suelen presentarse sacrificios o vivencias que ablandan el corazón y promueven un hondo crecimiento espiritual. Existe el riesgo de idealizar a un hijo esperando que su éxito justifique la vida propia, pero la tarea central consiste en dejarlo libre para ser quien es, ya sea que exprese un talento artístico excepcional o atraviese dificultades físicas, mentales o emocionales. Muchas personas con esta posición se desempeñan con gran sensibilidad trabajando junto a niños o jóvenes con discapacidades o perturbaciones.",
+      "keywords": [
+        "imaginación creativa",
+        "idealización romántica",
+        "sacrificio por placer",
+        "amores inalcanzables",
+        "vínculo con hijos",
+        "don sanador",
+        "especulación riesgosa"
+      ],
+      "light": [
+        "Imaginación fértil y dotes artísticas para expresar emociones con belleza y exuberancia inspiradora.",
+        "Amor cálido, expansivo y curativo capaz de levantar el ánimo y aliviar a quienes lo rodean.",
+        "Sensibilidad especial y vocación constructiva para trabajar con niños y adolescentes vulnerables o con dificultades."
+      ],
+      "shadow": [
+        "Sentimiento de culpa frente al ocio o frustración de la creatividad y el placer por exigencias ajenas.",
+        "Idealización extrema en el romance, atracción por amores imposibles o dinámicas de salvador y rescatado.",
+        "Cargar sobre los hijos la expectativa de la propia justificación vital o adoptar el rol de padre mártir.",
+        "Vulnerabilidad a pérdidas en juegos de azar y especulaciones financieras."
+      ],
+      "growth_advice": "Expresar la creatividad de forma libre y generosa sin depender de romances idealizados ni de los hijos para sentirse realizado, respetando la libertad de quienes se ama.",
+      "aspect_notes": "Si Neptuno está mal aspectado, aumenta el riesgo de sentirse mártir en la paternidad o maternidad y se vuelve indispensable tener suma prudencia con los juegos de azar y las especulaciones financieras, ya que Neptuno no ofrece garantías. Piscis en la Casa V se manifiesta de manera similar.",
+      "conditional_notes": [
+        {
+          "label": "Neptuno con aspectos difíciles en la Casa V",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "tense"
+          },
+          "text": "Si Neptuno está mal aspectado en la Casa V, aumenta el riesgo de sentirse mártir en la paternidad o maternidad y se vuelve indispensable tener suma prudencia con los juegos de azar y las especulaciones financieras, ya que Neptuno no ofrece garantías."
+        },
+        {
+          "label": "Piscis en la Casa V",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "pisces",
+            "house": 5
+          },
+          "text": "Piscis en la cúspide o dentro de la Casa V se manifiesta de manera similar a Neptuno en esta casa respecto de la creatividad, la idealización romántica y el vínculo con los hijos."
+        }
+      ],
+      "pdf_page": 115
+    },
+    "6": {
+      "title": "Neptuno en la Casa VI",
+      "summary": "En la Casa VI chocan dos principios opuestos: el ansia neptuniana de fluidez e infinitud y la necesidad práctica de orden, análisis y clasificación. A veces la exigencia de eficiencia cotidiana reprime el impulso de soltar; otras, la disolución neptuniana desorganiza las rutinas y debilita el cuerpo. Esta posición suele indicar un sistema nervioso delicado y lo que algunos describen como un «aura con filtraciones», generando susceptibilidad a contagios, climas cargados, fármacos y alcohol —que pueden producir efectos intensos en dosis mínimas—. Es fundamental encontrar equilibrio entre la indulgencia sin límites y la obsesión minuciosa en la dieta y los hábitos, apoyándose en ejercicios que fortalezcan los nervios.\n\nLas afecciones físicas suelen tener origen emocional y resultar difíciles de diagnosticar con precisión, exponiendo a diagnósticos o prescripciones erróneas; por ello muchos encuentran alivio en terapias complementarias como la homeopatía, la naturopatía o la acupuntura, que abordan planos sutiles. A menudo poseen capacidades curativas y comprenden el cuerpo como receptáculo del espíritu: la enfermedad opera como un mensaje que señala un desajuste vital, y la fe junto al despertar psicológico resultan decisivos para sanar. El autor compara este reto con el equilibrio celular del organismo: aprender a actuar como parte diferenciada sin perder la armonía con el sistema total.\n\nEn el trabajo y las tareas domésticas aparecen extremos marcados: desde eludir rutinas aburridas y pagos puntuales hasta obsesionarse con la limpieza como vía de perfección o escape de conflictos internos. En el ámbito laboral pueden destacarse en medicina, artes curativas, farmacia, oficios creativos, bares o actividades marítimas, aunque son muy sensibles al ambiente de oficina y pueden sufrir sacrificios injustos, poca paga, engaños de empleadores o prestadores de servicios, o bien ser buscados por colegas como sostén emocional. En su expresión más alta, logran plasmar una visión divina en lo concreto y reconocer lo sagrado en lo cotidiano.",
+      "keywords": [
+        "sistema nervioso sensible",
+        "enfermedades psicosomáticas",
+        "medicina complementaria",
+        "rutina y orden",
+        "servicio cotidiano",
+        "clima laboral",
+        "dones curativos"
+      ],
+      "light": [
+        "Capacidad de traducir una inspiración elevada en acciones concretas y percibir lo divino en los quehaceres diarios.",
+        "Dones naturales para la sanación, la medicina, las terapias sutiles, la farmacia o profesiones creativas.",
+        "Conciencia del cuerpo como vehículo del espíritu que convierte las crisis de salud en transformación vital."
+      ],
+      "shadow": [
+        "Hipersensibilidad nerviosa, vulnerabilidad a sustancias y dolencias ambiguas expuestas a diagnósticos equivocados.",
+        "Evasión caótica de responsabilidades cotidianas o, al revés, compulsión por el orden doméstico como huida psicológica.",
+        "Sacrificios laborales mal retribuidos, absorción del clima negativo ajeno o exposición a engaños de colegas, jefes y prestadores de servicios."
+      ],
+      "growth_advice": "Aprender a desempeñarse dentro de límites, hábitos y rutinas definidos que protejan el sistema nervioso, sin perder la conexión empática y de servicio con el todo.",
+      "aspect_notes": "Si Neptuno está bien aspectado, la relación con compañeros de trabajo y asociados suele ser estrecha, solidaria y estimulante.",
+      "conditional_notes": [
+        {
+          "label": "Neptuno bien aspectado en la Casa VI",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "harmonious"
+          },
+          "text": "Si Neptuno está bien aspectado en la Casa VI, la relación con compañeros de trabajo y asociados suele ser estrecha, solidaria y estimulante."
+        }
+      ],
+      "pdf_page": 117
+    },
+    "7": {
+      "title": "Neptuno en la Casa VII",
+      "summary": "En la Casa VII, las relaciones personales presentan complejidades profundas que impulsan a transformar la conciencia, ya sea mediante la plenitud de la intimidad o a través del dolor, la desilusión y la pérdida en la pareja. Con frecuencia el vínculo se carga de anhelos de salvación: algunas personas buscan un compañero casi divino que disuelva su soledad y las complete, reduciendo inconscientemente al otro a un recurso para llenar vacíos propios —una relación utilitaria de tipo «yo-eso»—. Cuando esta dependencia se extrema, la pareja suele alejarse o la unión entra en crisis, obligando a desarrollar dentro de uno mismo lo que se buscaba afuera.\n\nEn la dinámica contraria, el nativo asume el rol de salvador y atrae personas necesitadas de rescate —individuos inestables, con adicciones o artistas desbordados que requieren cuidados maternales—, hasta acabar agotado y sintiéndose un mártir desagradecido. También puede inclinarse hacia amores imposibles con personas ya comprometidas o vínculos platónicos basados en la renuncia, o confundir la entrega compasiva auténtica con dejarse pisotear sin defender derechos propios.\n\nSuele predominar una concepción romántica e idealizada que subestima el trabajo real de convivir: tras una fachada de pareja perfecta puede ocultarse una exigencia crítica implacable ante cualquier fallo cotidiano que rompa el ideal. Aunque es posible alcanzar una profunda comunión espiritual y psíquica, ninguna unión escapa al ajuste diario de las diferencias personales. En el plano social más amplio, otorga sensibilidad artística y vocación de ayuda, o bien la tendencia a ponerse distintas máscaras ante los demás.",
+      "keywords": [
+        "idealización de pareja",
+        "salvador y víctima",
+        "amor desapegado",
+        "límites en el vínculo",
+        "fachada perfecta",
+        "comunión espiritual",
+        "proyección social"
+      ],
+      "light": [
+        "Capacidad de ofrecer un amor tolerante y desinteresado que respeta y acepta a la pareja sin intentar poseerla.",
+        "Posibilidad de vivir encuentros profundos de sintonía espiritual, psíquica y creativa en el vínculo.",
+        "Apertura sensible y empática hacia la sociedad, común en músicos, artistas y orientadores."
+      ],
+      "shadow": [
+        "Dependencia afectiva que busca completitud en el otro, o atracción compulsiva por rescatar parejas problemáticas terminando como mártir.",
+        "Permitir abusos al borrar el límite entre la generosidad genuina y la sumisión.",
+        "Crítica oculta cuando la convivencia real no iguala la fantasía romántica, o sostener apariencias falsas ante el entorno.",
+        "Enredarse en amores secretos o inaccesibles destinados al desengaño y la renuncia."
+      ],
+      "growth_advice": "Dejar atrás las fantasías de rescate y dependencia para cultivar un amor desapegado y recíproco, basado en la aceptación auténtica del otro y el respeto mutuo de los límites.",
+      "aspect_notes": "Si Neptuno está mal aspectado, pueden surgir riesgos de escándalos públicos o procesos penales, quedando la persona expuesta como «chivo emisario» señalado por faltas que otros ocultan.",
+      "conditional_notes": [
+        {
+          "label": "Neptuno con aspectos difíciles en la Casa VII",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "tense"
+          },
+          "text": "Si Neptuno está mal aspectado en la Casa VII, pueden surgir riesgos de escándalos públicos o procesos penales, quedando la persona expuesta como «chivo emisario» señalado por faltas que otros ocultan."
+        }
+      ],
+      "pdf_page": 119
+    },
+    "8": {
+      "title": "Neptuno en la Casa VIII",
+      "summary": "En la Casa VIII —regida simbólicamente por Plutón, hermano de Neptuno—, el deseo neptuniano de abolir la separación se expresa intensamente en la sexualidad, la fusión íntima y la muerte. Aquí el sexo raramente es un fin en sí mismo: suele operar de manera simbólica para aliviar tensiones psicológicas, calmar la soledad o soltar el control del yo en una entrega casi ritual y dionisíaca que conecta con algo más vasto. Para algunos es una vía de servicio, complacencia o escape frente a problemas externos; otros, en cambio, experimentan confusión sobre su identidad sexual, desencanto frente a las expectativas irreales del sexo, impulsos ascéticos de abstinencia purificadora o una atracción persistente hacia lo desconocido más que hacia la pareja cercana.\n\nEn el ámbito de las finanzas conjuntas, los bienes del socio, las herencias y los impuestos, el emplazamiento advierte sobre expectativas poco realistas y posibles confusiones o engaños. Quien espera enriquecerse a través de un socio suele recibir aprendizajes intangibles antes que dinero, o dejarse influir y engañar por valores ajenos. Es esencial mantener una rectitud impecable, redactar contratos claros y buscar asesoría antes de invertir o tramitar sucesiones; tanto las ganancias como las pérdidas compartidas impactan profundamente la psique, impulsando a buscar seguridad en valores no materiales y a ayudar a otros a desarrollar sus propios recursos.\n\nComo en toda casa de agua, brinda una enorme receptividad hacia las corrientes invisibles y los estados sutiles de conciencia. Esto despierta interés por lo oculto y lo metafísico y permite acompañar con consuelo a quienes atraviesan crisis, aunque también exige discernimiento frente a vivencias psíquicas confusas o fantasías autodestructivas y evasivas en momentos de gran presión.",
+      "keywords": [
+        "entrega sexual simbólica",
+        "fusión íntima",
+        "recursos compartidos",
+        "contratos poco claros",
+        "percepción psíquica",
+        "interés metafísico",
+        "crisis transformadora"
+      ],
+      "light": [
+        "Vivencia trascendente de la intimidad como entrega que disuelve la sensación de aislamiento del ego.",
+        "Sueños orientadores, intuición profunda y capacidad de inspirar y consolar a otros en medio de crisis severas.",
+        "Apertura serena hacia los misterios de la muerte, la transformación y el plano metafísico.",
+        "Talento para ayudar a socios y allegados a reconocer y cultivar sus propios valores internos."
+      ],
+      "shadow": [
+        "Usar la sexualidad como evasión o remedio compulsivo contra la soledad, o atravesar confusión respecto del deseo y la identidad sexual.",
+        "Falta de claridad, ingenuidad o exposición a maniobras engañosas en dinero compartido, contratos, herencias e impuestos.",
+        "Sentirse invadido o confundido por percepciones e influencias psíquicas difíciles de filtrar.",
+        "Fantasías autodestructivas o escape en drogas y alcohol cuando la existencia se torna abrumadora."
+      ],
+      "growth_advice": "Sostener absoluta transparencia y asesoramiento en los asuntos financieros compartidos, y canalizar la sensibilidad hacia lo profundo sin caer en la evasión ni en ilusiones de rescate material.",
+      "aspect_notes": "Los aspectos tensos (como con Saturno) revelan un conflicto entre el temor a perder el control y la tentación de abandonarse; sin aspectos difíciles con Saturno suele existir poco miedo a la muerte. Según los aspectos que forme Neptuno, la apertura psíquica actúa constructivamente —brindando sueños e inspiración— o destructivamente, generando sensación de posesión o guía engañosa. Piscis en la cúspide de la Octava opera de modo análogo.",
+      "conditional_notes": [
+        {
+          "label": "Neptuno con aspectos difíciles en la Casa VIII",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "tense"
+          },
+          "text": "Los aspectos tensos a Neptuno en la Casa VIII (como con Saturno) revelan un conflicto entre el temor a perder el control y la tentación de abandonarse, y pueden hacer que la apertura psíquica actúe de forma destructiva, generando sensación de posesión o guía engañosa."
+        },
+        {
+          "label": "Neptuno bien aspectado en la Casa VIII",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Neptuno recibe aspectos armónicos en la Casa VIII, la apertura psíquica actúa de manera constructiva, brindando sueños orientadores e inspiración profunda."
+        },
+        {
+          "label": "Piscis en la Casa VIII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "pisces",
+            "house": 8
+          },
+          "text": "Piscis en la cúspide o dentro de la Casa VIII opera de modo análogo a Neptuno en esta casa en la entrega íntima, los recursos compartidos y la sensibilidad psíquica."
+        }
+      ],
+      "pdf_page": 121
+    },
+    "9": {
+      "title": "Neptuno en la Casa IX",
+      "summary": "En la Casa IX, Neptuno busca la redención a través de un sistema de creencias, una filosofía, una religión o un maestro espiritual que prometa las llaves del cielo y demande renuncias al ego o a los lazos pasados. Muchos se enriquecen siguiendo una vía espiritual seria, pero otros corren el riesgo de perderse en cultos herméticos o caer en la «enfermedad búdica»: imitar en vestimenta, dieta y modales al gurú creyendo que la conducta externa produce iluminación, en vez de recordar que la conducta nace de la conciencia. Cuando el maestro o la doctrina idealizados muestran fallas humanas, sobreviene una desilusión necesaria para descubrir dentro de sí lo que se buscaba afuera.\n\nDescribe una mente impresionable y de gran amplitud, atraída por los confines más elevados del potencial humano y por la identificación entre verdad y belleza, lo que puede inspirar creaciones artísticas de alcance internacional impregnadas de resonancias religiosas o sutiles. Sin embargo, en la educación superior suele manifestarse vacilación para definir una carrera o la fantasía de que el estudio lo resolverá todo; a veces el alumno convierte a un docente en su gurú, se siente defraudado o víctima de la institución académica, o atraviesa excesos con el alcohol y las drogas durante la etapa universitaria.\n\nTambién se expresa en los viajes largos y el contacto con el extranjero, que pueden vivirse como peregrinaciones en busca de sentido o como una simple fuga del ambiente cotidiano. Suele despertarse una fascinación casi espiritual hacia ciertos países lejanos, aunque al visitarlos contrasten con la imagen idealizada; además, conviene actuar con cautela para evitar estafas o engaños mientras se está lejos de casa.",
+      "keywords": [
+        "búsqueda espiritual",
+        "idealización de maestros",
+        "enfermedad búdica",
+        "mente abierta",
+        "estudios superiores difusos",
+        "viajes y peregrinajes",
+        "inspiración trascendente"
+      ],
+      "light": [
+        "Mente amplia y receptiva que enlaza verdad, belleza y espiritualidad, con capacidad para inspirar a grandes audiencias.",
+        "Búsqueda genuina de sentido superior y apertura hacia las potencialidades más elevadas del ser humano.",
+        "Vínculo espiritual fértil con culturas extranjeras, filosofías amplias y viajes transformadores."
+      ],
+      "shadow": [
+        "Anular la propia individualidad en sectas o imitar mecánicamente a maestros («enfermedad búdica»).",
+        "Desencanto agudo al comprobar limitaciones humanas en guías espirituales, doctrinas o universidades idealizadas.",
+        "Indefinición respecto de qué estudiar, evasión académica o consumo de sustancias durante los años universitarios.",
+        "Idealizar destinos lejanos y quedar expuesto a engaños en el extranjero."
+      ],
+      "growth_advice": "Dejar de esperar la salvación de un gurú, una doctrina o un lugar lejano, reconociendo la propia autenticidad y hallando en el mundo interior la verdad buscada.",
+      "aspect_notes": "Los aspectos difíciles en la Casa IX (especialmente en conexión con la Casa XII) sugieren riesgo de «inflación espiritual», llegando a creer que se es mensajero divino o poseedor exclusivo de la verdad; asimismo, cuando Neptuno está mal aspectado pueden surgir complicaciones con parientes políticos o con personas percibidas como una responsabilidad pesada.",
+      "conditional_notes": [
+        {
+          "label": "Neptuno con aspectos difíciles en la Casa IX",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "tense"
+          },
+          "text": "Los aspectos difíciles a Neptuno en la Casa IX (especialmente en conexión con la Casa XII) sugieren riesgo de «inflación espiritual», llegando a creer que se es mensajero divino o poseedor exclusivo de la verdad; además, pueden surgir complicaciones con parientes políticos o con personas percibidas como una responsabilidad pesada."
+        }
+      ],
+      "pdf_page": 123
+    },
+    "10": {
+      "title": "Neptuno en la Casa X (Piscis en el MC)",
+      "summary": "En la Casa X, el ámbito de la profesión y la proyección pública, Neptuno adopta múltiples rostros. Quien tiene esta posición puede cautivar la imaginación colectiva y encarnar un ideal, una corriente social o una imagen de gracia y atractivo admirada por el público, o bien verse expuesto al escándalo y al papel de chivo emisario cuando las proyecciones colectivas se vuelven en contra. Entre las vocaciones afines se destacan la política simbólica, el cine, las artes, la moda, la fotografía, la música, la danza, el trabajo social, la labor religiosa y las artes curativas.\n\nNo obstante, la bruma neptuniana suele traer dudas o confusión para definir una carrera, junto con descontento si el oficio no logra inspirar y absorber por completo. Es posible trabajar con entrega devota por una retribución o reconocimiento inferiores a lo justo, o cargar con culpas de negocios turbios ajenos; otros cifran su salvación en dar con la vocación perfecta o dedicarse al servicio. En ciertos casos, circunstancias externas inevitables obligan a renunciar a una carrera muy apegada, operando como un proceso de desapego y maduración espiritual.\n\nEn cuanto a la figura parental asociada con la Casa X —la madre según la lectura del autor—, suele recibir la proyección neptuniana: puede ser vivida como un modelo de dulzura, gracia y comprensión, o idealizada a tal punto que el hijo se sienta indigno, o percibida como una víctima frustrada que sacrificó su creatividad por la familia. Si la madre fue desdichada o hipersensible, el hijo puede sentir culpa de disfrutar su propia vida o asumir un rol maternal hacia ella; y si hubo ausencia por enfermedad, exceso laboral, distancia o muerte, suele quedar el anhelo de reencontrar a la madre ideal perdida o una vocación tardía de servicio.",
+      "keywords": [
+        "proyección pública",
+        "vocación inspirada",
+        "confusión profesional",
+        "sacrificio de carrera",
+        "imagen materna",
+        "ideal colectivo",
+        "servicio social"
+      ],
+      "light": [
+        "Capacidad de inspirar al público y representar ideales elevados a través del arte, el servicio social o causas colectivas.",
+        "Talento vocacional en disciplinas creativas, curativas, simbólicas o de ayuda humanitaria.",
+        "Vivencia de una madre dulce, comprensiva y graciosa que transmite sensibilidad al mundo."
+      ],
+      "shadow": [
+        "Incertidumbre prolongada sobre el rumbo profesional e insatisfacción con empleos carentes de inspiración.",
+        "Explotación laboral, escasa recompensa por un esfuerzo devoto, escándalos públicos o ser culpado por manejos turbios de otros.",
+        "Culpa frente a la propia felicidad o inversión de roles cuidando a una madre percibida como mártir o demasiado frágil.",
+        "Pérdida o renuncia forzada a metas profesionales que produce frustración si no se elabora el desapego."
+      ],
+      "growth_advice": "Comprender que la realización profunda no depende del estatus ni de un trabajo idealizado, asumiendo la vocación con límites claros frente a las demandas públicas y las vivencias heredadas con la madre.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 124
+    },
+    "11": {
+      "title": "Neptuno en la Casa XI",
+      "summary": "En la Casa XI, Neptuno inspira un altruismo genuino y una solidaridad inmediata que no necesitan explicarse por culpas infantiles, sino que expresan la unión natural con quienes comparten el planeta y dan sentido a la vida. Quien posee este emplazamiento suele abrigar ideales utópicos que lo llevan a colaborar con grupos humanitarios, movimientos por la justicia, la verdad o la belleza y causas en defensa de los desvalidos, sintiendo el sufrimiento ajeno como propio. También es frecuente la afinidad con círculos artísticos, espiritualistas, sociedades reservadas o grupos enfocados en explorar los poderes sutiles de la mente.\n\nEl impulso dominante consiste en abandonarse al colectivo: algunos buscan la redención entregándose con sacrificio a un grupo o culto particular, mientras otros utilizan las actividades sociales, la vida nocturna o la taberna de la esquina como una manera de evadir las rutinas mundanas. Se requiere gran discernimiento para elegir amistades y pertenencias, porque bajo el influjo neptuniano resulta muy fácil ceder la responsabilidad personal dentro de un grupo perjudicial.\n\nLas amistades suelen encarnar arquetipos neptunianos —artistas, sanadores, soñadores románticos o personajes excéntricos— hacia quienes el nativo muestra gran disposición de ayuda en los momentos difíciles, aunque a veces también manipula sutilmente buscando compasión. En el plano de las metas futuras, existe tendencia a perseguir anhelos elusivos o desear lo inalcanzable; aunque la desilusión recuerda nuestras limitaciones y la existencia de algo mayor, conviene superar la imprecisión y definir objetivos con la mayor claridad y realismo posibles.",
+      "keywords": [
+        "altruismo y solidaridad",
+        "ideales utópicos",
+        "pertenencia grupal",
+        "amistades idealizadas",
+        "discernimiento social",
+        "metas esquivas",
+        "evasión social"
+      ],
+      "light": [
+        "Compasión universal y entrega altruista a causas humanitarias, sociales, científicas o artísticas que mejoran el mundo.",
+        "Fidelidad solidaria para acompañar y cuidar a las amistades cuando atraviesan dificultades.",
+        "Capacidad de colaborar inspiradamente en colectivos unidos por ideales de verdad, justicia y belleza."
+      ],
+      "shadow": [
+        "Abdicación de la responsabilidad individual dentro de grupos o cultos poco sanos.",
+        "Escapismo a través del torbellino social, las fiestas o los bares para evitar lo cotidiano.",
+        "Decepciones en la amistad por ideales traicionados, o manipulación sutil para despertar lástima.",
+        "Perseguir objetivos vagos e inalcanzables por falta de definición realista."
+      ],
+      "growth_advice": "Ejercer un discernimiento claro al elegir amigos y grupos sin ceder el propio criterio, bajando la visión utópica a metas concretas, definidas y realistas.",
+      "aspect_notes": "Si Neptuno está bien aspectado, las amistades aportan atención y apoyo genuinos; si tiene aspectos difíciles, los grupos suelen albergar excelentes intenciones sin lograr concretarlas nunca del todo, y son frecuentes las desilusiones y la sensación de traición en los vínculos de amistad.",
+      "conditional_notes": [
+        {
+          "label": "Neptuno bien aspectado en la Casa XI",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "harmonious"
+          },
+          "text": "Si Neptuno está bien aspectado en la Casa XI, las amistades aportan atención y apoyo genuinos."
+        },
+        {
+          "label": "Neptuno con aspectos difíciles en la Casa XI",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "tense"
+          },
+          "text": "Si Neptuno tiene aspectos difíciles en la Casa XI, los grupos suelen albergar excelentes intenciones sin lograr concretarlas nunca del todo, y son frecuentes las desilusiones y la sensación de traición en los vínculos de amistad."
+        }
+      ],
+      "pdf_page": 125
+    },
+    "12": {
+      "title": "Neptuno en la Casa XII",
+      "summary": "En su propia casa, Neptuno despliega con fuerza tanto sus dones más elevados como sus riesgos más complejos. Quien tiene este emplazamiento posee una sensibilidad extrema hacia las corrientes, atmósferas y movimientos ocultos del entorno, captando muchas veces esos planos sutiles mejor que los hechos superficiales, lo que puede provocar confusión cuando percibe algo distinto de lo que se dice afuera. Algunas personas se sienten periódicamente desbordadas por emociones inconscientes, depresiones o culpas difíciles de contener que las empujan al alcohol o las drogas; otras viven la disolución de los límites del ego con júbilo místico o, por el contrario, con terror ante la sensación de caos e invasión.\n\nSu inconsciente conserva una apertura a la memoria arcaica y a experiencias que exceden la vivencia personal directa, despertando a menudo interés por el karma y la reencarnación; bien comprendido, esto enriquece el presente, pero usado como fantasía sirve para evadir lo que toca afrontar hoy. Con fuerte tendencia al escapismo en mundos de ensoñación, necesitan períodos regulares de soledad y retiro para purificarse del «smog psíquico» absorbido de los demás, evitando a la vez caer en un «foco de control externo» extremo que niegue toda responsabilidad personal y favorezca la depresión.\n\nAl igual que Venus en esta casa, sufren cuando el mundo no iguala su ideal, pero la contemplación activa de la belleza —un atardecer, el mar estrellado, un espacio sagrado o una obra de arte— regenera su psique fatigada y les abre nuevas posibilidades. El servicio también da sentido y alivio, siempre que no se lancen a resolver vidas ajenas para esquivar la propia; trabajan con gran eficacia en hospitales, instituciones, museos, bibliotecas y galerías preservando la sabiduría y el arte. En última instancia, están llamados a trascender ciertos dilemas cambiando de perspectiva para aceptar la totalidad de la vida, con su mezcla inseparable de luz e imperfección.",
+      "keywords": [
+        "percepción psíquica",
+        "inconsciente profundo",
+        "sabio interior",
+        "retiro y purificación",
+        "foco de control externo",
+        "sanación por la belleza",
+        "servicio compasivo"
+      ],
+      "light": [
+        "Acceso profundo al «sabio interior», experiencias místicas y sintonía con la memoria arcaica del inconsciente.",
+        "Capacidad de autocuración y renovación psíquica mediante la contemplación consciente de la belleza.",
+        "Desempeño eficaz y compasivo en hospitales, instituciones de ayuda o espacios que resguardan arte y conocimiento (museos, bibliotecas).",
+        "Sabiduría para elevar la perspectiva sobre problemas insolubles aceptando lo perfecto junto a lo imperfecto."
+      ],
+      "shadow": [
+        "Desborde periódico por oleadas inconscientes de angustia, culpa, depresión o pánico frente a la disolución del ego.",
+        "Escapismo intenso en ensoñaciones, sustancias adictivas o fantasías estériles sobre supuestas vidas pasadas.",
+        "Adoptar un «foco de control externo» que anula la agencia personal y conduce a la impotencia.",
+        "Intoxicarse con «smog psíquico» por falta de retiro o inmiscuirse en vidas ajenas para huir de la propia."
+      ],
+      "growth_advice": "Equilibrar la apertura psíquica y los retiros necesarios para depurarse con responsabilidad personal, buscando activamente la belleza que regenera, sirviendo con sentido común y elevando la mirada sobre los conflictos.",
+      "aspect_notes": "Si Neptuno no está demasiado mal aspectado, la mente inconsciente funciona como una fuente valiosa de orientación e inspiración que facilita el acceso al «sabio interior».",
+      "conditional_notes": [
+        {
+          "label": "Neptuno bien aspectado en la Casa XII",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "neptune",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Neptuno no está demasiado mal aspectado en la Casa XII, la mente inconsciente funciona como una fuente valiosa de orientación e inspiración que facilita el acceso al «sabio interior»."
+        }
+      ],
+      "pdf_page": 127
+    }
+  }
+}

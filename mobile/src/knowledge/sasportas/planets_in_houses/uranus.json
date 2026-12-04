@@ -1,0 +1,436 @@
+{
+  "planet": "uranus",
+  "planet_es": "Urano",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "Urano y Acuario a través de las casas",
+    "pdf_pages": [
+      92,
+      107
+    ]
+  },
+  "intro": {
+    "summary": "En la carta natal, la casa donde se ubica Urano señala el área de la vida en la que la persona es capaz de pensar y actuar de manera original, inventiva y renovadora, sin someterse a las pautas tradicionales o convencionales. Asociado mitológicamente con el primer dios del cielo encargado de diseñar la singularidad de la naturaleza, Urano simboliza la necesidad de individuación y la posibilidad de concebir ideas brillantes que, al intentar concretarse en la realidad, a veces decepcionan y obligan a descartarlas para volver a empezar.\n\nEl mito de Urano castrado por Cronos (Saturno) ilustra la tensión central de este planeta: la parte cautelosa, tradicional o temerosa de la psique puede reprimir el impulso creativo uraniano. Cuando se bloquea un cambio necesario o se sostiene un guion gastado durante demasiado tiempo, brota un resentimiento amargo y agotador; en cambio, si se respeta cierto marco de límites sin sofocar la renovación, surge una vía armónica y creativa para dar forma a lo nuevo, aun a riesgo de alterar el orden establecido.\n\nDescubierto en 1781 en plena época de revoluciones, Urano encarna ideales de libertad, verdad, justicia, igualdad y progreso que buscan trascender los condicionamientos del pasado, la historia y la biología. Sin embargo, también conlleva el riesgo de caer en distorsiones: el apego al cambio por el cambio mismo que impide echar raíces, la excentricidad motivada solo por escandalizar o la arrogancia utópica que pretende ignorar los límites reales de la naturaleza humana e instintiva.",
+    "keywords": [
+      "originalidad",
+      "libertad",
+      "innovación",
+      "rebeldía",
+      "individuación",
+      "progreso",
+      "desapego",
+      "ruptura"
+    ],
+    "sign_analogy": "Acuario en la cúspide de una casa o contenido en ella actúa de modo análogo a Urano en esa misma casa; además, se establece un vínculo dinámico entre la casa ocupada por Urano y cualquier casa donde se encuentre Acuario."
+  },
+  "houses": {
+    "1": {
+      "title": "Urano en la Casa I",
+      "summary": "Quien tiene a Urano en la Casa I necesita el valor de definir su propia verdad y abrirse un camino personal allí donde no existe uno previo. Se trata de personas sumamente originales e inventivas que aportan enfoques nuevos en sus campos de interés y se desenvuelven mucho mejor en posiciones de liderazgo o autonomía que siguiendo directivas ajenas. Suelen irradiar una cualidad eléctrica e inquieta que se percibe tanto en su presencia física como en su actitud vital.\n\nPara estas personas, las definiciones convencionales de identidad basadas en roles familiares o sociales —como ser la pareja, el hijo o el empleado de alguien— resultan insuficientes. Perciben siempre que hay algo distinto o superior que podrían llegar a ser, por lo que les cuesta encasillarse en una identidad fija. Lo que más valoran es contar con espacio y libertad para avanzar con sus proyectos sin interferencias, ya que cualquier intento de frenarlas resulta inútil.\n\nAl rechazar las normas de comportamiento tradicionales, pueden cortar de forma tajante y veloz con aquello que sienten falso o asfixiante, actitud que a veces desconcierta o escandaliza a su entorno. De un modo u otro, esta posición suele asociarse con rasgos o circunstancias de vida poco comunes.",
+      "keywords": [
+        "independencia",
+        "originalidad",
+        "liderazgo",
+        "identidad abierta",
+        "magnetismo",
+        "inconformismo",
+        "determinación"
+      ],
+      "light": [
+        "Capacidad para forjar una identidad auténtica más allá de los moldes colectivos",
+        "Visión pionera e inventiva que abre caminos nuevos",
+        "Claridad y decisión para cortar con lo falso o sofocante",
+        "Vitalidad eléctrica y carismática que inspira cambio"
+      ],
+      "shadow": [
+        "Obstinación extrema y tendencia a disentir sin motivo razonable",
+        "Búsqueda de diferenciación solo para llamar la atención o provocar",
+        "Dificultad para sostener una definición estable de quién se es",
+        "Rupturas abruptas que hieren o desorientan a quienes las rodean"
+      ],
+      "growth_advice": "Animarse a definir la propia verdad y ejercer una autonomía creativa y constructiva, sin confundir la libertad genuina con llevar la contra por mero capricho.",
+      "aspect_notes": "Con aspectos tensos, la persona puede volverse excesivamente terca, contradictoria sin razón y proclive a diferenciarse por el simple placer de ser distinta. Si Urano está cerca del Ascendente, suelen darse hechos inusuales alrededor del nacimiento o en la infancia.",
+      "conditional_notes": [
+        {
+          "label": "Urano con aspectos tensos",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "uranus",
+            "nature": "tense"
+          },
+          "text": "Con aspectos tensos, Urano en la Casa I puede volver a la persona excesivamente terca, contradictoria sin razón y proclive a diferenciarse por el simple placer de ser distinta."
+        }
+      ],
+      "pdf_page": 93
+    },
+    "2": {
+      "title": "Urano en la Casa II",
+      "summary": "Este emplazamiento desafía a abordar el dinero, las posesiones y los recursos propios fuera de los parámetros convencionales. Muchas personas con Urano en la Casa II evitan aferrarse a la seguridad material habitual y valoran el dinero principalmente como un medio para comprar libertad y autonomía. Sus ingresos pueden provenir de áreas innovadoras, tecnologías recientes o proyectos marcadamente independientes, y no es raro que simpaticen con modelos económicos o distributivos más progresistas.\n\nEn el plano financiero son frecuentes los altibajos repentinos, ligados a corazonadas e intuiciones que llevan a asumir riesgos económicos. Además, suelen atravesar cambios bruscos o reestructuraciones en su base de seguridad material —ya sea por crisis colectivas, cambios laborales o desplazamientos forzados— que las obligan a reevaluar sus prioridades y a desarrollar habilidades nuevas para sostenerse.\n\nMuchas veces es una necesidad inconsciente de libertad la que provoca la ruptura con vínculos o situaciones económicas del pasado. Si no reconocen ese impulso, pueden elegir empleos o arreglos aparentemente estables que terminan desmoronándose. Sus verdaderos recursos internos residen en la inventiva, la apertura a lo nuevo y una intuición muy nítida sobre cómo concretar ideas originales.",
+      "keywords": [
+        "recursos no convencionales",
+        "altibajos financieros",
+        "libertad material",
+        "inventiva práctica",
+        "desapego",
+        "riesgo intuitivo",
+        "reinvención económica"
+      ],
+      "light": [
+        "Habilidad para materializar ideas originales y generar ingresos de formas innovadoras",
+        "Desapego saludable frente a las posesiones y los valores meramente materialistas",
+        "Flexibilidad para reinventar habilidades ante cambios económicos inesperados",
+        "Intuición lúcida para detectar oportunidades y tendencias emergentes"
+      ],
+      "shadow": [
+        "Inestabilidad financiera marcada por ganancias o pérdidas repentinas",
+        "Saboteo inconsciente de situaciones estables por temor a sentirse atrapado",
+        "Decisiones económicas impulsivas basadas en corazonadas arriesgadas",
+        "Desdén por la organización práctica o por los límites materiales básicos"
+      ],
+      "growth_advice": "Reconocer conscientemente la propia necesidad de libertad económica y cultivar la inventiva y las habilidades personales como verdadera fuente de sustento, en lugar de depender de estructuras rígidas.",
+      "aspect_notes": "Según los aspectos que reciba Urano, las apuestas financieras tomadas por intuición pueden dar excelentes frutos o dejar a la persona sin recursos.",
+      "conditional_notes": [],
+      "pdf_page": 94
+    },
+    "3": {
+      "title": "Urano en la Casa III",
+      "summary": "Quien posee a Urano en la Casa III busca comprender el mundo por cuenta propia en lugar de repetir lo que le enseñaron. Su mente funciona de forma intuitiva, lateral e inventiva: capta conceptos de golpe, tiene intuiciones repentinas y encuentra soluciones mientras otros aún analizan el problema paso a paso. Al percibir la realidad desde un ángulo distinto y adelantado a su tiempo, a veces quienes la rodean tardan en comprender el alcance de sus ideas.\n\nSuelen ser personas mentalmente inquietas, nerviosas y ávidas de movimiento y experiencias variadas. Pueden cambiar de opinión con enorme rapidez o saltar de un tema a otro mediante asociaciones veloces que a mentes más lineales les parecen desconexas. En el plano educativo, es frecuente que les cueste adaptarse a la enseñanza tradicional, que sus estudios sufran interrupciones o cambios, y que realicen aportes originales en comunicación o educación.\n\nEn la niñez puede haber habido un entorno inmediato inestable, mudanzas perturbadoras o la sensación temprana de ser diferente al ambiente cercano. También son habituales los vínculos poco comunes con hermanos o parientes —como grandes diferencias de edad, familias ensambladas o familiares de perfil marcadamente uraniano— y los imprevistos en traslados o viajes cortos.",
+      "keywords": [
+        "pensamiento lateral",
+        "intuición súbita",
+        "inquietud mental",
+        "comunicación original",
+        "educación alternativa",
+        "hermanos atípicos",
+        "viajes imprevistos"
+      ],
+      "light": [
+        "Rapidez mental e intuición desapegada para resolver problemas complejos",
+        "Capacidad de aportar enfoques pioneros en comunicación, enseñanza o ideas",
+        "Curiosidad viva y apertura para explorar múltiples facetas de la realidad",
+        "Originalidad intelectual libre de prejuicios heredados"
+      ],
+      "shadow": [
+        "Tensión nerviosa elevada, dispersión e incapacidad de quedarse quieto",
+        "Cambios bruscos de postura o saltos discursivos que confunden a los demás",
+        "Inadaptación o roces frente a sistemas escolares y normas educativas rígidas",
+        "Sentimiento precoz de ajenidad o desconexión con el entorno cotidiano"
+      ],
+      "growth_advice": "Confiar en la propia inteligencia intuitiva y canalizar la inquietud mental en el aprendizaje libre y la comunicación innovadora, cuidando de no desconectarse del ritmo de quienes escuchan.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 95
+    },
+    "4": {
+      "title": "Urano en la Casa IV",
+      "summary": "Este emplazamiento señala a personas que no están hechas para quedar atadas a los moldes tradicionales de la familia biológica, pudiendo experimentar un desarraigo que a la larga resulta constructivo. Es común que se sientan extrañas o ajenas respecto de su familia de origen, o que la vida doméstica temprana haya atravesado alteraciones o dispersión. Al no encontrar seguridad en las raíces convencionales, sienten la inquietud de buscar su propio lugar de pertenencia o una familia afín en el plano espiritual o de ideales.\n\nEl temor a quedar fijas y perder opciones puede llevarlas a evitar echar raíces, o bien a atraer mudanzas súbitas y cambios domésticos imprevistos cuando parecen estar establecidas. El hogar mismo tiende a ser poco convencional: un espacio abierto al intercambio de ideas, a reuniones grupales o a modalidades de convivencia alternativas y comunitarias.\n\nUno de los progenitores suele encarnar rasgos uranianos, ya sea por su excentricidad, su espíritu libre y afectuoso sin ahogar, o por una presencia inestable, distante o emocionalmente enigmática. A menudo el carácter profundamente anticonvencional de quien tiene esta posición se manifiesta con fuerza en etapas más maduras, junto con un creciente interés por la metafísica, la filosofía, la política y causas orientadas al bien de la humanidad en su conjunto.",
+      "keywords": [
+        "desarraigo constructivo",
+        "hogar no convencional",
+        "búsqueda de pertenencia",
+        "independencia familiar",
+        "raíces móviles",
+        "progenitor excéntrico",
+        "ideal humanitario"
+      ],
+      "light": [
+        "Libertad interior para construir un hogar propio basado en afinidades elegidas",
+        "Vida doméstica abierta, estimulante y receptiva a nuevas ideas",
+        "Capacidad de amar y acoger sin posesividad ni asfixia emocional",
+        "Ampliación del sentido de familia hacia la comunidad humana"
+      ],
+      "shadow": [
+        "Dificultad crónica para echar raíces por miedo a perder alternativas",
+        "Rupturas o mudanzas abruptas en el ámbito doméstico y familiar",
+        "Sensación de exilio emocional o desconexión respecto de la familia de origen",
+        "Inestabilidad o distanciamiento afectivo heredado de dinámicas parentales"
+      ],
+      "growth_advice": "Asumir el propio desarraigo de los moldes familiares heredados como un impulso para crear un hogar auténtico y encontrar una pertenencia basada en valores universales.",
+      "aspect_notes": "Equivale a tener a Acuario en el Fondo del Cielo (IC) o en la Casa IV. Los cambios súbitos en el hogar suelen desencadenarse cuando un tránsito o progresión activa a Urano, especialmente en la mitad de la vida cuando Urano en tránsito se opone a su posición natal.",
+      "conditional_notes": [],
+      "pdf_page": 96
+    },
+    "5": {
+      "title": "Urano en la Casa V",
+      "summary": "Quien tiene a Urano en la Casa V necesita que su sello personal e innovador brille en cada forma de expresión creativa, en lugar de apoyarse en fórmulas conocidas. La inspiración suele llegar de manera repentina, como un chispazo, aunque también es frecuente cierta insatisfacción porque la persona siente que sus obras siempre podrían acercarse un poco más a su ideal. Desde la niñez tiende a aburrirse de los juegos ordinarios y a buscar actividades raras, desafiantes o distintas.\n\nEn el terreno afectivo y del ocio, sus intereses, pasatiempos y romances suelen salirse de lo habitual. Los vínculos amorosos pueden iniciarse y concluir de golpe: en cuanto desaparece la chispa inicial o la relación se vuelve rutinaria, previsible o posesiva, aparece la tentación de buscar excusas para cerrarla rápidamente.\n\nRespecto de la creatividad y la paternidad o maternidad, Urano aquí exige canales de expresión que vayan más allá de tener hijos. Si la persona intenta volcar en su descendencia sus propias ambiciones creativas frustradas o se aferra a ella, los hijos tienden a emanciparse pronto. También puede darse poco deseo de ser madre o padre, o una postura decididamente progresista y anticonvencional frente a la crianza y la educación.",
+      "keywords": [
+        "creatividad innovadora",
+        "inspiración súbita",
+        "romances atípicos",
+        "aficiones excéntricas",
+        "expresión individual",
+        "crianza progresista",
+        "necesidad de novedad"
+      ],
+      "light": [
+        "Originalidad desbordante y capacidad de crear obras con sello único",
+        "Inspiración veloz que renueva lenguajes artísticos, lúdicos o personales",
+        "Vínculos amorosos vibrantes, libres de rutinas asfixiantes",
+        "Visión abierta, respetuosa y progresista en la relación con niños e hijos"
+      ],
+      "shadow": [
+        "Inconstancia afectiva y ruptura apresurada cuando baja la emoción inicial",
+        "Insatisfacción perpetua con las propias creaciones por perfeccionismo idealista",
+        "Intolerancia ante el compromiso cotidiano o el aburrimiento en el amor",
+        "Riesgo de proyectar deseos creativos no vividos sobre los hijos o distanciarse de ellos"
+      ],
+      "growth_advice": "Dar cauce propio y genuino a la creatividad en múltiples planos más allá de lo meramente biológico, aprendiendo a sostener la vitalidad sin huir de cada etapa estable.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 97
+    },
+    "6": {
+      "title": "Urano en la Casa VI",
+      "summary": "Urano en la Casa VI invita a investigar el vínculo profundo entre los estados mentales o emocionales y la salud física y la rutina cotidiana. La clave constructiva de esta posición consiste en comprender que, para transformar las circunstancias externas del trabajo o del cuerpo, primero hay que revisar y modificar los patrones internos que las generan. Cuando esta toma de conciencia se elude, pueden aparecer malestares o crisis —incluso enfermarse inconscientemente— para escapar de obligaciones laborales que se sienten opresivas.\n\nEn el ámbito laboral, rara vez toleran horarios rígidos y tareas repetitivas solo por deber o seguridad. Necesitan ocupaciones que ofrezcan variedad, movimiento, inventiva y margen para hacer las cosas a su manera, resultándoles difícil acatar órdenes sin cuestionarlas. Suelen sentirse atraídas por nuevas tecnologías, disciplinas psicológicas, astrología u otros sistemas de análisis, y trabajan muy bien colaborando entre pares con intereses afines.\n\nEn relación con el cuerpo, muestran interés por terapias alternativas, dietas poco comunes o prácticas físicas variadas. El estrés y la tensión nerviosa reprimida debilitan sus defensas y pueden favorecer síntomas bruscos o alergias ligadas a rabia no expresada; en cambio, la actividad física y la meditación ayudan a descargar esa electricidad, propiciando recuperaciones sorprendentemente rápidas. Incluso en la elección de mascotas pueden inclinarse por animales fuera de lo común.",
+      "keywords": [
+        "mente y cuerpo",
+        "trabajo independiente",
+        "rechazo a la rutina",
+        "terapias alternativas",
+        "tensión nerviosa",
+        "colaboración intelectual",
+        "autoobservación"
+      ],
+      "light": [
+        "Lucidez para transformar hábitos y condiciones cotidianas desde el cambio interior",
+        "Aporte inventivo y ágil en el trabajo, especialmente en tecnologías o colaboración entre expertos",
+        "Apertura a métodos de sanación integrativos y recuperaciones rápidas mediante actitud mental positiva",
+        "Capacidad para dinamizar equipos de trabajo con ideas frescas"
+      ],
+      "shadow": [
+        "Somatizaciones, estrés nervioso o alergias derivadas de frustración reprimida",
+        "Inadaptación a rutinas estables y conflictos con figuras de autoridad laboral",
+        "Sabotaje sutil de la vida diaria para generar emoción o forzar cambios externos",
+        "Tendencia a adoptar dietas o rutinas excéntricas sin equilibrio"
+      ],
+      "growth_advice": "Asumir responsabilidad consciente sobre lo que incomoda en la rutina y el trabajo para cambiarlo de frente, liberando tensiones mediante prácticas corporales en lugar de somatizarlas.",
+      "aspect_notes": "Salvo que Urano reciba aspectos muy difíciles, el intercambio de ideas con compañeros y colaboradores suele ser fluido y estimulante.",
+      "conditional_notes": [],
+      "pdf_page": 98
+    },
+    "7": {
+      "title": "Urano en la Casa VII",
+      "summary": "Con Urano en la Casa VII, la vivencia de la pareja y las asociaciones excede los esquemas tradicionales. A estas personas les cuesta muchísimo sostener una relación desgastada por simple deber o seguridad; si el vínculo deja de ser vivo, sincero, abierto y estimulante, son capaces de terminarlo para buscar un horizonte más auténtico. Tanto ellas como su pareja suelen necesitar mayor espacio, aire y autonomía de lo habitual, cultivando intereses propios fuera del vínculo.\n\nCuando la persona no reconoce o no expresa directamente su propia inquietud uraniana, tiende a elegir parejas que encarnan ese impulso —alguien carismático, original, magnético e imprevisible— o a provocar inconscientemente que el otro rompa la estructura establecida. Cuanto más consciente e integrada esté la necesidad de libertad y novedad dentro de uno mismo, menos probable es vivir sacudidas externas repentinas.\n\nMuchas veces experimentan cambios súbitos de perspectiva que vuelven obsoleta una relación, o requieren renovar periódicamente la dinámica compartida. Debido a esta complejidad, los vínculos más sólidos suelen lograrse en la madurez, cuando ambos se reconocen como individuos autónomos. Además, quienes eligen una vida sin pareja estable deben recordar que su valor no depende de cumplir con la presión social del matrimonio, y que la Casa VII también refleja su capacidad de aportar ideas renovadoras al trato social.",
+      "keywords": [
+        "pareja no convencional",
+        "autonomía vincular",
+        "cambios relacionales",
+        "atracción por lo original",
+        "libertad compartida",
+        "proyección",
+        "renovación afectiva"
+      ],
+      "light": [
+        "Relaciones honestas, vitales y estimulantes basadas en el respeto mutuo de la individualidad",
+        "Capacidad de acordar estructuras de pareja abiertas al diálogo sin susceptibilidades personales",
+        "Atracción por vínculos creativos que despiertan nuevas perspectivas",
+        "Aporte original e innovador en la interacción social y colaboraciones"
+      ],
+      "shadow": [
+        "Rupturas repentinas o inestabilidad crónica por miedo a perder independencia",
+        "Proyección de la propia inquietud en parejas volubles que no brindan seguridad",
+        "Conflicto interno entre el anhelo de cercanía y el pánico a sentirse atrapado",
+        "Apresurarse a encerrar impulsos románticos en moldes matrimoniales tradicionales que luego fracasan"
+      ],
+      "growth_advice": "Integrar la propia necesidad de espacio e innovación dentro del vínculo y elegir acuerdos maduros donde ambos puedan crecer como individuos sin sentirse amenazados.",
+      "aspect_notes": "Surgen fuertes conflictos internos cuando planetas ligados a la seguridad o la intimidad (como la Luna, Venus o Saturno) forman aspectos difíciles con Urano en Casa VII. Asimismo, las relaciones suelen exigir renovación o atravesar sacudidas cuando progresiones o tránsitos activan a Urano.",
+      "conditional_notes": [
+        {
+          "label": "Urano con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "uranus",
+            "nature": "tense"
+          },
+          "text": "Cuando planetas ligados a la seguridad o la intimidad (como la Luna, Venus o Saturno) forman aspectos difíciles con Urano en la Casa VII, suelen surgir fuertes conflictos internos en la vida vincular."
+        }
+      ],
+      "pdf_page": 99
+    },
+    "8": {
+      "title": "Urano en la Casa VIII",
+      "summary": "La Casa VIII reúne las pasiones humanas más intensas y viscerales —deseo, celos, apego, rabia o posesividad—, y Urano busca aproximarse a este territorio de un modo distinto al común. Quien tiene este emplazamiento suele sentir un fuerte impulso de liberarse de los condicionamientos instintivos básicos y del dominio de esas emociones primarias, exponiéndose a situaciones desafiantes que le exijan desarrollar mayor desapego y amplitud de miras.\n\nEn el plano íntimo y sexual, esta búsqueda puede manifestarse como curiosidad, experimentación o atracción por arreglos afectivos poco tradicionales, aunque también como el intento de canalizar o sublimar el impulso sexual mediante técnicas específicas. En su expresión más polarizada, puede oscilar entre la pasión intensa y una frialdad distante o fanática puesta al servicio de una causa.\n\nTambién es habitual una profunda fascinación por investigar lo que subyace a las apariencias y descubrir las leyes ocultas de la vida y la muerte: desde la psicología, la astrología y el ocultismo hasta la ciencia de vanguardia, pasando por vivencias psíquicas o telepáticas difíciles de controlar. En el terreno práctico, pueden darse giros financieros repentinos ligados a pareja, socios o herencias, así como cierres abruptos e irreversibles de etapas vitales.",
+      "keywords": [
+        "desapego emocional",
+        "experimentación íntima",
+        "investigación profunda",
+        "giros compartidos",
+        "transformación súbita",
+        "percepción psíquica",
+        "ruptura de tabúes"
+      ],
+      "light": [
+        "Capacidad de observar y trascender emociones posesivas como los celos o el rencor",
+        "Agudeza investigadora para descifrar leyes sutiles en ciencia, psicología o esoterismo",
+        "Comprensión abierta y desprovista de prejuicios sobre la sexualidad y la muerte",
+        "Renovación radical tras el cierre definitivo de ciclos agotados"
+      ],
+      "shadow": [
+        "Oscilación entre pasiones desenfrenadas y una frialdad emocional deshumanizada",
+        "Ensayos de libertad afectiva o sexual que fracasan por falta de contención real",
+        "Cambios bruscos e incontrolables en finanzas compartidas, sociedades o herencias",
+        "Experiencias psíquicas perturbadoras o falta de filtro frente a crisis profundas"
+      ],
+      "growth_advice": "Explorar los estratos profundos de la psique y la intimidad con conciencia ética y humana, trascendiendo las pasiones posesivas sin caer en la frialdad ni en el fanatismo.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 101
+    },
+    "9": {
+      "title": "Urano en la Casa IX",
+      "summary": "En la morada natural de la búsqueda de sentido, Urano persigue la verdad de manera independiente y se niega a aceptar dogmas heredados sin cuestionarlos. Estas personas necesitan construir su propia filosofía de vida o sistema de creencias; sin embargo, fieles a la naturaleza uraniana, tienden a demoler periódicamente sus propios marcos conceptuales para dar paso a visiones todavía más amplias. Suelen concebir lo divino como un orden cósmico vasto e inteligente más allá de las imágenes religiosas convencionales.\n\nSu manera de pensar puede producir destellos intuitivos sobre principios universales, aunque a veces sus filosofías resultan demasiado abstractas para aterrizarlas en la vida diaria. En el ámbito educativo defienden posturas progresistas y suelen preferir vías de formación alternativas o independientes, sin descartar cambios bruscos de orientación académica a mitad de camino.\n\nLos viajes largos y el contacto con otras culturas o incluso con parientes políticos pueden operar como catalizadores inesperados que despiertan su mente y transforman viejas convicciones. En su mejor expresión, poseen una notable capacidad para captar el pulso del porvenir e intuir hacia dónde evoluciona la sociedad.",
+      "keywords": [
+        "búsqueda de verdad",
+        "filosofía propia",
+        "visión de futuro",
+        "educación alternativa",
+        "viajes reveladores",
+        "pensamiento abstracto",
+        "antidogmatismo"
+      ],
+      "light": [
+        "Independencia intelectual para forjar creencias auténticas libres de dogmas",
+        "Visión profética o anticipatoria de tendencias culturales y sociales futuras",
+        "Apertura transformadora ante viajes, culturas extranjeras y nuevas ideas",
+        "Aportes conceptuales originales en filosofía, ciencia o enseñanza superior"
+      ],
+      "shadow": [
+        "Desconexión entre ideales filosóficos muy abstractos y la realidad cotidiana",
+        "Tendencia a destruir los propios sistemas de pensamiento sin consolidar ninguno",
+        "Inconstancia o giros repentinos que interrumpen estudios superiores",
+        "Riesgo de fanatismo o adhesión a corrientes o cultos extravagantes"
+      ],
+      "growth_advice": "Buscar la verdad por experiencia propia con espíritu crítico y abierto, procurando encarnar las visiones más elevadas en la vida concreta en lugar de perderse en abstracciones o sectarismos.",
+      "aspect_notes": "Si Urano está mal aspectado, aumenta el riesgo de adherirse temporalmente a cultos excéntricos o fanáticos. En cambio, cuando no presenta aspectos muy tensos, otorga una notable lucidez para intuir tendencias futuras.",
+      "conditional_notes": [
+        {
+          "label": "Urano mal aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "uranus",
+            "nature": "tense"
+          },
+          "text": "Si Urano en la Casa IX recibe aspectos difíciles, aumenta el riesgo de adherirse temporalmente a cultos excéntricos o fanáticos."
+        }
+      ],
+      "pdf_page": 102
+    },
+    "10": {
+      "title": "Urano en la Casa X",
+      "summary": "Quien tiene a Urano en la Casa X siente el llamado a realizar un aporte original, progresista y visible a la sociedad, evitando ser percibido como alguien común o conformista. Debido al carácter estructurador de esta casa, puede contar con la capacidad de dar forma concreta a sus intuiciones innovadoras, y con frecuencia sostiene ideas políticas o sociales liberales o radicales.\n\nEn el plano profesional, no es raro que renuncie a empleos por desacuerdos de criterio, que cambie de rumbo laboral varias veces buscando mayor sentido, o que ejerza ocupaciones poco convencionales. Como el Urano mítico, a veces desmantela logros propios para volver a empezar tras una revelación repentina. También pueden producirse sacudidas externas en la carrera —desempleo o cambios políticos— si la persona no ha asumido conscientemente su necesidad de cambio profesional.\n\nEn la historia familiar, la figura materna (o parental asociada a esta casa) suele percibirse como excéntrica, inquieta, poco convencional o atrapada en su rol; ello puede impulsar una temprana independencia en quien nace con esta posición. Cuando la madre parece convencional pero reprime deseos de libertad, los hijos pueden heredar el mandato de evitar ataduras domésticas. Para muchas mujeres con este emplazamiento, la maternidad se vive con mayor plenitud tras haber canalizado primero su necesidad de contribución social.",
+      "keywords": [
+        "vocación innovadora",
+        "reforma social",
+        "cambios de carrera",
+        "independencia profesional",
+        "figura materna uraniana",
+        "liderazgo progresista",
+        "originalidad pública"
+      ],
+      "light": [
+        "Capacidad de concretar ideas innovadoras en proyectos de alto impacto social",
+        "Integridad para no someterse a estructuras laborales contrarias a los propios valores",
+        "Independencia temprana y fortaleza para abrirse paso por cuenta propia",
+        "Estímulo a la libertad de pensamiento sin vínculos parentales asfixiantes"
+      ],
+      "shadow": [
+        "Inestabilidad profesional o tendencia a destruir logros propios para empezar de cero",
+        "Sacudidas bruscas en el estatus o la carrera por resistencia a cambiar a tiempo",
+        "Sensación infantil de inestabilidad o frialdad ante una figura materna inquieta",
+        "Culpa o conflicto interno entre los mandatos familiares tradicionales y la vocación pública"
+      ],
+      "growth_advice": "Encontrar una vocación con margen para la inventiva y el idealismo que beneficie a la mayor cantidad posible de personas, integrando el impulso de cambio sin sabotear los propios logros.",
+      "aspect_notes": "Tener a Urano en la Casa X equivale a tener a Acuario en el Medio Cielo (MC), lo que exige una labor creativa e idealista orientada al bien colectivo.",
+      "conditional_notes": [],
+      "pdf_page": 103
+    },
+    "11": {
+      "title": "Urano en la Casa XI",
+      "summary": "Ubicado en su casa afín, Urano despliega aquí en toda su magnitud el ideal de pertenencia grupal y fraternidad. La gran tarea de esta posición es ampliar la identidad individual hasta sentirse emparentado con la humanidad y con todas las formas de vida, percibiendo al planeta como una gran familia que busca resolver sus conflictos en conjunto.\n\nMás que vincularse por mera cercanía laboral o vecinal, estas personas se conectan con quienes comparten una misma visión, ideales y objetivos, aunque estén lejos geográficamente. Dentro de los grupos suelen cumplir un rol estimulante: aportan ideas radicales, agitan el debate o actúan como abogados del diablo. Sin embargo, también pueden experimentar ambivalencia: desean formar parte de algo mayor, pero temen perder su libertad e individualidad dentro del colectivo.\n\nEn la amistad sostienen expectativas muy elevadas y definidas, que a veces chocan con las limitaciones humanas reales. Sus amigos suelen ser personas excéntricas —reflejo de facetas propias no del todo asumidas—, procedentes de ambientes muy diversos que no siempre encajan entre sí, y actúan como catalizadores de cambio mutuo. Asimismo, sus metas y proyectos de vida pueden transformarse de raíz en poco tiempo ante una nueva visión.",
+      "keywords": [
+        "conciencia grupal",
+        "fraternidad universal",
+        "ideales compartidos",
+        "amistades excéntricas",
+        "debate estimulante",
+        "metas cambiantes",
+        "autonomía en grupo"
+      ],
+      "light": [
+        "Sentido profundo de hermandad y pertenencia a la familia humana",
+        "Capacidad de dinamizar grupos con ideas renovadoras y visión progresista",
+        "Amistades inspiradoras que actúan como catalizadores de evolución mutua",
+        "Altruismo genuino orientado a causas colectivas"
+      ],
+      "shadow": [
+        "Conflictos o rupturas con grupos por cuestiones de principio o temor a perder libertad",
+        "Expectativas poco realistas hacia las amistades que generan decepción",
+        "Cambios abruptos de metas y proyectos que dificultan la continuidad",
+        "Aislamiento dentro de círculos sociales incompatibles entre sí"
+      ],
+      "growth_advice": "Participar activamente en comunidades e ideales colectivos que beneficien al conjunto, equilibrando la entrega al grupo con el respeto por la propia individualidad y por la realidad humana de los demás.",
+      "aspect_notes": "Si Urano recibe aspectos difíciles, la persona tiende a plantear ideas revolucionarias demasiado tajantes o extremas y a pelearse con otros integrantes del grupo por cuestiones de principio.",
+      "conditional_notes": [
+        {
+          "label": "Urano con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "uranus",
+            "nature": "tense"
+          },
+          "text": "Si Urano en la Casa XI recibe aspectos difíciles, la persona tiende a plantear ideas revolucionarias demasiado tajantes o extremas y a pelearse con otros integrantes del grupo por cuestiones de principio."
+        }
+      ],
+      "pdf_page": 104
+    },
+    "12": {
+      "title": "Urano en la Casa XII",
+      "summary": "La Casa XII representa el océano colectivo del inconsciente, y Urano aquí impulsa a sumergirse en él de manera intuitiva, original y valiente. Quien tiene este emplazamiento posee la capacidad de sintonizar con la sabiduría ancestral heredada y con la trama profunda de su propia vida, accediendo a ese caudal a través del arte, la meditación, enfoques psicológicos no convencionales o, en algunos casos, mediante vías arriesgadas como las drogas. También muestra una aguda sensibilidad para percibir las corrientes colectivas e ideológicas antes de que se hagan visibles en la sociedad.\n\nEn el plano vincular y emocional, una fuerte resistencia a ceder independencia puede dificultarles asentarse. A menudo coexiste un deseo desesperado de intimidad y seguridad con mecanismos inconscientes que boicotean su concreción, generando una sensación persistente de soledad. Indagar en esas motivaciones ocultas permite disolver esa contradicción.\n\nPueden sentirse atraídos por sociedades secretas, instituciones progresistas o trabajos tras bambalinas que terminan renovando o sacudiendo desde adentro. Si niegan su necesidad de retiro temporal, pueden atraer accidentes, enfermedades o períodos de encierro que los obliguen a detenerse, así como vuelcos súbitos e inesperados de la suerte. También puede resultar revelador explorar sucesos inusuales vividos durante la gestación.",
+      "keywords": [
+        "inconsciente colectivo",
+        "intuición visionaria",
+        "trabajo tras bambalinas",
+        "parapsicología",
+        "retiro involuntario",
+        "vuelcos inesperados",
+        "autosabotaje afectivo"
+      ],
+      "light": [
+        "Acceso creativo e intuitivo a las profundidades del inconsciente y a corrientes del futuro",
+        "Capacidad de ofrecer orientación lúcida y renovadora desde una comprensión profunda",
+        "Impulso reformador capaz de revitalizar instituciones desde adentro",
+        "Renovación interior profunda al liberar contenidos reprimidos"
+      ],
+      "shadow": [
+        "Neurosis, complejos o corrientes emocionales negativas del entorno que enturbian la visión",
+        "Compulsión ideológica poco reflexiva o búsqueda de evasión mediante sustancias",
+        "Contradicción inconsciente entre desear intimidad y sabotearla por miedo a perder autonomía",
+        "Accidentes, enfermedades o confinamientos que fuerzan un retiro no reconocido"
+      ],
+      "growth_advice": "Explorar de forma consciente las motivaciones ocultas del inconsciente para sanar la sensación de aislamiento, canalizando la sensibilidad colectiva con discernimiento y sin evadir los períodos necesarios de retiro.",
+      "aspect_notes": "Cuando Urano está bien aspectado, convierte a la persona en una fuente valiosa de consejos y lucidez; con muchos aspectos difíciles, las propias neurosis distorsionan esa percepción y el entorno emocional negativo la desvía fácilmente. En cualquier caso, suele haber interés por la parapsicología y lo espiritual.",
+      "conditional_notes": [
+        {
+          "label": "Urano bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "uranus",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Urano en la Casa XII está bien aspectado, convierte a la persona en una fuente valiosa de consejos y lucidez."
+        },
+        {
+          "label": "Urano con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "uranus",
+            "nature": "tense"
+          },
+          "text": "Con muchos aspectos difíciles a Urano en la Casa XII, las propias neurosis pueden distorsionar la percepción y el entorno emocional negativo desvía con facilidad la lucidez."
+        }
+      ],
+      "pdf_page": 105
+    }
+  }
+}

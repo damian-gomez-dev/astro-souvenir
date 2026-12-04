@@ -1,0 +1,327 @@
+import { StatusBar } from "expo-status-bar";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StatusBar as RNStatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import {
+  IconAstrolabeTab,
+  IconCrescentSeal,
+  IconGrimoireTab,
+  IconHourglassTab,
+  IconStarSeal,
+} from "./src/components/AstroGlyphs";
+import { StarfieldBackdrop } from "./src/components/MysticChrome";
+import { calculateOfflineRawChart } from "./src/core/ephemeris";
+import { buildOfflineCuratedAnalysis } from "./src/core/interpreter";
+import {
+  deleteSavedProfile,
+  getFavoriteProfile,
+  loadSavedProfiles,
+  saveBirthProfile,
+  setFavoriteProfile,
+} from "./src/core/storage";
+import { AnalysisScreen } from "./src/screens/AnalysisScreen";
+import { BirthFormScreen } from "./src/screens/BirthFormScreen";
+import { RawChartScreen } from "./src/screens/RawChartScreen";
+import { COLORS, FONTS, RADIUS } from "./src/theme/colors";
+import { BirthProfileInput, SavedBirthProfile } from "./src/types/astrology";
+
+type MainTab = "form" | "raw" | "analysis";
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<MainTab>("form");
+  const [profileInput, setProfileInput] = useState<BirthProfileInput | null>(null);
+  const [savedProfiles, setSavedProfiles] = useState<SavedBirthProfile[]>([]);
+  const [navGuardNotice, setNavGuardNotice] = useState<string | null>(null);
+  const [focusedPlanetKey, setFocusedPlanetKey] = useState<string | null>(null);
+  const [focusedAnaTab, setFocusedAnaTab] = useState<"signs" | "houses" | null>(null);
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+
+  useEffect(() => {
+    loadSavedProfiles().then((list) => {
+      setSavedProfiles(list);
+      const fav = getFavoriteProfile(list);
+      if (fav) {
+        setProfileInput(fav);
+        setActiveTab("raw");
+      } else {
+        setProfileInput(null);
+        setActiveTab("form");
+      }
+    });
+  }, []);
+
+  const favoriteProfile = useMemo(() => getFavoriteProfile(savedProfiles), [savedProfiles]);
+  const hasSavedCharts = savedProfiles.length > 0 && profileInput !== null;
+
+  const rawChart = useMemo(
+    () => (profileInput ? calculateOfflineRawChart(profileInput) : null),
+    [profileInput]
+  );
+  // Regla fija de 3° (Dual / Puente silencioso)
+  const analysis = useMemo(
+    () => (rawChart ? buildOfflineCuratedAnalysis(rawChart, "bridge_3", 3.0) : null),
+    [rawChart]
+  );
+
+  const navigateTo = (tab: MainTab) => {
+    if ((tab === "raw" || tab === "analysis") && !hasSavedCharts) {
+      setNavGuardNotice("Crea y guarda tu primera carta natal para poder ver el gráfico y su lectura.");
+      setActiveTab("form");
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+      return;
+    }
+    setNavGuardNotice(null);
+    setActiveTab(tab);
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
+
+  const handleCalculate = async (nextInput: BirthProfileInput) => {
+    const { profiles, saved } = await saveBirthProfile(nextInput);
+    setSavedProfiles(profiles);
+    setProfileInput(saved);
+    setNavGuardNotice(null);
+    setActiveTab("raw");
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
+
+  const handleRequestAnalysis = (planetKey?: string, targetTab?: "signs" | "houses") => {
+    if (!hasSavedCharts) {
+      navigateTo("analysis");
+      return;
+    }
+    if (planetKey) setFocusedPlanetKey(planetKey);
+    if (targetTab) setFocusedAnaTab(targetTab);
+    navigateTo("analysis");
+  };
+
+  const handleSaveProfile = async (nextInput: BirthProfileInput): Promise<SavedBirthProfile> => {
+    const { profiles, saved } = await saveBirthProfile(nextInput);
+    setSavedProfiles(profiles);
+    setProfileInput(saved);
+    setNavGuardNotice(null);
+    return saved;
+  };
+
+  const handleSetFavorite = async (id: string) => {
+    const updated = await setFavoriteProfile(id);
+    setSavedProfiles(updated);
+    if (profileInput?.id) {
+      const refreshed = updated.find((p) => p.id === profileInput.id);
+      if (refreshed) setProfileInput(refreshed);
+    }
+  };
+
+  const handleDeleteProfile = async (id: string) => {
+    const updated = await deleteSavedProfile(id);
+    setSavedProfiles(updated);
+    if (!updated.length) {
+      setProfileInput(null);
+      setActiveTab("form");
+    } else if (profileInput?.id === id) {
+      setProfileInput(getFavoriteProfile(updated));
+    }
+  };
+
+  return (
+    <SafeAreaView style={styles.safe}>
+      <StatusBar style="light" />
+      <StarfieldBackdrop />
+
+      {/* Cabecera Ceremonial */}
+      <View style={styles.topbar}>
+        <View style={styles.brandRow}>
+          <View style={styles.brandSeal}>
+            <IconCrescentSeal size={18} color={COLORS.goldBright} />
+          </View>
+          <View>
+            <Text style={styles.brandName}>ASTRO SOUVENIR</Text>
+            <Text style={styles.brandSub}>A Starosta</Text>
+          </View>
+        </View>
+
+        {favoriteProfile && (
+          <TouchableOpacity
+            style={styles.presetBtn}
+            activeOpacity={0.8}
+            onPress={() => {
+              setProfileInput(favoriteProfile);
+              setNavGuardNotice(null);
+              setActiveTab("raw");
+              scrollRef.current?.scrollTo({ y: 0, animated: false });
+            }}
+          >
+            <IconStarSeal size={12} filled color={COLORS.goldBright} />
+            <Text style={styles.presetBtnTxt} numberOfLines={1}>
+              {favoriteProfile.fullName}
+            </Text>
+          </TouchableOpacity>
+        )}
+      </View>
+
+      {/* Contenido Principal */}
+      <ScrollView
+        ref={scrollRef}
+        style={styles.viewport}
+        contentContainerStyle={styles.viewportInner}
+        keyboardShouldPersistTaps="handled"
+      >
+        {activeTab === "form" && (
+          <BirthFormScreen
+            initialInput={profileInput}
+            savedProfiles={savedProfiles}
+            guardNotice={navGuardNotice}
+            onCalculate={handleCalculate}
+            onSaveProfile={handleSaveProfile}
+            onSetFavorite={handleSetFavorite}
+            onDeleteProfile={handleDeleteProfile}
+            onSelectSavedProfile={(p) => {
+              setProfileInput(p);
+              setNavGuardNotice(null);
+              setActiveTab("raw");
+              scrollRef.current?.scrollTo({ y: 0, animated: false });
+            }}
+          />
+        )}
+
+        {activeTab === "raw" && rawChart && (
+          <RawChartScreen rawChart={rawChart} onRequestAnalysis={handleRequestAnalysis} />
+        )}
+
+        {activeTab === "analysis" && rawChart && analysis && (
+          <AnalysisScreen
+            rawChart={rawChart}
+            analysis={analysis}
+            focusedPlanetKey={focusedPlanetKey}
+            focusedTab={focusedAnaTab}
+          />
+        )}
+      </ScrollView>
+
+      {/* Barra de Navegación Inferior */}
+      <View style={styles.bottomBar}>
+        <TouchableOpacity
+          onPress={() => navigateTo("form")}
+          activeOpacity={0.8}
+          style={[styles.tabBtn, activeTab === "form" && styles.tabBtnActive]}
+        >
+          {activeTab === "form" && <View style={styles.tabIndicator} />}
+          <IconHourglassTab size={18} color={activeTab === "form" ? COLORS.goldBright : COLORS.textMuted} />
+          <Text style={[styles.tabLabel, activeTab === "form" && styles.tabTxtActive]}>Datos</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => navigateTo("raw")}
+          activeOpacity={hasSavedCharts ? 0.8 : 0.45}
+          style={[styles.tabBtn, activeTab === "raw" && styles.tabBtnActive, !hasSavedCharts && styles.tabBtnLocked]}
+        >
+          {activeTab === "raw" && <View style={styles.tabIndicator} />}
+          <IconAstrolabeTab size={18} color={activeTab === "raw" ? COLORS.goldBright : COLORS.textMuted} />
+          <Text style={[styles.tabLabel, activeTab === "raw" && styles.tabTxtActive]}>Carta natal</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => navigateTo("analysis")}
+          activeOpacity={hasSavedCharts ? 0.8 : 0.45}
+          style={[
+            styles.tabBtn,
+            activeTab === "analysis" && styles.tabBtnActive,
+            !hasSavedCharts && styles.tabBtnLocked,
+          ]}
+        >
+          {activeTab === "analysis" && <View style={styles.tabIndicator} />}
+          <IconGrimoireTab size={18} color={activeTab === "analysis" ? COLORS.goldBright : COLORS.textMuted} />
+          <Text style={[styles.tabLabel, activeTab === "analysis" && styles.tabTxtActive]}>Lectura</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: COLORS.bgVoid,
+    paddingTop: Platform.OS === "android" ? RNStatusBar.currentHeight || 0 : 0,
+  },
+  topbar: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 11,
+    backgroundColor: "rgba(11, 8, 22, 0.9)",
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+  },
+  brandRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  brandSeal: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: COLORS.goldSoft,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  brandName: {
+    color: COLORS.goldBright,
+    fontFamily: FONTS.display,
+    fontSize: 15,
+    fontWeight: "700",
+    letterSpacing: 2.6,
+  },
+  brandSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 10.5 },
+  presetBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    maxWidth: 130,
+    backgroundColor: COLORS.bgElevated,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: RADIUS.xs,
+  },
+  presetBtnTxt: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 11.5, letterSpacing: 0.5 },
+  viewport: { flex: 1 },
+  viewportInner: { padding: 15 },
+  bottomBar: {
+    height: 68,
+    backgroundColor: "rgba(6, 4, 12, 0.96)",
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
+    flexDirection: "row",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    gap: 8,
+  },
+  tabBtn: {
+    flex: 1,
+    borderRadius: RADIUS.xs,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 3,
+    position: "relative",
+  },
+  tabBtnActive: { backgroundColor: COLORS.goldSoft },
+  tabBtnLocked: { opacity: 0.38 },
+  tabIndicator: {
+    position: "absolute",
+    top: 0,
+    width: 32,
+    height: 2,
+    backgroundColor: COLORS.goldBright,
+  },
+  tabLabel: { color: COLORS.textMuted, fontFamily: FONTS.display, fontSize: 10.5, letterSpacing: 0.6 },
+  tabTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
+});

@@ -1,0 +1,341 @@
+{
+  "planet": "nodes",
+  "planet_es": "Nodos lunares",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "Los nodos lunares a través de las casas",
+    "pdf_pages": [
+      160,
+      164
+    ]
+  },
+  "intro": {
+    "summary": "En su recorrido mensual alrededor de la Tierra, la Luna cruza dos veces el plano de la eclíptica: al ascender de sur a norte forma el Nodo Norte (Rahu o Cabeza del Dragón), y dos semanas después, al descender de norte a sur en el punto exactamente opuesto, forma el Nodo Sur (Ketu o Cola del Dragón). Dado que nacen en la intersección de la órbita lunar con la trayectoria aparente del Sol, los nodos vinculan simbólicamente al Sol, la Luna y la Tierra, señalando en qué áreas de la vida la personalidad puede integrar los principios complementarios de ambas luminarias.\n\nSasportas explica este eje mediante el contraste entre el principio lunar y el principio solar. El Nodo Sur refleja la cualidad lunar: ligada a las emociones, los instintos, los hábitos y la memoria acumulada —el \"órgano del pasado\"—, funciona de manera automática y repetitiva. Aunque alberga un valioso caudal de sabiduría instintiva heredada y vivida, puede volverse un refugio cómodo donde quien tiene este emplazamiento permanece por inercia para evitar el esfuerzo de cambiar. El Nodo Norte, en cambio, encarna el principio heroico del Sol —el \"órgano del futuro\"—: requiere voluntad, iniciativa propia y elección consciente para abrirse paso en un ámbito nuevo de experiencia, desplegar potencialidades latentes y adquirir un profundo sentido de propósito.\n\nEl autor también compara ambos polos con el cerebro humano: el Nodo Sur equivale a las estructuras instintivas que sostienen la supervivencia de forma automática, mientras que el Nodo Norte remite a la corteza cerebral, asociada al pensamiento, la imaginación, la autorreflexión y la capacidad de elegir entre distintas posibilidades. El eje nodal no plantea abandonar el Nodo Sur —que actúa como base de recursos ya disponibles y espacio para descansar y reponer fuerzas—, sino evitar estancarse en sus pautas conocidas y animarse a cruzar el umbral del Nodo Norte mediante la acción deliberada.",
+    "keywords": [
+      "eje nodal",
+      "hábito e instinto",
+      "voluntad consciente",
+      "pasado y futuro",
+      "integración sol-luna",
+      "zona de confort",
+      "evolución personal",
+      "propósito vital"
+    ],
+    "sign_analogy": null
+  },
+  "houses": {
+    "1": {
+      "title": "Nodo norte en la Casa I (Nodo sur en la Casa VII)",
+      "summary": "Con el Nodo Sur en la Casa VII, quien tiene esta configuración tiende a buscar la vía más cómoda a través de la dependencia o la sobreadaptación a los demás. Existe una inclinación habitual a permitir que otras personas tomen el control o definan el rumbo, esforzándose en exceso por encajar en lo que el entorno espera o necesita.\n\nEl desafío del Nodo Norte en la Casa I consiste en aprender a sostenerse sobre los propios pies y honrar la propia identidad. Quien posee este eje está llamado a tomar decisiones y elegir caminos en función de sus verdaderos deseos y necesidades personales, asumiendo una postura autónoma en lugar de diluirse en las expectativas ajenas.",
+      "keywords": [
+        "autonomía personal",
+        "autoafirmación",
+        "identidad propia",
+        "toma de decisiones",
+        "sobreadaptación",
+        "independencia"
+      ],
+      "light": [
+        "Capacidad para valerse por sí mismo y asumir la propia dirección",
+        "Autenticidad al elegir desde los deseos y necesidades personales",
+        "Firmeza para sostener la propia identidad frente a presiones externas"
+      ],
+      "shadow": [
+        "Tendencia a dejarse dominar o guiar pasivamente por otras personas",
+        "Esfuerzo excesivo por moldearse a lo que otros esperan o desean",
+        "Postergación de las propias necesidades por evitar conflictos"
+      ],
+      "growth_advice": "Desarrollar la autonomía y tomar decisiones basadas en lo que realmente se quiere y necesita, honrando la propia individualidad sin ceder el mando a los demás.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 162
+    },
+    "2": {
+      "title": "Nodo norte en la Casa II (Nodo sur en la Casa VIII)",
+      "summary": "Quien tiene el Nodo Sur en la Casa VIII suele sentirse inclinado por hábito a apoyarse en los recursos, el sostén o los valores de otras personas. Incluso cuando cuenta con la posibilidad de vivir con comodidad gracias a bienes o respaldos ajenos, permanecer exclusivamente en ese terreno limita la construcción de una seguridad propia.\n\nEl Nodo Norte en la Casa II impulsa a generar sustento por cuenta propia y a definir una escala personal de valores. Al hacerse cargo de su economía y aceptar las leyes prácticas del mundo material y de la forma, la persona alcanza una vivencia mucho más genuina y sólida de su propio valor.",
+      "keywords": [
+        "recursos propios",
+        "autoestima",
+        "independencia económica",
+        "valores personales",
+        "mundo material",
+        "autosustento"
+      ],
+      "light": [
+        "Construcción de un sentido auténtico y sólido de la propia valía",
+        "Capacidad para generar ingresos y administrar recursos propios",
+        "Aceptación constructiva de la realidad material y sus exigencias"
+      ],
+      "shadow": [
+        "Dependencia cómoda de los bienes o recursos de otras personas",
+        "Dificultad para sostener una valoración personal independiente del entorno",
+        "Resistencia a asumir los límites y demandas del plano material"
+      ],
+      "growth_advice": "Cultivar los propios valores y ganarse el sustento por mérito propio para cimentar una autoestima auténtica y reconciliarse con el mundo material.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 162
+    },
+    "3": {
+      "title": "Nodo norte en la Casa III (Nodo sur en la Casa IX)",
+      "summary": "Con el Nodo Sur en la Casa IX, quien tiene esta posición puede contar con una notable visión intuitiva, pero corre el riesgo de guiarse únicamente por creencias amplias o una fe irreflexiva sin bajar esas ideas a tierra. La tendencia habitual lleva a mirar siempre hacia horizontes lejanos, pasando por alto lo que sucede en lo cercano.\n\nEl Nodo Norte en la Casa III pide desarrollar el pensamiento lógico y racional y entrenar la capacidad de integrar las intuiciones en la vida diaria. Antes de buscar respuestas a gran distancia, resulta valioso observar con atención el entorno inmediato y aprovechar las oportunidades concretas que ofrece el día a día.",
+      "keywords": [
+        "pensamiento lógico",
+        "vida cotidiana",
+        "entorno inmediato",
+        "sentido práctico",
+        "observación",
+        "comunicación"
+      ],
+      "light": [
+        "Integración clara de las intuiciones en la experiencia cotidiana",
+        "Capacidad de análisis racional y pensamiento ordenado",
+        "Curiosidad activa por explorar las posibilidades del entorno cercano"
+      ],
+      "shadow": [
+        "Tendencia a dejarse llevar ciegamente por la fe o grandes abstracciones",
+        "Dificultad para traducir las visiones intuitivas en hechos concretos",
+        "Búsqueda constante en lo lejano descuidando los recursos inmediatos"
+      ],
+      "growth_advice": "Ejercitar el razonamiento lógico y explorar a fondo el entorno inmediato para anclar la propia visión intuitiva en la realidad cotidiana.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 163
+    },
+    "4": {
+      "title": "Nodo norte en la Casa IV (Nodo sur en la Casa X)",
+      "summary": "Quien presenta el Nodo Sur en la Casa X suele sentirse atraído por el reconocimiento público, los logros visibles y la búsqueda de protagonismo en el mundo exterior. Sin embargo, volcar toda la energía en el éxito mundano por costumbre puede terminar dejando descuidada la vida íntima y las raíces emocionales.\n\nEl Nodo Norte en la Casa IV señala que la evolución pasa por un \"trabajo interior\" dedicado a la esfera privada, afectiva y doméstica. Dedicar tiempo a nutrir el hogar, enriquecer el mundo sentimental y profundizar en el autoconocimiento psicológico permite crecer sin sacrificar el alma en nombre de la ambición externa.",
+      "keywords": [
+        "vida interior",
+        "hogar y raíces",
+        "mundo emocional",
+        "autoconocimiento",
+        "ámbito privado",
+        "equilibrio vida-trabajo"
+      ],
+      "light": [
+        "Cultivo consciente de la intimidad emocional y el bienestar en el hogar",
+        "Maduración psicológica a través del trabajo personal sobre sí mismo",
+        "Capacidad para valorar la esfera privada por encima de la aprobación pública"
+      ],
+      "shadow": [
+        "Excesiva preocupación por el éxito externo y la exposición pública",
+        "Sacrificio de la vida familiar y afectiva en pos de logros mundanos",
+        "Evasión de la propia vulnerabilidad emocional detrás del rol social"
+      ],
+      "growth_advice": "Priorizar el \"trabajo interior\", el cuidado del hogar y el enriquecimiento de la vida afectiva antes que la búsqueda incesante de reconocimiento exterior.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 163
+    },
+    "5": {
+      "title": "Nodo norte en la Casa V (Nodo sur en la Casa XI)",
+      "summary": "Con el Nodo Sur en la Casa XI, resulta muy tentador diluirse en el grupo y adoptar objetivos colectivos en vez de escuchar lo que uno mismo desea. Quien tiene este emplazamiento puede dejarse arrastrar con facilidad por la dinámica de los demás, perdiendo de vista su singularidad para simplemente confundirse entre la multitud.\n\nEl Nodo Norte en la Casa V invita a fortalecer la individuación mediante el despliegue de la creatividad personal y la expresión espontánea de los propios sentimientos e identidad. Todo aquello que ayude a sentirse único, especial y capaz de tomar una postura propia frente al entorno favorece el crecimiento.",
+      "keywords": [
+        "creatividad personal",
+        "individuación",
+        "expresión espontánea",
+        "singularidad",
+        "deseo propio",
+        "autoexpresión"
+      ],
+      "light": [
+        "Expresión genuina y espontánea de la identidad y los sentimientos",
+        "Desarrollo de proyectos creativos que reflejan un sello personal único",
+        "Firmeza para definir deseos propios y diferenciarse del grupo"
+      ],
+      "shadow": [
+        "Tendencia a diluirse en la masa adoptando metas colectivas ajenas",
+        "Facilidad para dejarse llevar por la corriente grupal sin posicionarse",
+        "Inhibición de la creatividad y de la singularidad personal"
+      ],
+      "growth_advice": "Dar cauce espontáneo a la creatividad y asumir los propios deseos y singularidad, evitando refugiarse pasivamente en los objetivos del grupo.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 163
+    },
+    "6": {
+      "title": "Nodo norte en la Casa VI (Nodo sur en la Casa XII)",
+      "summary": "Quien tiene el Nodo Sur en la Casa XII tiende a refugiarse en la ensoñación o a alimentar el deseo oculto de que otras personas vengan a rescatarlo, salvarlo y cuidarlo, esquivando así las exigencias concretas del día a día. Esta evasión frente a las responsabilidades prácticas puede dejar la vida cotidiana desordenada.\n\nEl Nodo Norte en la Casa VI exige prestar atención a la organización eficiente y realista de la rutina. Refinar habilidades, talentos y capacidades prácticas aporta una profunda satisfacción, a la vez que recuerda la importancia de cuidar y respetar el propio cuerpo.",
+      "keywords": [
+        "vida práctica",
+        "organización cotidiana",
+        "habilidades y oficio",
+        "cuidado del cuerpo",
+        "responsabilidad",
+        "eficiencia"
+      ],
+      "light": [
+        "Manejo práctico, ordenado y eficiente de las tareas cotidianas",
+        "Satisfacción genuina al pulir destrezas, talentos y recursos concretos",
+        "Respeto y atención constante por la salud y las necesidades del cuerpo"
+      ],
+      "shadow": [
+        "Evasión de las responsabilidades diarias mediante exceso de ensoñación",
+        "Expectativa secreta de ser rescatado o sostenido por otros",
+        "Descuido de los hábitos físicos y del orden práctico cotidiano"
+      ],
+      "growth_advice": "Asumir con eficiencia las responsabilidades cotidianas, perfeccionar las habilidades prácticas y cuidar con respeto el propio cuerpo.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 164
+    },
+    "7": {
+      "title": "Nodo norte en la Casa VII (Nodo sur en la Casa I)",
+      "summary": "Con el Nodo Sur en la Casa I, el patrón habitual lleva a vivir centrado en uno mismo y a actuar casi exclusivamente en función del propio interés. Quien posee esta ubicación tiende a priorizar su punto de vista y su independencia inmediata sin reparar demasiado en el impacto sobre el entorno cercano.\n\nEl Nodo Norte en la Casa VII plantea el aprendizaje de la cooperación, el compromiso y la reciprocidad. Es necesario cultivar una mayor disposición para adaptarse a las necesidades ajenas, poniendo en práctica el arte de compartir y negociar sobre todo en los vínculos íntimos, las sociedades y el matrimonio.",
+      "keywords": [
+        "cooperación",
+        "compromiso vincular",
+        "empatía en pareja",
+        "reciprocidad",
+        "asociaciones",
+        "adaptación mutua"
+      ],
+      "light": [
+        "Disposición abierta para cooperar y construir acuerdos duraderos",
+        "Sensibilidad para atender las necesidades reales de la pareja o socios",
+        "Capacidad de compromiso maduro en las relaciones íntimas"
+      ],
+      "shadow": [
+        "Egocentrismo y hábito de vivir demasiado volcado hacia uno mismo",
+        "Resistencia a ceder, negociar o adaptarse al ritmo del otro",
+        "Priorización constante del interés personal por encima del vínculo"
+      ],
+      "growth_advice": "Ejercitar la cooperación, el compromiso y la escucha de las necesidades ajenas, especialmente dentro de la pareja y las asociaciones cercanas.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 162
+    },
+    "8": {
+      "title": "Nodo norte en la Casa VIII (Nodo sur en la Casa II)",
+      "summary": "Quien tiene el Nodo Sur en la Casa II suele aferrarse a sistemas de valores rígidos y a una exigencia de autosuficiencia total, llegando a temer que aceptar ayuda o respaldo ajeno sea señal de debilidad. Ese apego a la seguridad conocida dificulta la apertura hacia transformaciones profundas.\n\nEl Nodo Norte en la Casa VIII invita a flexibilizar las propias creencias al incorporar los puntos de vista de otras personas y a colaborar para que otros fortalezcan su autoestima. Asimismo, propone comprender que las crisis y el sufrimiento no deben evitarse a toda costa, pues suelen encerrar valiosas oportunidades de cambio positivo y crecimiento.",
+      "keywords": [
+        "transformación profunda",
+        "apertura a otros valores",
+        "aceptar ayuda",
+        "sentido de las crisis",
+        "intercambio mutuo",
+        "flexibilidad"
+      ],
+      "light": [
+        "Capacidad para atravesar crisis como motores de renovación positiva",
+        "Apertura para revisar creencias propias a partir de la mirada ajena",
+        "Generosidad para ayudar a otros a consolidar su propia valía"
+      ],
+      "shadow": [
+        "Rigidez en la escala de valores y rechazo a perspectivas distintas",
+        "Miedo a recibir apoyo por asociar la ayuda con debilidad",
+        "Obstinación por evitar cualquier crisis o vulnerabilidad"
+      ],
+      "growth_advice": "Flexibilizar los valores propios considerando la visión ajena, aceptar el apoyo mutuo y reconocer el potencial transformador de las crisis.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 163
+    },
+    "9": {
+      "title": "Nodo norte en la Casa IX (Nodo sur en la Casa III)",
+      "summary": "Con el Nodo Sur en la Casa III, puede existir una inclinación excesiva hacia la mentalidad analítica, racional y lógica, acompañada del riesgo de sostener una mirada demasiado estrecha sobre la realidad. Quien tiene este eje tiende a permanecer dentro del marco de ideas conocido desde la infancia.\n\nEl Nodo Norte en la Casa IX impulsa a desarrollar las facultades más intuitivas, sensoriales y creativas, ampliando los horizontes mentales. Estudiar otras culturas, filosofías y sistemas de creencias permite expandir la conciencia más allá de las fronteras habituales del pensamiento.",
+      "keywords": [
+        "expansión de conciencia",
+        "intuición y creatividad",
+        "otras culturas",
+        "sistemas de creencias",
+        "amplitud mental",
+        "búsqueda de sentido"
+      ],
+      "light": [
+        "Apertura intelectual y espiritual hacia culturas y filosofías diversas",
+        "Equilibrio entre la razón y las capacidades intuitivas y creativas",
+        "Visión amplia capaz de trascender los límites aprendidos en la niñez"
+      ],
+      "shadow": [
+        "Énfasis excesivo en la lógica estricta en desmedro de la intuición",
+        "Estrechez de miras y apego exclusivo a ideas familiares de la infancia",
+        "Resistencia a cuestionar el marco mental cotidiano"
+      ],
+      "growth_advice": "Cultivar el costado intuitivo y creativo y expandir la conciencia mediante el contacto con otras culturas y sistemas de pensamiento.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 163
+    },
+    "10": {
+      "title": "Nodo norte en la Casa X (Nodo sur en la Casa IV)",
+      "summary": "Quien cuenta con el Nodo Sur en la Casa IV puede quedar atrapado en el refugio doméstico, la introversión o una introspección excesiva e incluso paralizante que lo lleva a ocultarse del mundo. El autor señala, por ejemplo, que para una mujer este emplazamiento indica que limitarse únicamente al rol de ama de casa no resulta suficiente.\n\nEl Nodo Norte en la Casa X llama a salir de la reclusión del hogar para asumir un trabajo o una vocación al servicio de lo colectivo. Aunque la inclinación al retraimiento compita con este impulso, la persona necesita construir un sentido sólido de autoridad, utilidad y poder personal a través de su desempeño profesional.",
+      "keywords": [
+        "vocación y carrera",
+        "servicio colectivo",
+        "autoridad personal",
+        "proyección pública",
+        "utilidad social",
+        "superar la reclusión"
+      ],
+      "light": [
+        "Construcción de autoridad, poder personal y utilidad mediante una carrera",
+        "Aporte concreto a la sociedad a través de una vocación comprometida",
+        "Equilibrio entre la vida íntima y la participación activa en el mundo"
+      ],
+      "shadow": [
+        "Tendencia al ocultamiento, la reclusión o una introversión mórbida",
+        "Permanencia excesiva en la seguridad del ámbito doméstico",
+        "Conflicto interno que frena el despliegue profesional y la autoridad propia"
+      ],
+      "growth_advice": "Salir del retraimiento hogareño para comprometerse con una carrera o labor útil a lo colectivo, desarrollando autoridad y presencia pública.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 163
+    },
+    "11": {
+      "title": "Nodo norte en la Casa XI (Nodo sur en la Casa V)",
+      "summary": "Con el Nodo Sur en la Casa V, el hábito inclina a enfocarse sobre todo en los asuntos, deseos e intereses estrictamente personales. Quien tiene esta posición tiende por inercia a girar alrededor de sus propias inquietudes individuales.\n\nEl Nodo Norte en la Casa XI pide abrirse a iniciativas grupales y participar activamente en causas compartidas. Resulta fundamental estimular la conciencia social y política, aprendiendo a colaborar por el bien común más allá de la esfera puramente privada.",
+      "keywords": [
+        "iniciativas grupales",
+        "conciencia social",
+        "conciencia política",
+        "causa común",
+        "participación colectiva",
+        "bien común"
+      ],
+      "light": [
+        "Compromiso activo con causas comunes e iniciativas colectivas",
+        "Desarrollo de una mirada social y política consciente",
+        "Capacidad para trascender el interés individual en favor del grupo"
+      ],
+      "shadow": [
+        "Preocupación excesiva por los propios asuntos e intereses personales",
+        "Falta de involucramiento en problemáticas sociales o comunitarias",
+        "Dificultad para sumar esfuerzos en proyectos compartidos"
+      ],
+      "growth_advice": "Involucrarse en proyectos grupales, despertar la conciencia social y política y trabajar en favor de una causa común.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 164
+    },
+    "12": {
+      "title": "Nodo norte en la Casa XII (Nodo sur en la Casa VI)",
+      "summary": "Quien posee el Nodo Sur en la Casa VI puede mostrarse demasiado racional, controlado y propenso a juzgar o criticar en exceso. Por hábito, tiende a validar únicamente aquello que puede verse, medirse, comprobarse o experimentarse de manera tangible.\n\nEl Nodo Norte en la Casa XII invita a equilibrar esa rigidez cultivando una mayor simpatía y comprensión hacia los demás. Para que la vida se enriquezca y cobre un sentido más hondo, es necesario abrir el \"centro del corazón\" y permitir la vivencia de una conexión con algo más grande que uno mismo.",
+      "keywords": [
+        "compasión y simpatía",
+        "apertura del corazón",
+        "conexión trascendente",
+        "comprensión humana",
+        "sentido vital",
+        "soltar el control"
+      ],
+      "light": [
+        "Capacidad de comprensión profunda y simpatía genuina hacia los demás",
+        "Apertura del \"centro del corazón\" y vivencia de un significado mayor",
+        "Conexión sensible con dimensiones que exceden lo puramente medible"
+      ],
+      "shadow": [
+        "Actitud excesivamente crítica, controladora y dada a juzgar",
+        "Racionalismo rígido que solo acepta lo verificable o medible",
+        "Desconexión afectiva o espiritual que empobrece el sentido de la vida"
+      ],
+      "growth_advice": "Suavizar el juicio crítico cultivando la simpatía por los demás y abrir el \"centro del corazón\" para sentirse parte de una realidad más amplia.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 164
+    }
+  }
+}

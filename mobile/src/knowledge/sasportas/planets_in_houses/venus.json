@@ -1,0 +1,647 @@
+{
+  "planet": "venus",
+  "planet_es": "Venus",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "Venus, Tauro y Libra a través de las casas",
+    "pdf_pages": [38, 48]
+  },
+  "intro": {
+    "summary": "Asociado a la diosa romana del amor y la belleza —y a la Afrodita griega—, Venus simboliza el anhelo humano de vínculo, unión y cercanía. Desde una mirada psicológica junguiana, funciona como un principio de anima ligado a la búsqueda de equilibrio, armonía, cuidado y protección. La casa que ocupa en la carta natal señala el ámbito vital donde se experimentan con mayor fluidez la paz, el bienestar, el placer y la capacidad de valorar, amar y ser correspondido, así como el espacio donde se expresan el gusto personal, el estilo y la consideración hacia los demás.\n\nNo obstante, el mito de Afrodita también revela facetas complejas y exigentes de este principio. Su intolerancia frente a lo que no cumple con sus altos ideales de perfección explica que la casa de Venus sea un terreno propenso a la desilusión cuando la realidad resulta insuficiente, aunque esa misma insatisfacción puede motivar acciones para embellecer o volver más justo ese sector. Asimismo, la diosa detestaba la competencia y recurría a encantos, seducción o manipulaciones para imponerse, por lo que esta casa puede despertar envidia, rivalidad hacia quienes parecen mejor dotados o el uso de una dulzura estratégica para lograr objetivos, llegando incluso a sembrar caos y conflicto.\n\nPor último, Afrodita actuaba en ocasiones como agente corrector de desequilibrios extremos cuando alguien permanecía demasiado rígido o ingenuo en una postura. De forma análoga, en el área regida por Venus pueden surgir crisis, pérdidas o cierto grado de dolor necesarios para restaurar la proporción y devolver a la persona a un estado más armónico y equilibrado.",
+    "keywords": [
+      "armonía",
+      "amor y vínculo",
+      "belleza y estética",
+      "valoración",
+      "expectativas ideales",
+      "seducción",
+      "rivalidad",
+      "equilibrio"
+    ],
+    "sign_analogy": "Venus rige a Tauro y a Libra: Tauro expresa la dimensión más terrenal, instintiva y sensual (comodidad, seguridad física y placeres concretos como la comida o el sexo), mientras que Libra encarna los ideales estéticos y románticos (amor, belleza, simetría y proporción). Además, la casa donde se ubica Venus influye directamente sobre cualquier casa que tenga a Tauro o a Libra en su cúspide o interceptados."
+  },
+  "houses": {
+    "1": {
+      "title": "Venus en la Casa I",
+      "summary": "Dado que la Primera casa describe cómo se construye y expresa la identidad personal, contar aquí con Venus indica una apertura cordial hacia la vida y una inclinación espontánea a vincularse desde la amabilidad, el refinamiento y la buena disposición. Estas personas se descubren a sí mismas cultivando el trato grato y el atractivo personal —ya sea por belleza física o por un carisma cálido basado en saber admirar y valorar—, logrando encarnar con naturalidad las cualidades más luminosas del signo donde se halla Venus.\n\nSin embargo, buscar la propia identidad únicamente a través de complacer a los demás conlleva el riesgo de diluirse por querer agradar a todo el mundo. Cuando falta un sentido sólido de autoestima y aceptación personal, surge la tentación de manipular afectivamente al entorno, coquetear en exceso para recolectar halagos que confirmen la propia valía o emplear la seducción de manera interesada e incluso desleal.\n\nAl mismo tiempo, esta posición requiere que la presencia propia sea reconocida, lo cual puede volverse contraproducente si la persona adopta una actitud pasiva o indolente, esperando que las cosas lleguen solas gracias a su encanto.",
+      "keywords": [
+        "encanto personal",
+        "autoestima",
+        "necesidad de agradar",
+        "seducción",
+        "sociabilidad",
+        "refinamiento",
+        "indolencia"
+      ],
+      "light": [
+        "Actitud abierta, amable y conciliadora frente a la vida",
+        "Atractivo natural sostenido en la calidez y la capacidad de apreciar a otros",
+        "Buen gusto, delicadeza y facilidad para generar simpatía",
+        "Sólido sentido de valía personal que habilita el afecto genuino hacia los demás"
+      ],
+      "shadow": [
+        "Perder la propia identidad intentando complacer a todo el entorno",
+        "Dependencia constante de elogios y atención para validar el propio mérito",
+        "Uso manipulador o egoísta de la seducción y el coqueteo",
+        "Comodidad pasiva que espera que los logros lleguen sin esfuerzo"
+      ],
+      "growth_advice": "Desarrollar primero el amor propio y la autoaceptación genuina para valorar y querer a los demás con claridad, sin depender de su aprobación ni manipularlos.",
+      "aspect_notes": "Si está bien aspectado, suele reflejar una crianza armónica que deja una autoimagen positiva y optimismo vital. Además, quien tiene esta posición tiende a manifestar vívidamente los rasgos positivos del signo en el que se encuentre Venus.",
+      "conditional_notes": [
+        {
+          "label": "Venus bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "venus",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Venus recibe aspectos armónicos en la Casa I, suele reflejar una crianza afectuosa y equilibrada que deja como huella una autoimagen positiva y optimismo vital."
+        }
+      ],
+      "pdf_page": 39
+    },
+    "2": {
+      "title": "Venus en la Casa II",
+      "summary": "Quien tiene a Venus en la Segunda casa valora intensamente el dinero y los recursos materiales, no solo como garantía de estabilidad, sino como el medio para rodearse de objetos bellos, elegantes y de buen gusto. Su bienestar emocional está muy ligado a la armonía estética del entorno físico y material. Mientras algunas personas rechazan de plano todo lo que perciben como tosco o desagradable, en una expresión más madura desarrollan la sensibilidad necesaria para descubrir belleza y sentido donde otros no la advierten.\n\nEntre sus dotes naturales destacan el tacto diplomático, el sentido de la justicia y una facilidad magnética para atraer aquello que desean o necesitan. Salvo que caigan en gastos desmedidos o extravagantes, las finanzas suelen fluir con relativa soltura, con frecuencia a través de ocupaciones afines a Venus como las artes, el modelaje, el comercio de artículos de belleza o la diplomacia.",
+      "keywords": [
+        "recursos materiales",
+        "buen gusto",
+        "atracción de bienes",
+        "sensualidad",
+        "posesividad",
+        "diplomacia",
+        "estética cotidiana"
+      ],
+      "light": [
+        "Talento natural para atraer recursos y generar prosperidad sin rigidez",
+        "Sensibilidad para apreciar la belleza y el valor oculto en el mundo material",
+        "Ingresos ligados al arte, la estética, el diseño o la mediación diplomática",
+        "Tacto y sentido de la equidad aplicados a la administración de bienes"
+      ],
+      "shadow": [
+        "Extravagancia financiera al gastar sin medida en lujos o placeres",
+        "Rechazo superficial hacia todo lo que no parezca bonito o armónico",
+        "Apego posesivo hacia las pertenencias o las personas (especialmente con Tauro)",
+        "Dependencia del confort material para sentir bienestar interno"
+      ],
+      "growth_advice": "Cultivar el disfrute de la belleza y los recursos con mesura, evitando la extravagancia o la posesividad y aprendiendo a percibir el valor esencial más allá de las apariencias.",
+      "aspect_notes": "Tauro en la Segunda casa otorga sentido práctico financiero, disfrute sensual y apego a la seguridad personal, con riesgo de posesividad; Libra en esta casa privilegia las formas refinadas, la finura por sobre la abundancia y la preocupación por un reparto justo del dinero.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en la Casa II",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 2
+          },
+          "text": "Con Tauro en la Segunda casa se acentúan el disfrute sensual, el amor por la naturaleza, el confort y la habilidad práctica para los recursos, junto con un fuerte apego a la seguridad personal y el riesgo de volverse posesivo con bienes o personas."
+        },
+        {
+          "label": "Libra en la Casa II",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 2
+          },
+          "text": "Con Libra en la Segunda casa se priorizan las formas refinadas, la elegancia y la cortesía social; prima la calidad estética por encima de la cantidad y la preocupación por una distribución justa y equitativa del dinero."
+        }
+      ],
+      "pdf_page": 39
+    },
+    "3": {
+      "title": "Venus en la Casa III",
+      "summary": "Este emplazamiento favorece una comunicación ágil, amable y receptiva, capaz de hacer que quienes rodean al nativo se sientan escuchados y en confianza para expresarse. Existe una marcada sensibilidad frente a las necesidades del interlocutor, aunque conviene vigilar la tendencia a decir únicamente lo que resulta agradable para evitar roces. La relación con hermanos o hermanas suele estar teñida de afecto y aprecio, así como el vínculo con el entorno cercano.\n\nAsimismo, suele haber gusto por el lenguaje, los idiomas, la palabra y las formas artísticas de expresión, junto con una buena capacidad de adaptación a distintos ambientes y disfrute en viajes cortos o escapadas.",
+      "keywords": [
+        "comunicación amable",
+        "receptividad",
+        "hermanos",
+        "aprendizaje grato",
+        "persuasión",
+        "lenguaje artístico",
+        "adaptabilidad"
+      ],
+      "light": [
+        "Expresión fluida, cálida y no intimidante que invita al diálogo abierto",
+        "Afecto genuino hacia hermanos, vecinos y entorno inmediato",
+        "Amor por las palabras, los idiomas y la comunicación con sello artístico",
+        "Facilidad para adaptarse a contextos diversos y disfrutar paseos breves"
+      ],
+      "shadow": [
+        "Complicidad excesiva que lleva a decir solo lo que otros quieren oír",
+        "Evitar conversaciones necesarias por temor a romper la armonía",
+        "Posible rivalidad intensa o dinámicas afectivas confusas con hermanos bajo aspectos tensos",
+        "Lentitud mental o excesiva dependencia de lo sensorial (en el caso de Tauro)"
+      ],
+      "growth_advice": "Usar la amabilidad y el tacto comunicativo para tender puentes reales sin sacrificar la autenticidad de lo que se piensa solo por agradar.",
+      "aspect_notes": "Sin aspectos difíciles, facilita tanto la fluidez comunicativa como una escolaridad placentera; sin embargo, contactos tensos (como con Plutón) pueden revelar fuerte rivalidad fraternal o impulsos incestuosos. Tauro aquí ralentiza pero fija profundamente el aprendizaje mediante los sentidos, mientras Libra aporta diplomacia persuasiva y juicio equilibrado.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en la Casa III",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 3
+          },
+          "text": "Con Tauro en la Tercera casa el pensamiento se vuelve más pausado, pero se desarrolla una memoria profunda y una comprensión fijada a través de la experiencia sensorial y concreta."
+        },
+        {
+          "label": "Libra en la Casa III",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 3
+          },
+          "text": "Con Libra en la Tercera casa se potencian la diplomacia y el poder de persuasión, la delicadeza en el trato cotidiano y la capacidad de ponderar distintas posturas con juicio equilibrado o percibir belleza donde otros pasan de largo."
+        },
+        {
+          "label": "Venus sin aspectos tensos",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "venus",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Venus en la Casa III no recibe aspectos difíciles ni tensiones fuertes, facilita la fluidez comunicativa y favorece una experiencia escolar y formativa grata y placentera."
+        },
+        {
+          "label": "Venus con aspectos tensos",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "venus",
+            "nature": "tense"
+          },
+          "text": "Bajo aspectos tensos sobre Venus en la Casa III (como contactos con Plutón), pueden aflorar una fuerte rivalidad fraternal o dinámicas afectivas confusas e impulsos incestuosos con hermanos."
+        }
+      ],
+      "pdf_page": 40
+    },
+    "4": {
+      "title": "Venus en la Casa IV (Tauro y Libra en el IC)",
+      "summary": "En la Cuarta casa —sede de las raíces y las cualidades más íntimas—, Venus busca ante todo un hogar pacífico, estético y libre de tensiones. Quien posee esta posición tolera mal la discordia doméstica y suele esforzarse activamente por suavizar conflictos y crear un refugio acogedor mediante la decoración, la cocina o la jardinería. Con frecuencia indica una herencia familiar favorable en lo afectivo o material, buen gusto transmitido desde la infancia, inclinación artística temprana e interés por la historia familiar o la genealogía.\n\nEn el plano psicológico infantil, la imagen idealizada de lo bello y amado puede proyectarse sobre uno de los progenitores, visto como sumamente encantador o atractivo. Esto puede generar sentimientos de rivalidad o insuficiencia en el hijo frente al progenitor del mismo sexo, o competencia por el afecto dentro del triángulo familiar.",
+      "keywords": [
+        "armonía doméstica",
+        "raíces",
+        "seguridad familiar",
+        "estética del hogar",
+        "proyección parental",
+        "herencia",
+        "naturaleza"
+      ],
+      "light": [
+        "Vocación para construir un hogar cálido, hermoso y pacífico",
+        "Herencia familiar positiva o temprana sensibilidad artística en la crianza",
+        "Estabilidad y comodidad en la etapa madura de la vida",
+        "Capacidad mediadora para disolver tensiones dentro de la familia"
+      ],
+      "shadow": [
+        "Incapacidad para tolerar conflictos necesarios en el ámbito íntimo",
+        "Celos o rivalidad hacia un progenitor percibido como inalcanzablemente encantador",
+        "Conservadurismo rígido y resistencia orgánica a los cambios (Tauro en el IC)",
+        "Bienestar interno excesivamente condicionado por la armonía relacional en casa (Libra en el IC)"
+      ],
+      "growth_advice": "Integrar el sentido de belleza, valía y seguridad dentro de uno mismo —reconociendo el propio ritmo y valores— en lugar de proyectarlo exclusivamente en las figuras parentales o depender de un hogar sin fricciones.",
+      "aspect_notes": "Si Venus no recibe aspectos muy adversos, augura bienestar y comodidad en la vejez. Tauro en el IC o Casa IV acentúa el arraigo físico, la cautela y el contacto reparador con la tierra; Libra en esa posición prioriza el intercambio creativo en casa y la necesidad de normas y valores claros.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en el IC o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 4
+          },
+          "text": "Con Tauro en el Fondo del Cielo o en la Casa IV, la seguridad y la necesidad visceral de contar con un techo propio funcionan como base de la existencia; aporta cautela, conservadurismo frente a los cambios, arraigo físico y necesidad de tiempo lento y contacto reparador con la naturaleza."
+        },
+        {
+          "label": "Libra en el IC o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 4
+          },
+          "text": "Con Libra en el Fondo del Cielo o en la Casa IV, el bienestar íntimo depende de un clima familiar de cooperación creativa y relaciones armoniosas, junto con la necesidad de normas y un sistema claro de valores e ideales que guíen la vida."
+        },
+        {
+          "label": "Venus sin aspectos adversos",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "venus",
+            "nature": "harmonious"
+          },
+          "text": "Si Venus en la Casa IV no recibe aspectos muy adversos, suele augurar estabilidad, bienestar y comodidad en la etapa madura y la vejez."
+        }
+      ],
+      "pdf_page": 40
+    },
+    "5": {
+      "title": "Venus en la Casa V",
+      "summary": "Quien tiene a Venus en la Quinta casa siente un impulso genuino hacia la creación artística y la expresión personal con estilo. Aunque no se dedique profesionalmente al arte, necesita canales creativos, aficiones recreativas, espectáculos y espacios lúdicos para recuperar el equilibrio frente al estrés y sentirse realizado. Su disposición suele resultar encantadora y atractiva para los demás.\n\nEn el terreno afectivo, es frecuente estar enamorado de la experiencia misma del amor, otorgando al romance un lugar central en la vida y buscando la intensidad emocional de grandes pasiones. En la relación con los hijos suele haber disfrute y apoyo entusiasta a sus talentos artísticos —a veces como compensación por la propia creatividad reprimida en la infancia—, aunque si esta tendencia se exagera puede sobrecargar a los niños de actividades o generar sutiles competencias para ver quién destaca más por su belleza o talento.",
+      "keywords": [
+        "creatividad",
+        "romance",
+        "placer y juego",
+        "expresión artística",
+        "hijos",
+        "estilo personal",
+        "competencia afectiva"
+      ],
+      "light": [
+        "Talento creativo natural que aporta equilibrio y alegría de vivir",
+        "Disposición cálida, atractiva y entusiasta hacia el juego y el disfrute cultural",
+        "Capacidad de estimular y disfrutar la creatividad de los hijos",
+        "Enfoque apasionado y estético en todo lo que emprende"
+      ],
+      "shadow": [
+        "Idealización del romance que lleva a buscar drama para sentirse vivo",
+        "Proyectar ambiciones artísticas frustradas sobre los hijos saturando sus agendas",
+        "Competencia inconsciente o rivalidad con los hijos (o entre ellos) por brillo y talento",
+        "Dificultad para soltar y dar autonomía a hijos o creaciones (con Tauro)"
+      ],
+      "growth_advice": "Cultivar la creatividad propia y disfrutar el juego y el afecto de forma auténtica, permitiendo que los hijos y las obras sigan su propio camino sin convertirlos en vitrina de competencia.",
+      "aspect_notes": "A menos que Venus forme aspectos muy tensos con planetas exteriores, su estilo personal atrae simpatía general; cuando está bien aspectada, el vínculo con los hijos es fuente de gran satisfacción. Tauro aporta talento creativo tangible pero apego, mientras Libra inclina hacia las bellas artes y la buena sintonía con los más jóvenes.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en la Casa V",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 5
+          },
+          "text": "Con Tauro en la Quinta casa se intensifican el goce sensual y la creatividad práctica y tangible —como la cocina o la jardinería—, aunque puede existir apego y dificultad para soltar o dar autonomía tanto a las obras propias como a los hijos."
+        },
+        {
+          "label": "Libra en la Casa V",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 5
+          },
+          "text": "Con Libra en la Quinta casa se realzan la sensibilidad por las bellas artes, la estética refinada y una sintonía cálida y armoniosa con la juventud y los hijos."
+        },
+        {
+          "label": "Venus bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "venus",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Venus está bien aspectado (sin tensiones fuertes con planetas exteriores), su estilo personal atrae simpatía general y el vínculo con los hijos suele ser fuente de gran satisfacción."
+        }
+      ],
+      "pdf_page": 41
+    },
+    "6": {
+      "title": "Venus en la Casa VI",
+      "summary": "En la Sexta casa —territorio de las rutinas, el trabajo, el servicio y el cuidado corporal—, Venus transforma lo cotidiano en una oportunidad de placer y cuidado estético. Estas personas disfrutan embelleciendo las tareas diarias, ponen esmero en perfeccionar sus habilidades y no se conforman con cumplir un oficio: necesitan hacerlo con belleza y precisión. Por ello, es habitual encontrarlas en ámbitos vinculados a la salud, la estética, el bienestar físico o el diseño funcional.\n\nBuscan entornos laborales cordiales y suelen aportar buen clima al equipo, además de prestar atención al vínculo con su propio cuerpo. Sin embargo, pueden surgir problemas físicos derivados del exceso de indulgencia o de desequilibrios en la dieta y los hábitos. Asimismo, en el plano relacional tienden a proyectar el afecto sobre compañeros de trabajo, prestadores de servicios o mascotas, y en ocasiones desarrollan una pulcritud tan obsesiva que el menor desorden interfiere en su relajación o intimidad.",
+      "keywords": [
+        "rutina cotidiana",
+        "oficio estético",
+        "ambiente laboral",
+        "cuidado corporal",
+        "colaboradores",
+        "precisión",
+        "autoindulgencia"
+      ],
+      "light": [
+        "Capacidad de hallar satisfacción y belleza en los rituales diarios y el trabajo minucioso",
+        "Talento para unir utilidad y estética en oficios de diseño, salud o cuidado personal",
+        "Actitud conciliadora que fomenta un clima laboral armónico",
+        "Constancia práctica (Tauro) y trato diplomático con colegas (Libra)"
+      ],
+      "shadow": [
+        "Obsesión por el orden y el detalle que bloquea el disfrute espontáneo",
+        "Desequilibrios físicos por exceso de complacencia o descuidos en la dieta",
+        "Tendencia a idealizar o enamorarse de colaboradores y personas en rol de servicio",
+        "Somatizar tensiones laborales o generar rechazo por exigir perfección ajena (Libra)"
+      ],
+      "growth_advice": "Integrar el cuidado saludable del cuerpo y el esmero laboral sin caer en la indulgencia desmedida ni en exigencias perfeccionistas hacia uno mismo o los compañeros.",
+      "aspect_notes": "El texto no detalla variaciones por aspectos planetarios en esta casa, pero sí diferencia los signos venusinos: Tauro suma vigor, determinación práctica y gusto por la naturaleza; Libra destaca la diplomacia laboral aunque advierte sobre el perfeccionismo exigente y el impacto del estrés del trabajo en la salud.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en la Casa VI",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 6
+          },
+          "text": "Con Tauro en la Sexta casa se destacan la fortaleza física, la determinación práctica y la constancia frente a las responsabilidades diarias, junto con un disfrute sensorial del cuerpo y de la naturaleza."
+        },
+        {
+          "label": "Libra en la Casa VI",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 6
+          },
+          "text": "Con Libra en la Sexta casa se aportan tacto y diplomacia con colegas, aunque puede generar roces si exige a los demás los mismos niveles de perfección que se impone a sí mismo, afectando la salud cuando el clima laboral se vuelve tenso."
+        }
+      ],
+      "pdf_page": 42
+    },
+    "7": {
+      "title": "Venus en la Casa VII",
+      "summary": "Con Venus en la Séptima casa, el ideal de lo amado y lo hermoso se deposita de lleno en la pareja y en el vínculo estrecho con el otro. Muchas veces estas personas sienten que solo cobran verdadera plenitud y alegría cuando están en relación, ya que perciben su propio valor y belleza al verlos reflejados en su compañero. Al mirar al otro con buenos ojos, suelen despertar también lo mejor de esa persona.\n\nEl reverso de esta dinámica aparece cuando la pareja inevitablemente muestra fallas humanas y no logra encarnar todo el tiempo el ideal venusino: entonces sobrevienen la desilusión o la crítica, olvidando que el amor también requiere esfuerzo sostenido. En la vida social amplia, este emplazamiento brinda elegancia, diplomacia, dotes artísticas y facilidad para desempeñarse en sociedad o resolver asuntos legales con éxito.",
+      "keywords": [
+        "vínculo de pareja",
+        "proyección afectiva",
+        "diplomacia social",
+        "idealización",
+        "reflejo mutuo",
+        "compromiso",
+        "asuntos legales"
+      ],
+      "light": [
+        "Capacidad de valorar y extraer lo mejor del otro mediante una mirada amorosa",
+        "Encanto social, refinamiento, diplomacia y buena fortuna en cuestiones jurídicas",
+        "Fidelidad y devoción profunda en los lazos afectivos (especialmente con Tauro)",
+        "Habilidad para cooperar y aportar arte o armonía en asociaciones"
+      ],
+      "shadow": [
+        "Sentir que la vida carece de valor o sentido fuera de una relación sentimental",
+        "Desencanto y actitud crítica cuando la pareja no cumple expectativas ideales",
+        "Celos, posesividad o uniones motivadas por mera seguridad material (Tauro)",
+        "Ceder demasiado para ser aceptado o perseguir una pareja imposiblemente perfecta (Libra)"
+      ],
+      "growth_advice": "Aceptar que ninguna pareja puede sostener la perfección absoluta y asumir el trabajo cotidiano que implica amar, reconociendo el propio valor sin depender por completo del espejo ajeno.",
+      "aspect_notes": "Si Venus forma aspectos con Saturno o Plutón, se vuelve especialmente necesario aceptar que las relaciones exigen dedicación ardua y atraviesan pruebas profundas. Tauro en la Siete busca constancia y resguardo material/físico; Libra exige equilibrar la adaptación al otro con la afirmación del Ascendente en Aries.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en la Casa VII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 7
+          },
+          "text": "Con Tauro en la Séptima casa se favorecen la fidelidad, la devoción y la estabilidad afectiva, aunque el vínculo puede teñirse de celos, posesividad o de una búsqueda de pareja motivada por el resguardo económico y el placer físico."
+        },
+        {
+          "label": "Libra en la Casa VII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 7
+          },
+          "text": "Con Libra en la Séptima casa (y Aries en el Ascendente) se intensifican la necesidad de compañía y el tacto interpersonal, con el riesgo de ceder en exceso para ser aceptado o buscar eternamente una pareja perfecta sin equilibrar la adaptación al otro con la propia afirmación."
+        }
+      ],
+      "pdf_page": 42
+    },
+    "8": {
+      "title": "Venus en la Casa VIII",
+      "summary": "En la Octava casa —ámbito de la intimidad profunda, los recursos compartidos y lo oculto—, Venus se interesa intensamente por la calidad de los intercambios entre las personas, procurando que lo que se comparte sea valioso, grato y beneficioso. Esta ubicación suele favorecer las sociedades comerciales y la mejora económica a través del matrimonio, los bienes compartidos o las herencias.\n\nEn el plano erótico y afectivo, la seducción venusina adquiere un tono íntimo y magnético. Quienes tienen esta posición poseen una receptividad cálida que logra disolver las defensas y pudores de su pareja, invitándola a entregarse sin reservas; de manera consciente o sutil, inspiran tanta confianza que el otro abre su corazón, confía sus secretos y comparte sus recursos. También despierta atracción por lo misterioso, lo sutil y lo esotérico —incluido el interés por el más allá o el contacto con seres queridos fallecidos—, buscando en esas profundidades una sensación de completitud.",
+      "keywords": [
+        "intimidad profunda",
+        "recursos compartidos",
+        "seducción magnética",
+        "confianza y entrega",
+        "misterio y esoterismo",
+        "negocios y herencias",
+        "intuición vincular"
+      ],
+      "light": [
+        "Receptividad afectiva y sexual que permite a la pareja relajarse y abrirse con confianza",
+        "Buen olfato para sociedades comerciales, finanzas compartidas o herencias",
+        "Sensibilidad hacia lo sutil, lo psicológico y las dimensiones ocultas de la existencia",
+        "Sexto sentido para percibir el momento justo y cuidar lo valioso del intercambio"
+      ],
+      "shadow": [
+        "Manipulación sutil o seducción calculada para obtener poder, secretos o bienes del otro",
+        "Usar la sexualidad como medio de control o para retener a la pareja (Tauro)",
+        "Buscar completitud personal de forma dependiente en la fusión íntima o lo oculto",
+        "Apego excesivo a las ventajas económicas derivadas del vínculo"
+      ],
+      "growth_advice": "Ejercer el magnetismo íntimo y la percepción sutil de los vínculos con integridad, compartiendo recursos y afecto para enriquecer a ambas partes sin manipular.",
+      "aspect_notes": "Si Venus tiene aspectos con Plutón, el magnetismo erótico se vuelve mucho más intenso y provocador. Tauro en la Octava favorece el manejo financiero y el lucro por matrimonio con riesgo manipulador; Libra saca a la luz lo bello del otro y atesora la cercanía genuina.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en la Casa VIII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 8
+          },
+          "text": "Con Tauro en la Octava casa se favorecen la habilidad para los negocios, las finanzas compartidas y los beneficios económicos mediante la pareja, junto con un agudo instinto de oportunidad y prudencia vincular, aunque con el riesgo de usar el sexo como instrumento de control o retención."
+        },
+        {
+          "label": "Libra en la Casa VIII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 8
+          },
+          "text": "Con Libra en la Octava casa se sabe despertar y sacar a la luz la belleza interior de los demás, valorando profundamente la cercanía genuina y la intimidad significativa con un instinto agudo de oportunidad y prudencia vincular."
+        }
+      ],
+      "pdf_page": 43
+    },
+    "9": {
+      "title": "Venus en la Casa IX",
+      "summary": "Mientras reflexionar sobre el sentido de la existencia puede resultar agotador para muchos, Venus en la Novena casa halla gozo, sosiego y bienestar en sus creencias filosóficas, espirituales o religiosas. Quien tiene este emplazamiento tiende a concebir lo divino o el orden del mundo bajo una luz justa, equitativa y benevolente, buscando ideas que resulten nobles y valiosas.\n\nEsta posición despierta también un fuerte entusiasmo por los viajes, las aventuras y la diversidad cultural. Es frecuente sentirse fascinado por países extranjeros, adoptar sus costumbres o su estilo estético, e incluso iniciar relaciones significativas o casarse con personas de otra cultura o conocidas durante un viaje. En la enseñanza y en las artes o la escritura, estos nativos contagian con facilidad su amor por lo que valoran y transmiten su visión del mundo a través de su obra. En el plano familiar, suele favorecer un trato cordial y diplomático con la familia política.",
+      "keywords": [
+        "filosofía optimista",
+        "viajes y culturas",
+        "sentido de justicia",
+        "amor al conocimiento",
+        "docencia entusiasta",
+        "extranjero",
+        "familia política"
+      ],
+      "light": [
+        "Cosmovisión armoniosa que aporta paz interior y fe en principios justos",
+        "Aprecio genuino por culturas diversas y facilidad para disfrutar viajes enriquecedores",
+        "Capacidad docente o creativa para transmitir con entusiasmo aquello que se ama",
+        "Trato diplomático y armonioso con los parientes políticos"
+      ],
+      "shadow": [
+        "Idealizar en exceso creencias, culturas lejanas o personas extranjeras",
+        "Rechazar preguntas existenciales incómodas si no encajan en una visión amable",
+        "Resistirse a salir de la zona de confort para viajar si no hay incentivo práctico (Tauro)",
+        "Decepcionarse profundamente cuando la humanidad no alcanza ideales demasiado nobles (Libra)"
+      ],
+      "growth_advice": "Encarnar los ideales de justicia, belleza y apertura cultural en experiencias concretas y cotidianas, sin exigir que el mundo o lo divino respondan siempre a expectativas perfectas.",
+      "aspect_notes": "Los aspectos de Venus y la condición del regente de la casa determinan si esa fe luminosa y justa se sostiene con facilidad o atraviesa crisis filosóficas; además, un Venus bien aspectado favorece especialmente la relación con la familia política. Tauro pide utilidad práctica en las creencias; Libra prioriza la equidad y la atracción por lo extranjero.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en la Casa IX",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 9
+          },
+          "text": "Con Tauro en la Novena casa surge la necesidad de que las creencias tengan utilidad y aplicación práctica en la vida diaria, requiriendo un incentivo concreto o motivo sólido para dejar la comodidad del hogar y emprender viajes."
+        },
+        {
+          "label": "Libra en la Casa IX",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 9
+          },
+          "text": "Con Libra en la Novena casa se refuerza el sentido de justicia y equidad, se anhela una filosofía centrada en el amor humanitario e ideales elevados —con riesgo de decepción si la humanidad no los alcanza— y suele darse una marcada atracción por personas con acento o trasfondo extranjero."
+        },
+        {
+          "label": "Venus bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "venus",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Venus en la Casa IX está bien aspectado, favorece de manera especial un vínculo cordial y armonioso con la familia política."
+        }
+      ],
+      "pdf_page": 44
+    },
+    "10": {
+      "title": "Venus en la Casa X (Tauro y Libra en el MC)",
+      "summary": "Quien posee a Venus en la Décima casa cuida su imagen pública y desea ser reconocido social y profesionalmente por su gracia, belleza, gusto o estilo. Por ello suele sentirse atraído por áreas donde esas cualidades brillan —como el arte, el espectáculo, la moda o la diplomacia—, aunque en cualquier profesión necesita un ambiente laboral grato, colegas afines y una tarea que considere valiosa.\n\nEn el plano familiar, esta posición apunta a un lazo cálido e íntimo con la madre, aunque no exento de matices complejos si se proyecta sobre ella todo el poder de seducción, el gusto y el estilo. En ese caso, una hija puede sentirse torpe o en rivalidad con su madre, mientras que un hijo varón puede percibir intensamente su atractivo sexual además de su rol materno, elevándola a un ideal con el que otras parejas difícilmente compitan.",
+      "keywords": [
+        "imagen pública",
+        "vocación estética",
+        "vínculo materno",
+        "estatus y estilo",
+        "colaboración profesional",
+        "diplomacia",
+        "rivalidad"
+      ],
+      "light": [
+        "Presencia social cuidada que proyecta carisma, buen gusto y tacto profesional",
+        "Éxito en carreras artísticas, diplomáticas, estéticas, jurídicas o de cuidado corporal",
+        "Perseverancia profesional (Tauro) y habilidad para trabajar en sociedad (Libra)",
+        "Capacidad de generar un entorno de trabajo cordial y valorado"
+      ],
+      "shadow": [
+        "Competencia o sentimiento de ineptitud frente a una figura materna idealizada",
+        "Buscar aprobación pública excesiva basada en la apariencia o el estatus",
+        "Posesividad hacia el cargo o la autoridad alcanzada (Tauro en el MC)",
+        "Exigencia desmedida hacia socios y colegas esperando igual dedicación (Libra en el MC)"
+      ],
+      "growth_advice": "Construir una vocación valiosa y una autoridad personal propia desde el mérito auténtico, desprendiéndose de comparaciones con la figura materna y equilibrando las expectativas hacia los socios.",
+      "aspect_notes": "Los aspectos que forme Venus revelan rasgos de carácter que pueden facilitar o entorpecer el logro de esa armonía profesional ansiada. Tauro en el MC aporta determinación, apego al estatus y oficios tangibles; Libra en el MC favorece el trabajo asociado pero pide moderar el perfeccionismo con los demás.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en el MC o Casa X",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 10
+          },
+          "text": "Con Tauro en el Medio Cielo o en la Casa X se aprecian las señales visibles de estatus, existe apego o posesividad hacia la posición alcanzada y se demuestra gran tenacidad en la trayectoria profesional, con frecuencia en oficios ligados a la arquitectura, el paisajismo o el trabajo corporal."
+        },
+        {
+          "label": "Libra en el MC o Casa X",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 10
+          },
+          "text": "Con Libra en el Medio Cielo o en la Casa X se rinde mejor colaborando o asociándose, destacando en áreas como abogacía, política, diplomacia o moda y sabiendo cómo otros pueden impulsar las metas, aunque con el riesgo de exigir a socios y colegas la misma entrega y perfección."
+        }
+      ],
+      "pdf_page": 45
+    },
+    "11": {
+      "title": "Venus en la Casa XI",
+      "summary": "En la Undécima casa, el desarrollo personal pasa por cultivar la amistad, el espíritu de colaboración y la participación en grupos. Quienes tienen aquí a Venus disfrutan de la vida social y las actividades culturales, aportando cordialidad y recibiendo estímulos positivos de las comunidades a las que se integran. Con frecuencia, su ideal de belleza y afecto se proyecta sobre un amigo o sobre un colectivo, y es habitual que una amistad evolucione hacia el romance o que el amor surja en entornos grupales.\n\nEn su faceta menos madura, algunas personas solo logran sentirse valiosas si pertenecen a círculos prestigiosos o socialmente aceptados, eligiendo amistades de forma interesada para escalar posiciones. Otras se vuelcan hacia organizaciones orientadas a mejorar la sociedad, ofreciendo —y esperando— un nivel altísimo de lealtad y compromiso; cuando el grupo o los amigos no responden a esos ideales, aparecen la desilusión, la envidia o la rivalidad grupal.",
+      "keywords": [
+        "amistad",
+        "vida grupal",
+        "ideales colectivos",
+        "lealtad",
+        "ascenso social",
+        "competencia en grupos",
+        "afinidad cultural"
+      ],
+      "light": [
+        "Aporte cordial y armonizador en equipos, clubes y comunidades culturales",
+        "Amistades leales y estables (Tauro) basadas en afinidad intelectual y respeto mutuo (Libra)",
+        "Capacidad de colaborar en causas orientadas a mejorar la vida colectiva",
+        "Vínculos amistosos cálidos que pueden transformarse naturalmente en amor"
+      ],
+      "shadow": [
+        "Medir la propia valía según el prestigio o la aceptación de los grupos que se frecuentan",
+        "Seleccionar amistades por cálculo o conveniencia para lograr objetivos personales",
+        "Decepción o rivalidad cuando los amigos no cumplen estándares ideales muy altos",
+        "Dependencia sofocante hacia los amigos (Tauro) o dispersión social (aspectos tensos)"
+      ],
+      "growth_advice": "Participar en la amistad y en los grupos desde la cooperación genuina y el respeto por el espacio mutuo, sin utilizar los vínculos para validar estatus ni exigir perfección idealizada.",
+      "aspect_notes": "Los aspectos de Venus muestran si habrá trabas en la fluidez grupal; en particular, aspectos difíciles con Júpiter o Neptuno advierten sobre derrochar demasiada energía en la vida social y la necesidad de discernir mejor. Tauro enfatiza lealtad y seguridad práctica; Libra equilibra cercanía con libertad.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en la Casa XI",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 11
+          },
+          "text": "Con Tauro en la Undécima casa se generan amistades fieles y duraderas que brindan seguridad y apoyo práctico, aunque con el riesgo de aferrarse o volverse demasiado dependiente y asfixiante para el otro."
+        },
+        {
+          "label": "Libra en la Casa XI",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 11
+          },
+          "text": "Con Libra en la Undécima casa se disfruta profundamente ejercer de anfitrión y compartir gustos estéticos e intelectuales en grupo, equilibrando la cercanía con el respeto por la libertad y el espacio ajeno y favoreciendo que la amistad derive en romance."
+        },
+        {
+          "label": "Venus con aspectos tensos",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "venus",
+            "nature": "tense"
+          },
+          "text": "Cuando Venus recibe aspectos difíciles en la Casa XI (en particular con Júpiter o Neptuno), pueden presentarse trabas en la fluidez grupal o tendencia a la dispersión social y al derroche de energía, requiriendo mayor discernimiento."
+        }
+      ],
+      "pdf_page": 46
+    },
+    "12": {
+      "title": "Venus en la Casa XII",
+      "summary": "El mito de Afrodita nacida de la espuma tras una herida brutal ilustra bien la dinámica de Venus en la Duodécima casa: a menudo es a través del dolor, la pérdida o la vulnerabilidad que se despiertan la ternura, la dignidad y una forma más profunda de amar. Aquí late un anhelo intenso de disolver las fronteras del yo para fundirse con algo ilimitado, sutil o divino, buscando una belleza inconmensurable.\n\nCuando esa sed de amor infinito se deposita exclusivamente en una pareja humana, la exigencia se vuelve imposible de colmar, pues en el fondo ninguna relación única basta por sí sola. De ahí surgen también amores secretos, vínculos con personas no disponibles, sacrificios afectivos o una compasión especial por quienes han sido rechazados o incomprendidos. En el plano vocacional, favorece el trabajo tras bambalinas (escenografía, vestuario, museos) o la ayuda en instituciones como hospitales o centros de salud mental mediante el arte y la empatía.",
+      "keywords": [
+        "amor universal",
+        "compasión",
+        "trascendencia",
+        "sacrificio afectivo",
+        "amores ocultos",
+        "arte terapéutico",
+        "tras bambalinas"
+      ],
+      "light": [
+        "Profunda ternura, empatía y capacidad de amar a quienes otros marginan o no comprenden",
+        "Sensibilidad refinada hacia lo sutil, lo artístico, lo espiritual y lo intangible",
+        "Vocación sanadora mediante el arte, la terapia o el trabajo en instituciones y tras bambalinas",
+        "Capacidad de transformar heridas y pérdidas en compasión y dignidad"
+      ],
+      "shadow": [
+        "Exigir a una pareja humana que colme una sed de amor absoluto e ilimitado",
+        "Inclinación a relaciones ocultas, restringidas o marcadas por el autosacrificio",
+        "Oscilar entre obstinación materialista y falta de sentido práctico (Tauro en la XII)",
+        "Hipersensibilidad ante los demás o desatención de sus puntos de vista (Libra en la XII)"
+      ],
+      "growth_advice": "Aprender a amar y valorar la totalidad de la existencia para no quedar atado ni derrotado por una única pérdida, manteniendo el propio espacio interior al entregarse.",
+      "aspect_notes": "Las energías en la Casa XII permanecen como suspendidas entre dos polos según cómo se integren: Tauro debe equilibrar firmeza material con flexibilidad, y Libra debe combinar apertura compasiva hacia los demás con resguardo de sus propios límites emocionales.",
+      "conditional_notes": [
+        {
+          "label": "Tauro en la Casa XII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "taurus",
+            "house": 12
+          },
+          "text": "Con Tauro en la cúspide de la Duodécima casa, la energía oscila entre el materialismo obstinado y la falta de sentido práctico, invitando a equilibrar firmeza material con flexibilidad para saber cuándo sostener y cuándo soltar."
+        },
+        {
+          "label": "Libra en la Casa XII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "libra",
+            "house": 12
+          },
+          "text": "Con Libra en la Duodécima casa se oscila entre una hipersensibilidad hacia los demás y la desatención de sus puntos de vista o el olvido de las propias necesidades, requiriendo amar e incluir con compasión sin perder el propio equilibrio emocional ni los límites personales."
+        }
+      ],
+      "pdf_page": 47
+    }
+  }
+}

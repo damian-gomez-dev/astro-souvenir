@@ -1,0 +1,521 @@
+{
+  "planet": "jupiter",
+  "planet_es": "Júpiter",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "Júpiter y Sagitario a través de las casas",
+    "pdf_pages": [61, 76]
+  },
+  "intro": {
+    "summary": "En la mitología grecorromana, Júpiter (Zeus) encarna al soberano de los cielos, omnisciente y protector, que observa la existencia desde las alturas con una actitud por lo general benévola y compasiva, aunque también se muestra inquieto ante las restricciones y propenso a perseguir múltiples intereses y aventuras cambiantes. En la carta natal, la casa donde se ubica señala un ámbito vital que exige amplitud para crecer, explorar y experimentar la vida con plenitud, rechazando la rutina o la monotonía. Incluso cuando ya se posee algo valioso en ese terreno, siempre persiste el anhelo de ir más allá y descubrir qué espera a la vuelta de la esquina.\n\nLos tropiezos en esta casa suelen surgir de la desmesura: no saber dónde detenerse, juzgar sin revisar los detalles por mirar desde demasiado arriba o embarcarse en numerosos proyectos creativos que luego se abandonan cuando aparece otro estímulo. Sin embargo, como símbolo de la capacidad de simbolización de la psique, Júpiter aporta fe, optimismo y la búsqueda de leyes superiores o de «la Verdad» dentro de esa experiencia. Al otorgar un propósito y un sentido trascendente a lo vivido —incluso en circunstancias adversas—, devuelve la esperanza, favorece el éxito y brinda la sensación de estar resguardado y de volver a caer de pie tras una decepción.",
+    "keywords": [
+      "expansión",
+      "búsqueda de sentido",
+      "optimismo",
+      "desmesura",
+      "exploración",
+      "fe",
+      "simbolización",
+      "inspiración"
+    ],
+    "sign_analogy": "El efecto de Sagitario en una casa comparte en gran medida el significado de Júpiter en esa misma casa, y el planeta influye sobre cualquier casa ocupada por este signo. Aunque la tradición antigua considera a Júpiter corregente de Piscis junto con Neptuno, el autor sostiene que Neptuno se desempeña por sí solo como regente suficiente de Piscis."
+  },
+  "houses": {
+    "1": {
+      "title": "Júpiter en la Casa I",
+      "summary": "En la casa de la identidad y el encuentro directo con el mundo, Júpiter abre a quien lo posee a una inspiración superior y a una actitud filosófica ante los grandes interrogantes de la existencia. Suelen ser personas capaces de entusiasmar y revitalizar cualquier ambiente, lanzándose con gran ímpetu inicial a lo que emprenden. Este impulso expansivo puede canalizarse como pensadores relevantes en ámbitos sociales, educativos o religiosos, pero también hacia el deporte, la aventura, el disfrute de la naturaleza en espacios abiertos o una vida mundana y elegante que recorre el planeta como un enorme terreno de juego para compartir con otros antes de seguir camino.\n\nEsta posición señala el estilo con el que conviene encarar la vida en general: expandirse según la cualidad del signo en el que se encuentre el planeta y concebir la existencia como un viaje continuo. Aunque otras configuraciones de la carta frenen el ritmo o limiten el avance en ciertos planos, seguir avanzando —aunque sea más lento de lo deseado— resulta fundamental para su bienestar.\n\nSu principal dificultad radica en inflar el sentido del yo y sobreestimar las propias fuerzas, hablando o exponiéndose sin reservas. Pueden concebir visiones brillantes y carecer luego de la disciplina o la constancia necesarias para concluir lo iniciado; si la realidad se vuelve exigente o restrictiva, corren el riesgo de buscar salidas fáciles. Además, esa tendencia general a la amplitud y al exceso puede reflejarse físicamente en propensión a aumentar de peso.",
+      "keywords": [
+        "filosofía vital",
+        "entusiasmo",
+        "aventura",
+        "inspiración",
+        "autoexpansión",
+        "inconstancia",
+        "exageración del yo"
+      ],
+      "light": [
+        "Capacidad natural de inspirar, animar y contagiar entusiasmo a quienes los rodean",
+        "Mirada amplia y filosófica que busca comprender el sentido de la existencia",
+        "Espíritu aventurero, generoso y abierto al contacto con el mundo y la naturaleza",
+        "Vitalidad y optimismo que conciben la vida como un viaje de crecimiento"
+      ],
+      "shadow": [
+        "Sentimiento de identidad desmesurado y falta de discreción o mesura",
+        "Sobreestimación de las propias capacidades y abandono de proyectos antes de terminarlos",
+        "Búsqueda de atajos o salidas fáciles cuando aparecen límites y exigencias",
+        "Tendencia física a los excesos y a problemas de peso"
+      ],
+      "growth_advice": "Encarar la vida como un viaje de expansión acorde con el signo de Júpiter, sumando disciplina y perseverancia para concretar las grandes visiones sin huir de los límites.",
+      "aspect_notes": "El signo modifica la vía de expansión (por ejemplo, abriendo los sentimientos en Piscis, ampliando el entendimiento en Acuario o potenciando la autoexpresión en Leo). Los aspectos difíciles pueden señalar rasgos de la personalidad que frenan o inmovilizan su avance; en cambio, bien aspectado sugiere una infancia estimulante para la creatividad y el juego, así como posibles viajes, mudanzas tempranas o un cambio de país poco después de nacer.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "tense"
+          },
+          "text": "Los aspectos difíciles hacia Júpiter pueden señalar rasgos de la personalidad que frenan o inmovilizan su impulso de avance."
+        },
+        {
+          "label": "Júpiter bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "harmonious"
+          },
+          "text": "Con aspectos armónicos, sugiere una infancia estimulante para la creatividad y el juego, así como posibles viajes, mudanzas tempranas o un cambio de país poco después de nacer."
+        }
+      ],
+      "pdf_page": 63
+    },
+    "2": {
+      "title": "Júpiter en la Casa II",
+      "summary": "Quien tiene a Júpiter en la Segunda casa tiende a expandir sus recursos materiales y posesiones para intensificar el disfrute y la plenitud vital. En su polo extremo, el éxito económico puede llegar a venerarse casi como algo sagrado o convertirse en el parámetro principal de la autovaloración. Con frecuencia, sin embargo, los objetos se atesoran porque inspiran o simbolizan ideales profundos, conectando todo el sistema de valores personales con convicciones filosóficas o religiosas, e incluso con la percepción de leyes divinas en la naturaleza.\n\nEl impulso adquisitivo es intenso y suele propiciar logros financieros, especialmente mediante ocupaciones afines a Júpiter como la docencia, los viajes, el derecho, el comercio exterior o la difusión espiritual. Aun así, la generosidad natural y la fuerza de sus deseos hacen que el dinero suela escurrirse tan rápido como entra. Al justificar sus apetitos bajo razones «superiores», rara vez sienten culpa al darse gustos.\n\nEn cuanto a la seguridad personal —tema central de esta casa—, algunos la cifran en la abundancia material, mientras que otros se sienten más resguardados en la solidez de su conocimiento y sus creencias, o paradójicamente en saber que conservan la libertad de levantarse y partir en cualquier momento. Su entusiasmo innato les permite infundir sentido práctico a la vida e inspirar a los demás.",
+      "keywords": [
+        "abundancia",
+        "sistema de valores",
+        "generosidad",
+        "derroche",
+        "seguridad",
+        "recursos innatos",
+        "prosperidad"
+      ],
+      "light": [
+        "Entusiasmo contagioso y capacidad de dar un sentido práctico y constructivo a la vida",
+        "Generosidad espontánea y facilidad para atraer recursos y oportunidades",
+        "Integración del mundo material con valores éticos, filosóficos o espirituales",
+        "Resiliencia económica que suele abrir salidas oportunas tras momentos de crisis"
+      ],
+      "shadow": [
+        "Idolatría del dinero o medición del propio valor según las posesiones materiales",
+        "Fuga rápida de ingresos por exceso de gasto o satisfacción compulsiva de deseos",
+        "Racionalización de la propia indulgencia mediante justificaciones «elevadas»",
+        "Inversiones apresuradas o imprudentes por exceso de confianza"
+      ],
+      "growth_advice": "Aunar la capacidad de generar abundancia y entusiasmo con una administración sensata, reconociendo el propio valor más allá de la acumulación material o de la huida hacia la libertad.",
+      "aspect_notes": "Si Júpiter recibe aspectos difíciles, se acentúa la propensión a dilapidar recursos o tomar decisiones financieras precipitadas e imprudentes; no obstante, incluso al tocar fondo suele surgir una oportunidad salvadora para recuperar la estabilidad.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "tense"
+          },
+          "text": "Si Júpiter recibe aspectos difíciles, se acentúa la propensión a dilapidar recursos o tomar decisiones financieras precipitadas e imprudentes; no obstante, incluso al tocar fondo suele surgir una oportunidad salvadora para recuperar la estabilidad."
+        }
+      ],
+      "pdf_page": 64
+    },
+    "3": {
+      "title": "Júpiter en la Casa III",
+      "summary": "En el ámbito de la comunicación y la mente concreta, Júpiter aporta mucho para decir y una intensa curiosidad. En su expresión más constructiva, transmite ideas y palabras cargadas de inspiración que despiertan, enriquecen y entusiasman a quienes escuchan. Su pensamiento se expande con agudeza perceptiva y visión de conjunto, logrando contextualizar cualquier suceso cercano dentro de un marco amplio sin perder atención por lo cotidiano. Como «eternos estudiantes», reverencian el aprendizaje como fuente de gozo y dominio vital, disfrutando enormemente al encajar cada nueva pieza del rompecabezas de la realidad.\n\nNo obstante, esa misma amplitud mental puede volverse dispersión o verborragia hueca, priorizando la cantidad de palabras sobre su calidad y deteniéndose a admirar sus propias ocurrencias. Algunos devoran libros con apuro para pasar enseguida al siguiente; otros quedan atrapados por una sola frase que los transporta a otros mundos e impide terminar la lectura. También es frecuente que sobreinterpreten gestos o comentarios casuales, exagerando situaciones menores.\n\nEn el entorno cercano suele haber vínculos cordiales con hermanos —a veces numerosos— y vecinos, además de mudanzas o viajes frecuentes durante la niñez y adolescencia. La entrada temprana a la escuela se vive más como una oportunidad liberadora para ampliar horizontes que como una amenaza. Escribir, enseñar, dar charlas, estudiar idiomas y viajar son actividades muy fértiles para este emplazamiento, y con el tiempo comprenden que no hace falta recorrer el mundo entero para hallar lo significativo a la vuelta de la esquina.",
+      "keywords": [
+        "eterno estudiante",
+        "comunicación inspiradora",
+        "amplitud mental",
+        "dispersión",
+        "verborragia",
+        "hermanos",
+        "curiosidad"
+      ],
+      "light": [
+        "Comunicación vivaz capaz de estimular, enseñar y enriquecer a los demás",
+        "Mente perceptiva que integra los detalles cotidianos en una perspectiva amplia",
+        "Amor insaciable por el estudio, la escritura, los idiomas y el intercambio de ideas",
+        "Buena disposición para el vínculo con hermanos, vecinos y entornos escolares"
+      ],
+      "shadow": [
+        "Discursos interminables y superficiales centrados en el lucimiento personal",
+        "Dispersión intelectual y dificultad para profundizar o concluir lecturas",
+        "Tendencia a sobredimensionar comentarios o gestos ajenos sin mayor importancia",
+        "Creer que la realización exige viajar sin cesar en lugar de atender lo cercano"
+      ],
+      "growth_advice": "Cultivar la calidad y profundidad de la comunicación y el estudio, evitando la dispersión mental y aprendiendo a descubrir sentido en el entorno inmediato.",
+      "aspect_notes": "Los aspectos difíciles con Júpiter pueden generar rivalidades intensas entre hermanos o llevar a idealizar en exceso a un hermano o hermana mayor, con la consiguiente desilusión amarga si las expectativas resultan desmedidas.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "tense"
+          },
+          "text": "Los aspectos difíciles con Júpiter pueden generar rivalidades intensas entre hermanos o llevar a idealizar en exceso a un hermano o hermana mayor, con la consiguiente desilusión amarga si las expectativas resultan desmedidas."
+        }
+      ],
+      "pdf_page": 65
+    },
+    "4": {
+      "title": "Júpiter en la Casa IV",
+      "summary": "Aunque la Cuarta casa parece un territorio íntimo e insular poco habitual para la vastedad jupiterina, quien tiene este emplazamiento logra sentirse a gusto allí siempre que la vida doméstica no lo asfixie. Es común encontrar raíces familiares destacadas, ascendencia conocida o influencia de una cultura extranjera por línea paterna, así como un hogar de origen marcado por inquietudes religiosas, filosóficas o viajeras. En el fondo de su psique habita un espíritu expansivo que pide espacio para desplegarse.\n\nAl formar su propio hogar, suelen invertir gran energía en construir un refugio ideal con amplitud suficiente para moverse con libertad, sintiéndose más cómodos en entornos naturales, rurales o con horizontes despejados que en ciudades hacinadas. Algunos recorren distintos países buscando su verdadera patria espiritual, o priorizan el crecimiento interior y el trabajo sobre el alma por encima del éxito público, aprendiendo eventualmente a tender puentes entre las tradiciones familiares y una visión espiritual más vasta.\n\nLa figura paterna suele teñirse de rasgos jupiterinos: puede percibirse al padre como noble, majestuoso o casi mítico; o bien como alguien inspirador y lleno de promesas pero inquieto e infiel; o incluso como alguien que reprimió su propio lado expansivo por cumplir con el deber familiar, dejando en el hijo el impulso de vivir esa faceta pendiente.",
+      "keywords": [
+        "raíces",
+        "amplitud doméstica",
+        "patria espiritual",
+        "imagen paterna",
+        "tradición y fe",
+        "vejez vital",
+        "mundo interior"
+      ],
+      "light": [
+        "Fe subyacente y optimismo íntimo que fortalecen el alma y crecen con la madurez",
+        "Capacidad de integrar valores tradicionales de origen con una visión espiritual amplia",
+        "Madurez y vejez activas, llenas de vitalidad, proyectos e intereses renovados",
+        "Creación de un hogar espacioso, acogedor y abierto al crecimiento personal"
+      ],
+      "shadow": [
+        "Sensación de encierro o asfixia si la vida familiar impone rutinas rígidas",
+        "Idealización excesiva de la figura paterna o conflictos por su conducta errante",
+        "Desarraigo prolongado al buscar incansablemente una patria ideal en otro país",
+        "Actuar de forma compulsiva la rebeldía o expansión que el padre se negó a vivir"
+      ],
+      "growth_advice": "Honrar la necesidad de espacio interior y físico sin desvincularse de las propias raíces, permitiendo que la fe y el crecimiento del alma nutran la vida cotidiana.",
+      "aspect_notes": "Si Júpiter está bien aspectado, el optimismo y la fe en la vida se hacen cada vez más notorios con el paso de los años, propiciando una vejez fecunda. Con Sagitario en el Fondo del Cielo (IC), suele organizarse la existencia bajo un marco moral o filosófico definido, con posibles viajes infantiles o educación religiosa, y una notable capacidad de renovarse mediante un acto de fe o una nueva meta cuando la vida se estanca.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "harmonious"
+          },
+          "text": "Si Júpiter está bien aspectado, el optimismo y la fe en la vida se hacen cada vez más notorios con el paso de los años, propiciando una vejez fecunda."
+        },
+        {
+          "label": "Sagitario en el IC o Casa IV",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "sagittarius",
+            "house": 4
+          },
+          "text": "Con Sagitario en el Fondo del Cielo (IC), suele organizarse la existencia bajo un marco moral o filosófico definido, con posibles viajes infantiles o educación religiosa, y una notable capacidad de renovarse mediante un acto de fe o una nueva meta cuando la vida se estanca."
+        }
+      ],
+      "pdf_page": 66
+    },
+    "5": {
+      "title": "Júpiter en la Casa V",
+      "summary": "En la casa de la creatividad, el juego y el romance, Júpiter prefiere decididamente la abundancia antes que la moderación. La autoexpresión creativa se vive a lo grande, con despliegue y fuerza, permitiendo que quien posee este emplazamiento roce una sensación de creación casi divina al dar forma a sus obras. A la hora de jugar o crear, los límites habituales quedan chicos: sus proyectos deben ser más vastos e imaginativos que los del resto, y aunque coopera gustosamente en iniciativas grupales, suele asumir el mando y ampliar las ideas ajenas hasta volverlas propias.\n\nNo les cuesta llenar su vida de pasatiempos y actividades artísticas gratificantes, siempre que sostengan la constancia necesaria para dominar su oficio. Disfrutan poniéndose a prueba con desafíos cada vez mayores, lo que a menudo se traduce en afición por deportes aventureros, juegos de azar o especulación financiera. En el plano amoroso muestran un romanticismo natural y una inclinación a múltiples vivencias y conquistas afectivas.\n\nCon los hijos suele existir un vínculo positivo, transmitiéndoles una mirada filosófica, espiritual o el gusto por viajar y explorar. Sin embargo, algunos padres proyectan sobre ellos sus propios anhelos frustrados de aventura; esto puede impulsar al hijo a grandes metas o llevarlo a distanciarse parcialmente de los ideales paternos para afirmar su identidad, aunque el afecto de fondo por lo general perdura. También se manifiesta un impulso protector hacia la infancia.",
+      "keywords": [
+        "creatividad grandiosa",
+        "juego",
+        "romanticismo",
+        "riesgo",
+        "autoexpresión",
+        "hijos",
+        "exceso"
+      ],
+      "light": [
+        "Autoexpresión creativa poderosa que conecta con el gozo y lo sagrado del acto creador",
+        "Espíritu lúdico, generoso y entusiasta que se anima a grandes retos personales",
+        "Relación cálida e inspiradora con los hijos, fomentando su amplitud de miras",
+        "Capacidad protectora y altruista orientada hacia la niñez y causas nobles"
+      ],
+      "shadow": [
+        "Pérdida de objetividad e imprudencia en amores, apuestas o especulaciones por exceso de entusiasmo",
+        "Necesidad de protagonismo al colaborar, apropiándose de ideas compartidas",
+        "Dispersión en múltiples hobbies o romances sin cultivar pericia ni compromiso duradero",
+        "Proyección sobre los hijos de deseos personales de aventura no realizados"
+      ],
+      "growth_advice": "Sostener la perseverancia suficiente para transformar el entusiasmo creativo en verdadera maestría, respetando la autonomía de los hijos y midiendo los riesgos.",
+      "aspect_notes": "Cuando Júpiter recibe aspectos difíciles en esta casa, la objetividad frente al romance, los hijos, la creatividad o los juegos de azar puede verse nublada por la excitación y un optimismo desmedido.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "tense"
+          },
+          "text": "Cuando Júpiter recibe aspectos difíciles en la Quinta casa, la objetividad frente al romance, los hijos, la creatividad o los juegos de azar puede verse nublada por la excitación y un optimismo desmedido."
+        }
+      ],
+      "pdf_page": 67
+    },
+    "6": {
+      "title": "Júpiter en la Casa VI",
+      "summary": "Aunque las tareas prácticas, la rutina y la adaptación a las necesidades cotidianas podrían parecer estrechas para Júpiter, quien tiene este emplazamiento consigue dotar de gran importancia a lo que hace día a día. Busca experimentar el sentido de la vida mediante el trabajo, el servicio a los demás y el perfeccionamiento constante de sus destrezas. Su modalidad laboral oscila entre el apuro por terminar rápido una tarea para saltar a la siguiente —intentando abarcar todo lo posible— y una dedicación casi reverente al detalle mínimo.\n\nSuelen sentirse orgullosos de su labor, aportan mucha energía y mantienen buenas relaciones con sus compañeros de trabajo, aunque tienden a creer que su método es el mejor. El trabajo a menudo se vincula con áreas jupiterinas como viajes, relaciones públicas, enseñanza, cultura, deporte o religión. En el cuidado corporal también aparecen polaridades extremas: desde sobrecargarse de obligaciones descuidando la salud y excederse con la comida o la bebida, hasta obsesionarse con dietas purificadoras, rutinas de ejercicio y técnicas para convertir el cuerpo en un templo del espíritu.\n\nExiste aquí un vínculo estrecho entre psique y soma. Dado que Júpiter rige el crecimiento y la sobreproducción, descuidar el desarrollo personal o acumular resentimiento silencioso por entregarse demasiado a otros puede expresarse somáticamente en enfermedades —incluidos procesos de proliferación celular— que fuerzan a la persona a prestarse atención. Por fortuna, suelen comprender el mensaje simbólico del síntoma y emprender cambios profundos en su estilo y filosofía de vida, inspirando también a otros a sanar activamente.",
+      "keywords": [
+        "servicio con sentido",
+        "trabajo",
+        "psique y soma",
+        "extremos en salud",
+        "perfeccionamiento",
+        "rutina sagrada",
+        "exceso"
+      ],
+      "light": [
+        "Capacidad de encontrar propósito trascendente en el trabajo diario y el servicio",
+        "Gran caudal de energía laboral, orgullo profesional y trato cordial con colegas",
+        "Facilidad para leer el sentido simbólico de los desequilibrios físicos y transformar hábitos",
+        "Inspiración para motivar a otras personas en su propio cuidado y sanación"
+      ],
+      "shadow": [
+        "Sobrecarga de obligaciones que posterga el descanso y las necesidades del cuerpo",
+        "Oscilación entre excesos en comida o bebida y obsesiones rígidas con dietas y rutinas",
+        "Resentimiento oculto por dar demasiado sin recibir espacio propio, somatizado en malestares",
+        "Actitud sabelotodo al imponer la propia manera de realizar las tareas"
+      ],
+      "growth_advice": "Integrar el servicio a los demás con el cuidado genuino de sí mismo y con el crecimiento personal, evitando tanto la autoexigencia extrema como el descuido físico.",
+      "aspect_notes": "Con aspectos difíciles a Júpiter en la Sexta casa, puede darse una tendencia a enfermarse precisamente al salir de vacaciones o al viajar al extranjero.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "tense"
+          },
+          "text": "Con aspectos difíciles a Júpiter en la Sexta casa, puede darse una tendencia a enfermarse precisamente al salir de vacaciones o al viajar al extranjero."
+        }
+      ],
+      "pdf_page": 68
+    },
+    "7": {
+      "title": "Júpiter en la Casa VII",
+      "summary": "El mito de Zeus y Hera ilustra con claridad las tensiones de Júpiter en la casa de la pareja: ingenio e incluso artimañas para conquistar a quien se desea, seguidos de un pulso constante entre la necesidad de aventura y los celos o reclamos de estabilidad. En sus vínculos suele reproducirse el dilema entre libertad e intimidad, queriendo explorar el mundo con independencia sin renunciar al refugio afectivo. A veces uno de los miembros encarna la fidelidad y el orden mientras el otro justifica sus escapadas, aunque los papeles pueden invertirse de golpe. Lo más favorable es vincularse con compañeros que comprendan y compartan la necesidad de mantener intereses propios fuera de la relación.\n\nTambién existe la tendencia a proyectar a Júpiter sobre la pareja, esperando un ser casi divino que prometa el mundo, con la inevitable frustración cuando aparece la realidad cotidiana. El cónyuge o socio puede reflejar rasgos jupiterinos: ser extranjero, influyente, filosófico, derrochador o encantadoramente poco confiable. Sin embargo, en su expresión luminosa, la relación aporta calidez, generosidad, buena fe, prosperidad, optimismo y expansión de la conciencia, cualidades que el propio nativo también retribuye, haciendo del vínculo algo benéfico para ambos. Si una unión fracasa, no pierden la fe en que aguarda una mejor oportunidad; si eligen no casarse, suele deberse al temor de perder alternativas.\n\nEn el plano más amplio de la casa Siete, Júpiter favorece la vida social y comunitaria como vía natural para ensanchar los horizontes personales.",
+      "keywords": [
+        "libertad e intimidad",
+        "pareja",
+        "proyección",
+        "optimismo vincular",
+        "vida social",
+        "generosidad",
+        "compromiso"
+      ],
+      "light": [
+        "Relaciones enriquecedoras basadas en la generosidad, el afecto, la buena fe y el optimismo",
+        "Capacidad de expandir la conciencia y los horizontes vitales a través del encuentro con el otro",
+        "Actitud resiliente y esperanzada frente al futuro afectivo tras eventuales rupturas",
+        "Fluidez para la participación social, comunitaria y las alianzas beneficiosas"
+      ],
+      "shadow": [
+        "Tensión recurrente entre el deseo de libertad exploratoria y la seguridad del compromiso",
+        "Proyección de expectativas desmedidas sobre la pareja esperando que lo resuelva todo",
+        "Dinámicas de evasión, infidelidad, celos o promesas incumplidas en la convivencia",
+        "Estrategias manipuladoras o resistencia crónica a comprometerse por miedo a perder opciones"
+      ],
+      "growth_advice": "Equilibrar la autonomía personal con la presencia fiel en el vínculo, eligiendo compañeros que compartan la amplitud de intereses sin proyectar en ellos ideales imposibles.",
+      "aspect_notes": "Cuando Júpiter está bien aspectado en la Séptima casa, propicia resultados favorables y éxito en asuntos legales o litigios.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Júpiter está bien aspectado en la Séptima casa, propicia resultados favorables y éxito en asuntos legales o litigios."
+        }
+      ],
+      "pdf_page": 70
+    },
+    "8": {
+      "title": "Júpiter en la Casa VIII",
+      "summary": "En la Octava casa, el impulso expansivo y protector de Júpiter suele manifestarse a través de los recursos compartidos y el dinero de terceros. Puede favorecer matrimonios económicamente ventajosos, buenas sociedades comerciales, herencias imprevistas o tratos provechosos con organismos fiscales y financieros. Además, en el plano humano, quienes tienen este emplazamiento buscan crecer y dar sentido a su vida intercambiando profundamente lo que creen, valoran y poseen con otros, sabiendo percibir una verdad o belleza oculta en los demás que los hace sentirse cómodos y aceptados.\n\nEn la casa afín a Escorpio, los vínculos íntimos funcionan como un camino para trascender los límites del ego individual. La sexualidad puede vivirse simbólicamente como una fusión capaz de crear algo mayor que dos personas aisladas; sin embargo, también pueden albergar expectativas tan idealizadas sobre el encuentro erótico que cualquier experiencia ordinaria resulte decepcionante.\n\nEsta posición despierta una búsqueda apasionada de significado en lo misterioso, lo oculto y lo tabú, llevando a abrir puertas que otros prefieren mantener cerradas y tiñendo sus creencias de matices metafísicos. Ante las crisis y etapas de desorientación, responden con fe y optimismo innatos, percibiendo cada sacudida dentro de un contexto vital más vasto como oportunidad de transformación y crecimiento, al punto de encarar incluso la muerte como una gran aventura.",
+      "keywords": [
+        "recursos compartidos",
+        "intimidad profunda",
+        "transformación",
+        "misterio",
+        "fe en la crisis",
+        "sexualidad simbólica",
+        "intuición financiera"
+      ],
+      "light": [
+        "Optimismo y entereza para atravesar crisis y transiciones como oportunidades de renacimiento",
+        "Generosidad en el intercambio emocional y material, viendo el valor oculto en los demás",
+        "Apoyo financiero frecuente mediante herencias, sociedades o recursos compartidos",
+        "Comprensión simbólica y profunda de la intimidad, lo metafísico y los misterios de la vida"
+      ],
+      "shadow": [
+        "Expectativas románticas y sexuales tan grandiosas que generan decepción frecuente",
+        "Dependencia excesiva o especulación imprudente con recursos ajenos",
+        "Conflictos internos entre creencias morales o religiosas y el propio impulso sexual",
+        "Búsqueda compulsiva de novedades sexuales o experiencias límite sin integración"
+      ],
+      "growth_advice": "Integrar la fe y la apertura espiritual en los intercambios íntimos y materiales, aceptando la profundidad emocional sin exigir perfección mítica ni caer en excesos.",
+      "aspect_notes": "Si Júpiter no está muy mal aspectado, otorga buena intuición para percibir tendencias financieras y orientar proyectos o inversiones. En cambio, los aspectos difíciles pueden indicar apetitos sexuales desmedidos e inconstancia donjuanesca, o dificultad para conciliar las convicciones religiosas o filosóficas con la sexualidad.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Júpiter está libre de aspectos difíciles graves, otorga buena intuición para percibir tendencias financieras y orientar proyectos o inversiones."
+        },
+        {
+          "label": "Júpiter con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "tense"
+          },
+          "text": "Los aspectos difíciles pueden indicar apetitos sexuales desmedidos e inconstancia donjuanesca, o dificultad para conciliar las convicciones religiosas o filosóficas con la sexualidad."
+        }
+      ],
+      "pdf_page": 71
+    },
+    "9": {
+      "title": "Júpiter en la Casa IX",
+      "summary": "El mito de Zeus tragándose a Metis, la sabiduría, para luego dar a luz a Atenea desde su propia cabeza explica la clave de Júpiter en su casa natural: el conocimiento externo o crudo puede resultar amenazante hasta que no es asimilado, digerido y repensado en diálogo con toda la personalidad. Solo tras esa integración interna nace una sabiduría madura y fecunda. Cuando falta esa elaboración, aparece el riesgo extremo de la soberbia intelectual o el fanatismo: creer que se sabe todo, convertir las propias opiniones en ley absoluta y justificar cualquier acto como si fuera voluntad divina.\n\nEn su expresión elevada, quienes poseen este emplazamiento cuentan con una comprensión capaz de otorgar sentido incluso al sufrimiento más arduo, dedicándose a rastrear las leyes y verdades esenciales que guían la peregrinación humana. Su penetración intuitiva puede iluminar a muchas personas, siempre que no queden encerrados en una torre de marfil de abstracciones teóricas y bajen sus descubrimientos a una aplicación práctica.\n\nLa filosofía, la religión, la enseñanza superior y los viajes constituyen vías privilegiadas para expandir la conciencia, por lo que conviene alentar estos caminos. También destaca su talento para transmitir experiencias de manera vívida y clara en profesiones comunicativas, educativas o jurídicas.",
+      "keywords": [
+        "sabiduría integrada",
+        "filosofía",
+        "fanatismo",
+        "viajes",
+        "educación superior",
+        "leyes universales",
+        "transmisión"
+      ],
+      "light": [
+        "Búsqueda auténtica de verdades profundas que otorgan sentido hasta a las pruebas más duras",
+        "Capacidad intuitiva y didáctica para inspirar a otros con claridad y convicción",
+        "Vocación natural para la enseñanza, la escritura, el derecho, la administración o las relaciones públicas",
+        "Expansión de la conciencia mediante estudios superiores, viajes y apertura cultural"
+      ],
+      "shadow": [
+        "Dogmatismo, fanatismo y veneración acrítica de las propias creencias como ley suprema",
+        "Aislamiento en abstracciones intelectuales desconectadas de la realidad práctica",
+        "Justificación de conductas imprudentes o dañinas bajo supuestas razones superiores",
+        "Soberbia de creer que ya se posee toda la verdad"
+      ],
+      "growth_advice": "Asimilar el conocimiento en lugar de acumularlo dogmáticamente, bajando las grandes intuiciones de la mente a aplicaciones prácticas y humanas.",
+      "aspect_notes": "Si otros aspectos de la carta ayudan a mantener a Júpiter conectado con la tierra, se potencian profesiones como la docencia, la escritura, la abogacía, la administración o las relaciones públicas. Cuando está bien aspectado, también indica vínculos armoniosos con los parientes políticos.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "harmonious"
+          },
+          "text": "Cuando Júpiter está bien aspectado en la Novena casa, indica vínculos armoniosos con los parientes políticos."
+        }
+      ],
+      "pdf_page": 72
+    },
+    "10": {
+      "title": "Júpiter en la Casa X",
+      "summary": "Tal como el esplendor pleno de Zeus deslumbraba a los mortales, quien tiene a Júpiter en la Décima casa aspira a hacerse notar públicamente por su brillo, autoridad y capacidad de liderazgo, sin intención de pasar inadvertido. Busca el sentido de la vida y su realización personal a través de la profesión, el estatus y el reconocimiento público, llegando en algunos casos a venerar la fama misma como algo casi sagrado. Suele ascender con soltura en campos prestigiosos como el derecho, la banca, la educación, la política o la dirección empresarial, así como en carreras ligadas a viajes, vínculos internacionales, artes escénicas, filosofía o religión. Aporta entusiasmo, visión amplia y gran dote organizativa, rindiendo mejor cuando goza de autoridad y margen de maniobra.\n\nLa imagen materna suele quedar marcada por este arquetipo. La madre puede vivirse como una figura teatral o emocionalmente dramática, muy inclinada a temas filosóficos o religiosos, de origen extranjero o proveniente de una familia influyente. A veces se la admira como alguien excepcional —lo que en algunas hijas despierta competencia y rivalidad—, aunque en su cara constructiva brinda inspiración, guía y consejos lúcidos sin sobreprotección asfixiante, infundiendo al hijo confianza frente al mundo y las figuras de autoridad.",
+      "keywords": [
+        "vocación pública",
+        "liderazgo",
+        "reconocimiento",
+        "prestigio",
+        "imagen materna",
+        "autoridad",
+        "visión amplia"
+      ],
+      "light": [
+        "Liderazgo entusiasta, visión estratégica y capacidad de organizar e inspirar equipos",
+        "Ascenso fluido hacia posiciones de responsabilidad, prestigio o proyección internacional",
+        "Vínculo materno que estimula la confianza en uno mismo y el trato seguro con la autoridad",
+        "Aporte de sentido ético, cultural o humanitario a la labor profesional"
+      ],
+      "shadow": [
+        "Idolatría de la fama, el estatus o el poder como sustitutos del propósito interior",
+        "Tendencia al despliegue teatral o a imponerse de manera avasalladora en lo público",
+        "Vivencia de una madre manipuladora mediante dramas emocionales o rivalidad con ella",
+        "Dificultad para aceptar roles subordinados o trabajar sin amplio margen de autonomía"
+      ],
+      "growth_advice": "Poner el liderazgo, la visibilidad y el éxito profesional al servicio de una visión con sentido, evitando quedar atrapado en la adoración del prestigio o en rivalidades por el poder.",
+      "aspect_notes": "Sagitario en el Medio Cielo (MC) o dentro de la Décima casa ejerce una influencia muy similar a la de Júpiter en esta posición.",
+      "conditional_notes": [
+        {
+          "label": "Sagitario en el MC o Casa X",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "sagittarius",
+            "house": 10
+          },
+          "text": "Sagitario en el Medio Cielo (MC) o dentro de la Décima casa ejerce una influencia muy similar a la de Júpiter en esta posición."
+        }
+      ],
+      "pdf_page": 73
+    },
+    "11": {
+      "title": "Júpiter en la Casa XI",
+      "summary": "En la Undécima casa, Júpiter trasciende el enfoque centrado exclusivamente en el yo para recordar el tejido social amplio del que formamos parte. Se siente muy cómodo aquí: amigos y grupos suelen acudir a quien tiene este emplazamiento en busca de guía, protección o inspiración —llegando a verlo como un referente o mentor—, o bien es el nativo quien busca en un grupo o amistad ese amparo salvador. A través de la interacción colectiva ensancha sus horizontes y comprende mejor el propósito de la vida.\n\nSuelen sumarse a clubes, asociaciones o causas humanitarias, igualitarias y progresistas que prometen crecimiento compartido, cultivando un círculo social en constante expansión y a menudo multicultural. Para algunos, la vida solo cobra sentido con una agenda repleta de compromisos; el riesgo entonces es dispersar demasiada energía en la vida social o en los problemas ajenos, descuidando otros ámbitos personales.\n\nTanto Júpiter como la casa Once apuntan al anhelo de superación y futuro. Estas personas rara vez carecen de proyectos: apenas alcanzan una meta, ya formulan la siguiente. Necesitan seleccionar mejor sus objetivos y evitar apuntar en demasiadas direcciones a la vez; sin embargo, la enorme fe que ponen en sus ideales suele contagiar a amigos y grupos, quienes terminan apoyándolos activamente para concretarlos.",
+      "keywords": [
+        "amistades",
+        "causas humanitarias",
+        "ideales colectivos",
+        "metas futuras",
+        "mentoría",
+        "dispersión social",
+        "progreso"
+      ],
+      "light": [
+        "Capacidad de inspirar, proteger y orientar a amigos y comunidades hacia metas elevadas",
+        "Círculo social amplio, diverso y enriquecedor que abre horizontes culturales",
+        "Compromiso genuino con causas progresistas, igualitarias y de crecimiento colectivo",
+        "Fe firme en sus proyectos de futuro que atrae la colaboración activa de grupos y aliados"
+      ],
+      "shadow": [
+        "Exceso de vida social o enredo en asuntos de amigos que disipa la energía personal",
+        "Dispersión en demasiadas metas simultáneas o aspiraciones poco realistas",
+        "Desilusión cuando los grupos no resuelven con rapidez los problemas del mundo",
+        "Saltar compulsivamente de una causa o ideología a la siguiente buscando fórmulas mágicas"
+      ],
+      "growth_advice": "Discernir y priorizar las metas para no dispersar la energía, manteniendo la fe en los ideales colectivos sin esperar soluciones inmediatas e irreales de los grupos.",
+      "aspect_notes": "Los aspectos difíciles con Júpiter pueden acentuar expectativas e ideales desmedidos y provocar desencanto cuando el grupo no alcanza a transformar el mundo al ritmo esperado, aunque sin perder el impulso de abrazar pronto una nueva causa.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter con aspectos difíciles",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "tense"
+          },
+          "text": "Los aspectos difíciles con Júpiter pueden acentuar expectativas e ideales desmedidos y provocar desencanto cuando el grupo no alcanza a transformar el mundo al ritmo esperado, aunque sin perder el impulso de abrazar pronto una nueva causa."
+        }
+      ],
+      "pdf_page": 74
+    },
+    "12": {
+      "title": "Júpiter en la Casa XII",
+      "summary": "Uno de los rasgos más llamativos de Júpiter en la Duodécima casa es una sensación de amparo casi providencial: justo en los instantes más críticos o desesperados parece surgir una salida inesperada, como la acción de un ángel guardián. Más que simple suerte, este sostén proviene de una profunda fe en la benevolencia y el sentido de la vida, unida a la apertura interior para recibir lo que la existencia trae. Aquí la verdad no se halla en logros externos ni vínculos visibles, sino en estado latente dentro del propio inconsciente; al elegir qué significado otorgar a cada experiencia, logran transformar vivencias difíciles en bendiciones.\n\nCuando giran su mirada hacia el mundo interior —a través de los sueños, los símbolos, la meditación, el silencio, la oración, el retiro, el arte o la música—, toman contacto con un «sabio interno» y con una dimensión infinita que colma de júbilo a Júpiter. En cambio, si buscan desesperadamente esa plenitud afuera en lugar de mirar hacia adentro, pueden caer en conductas temerarias, excesos con alcohol o drogas, teatralidad maníaca, imprudencia, hipocresía o autodescrédito.\n\nTambién suelen ser canales valiosos de sanación e inspiración en hospitales, prisiones u obras benéficas, guiando a otros en medio de la adversidad; el autor señala este emplazamiento en cartas de sanadores y personas con notable sensibilidad psíquica o intuitiva.",
+      "keywords": [
+        "protección interior",
+        "sabio interno",
+        "inconsciente",
+        "fe profunda",
+        "sanación",
+        "evasión",
+        "trascendencia"
+      ],
+      "light": [
+        "Fe serena que convierte crisis y obstáculos en fuentes de aprendizaje y bendición",
+        "Conexión fértil con sueños, símbolos, prácticas contemplativas y un sabio interior",
+        "Vocación compasiva para sanar, inspirar y acompañar en instituciones o momentos oscuros",
+        "Sensibilidad intuitiva y percepción de una dimensión espiritual más allá de los límites"
+      ],
+      "shadow": [
+        "Búsqueda frenética de plenitud en el exterior que deriva en imprudencia o escapismo",
+        "Riesgo de excesos con alcohol, drogas o conductas autodestructivas y temerarias",
+        "Teatralidad maníaca, hipocresía espiritual o formas sutiles de autoboicot",
+        "Resistencia a asumir la introspección necesaria para hallar la paz interna"
+      ],
+      "growth_advice": "Volver la atención hacia el mundo interior mediante la reflexión, el arte, los sueños o la contemplación para descubrir al sabio interno, en lugar de perseguir afuera una plenitud evasiva.",
+      "aspect_notes": "Los aspectos armónicos o fluidos de Júpiter en la Duodécima casa resultan alentadores para quienes atraviesan internaciones en instituciones, facilitando que reciban buen cuidado, transformen positivamente la experiencia o acorten su reclusión.",
+      "conditional_notes": [
+        {
+          "label": "Júpiter bien aspectado",
+          "condition": {
+            "type": "planet_aspect_nature",
+            "planet": "jupiter",
+            "nature": "harmonious"
+          },
+          "text": "Los aspectos armónicos o fluidos de Júpiter en la Duodécima casa resultan alentadores para quienes atraviesan internaciones en instituciones, facilitando que reciban buen cuidado, transformen positivamente la experiencia o acorten su reclusión."
+        }
+      ],
+      "pdf_page": 75
+    }
+  }
+}

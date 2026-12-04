@@ -1,0 +1,361 @@
+{
+  "planet": "chiron",
+  "planet_es": "Quirón",
+  "source": {
+    "author": "Howard Sasportas",
+    "title": "Las doce casas",
+    "chapter": "Los posibles efectos de Quirón a través de las casas",
+    "pdf_pages": [155, 160]
+  },
+  "intro": {
+    "summary": "Descubierto en 1977 entre las órbitas de Saturno y Urano, Quirón representa en la carta natal un arquetipo dual marcado por la herida, la enseñanza y la sanación. En el plano mitológico, como primer centauro —mitad humano y mitad animal, rechazado por su madre al nacer—, encarna la sensación de haber perdido la unidad original al quedar atrapados en un cuerpo físico separado. La casa donde se ubica indica el área de la vida donde la persona es más vulnerable al rechazo y donde el conflicto entre los impulsos terrenales y el anhelo de algo trascendente se vuelve más agudo.\n\nAl mismo tiempo, Quirón fue criado como un sabio cercano a la naturaleza, versado en hierbas medicinales, ética, música, astrología y artes de supervivencia, convirtiéndose en mentor de héroes. Por ello, su emplazamiento por casa señala dónde una experiencia dolorosa o limitante despierta una sensibilidad especial y un profundo autoconocimiento que capacitan para comprender, guiar y ayudar a otras personas, así como para desplegar un heroísmo cotidiano con los pies en la tierra.\n\nSu órbita errática entre Saturno y Urano —junto con su vínculo mítico con Prometeo— simboliza el puente entre la estructura establecida y la visión creativa innovadora, integrando intuición, instinto, inteligencia y sentido común. Además, la paradoja de su herida incurable muestra que quienes toman conciencia de su propio dolor son los más aptos para despertar al sanador interno en los demás, abrazando una mirada holística sobre la salud, la educación y la aceptación serena de la finitud. El autor aclara que aún resulta prematuro definir con certeza su regencia zodiacal, debatida entre Sagitario y Virgo.",
+    "keywords": [
+      "sanador herido",
+      "rechazo temprano",
+      "puente Saturno-Urano",
+      "maestro y mentor",
+      "instinto y sabiduría",
+      "enfoque holístico",
+      "heroísmo cotidiano",
+      "aceptación de la finitud"
+    ],
+    "sign_analogy": null
+  },
+  "houses": {
+    "1": {
+      "title": "Quirón en la Casa I",
+      "summary": "Con Quirón en la Primera casa, la herida fundamental suele producirse muy temprano en la vida, incluso desde el nacimiento o la primera infancia. Puede manifestarse a través de fragilidad física, enfermedades tempranas o situaciones que privan al niño del contacto corporal y el consuelo físico necesarios en sus primeros años.\n\nLejos de quedar reducido a esa vulnerabilidad, quien tiene este emplazamiento suele desarrollar una notable fuerza de voluntad para fortalecerse y valerse por sí mismo dentro de sus propias limitaciones. Incluso frente a dolencias severas, logra canalizar su energía para enseñar, formar a otros o transmitir su arte, dejando una huella perdurable y convirtiéndose en fuente de inspiración tanto para personas con dificultades físicas como para quienes no las padecen. Es una posición frecuente en terapeutas y sanadores que encarnan de forma directa la figura del maestro y curador herido.",
+      "keywords": [
+        "herida temprana",
+        "vulnerabilidad física",
+        "fuerza de voluntad",
+        "autosuficiencia",
+        "sanador nato",
+        "maestría inspiradora",
+        "cuerpo y contacto"
+      ],
+      "light": [
+        "Gran entereza para superarse dentro de las propias limitaciones",
+        "Capacidad de inspirar a otros a través del ejemplo personal",
+        "Fuerte vocación terapéutica, docente o de acompañamiento físico",
+        "Legado duradero en la formación de nuevas generaciones"
+      ],
+      "shadow": [
+        "Dolor por carencias de contacto o sostén en la infancia temprana",
+        "Afecciones físicas o del sistema nervioso vividas desde muy joven",
+        "Sensación de fragilidad o exposición en la propia identidad corporal"
+      ],
+      "growth_advice": "Transformar la vulnerabilidad o limitación temprana en determinación para valerse por uno mismo y poner la experiencia vivida al servicio de la enseñanza o la sanación de otros.",
+      "aspect_notes": "El autor señala en un caso que un tránsito de Urano en conjunción con Quirón natal en esta casa activó el impulso de formarse en terapias corporales; asimismo menciona la fuerza de la conjunción con el Ascendente para proyectar el rol de maestro.",
+      "conditional_notes": [],
+      "pdf_page": 157
+    },
+    "2": {
+      "title": "Quirón en la Casa II",
+      "summary": "En la Segunda casa se acentúa la capacidad quironiana de aplicar la intuición espiritual, ética y psicológica a los asuntos concretos de la vida cotidiana. Quien tiene este emplazamiento cuenta con recursos internos para llevar una mirada profunda y compasiva al terreno práctico, pudiendo incluso acompañar a otros en procesos humanos límite y alcanzar un reconocimiento significativo de esta labor alrededor del retorno de Quirón, cerca de los cincuenta años.\n\nEn el plano material y financiero, la herida puede expresarse mediante crisis económicas severas, colapsos o pérdidas de sustento que generan un gran sufrimiento. Sin embargo, esas pruebas funcionan como palancas para ampliar la comprensión psicológica y filosófica sobre el valor de la existencia y sobre uno mismo.",
+      "keywords": [
+        "sabiduría práctica",
+        "ética cotidiana",
+        "crisis financiera",
+        "reconstrucción de valores",
+        "intuición aplicada",
+        "maduración tardía",
+        "acompañamiento humano"
+      ],
+      "light": [
+        "Habilidad para traducir percepciones espirituales y psicológicas en ayuda concreta",
+        "Comprensión filosófica profunda forjada tras atravesar pérdidas materiales",
+        "Consolidación de una vocación útil y reconocida hacia la madurez"
+      ],
+      "shadow": [
+        "Riesgo de quiebras, inestabilidad económica o colapsos financieros dolorosos",
+        "Sufrimiento ligado a la seguridad material y a la valoración propia",
+        "Sensación de vulnerabilidad frente al sustento cotidiano"
+      ],
+      "growth_advice": "Integrar la intuición ética y psicológica en lo práctico y utilizar las crisis materiales como oportunidades para profundizar en el sentido real del valor y de la vida.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 157
+    },
+    "3": {
+      "title": "Quirón en la Casa III",
+      "summary": "Quirón en la Tercera casa suele mostrar heridas gestadas durante la infancia intermedia, la adolescencia o los años escolares. Quien posee esta ubicación puede encontrar tropiezos iniciales para adaptarse al entorno educativo, dificultades de aprendizaje o problemas vinculados al lenguaje y la expresión. En algunos casos, los años formativos están marcados por la presencia de hermanos con enfermedades o discapacidades, lo que exige desde temprano una atención y sensibilidad especiales hacia la fragilidad ajena.\n\nCon el tiempo, esta vivencia impulsa una fuerte conexión con la palabra y la difusión del conocimiento sanador. Es habitual que quienes tienen este emplazamiento investiguen, escriban o comuniquen activamente sobre medicina, salud integral y estrategias prácticas para sobreponerse a la enfermedad.",
+      "keywords": [
+        "comunicación sanadora",
+        "adaptación escolar",
+        "dificultades de aprendizaje",
+        "lenguaje",
+        "hermanos vulnerables",
+        "herida adolescente",
+        "divulgación médica"
+      ],
+      "light": [
+        "Talento para escribir, enseñar y difundir métodos de sanación y autocuidado",
+        "Sensibilidad temprana desarrollada en el vínculo con pares o hermanos",
+        "Capacidad de transformar una crisis de salud en conocimiento útil para otros"
+      ],
+      "shadow": [
+        "Obstáculos iniciales en la escuela o dificultades en el habla y el aprendizaje",
+        "Heridas emocionales originadas durante la adolescencia y el crecimiento",
+        "Carga temprana por tener que contemplar la enfermedad o limitación de un hermano"
+      ],
+      "growth_advice": "Superar las trabas iniciales de aprendizaje o expresión para convertirse en un puente comunicador que difunda herramientas prácticas de salud y comprensión.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 158
+    },
+    "4": {
+      "title": "Quirón en la Casa IV",
+      "summary": "En la Cuarta casa, vinculada a las raíces familiares y con frecuencia a la figura paterna, el arquetipo de Quirón suele proyectarse sobre el padre. Quien tiene este emplazamiento puede mostrarse excepcionalmente receptivo a las heridas de su progenitor, o bien percibirlo como un mentor o maestro de vida. También pueden darse experiencias tempranas de rechazo, abandono paterno o duelo familiar que dejan una marca profunda en la infancia.\n\nNo obstante, ese dolor precoz agudiza la empatía y vuelve a la persona sumamente perceptiva ante las necesidades y padecimientos de los demás. Además, es frecuente que hacia la etapa madura o los últimos años de vida despierte un interés latente por explorar y cultivar distintas prácticas de curación.",
+      "keywords": [
+        "proyección en el padre",
+        "abandono temprano",
+        "raíces familiares",
+        "empatía profunda",
+        "duelo infantil",
+        "sanación en la madurez",
+        "sensibilidad emocional"
+      ],
+      "light": [
+        "Receptividad extraordinaria hacia el dolor y las necesidades ajenas",
+        "Posibilidad de vivir al padre como guía o figura de sabiduría",
+        "Despertar de un genuino interés por la sanación en la etapa madura"
+      ],
+      "shadow": [
+        "Sentimiento de rechazo o abandono temprano en el ámbito familiar",
+        "Cargar con una sensibilidad excesiva frente a las heridas del padre",
+        "Pérdidas afectivas en la infancia que dejan una sensación de desamparo"
+      ],
+      "growth_advice": "Elaborar las heridas de rechazo o pérdida en el hogar de origen para cultivar la empatía y abrirse, a su debido tiempo, al camino de la curación.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 158
+    },
+    "5": {
+      "title": "Quirón en la Casa V",
+      "summary": "Dado que la Quinta casa se relaciona con los niños, los jóvenes y la creatividad, quien tiene aquí a Quirón posee condiciones destacadas para desempeñarse como docente, tutor o guía de nuevas generaciones. Quienes han logrado superar adicciones o crisis personales intensas encuentran en esta casa una vía natural para orientar a adolescentes en conflicto, y también suelen expresar con entusiasmo su apoyo a enfoques holísticos de la medicina y la creatividad.\n\nPor otro lado, este emplazamiento pone en primer plano la tensión quironiana entre los deseos físicos y terrenales y el ideal de pureza o trascendencia. Cuando surgen impulsos eróticos o pasionales conflictivos —incluso en personas con fuertes convicciones espirituales—, el desafío pasa por recurrir al trabajo psicológico y espiritual para encauzar esa energía hacia vínculos protectores, formativos y constructivos.",
+      "keywords": [
+        "docencia juvenil",
+        "tutoría",
+        "expresión creativa",
+        "deseo versus trascendencia",
+        "sublimación",
+        "superación de adicciones",
+        "medicina holística"
+      ],
+      "light": [
+        "Excelente aptitud para educar, aconsejar y acompañar a niños y jóvenes",
+        "Capacidad de canalizar la propia recuperación para ayudar a adolescentes en riesgo",
+        "Entusiasmo creativo puesto al servicio de la salud integral"
+      ],
+      "shadow": [
+        "Conflicto agudo entre impulsos sexuales terrenales y aspiraciones espirituales",
+        "Lucha con adicciones o conductas de escape en la búsqueda de placer",
+        "Desgaste moral o culpa si los deseos no se encauzan conscientemente"
+      ],
+      "growth_advice": "Aceptar la tensión entre el instinto y el ideal espiritual, recurriendo a la psicoterapia o la disciplina interior para sublimar la energía en enseñanza y cuidado constructivo.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 158
+    },
+    "6": {
+      "title": "Quirón en la Casa VI",
+      "summary": "En la Sexta casa resuena el malestar mítico de Quirón al sentirse encerrado en un cuerpo físico que le resulta incómodo o extraño. Quien tiene esta ubicación puede sentirse limitado por su contextura corporal o atravesar procesos complejos de adaptación a su propio físico, pero precisamente ese esfuerzo psicológico intensifica su sensibilidad y comprensión frente al sufrimiento ajeno, favoreciendo una labor muy fecunda junto a personas con discapacidad.\n\nEsta casa expresa con nitidez la visión holística de la salud y la destreza práctica del centauro. Suele encontrarse en terapeutas corporales, masajistas, herboristas y practicantes de terapias integrativas, además de otorgar una notable habilidad potencial para oficios manuales y artes de supervivencia útiles, como la cocina o la costura.",
+      "keywords": [
+        "incomodidad corporal",
+        "terapias corporales",
+        "medicina holística",
+        "herboristería",
+        "oficios manuales",
+        "servicio compasivo",
+        "adaptación física"
+      ],
+      "light": [
+        "Profunda vocación para el trabajo corporal, el masaje y la medicina natural",
+        "Empatía genuina y labor productiva con personas que enfrentan limitaciones físicas",
+        "Destreza práctica para actividades manuales útiles y artes cotidianas"
+      ],
+      "shadow": [
+        "Sentirse incómodo, extraño o limitado dentro del propio cuerpo",
+        "Exigencia psicológica intensa para aceptar las particularidades físicas",
+        "Desconexión o malestar en la rutina corporal si no se integra de modo holístico"
+      ],
+      "growth_advice": "Transformar la incomodidad con el cuerpo en conciencia somática y servicio práctico, cultivando enfoques integrales de salud y habilidades manuales concretas.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 158
+    },
+    "7": {
+      "title": "Quirón en la Casa VII",
+      "summary": "Con Quirón en la Séptima casa, la energía del centauro tiende a proyectarse sobre la pareja o los socios cercanos. Es posible atraer o percibir al compañero como alguien visiblemente herido —en el plano físico o psicológico—, o bien experimentarlo como un mentor dotado de prudencia y sabiduría; a la inversa, el propio nativo puede ocupar el rol de maestro frente a los demás en el vínculo.\n\nEl miedo o la vivencia del rechazo propios de Quirón suelen activarse en la vida relacional. Una separación dolorosa puede dejar cicatrices hondas que terminan ablandando y sensibilizando incluso a las personalidades más rígidas, mientras que en otros momentos surge frustración al chocar una idea idealizada del amor con la realidad concreta del vínculo.",
+      "keywords": [
+        "proyección en la pareja",
+        "rechazo relacional",
+        "separación transformadora",
+        "amor idealizado",
+        "maestro en el vínculo",
+        "sensibilización afectiva",
+        "empatía de pareja"
+      ],
+      "light": [
+        "Capacidad de actuar como guía o apoyo sabio dentro de las relaciones",
+        "Transformación profunda del corazón a partir de las crisis vinculares",
+        "Vínculos que despiertan sensibilidad, prudencia y aprendizaje mutuo"
+      ],
+      "shadow": [
+        "Temor al rechazo o heridas profundas tras separaciones dolorosas",
+        "Frustración por el contraste entre el amor idealizado y la realidad cotidiana",
+        "Tendencia a proyectar la propia herida o sabiduría enteramente en la pareja"
+      ],
+      "growth_advice": "Dejar que el roce con la realidad vincular disuelva las idealizaciones y sensibilice el corazón, asumiendo tanto la propia vulnerabilidad como la capacidad de enseñar y acompañar.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 159
+    },
+    "8": {
+      "title": "Quirón en la Casa VIII",
+      "summary": "Quirón en la Octava casa puede generar una aguda sensibilidad ante el rechazo sexual, así como sentimientos de incapacidad o confusión en torno a la propia identidad erótica. Con frecuencia, los impulsos libidinosos intensos entran en conflicto con las convicciones o inquietudes de carácter espiritual o religioso.\n\nAl mismo tiempo, este emplazamiento confiere una receptividad fuera de lo común frente a cualquier corriente de dolor presente en el ambiente y encierra capacidades curativas latentes que conviene estimular. Algunos nativos llegan a transmitir enseñanzas sobre los misterios profundos y sutiles de la existencia, y encuentran un referente valioso en la serenidad con que Quirón aceptó voluntariamente la muerte.",
+      "keywords": [
+        "sexualidad y rechazo",
+        "deseo versus espiritualidad",
+        "receptividad psíquica",
+        "sanación latente",
+        "misterios profundos",
+        "aceptación de la muerte",
+        "transformación íntima"
+      ],
+      "light": [
+        "Potencial curativo profundo que madura al recibir aliento y práctica",
+        "Percepción sutil de los estados emocionales profundos y misterios vitales",
+        "Capacidad de desarrollar ecuanimidad y paz frente al tema de la muerte"
+      ],
+      "shadow": [
+        "Vulnerabilidad al rechazo sexual o confusión respecto a la propia sexualidad",
+        "Tensión entre una libido poderosa y aspiraciones religiosas o espirituales",
+        "Absorber en exceso las atmósferas dolorosas del entorno"
+      ],
+      "growth_advice": "Cultivar los dones curativos latentes e integrar el deseo sexual con la búsqueda espiritual, aprendiendo a aceptar las transformaciones profundas y la muerte con ecuanimidad.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 159
+    },
+    "9": {
+      "title": "Quirón en la Casa IX",
+      "summary": "En la Novena casa sobresale el talento de Quirón para captar ideas renovadoras y traducirlas a una dimensión práctica y accesible. Quien tiene esta ubicación suele destacarse como un docente muy capaz, con habilidad para unir conceptos abstractos y teóricos con aplicaciones concretas y claras.\n\nA menudo, una herida física o una dolencia crónica actúa como un freno necesario que obliga a detener la marcha meramente mundana o física para reflexionar sobre el sentido de la existencia. De ese modo, el sufrimiento empuja al nativo hacia el estudio profundo de la filosofía, la cosmovisión espiritual o disciplinas simbólicas como la astrología.",
+      "keywords": [
+        "filosofía práctica",
+        "docencia superior",
+        "intuición aplicada",
+        "búsqueda de sentido",
+        "astrología y sabiduría",
+        "crisis reflexiva",
+        "síntesis teórica"
+      ],
+      "light": [
+        "Extraordinaria capacidad pedagógica para explicar ideas complejas con claridad",
+        "Talento para aterrizar visiones filosóficas o simbólicas en herramientas útiles",
+        "Profundidad intelectual y espiritual nacida de la reflexión sobre la propia herida"
+      ],
+      "shadow": [
+        "Limitaciones o enfermedades crónicas que obligan a frenar la actividad cotidiana",
+        "Riesgo de quedar detenido en lo superficial hasta que una crisis imponga reflexión",
+        "Dificultad inicial para hallar sentido antes de abrirse a una mirada filosófica"
+      ],
+      "growth_advice": "Aprovechar las pausas forzadas o las crisis para profundizar en una filosofía de vida propia y convertir las intuiciones teóricas en enseñanzas prácticas para otros.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 159
+    },
+    "10": {
+      "title": "Quirón en la Casa X",
+      "summary": "La Décima casa vincula directamente el perfil de Quirón con la vocación, la carrera y la proyección pública, siendo una de las ubicaciones más frecuentes entre curadores y terapeutas. La manera en que la persona se desenvuelve en el mundo suele reflejar cualidades sanadoras, docentes o de guía; sin embargo, al igual que el centauro semidivino y semianimal que no sabía bien dónde encajaba, puede experimentar incertidumbre respecto a su lugar en la sociedad y al papel que le corresponde en lo colectivo.\n\nEn el plano familiar temprano, esta posición también alude a la relación con la madre: puede señalar una vivencia de rechazo materno cuyo dolor impulse el desarrollo psicológico posterior, o bien indicar que la madre porta la proyección quironiana, siendo percibida como alguien herido o, a la inversa, como un ejemplo de sabiduría curativa y filosófica.",
+      "keywords": [
+        "vocación terapéutica",
+        "lugar en la sociedad",
+        "proyección pública",
+        "vínculo materno",
+        "rechazo de la madre",
+        "ambivalencia profesional",
+        "autoridad sanadora"
+      ],
+      "light": [
+        "Fuerte inclinación profesional hacia la terapia, la sanación o la enseñanza",
+        "Desempeño público impregnado de sabiduría filosófica y vocación de ayuda",
+        "Maduración psicológica profunda a partir de las tensiones con la figura materna"
+      ],
+      "shadow": [
+        "Inseguridad prolongada sobre el propio sitio y función dentro de la sociedad",
+        "Sentimiento de rechazo por parte de la madre o carga emocional ligada a ella",
+        "Percibir a la figura materna como vulnerable o dañada"
+      ],
+      "growth_advice": "Aceptar la singularidad del propio camino sin buscar encajar en moldes rígidos, integrando las heridas vinculadas al origen materno en una vocación pública sanadora.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 159
+    },
+    "11": {
+      "title": "Quirón en la Casa XI",
+      "summary": "Quien tiene a Quirón en la Undécima casa suele sentirse naturalmente atraído a participar en centros de curación, espacios terapéuticos o proyectos grupales orientados al bienestar colectivo. Muestra una notable sensibilidad frente al dolor en su dimensión social, lo que con frecuencia lo lleva a enseñar, acompañar o defender a personas humildes, vulnerables u oprimidas.\n\nNo obstante, el terreno de las amistades y los grupos puede convertirse en escenario de la herida de rechazo: existe el riesgo de vivir un temor obsesivo a ser despreciado o excluido por el entorno social, o de sufrir daños concretos a través de esos contactos. Con el tiempo, tales experiencias dolorosas actúan como catalizadores que profundizan el conocimiento de sí mismo.",
+      "keywords": [
+        "centros de curación",
+        "dolor social",
+        "ayuda a oprimidos",
+        "miedo al rechazo grupal",
+        "amistades complejas",
+        "servicio colectivo",
+        "autoconocimiento en red"
+      ],
+      "light": [
+        "Compromiso activo en comunidades terapéuticas o redes de apoyo social",
+        "Sensibilidad solidaria hacia los sectores más desfavorecidos u oprimidos",
+        "Capacidad de transformar las decepciones grupales en mayor lucidez interior"
+      ],
+      "shadow": [
+        "Miedo obsesivo al menosprecio o a quedar excluido de amistades y grupos",
+        "Heridas emocionales provocadas en el seno de dinámicas colectivas",
+        "Desgaste al absorber el sufrimiento social sin cuidar los propios límites"
+      ],
+      "growth_advice": "Utilizar las experiencias difíciles en grupos como espejo para conocerse mejor y canalizar la sensibilidad social en proyectos terapéuticos o educativos concretos.",
+      "aspect_notes": null,
+      "conditional_notes": [],
+      "pdf_page": 160
+    },
+    "12": {
+      "title": "Quirón en la Casa XII",
+      "summary": "La Duodécima casa es otra de las ubicaciones más habituales en terapeutas y sanadores, manifestándose principalmente en dos vertientes: la sanación espiritual —como la imposición de manos o la curación a distancia— y el trabajo profundo con sueños o imaginería guiada. También favorece la labor de contención psicológica dentro de instituciones como hospitales, a veces impulsada por una vulnerabilidad o limitación de nacimiento.\n\nEn este sector, las heridas no cicatrizadas suelen permanecer ocultas en las profundidades del inconsciente o remontarse a experiencias prenatales difíciles. Quienes tienen esta posición cuentan con un rico manantial latente de sabiduría práctica escondido en su psique, y desde una perspectiva reencarnacionista suele asociarse con vínculos previos con la enseñanza y la curación; el camino de alivio pasa por liberar esos traumas antiguos profundamente arraigados.",
+      "keywords": [
+        "sanación espiritual",
+        "sueños e imaginería",
+        "trauma inconsciente",
+        "vivencia prenatal",
+        "instituciones y hospitales",
+        "sabiduría oculta",
+        "liberación emocional"
+      ],
+      "light": [
+        "Dones notables para la curación espiritual y el trabajo terapéutico con sueños",
+        "Vocación de apoyo psicológico y humano en ámbitos institucionales",
+        "Reserva profunda de sabiduría práctica en el interior de la propia psique"
+      ],
+      "shadow": [
+        "Heridas muy arraigadas en el inconsciente o ligadas a la etapa prenatal",
+        "Sensación de carga invisible o limitación temprana difícil de identificar",
+        "Permanecer desconectado de la propia vitalidad mientras no se libere el trauma"
+      ],
+      "growth_advice": "Explorar el mundo onírico e inconsciente para liberar traumas tempranos ocultos, despertando así la reserva interior de sabiduría y sanación al servicio de los demás.",
+      "aspect_notes": "A propósito de un caso con Quirón en Aries en la Casa XII, el autor sugiere que el signo señala la cualidad que se recupera al liberar los traumas tempranos: en Aries implica reconectar con el poder auténtico y la vitalidad.",
+      "conditional_notes": [
+        {
+          "label": "Aries en la Casa XII",
+          "condition": {
+            "type": "sign_in_house",
+            "sign": "aries",
+            "house": 12
+          },
+          "text": "Si Aries está en la Casa XII (o Quirón ocupa Aries en este sector), la cualidad que se recupera al liberar los traumas tempranos es la reconexión con el poder auténtico y la vitalidad."
+        }
+      ],
+      "pdf_page": 160
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "planet": "venus",
+  "planet_es": "Venus",
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Manual de Interpretación de la Carta Natal",
+    "chapter": "Venus en los signos"
+  },
+  "signs": {
+    "aries": {
+      "title": "Venus en Aries",
+      "summary": "La expresión del afecto es espontánea, franca y entusiasta. El placer y el disfrute emocional cobran fuerza al orientar la energía hacia vivencias novedosas, motivo por el cual suelen disfrutarse especialmente los comienzos y las primeras etapas de un vínculo. Quien tiene esta posición se entrega con dinamismo y responde con vitalidad cuando las demás personas también manifiestan su energía de forma decidida.\n\nEn las relaciones se aprecian profundamente la autonomía, la iniciativa y la individualidad, tanto propias como ajenas. No obstante, el anhelo de cercanía y unión puede verse obstaculizado por una actitud exigente y una marcada necesidad de autoafirmación, haciendo que por momentos cueste alcanzar una verdadera intimidad.",
+      "keywords": [
+        "afecto directo",
+        "entusiasmo",
+        "impulsividad",
+        "independencia",
+        "iniciativa",
+        "autoafirmación"
+      ],
+      "light": [
+        "Expresión afectiva franca, espontánea y cargada de entusiasmo",
+        "Valoración de la autonomía, la iniciativa y la individualidad propia y ajena",
+        "Entrega dinámica y sintonía natural con personas vitales y enérgicas"
+      ],
+      "shadow": [
+        "Impulsividad afectiva que favorece el entusiasmo inicial por encima de la continuidad",
+        "Carácter exigente y fuerte autoafirmación que dificultan alcanzar intimidad"
+      ],
+      "pdf_page": 38
+    },
+    "taurus": {
+      "title": "Venus en Tauro",
+      "summary": "El afecto se manifiesta de manera corporal, cálida, estable y con cierto apego posesivo. Esta posición dispone a compartir los propios recursos interiores y despierta una respuesta receptiva frente a quienes proyectan una energía sensual y firmemente arraigada. Existe una profunda apreciación por las experiencias sensoriales —a través de la vista, el oído, el olfato, el gusto y el tacto—, además de un disfrute genuino del entorno natural, la comodidad material, el lujo y los objetos bellos.\n\nSin embargo, el deseo de dar y expresar amor puede bloquearse debido a la posesividad, una cierta contención o mezquindad afectiva, la resistencia a dejar ver lo que se siente y el miedo a perder el control emocional.",
+      "keywords": [
+        "afecto físico",
+        "calidez",
+        "sensualidad",
+        "posesividad",
+        "naturaleza",
+        "bienestar material"
+      ],
+      "light": [
+        "Cariño cálido, constante y físico, dispuesto a ofrecer sus recursos internos",
+        "Profundo disfrute de los sentidos, del contacto con la naturaleza y de la belleza tangible",
+        "Respuesta armónica ante una energía sensual y emocionalmente centrada"
+      ],
+      "shadow": [
+        "Tendencia posesiva y cierta mezquindad o reserva al expresar los sentimientos",
+        "Renuencia a abrirse emocionalmente por temor a perder el control"
+      ],
+      "pdf_page": 38
+    },
+    "gemini": {
+      "title": "Venus en Géminis",
+      "summary": "El cariño se comunica mediante la palabra, con agudeza, soltura y un tono juguetón. Para sentir conexión con otras personas resulta necesario verbalizar de inmediato lo que se piensa y se percibe. Los intereses y preferencias afectivas atraviesan cambios frecuentes y conscientes, otorgando gran importancia a la diversidad y al intercambio intelectual.\n\nLa búsqueda de placer se tiñe de curiosidad móvil, conversación fluida y espíritu amistoso, sintiendo atracción por el ingenio y la inteligencia. Al mismo tiempo, esa exigencia continua de variedad y estímulos renovados puede complicar la construcción de vínculos estables a largo plazo y el paso hacia una profundidad interpersonal que trascienda la superficie.",
+      "keywords": [
+        "afecto verbal",
+        "ingenio",
+        "variedad",
+        "curiosidad",
+        "contacto mental",
+        "ligereza"
+      ],
+      "light": [
+        "Expresión afectiva amena, lúcida, locuaz y con humor juguetón",
+        "Cercanía construida desde la amistad, el diálogo inmediato y el intercambio de ideas",
+        "Atracción genuina por la inteligencia, la agudeza y la diversidad"
+      ],
+      "shadow": [
+        "Necesidad constante de novedad y cambio que dificulta sostener relaciones duraderas",
+        "Tendencia a permanecer en la superficie sin profundizar en la intimidad"
+      ],
+      "pdf_page": 39
+    },
+    "cancer": {
+      "title": "Venus en Cáncer",
+      "summary": "La manera de expresar cariño es delicada, reconfortante, protectora y perseverante. Para experimentar bienestar se necesita cuidar y recibir cuidado, además de percibir un sentido de pertenencia familiar. Generalmente se prefiere compartir la propia energía afectiva dentro de círculos íntimos, cerrados y afines, donde la receptividad y un grado de dependencia forman parte habitual del lazo cercano.\n\nPor otro lado, la búsqueda de placer y cercanía puede tropezar con oscilaciones anímicas, timidez, actitudes algo mezquinas o un impulso sobreprotector, ya que la persona tiende a reflejar con facilidad los gustos y los cambios de humor de su entorno.",
+      "keywords": [
+        "sensibilidad",
+        "protección",
+        "cuidado mutuo",
+        "tenacidad",
+        "ambiente familiar",
+        "receptividad"
+      ],
+      "light": [
+        "Afecto tierno, protector, constante y capaz de brindar consuelo",
+        "Disposición a nutrir y ser nutrido creando un clima de hogar y pertenencia",
+        "Alta receptividad emocional para sintonizar con los seres cercanos"
+      ],
+      "shadow": [
+        "Cambios de humor, timidez o cierta mezquindad que frenan la intimidad",
+        "Sobreprotección, dependencia afectiva y tendencia a absorber el ánimo ajeno"
+      ],
+      "pdf_page": 39
+    },
+    "leo": {
+      "title": "Venus en Leo",
+      "summary": "El afecto se expresa con calidez, entusiasmo y un matiz teatral. Las inclinaciones y gustos emocionales están marcados por el orgullo y el anhelo de ser reconocido. Quien posee este emplazamiento entrega su afecto con impulso creativo y acoge con amabilidad y agrado aquello que los demás le ofrecen, imprimiendo a su trato social un sello generoso, leal y juguetón.\n\nNo obstante, el compartir sentimientos auténticos y profundos puede verse interferido cuando predomina el afán de ocupar el centro de la escena o el intento de dirigir y dominar la vida afectiva de las otras personas.",
+      "keywords": [
+        "calidez",
+        "generosidad",
+        "lealtad",
+        "teatralidad",
+        "orgullo",
+        "vitalidad creativa"
+      ],
+      "light": [
+        "Expresión amorosa entusiasta, cálida, lúdica y sumamente generosa",
+        "Entrega con vitalidad creativa y gratitud amable ante lo que recibe",
+        "Fidelidad y sociabilidad luminosa en las relaciones"
+      ],
+      "shadow": [
+        "Orgullo y necesidad de reconocimiento que condicionan los gustos emocionales",
+        "Deseo de ser el centro de atención o dominar la vida afectiva ajena, bloqueando la intimidad"
+      ],
+      "pdf_page": 39
+    },
+    "virgo": {
+      "title": "Venus en Virgo",
+      "summary": "La manifestación del afecto adopta un carácter sencillo, modesto, servicial y algo tímido. La plenitud emocional surge al sentirse útil y prestar servicio a los demás, encontrando también disfrute en la observación minuciosa de los detalles y en el ejercicio analítico de la mente. Para sentirse en paz y cómodo en los vínculos requiere criterios lógicos y un enfoque práctico.\n\nSin embargo, una disposición servicial desmedida, la tendencia a criticar aspectos menores y una reserva natural pueden entorpecer la fluidez del intercambio afectivo y limitar la manifestación abierta de la pasión.",
+      "keywords": [
+        "modestia",
+        "espíritu servicial",
+        "practicidad",
+        "atención al detalle",
+        "análisis",
+        "reserva"
+      ],
+      "light": [
+        "Cariño expresado mediante actos concretos de ayuda, cuidado y utilidad cotidiana",
+        "Satisfacción al atender con esmero los detalles y aportar orden práctico al vínculo",
+        "Trato discreto, considerado y apoyado en la lucidez analítica"
+      ],
+      "shadow": [
+        "Crítica enfocada en pequeñeces y reserva natural que enfrían el intercambio emocional",
+        "Exceso de actitud servicial y contención que dificultan expresar la pasión"
+      ],
+      "pdf_page": 39
+    },
+    "libra": {
+      "title": "Venus en Libra",
+      "summary": "El afecto fluye de forma amable, atenta, encantadora y equilibrada. Tanto el dar como el recibir están impregnados de ternura, sentido de justicia y búsqueda de proporción. Las inclinaciones emocionales responden al deseo de conciliar polos opuestos y de valorar la simetría y la estética clásica, siendo indispensable contar con un entorno de paz y armonía para experimentar bienestar. Para expresar libremente sus sentimientos, necesita construir vínculos sustentados en la cooperación y el intercambio equitativo.\n\nEl lado complejo radica en que esa fuerte necesidad de tranquilidad puede llevar a eludir conversaciones o situaciones emocionales incómodas, obstaculizando así la conquista de una intimidad genuina.",
+      "keywords": [
+        "armonía",
+        "equidad",
+        "gentileza",
+        "cooperación",
+        "belleza clásica",
+        "ternura"
+      ],
+      "light": [
+        "Trato encantador, considerado, tierno y justo al dar y recibir afecto",
+        "Capacidad para armonizar opuestos y apreciar la belleza, la simetría y la paz",
+        "Vínculos plenos construidos sobre el compartir mutuo y la cooperación"
+      ],
+      "shadow": [
+        "Evasión de intercambios emocionales incómodos con tal de mantener la calma",
+        "Dificultad para alcanzar una intimidad verdadera al evitar tensiones necesarias"
+      ],
+      "pdf_page": 39
+    },
+    "scorpio": {
+      "title": "Venus en Escorpio",
+      "summary": "El afecto se expresa con gran intensidad, pasión y un carácter absorbente, pudiendo llegar a sentimientos extremos y obsesivos. La búsqueda de placer está impulsada por deseos apremiantes y emociones profundas. Cuando entrega y recibe afecto, moviliza una fuerza capaz de sanar y transformar tanto a sí mismo como al vínculo.\n\nPara sentirse verdaderamente unido a alguien necesita adentrarse con total intensidad emocional en la relación. Sin embargo, el ámbito amoroso y social puede verse frenado por su hermetismo y su dificultad para depositar confianza en los demás.",
+      "keywords": [
+        "intensidad",
+        "pasión",
+        "profundidad",
+        "transformación",
+        "deseo compulsivo",
+        "reserva"
+      ],
+      "light": [
+        "Capacidad de dar y recibir afecto generando una energía sanadora y transformadora",
+        "Entrega profunda que busca conexiones auténticas y significativas"
+      ],
+      "shadow": [
+        "Emociones extremas, obsesivas o devoradoras movidas por deseos compulsivos",
+        "Carácter reservado y desconfianza que obstaculizan las relaciones amorosas y sociales"
+      ],
+      "pdf_page": 39
+    },
+    "sagittarius": {
+      "title": "Venus en Sagitario",
+      "summary": "El afecto se brinda de manera abierta, entusiasta, generosa e idealista. Las relaciones están fuertemente influidas por las convicciones y metas personales, por lo que en la intimidad se vuelve indispensable compartir una sintonía filosófica. Para sentirse en armonía y a gusto necesita margen de movimiento, libertad para explorar y una actitud tolerante y franca ante el amor, valorando especialmente la sinceridad.\n\nComo contrapartida, el impulso continuo hacia la aventura y el desplazamiento puede dificultar la consolidación de vínculos íntimos profundos, y su franqueza directa puede llevarle a desatender sin tacto la sensibilidad de las demás personas.",
+      "keywords": [
+        "libertad",
+        "entusiasmo",
+        "idealismo",
+        "sinceridad",
+        "exploración",
+        "armonía filosófica"
+      ],
+      "light": [
+        "Expresión amorosa generosa, optimista, tolerante y respetuosa de la libertad",
+        "Valoración de la sinceridad y búsqueda de afinidad en creencias y propósitos"
+      ],
+      "shadow": [
+        "Inquietud constante y afán de nuevas aventuras que dificultan la intimidad estable",
+        "Falta de tacto o insensibilidad al pasar por alto los sentimientos ajenos"
+      ],
+      "pdf_page": 40
+    },
+    "capricorn": {
+      "title": "Venus en Capricornio",
+      "summary": "El afecto se manifiesta con prudencia y seriedad, en ocasiones con un aire de deber cumplido o cierta rigidez mecánica. Las aspiraciones afectivas y sociales están marcadas por la constancia, la ambición, una postura conservadora y el cuidado de la reputación. Antes de liberar sus sentimientos más profundos necesita comprobar el compromiso firme de la otra persona; una vez seguro, demuestra lealtad y capacidad para asumir el esfuerzo y las responsabilidades que exige una relación íntima.\n\nNo obstante, el temor, la desconfianza, el trato reservado e impersonal y un excesivo afán de autocontrol pueden frenar la vivencia del placer y dificultar la construcción de cercanía íntima.",
+      "keywords": [
+        "cautela",
+        "lealtad",
+        "compromiso",
+        "perseverancia",
+        "autocontrol",
+        "seriedad"
+      ],
+      "light": [
+        "Fidelidad firme y disposición madura para sostener las responsabilidades de un vínculo",
+        "Perseverancia y entrega seria una vez asegurada la solidez del compromiso"
+      ],
+      "shadow": [
+        "Expresión afectiva cautelosa en exceso, fría o mecánica",
+        "Actitud temerosa, suspicaz, impersonal y preocupada por la reputación que inhibe la intimidad"
+      ],
+      "pdf_page": 40
+    },
+    "aquarius": {
+      "title": "Venus en Acuario",
+      "summary": "El afecto se expresa de un modo libre, poco convencional, cambiante y experimental. En el ámbito afectivo y social predominan una visión individualista de la libertad, la rebeldía y ciertos rasgos extremos, además de la necesidad de interactuar activamente con muchas personas para dar salida a las emociones. Con quien ama disfruta compartiendo teorías, ideas y fantasías creativas, frecuentemente acompañadas de humor.\n\nSin embargo, su manera desapegada e impersonal de vincularse puede interferir en la vida íntima, haciendo que los demás lo perciban como alguien distante o frío.",
+      "keywords": [
+        "libertad",
+        "desapego",
+        "originalidad",
+        "experimentación",
+        "intercambio intelectual",
+        "sociabilidad"
+      ],
+      "light": [
+        "Afecto abierto y poco convencional que disfruta del intercambio de ideas y fantasías con humor",
+        "Sociabilidad activa e inclusiva que valora la libertad y la autenticidad"
+      ],
+      "shadow": [
+        "Actitud desapegada e impersonal percibida por otros como frialdad o distancia",
+        "Inconstancia emocional, rebeldía y posturas extremistas que interfieren en la intimidad"
+      ],
+      "pdf_page": 40
+    },
+    "pisces": {
+      "title": "Venus en Piscis",
+      "summary": "El afecto se manifiesta con sensibilidad, dulzura, compasión y simpatía, acompañado de una notable capacidad de entrega desinteresada. El sentido de unión nace de anhelos profundos del alma y del impulso de fundirse también físicamente con el ser amado, sustentado en una empatía capaz de identificarse con lo que sienten los demás. Asimismo, existe una intensa aspiración a vivir una armonía mágica y un romanticismo idealizado tanto respecto al amor como a la persona querida.\n\nEl riesgo de esta posición surge cuando los deseos se vuelven imprecisos y confusos, dejando a la persona expuesta a su propia vulnerabilidad. La inclinación a evadirse o escapar de la realidad puede debilitar el equilibrio entre dar y recibir, mientras que la falta de discernimiento dificulta construir relaciones firmes y duraderas.",
+      "keywords": [
+        "compasión",
+        "entrega desinteresada",
+        "idealismo romántico",
+        "empatía",
+        "sensibilidad",
+        "evasión"
+      ],
+      "light": [
+        "Afecto amable, compasivo y desinteresado con profunda capacidad empática",
+        "Anhelo romántico y anímico de unión genuina y armonía"
+      ],
+      "shadow": [
+        "Deseos vagos e idealización excesiva que exponen a la vulnerabilidad",
+        "Escapismo, confusión y falta de perspicacia que obstaculizan vínculos sólidos"
+      ],
+      "pdf_page": 40
+    }
+  }
+}

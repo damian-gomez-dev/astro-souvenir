@@ -1,0 +1,599 @@
+import React, { useMemo, useState } from "react";
+import { Share, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { AstroGlyph, IconShareArcane } from "../components/AstroGlyphs";
+import { formatSlashDateEs } from "../components/DateTimePickerModal";
+import { ArcaneCard, OrnamentalDivider } from "../components/MysticChrome";
+import { NatalWheelSvg } from "../components/NatalWheelSvg";
+import { COLORS, ELEMENT_COLORS, ELEMENT_SOFT_COLORS, FONTS, RADIUS } from "../theme/colors";
+import { ElementKey, RawChartData } from "../types/astrology";
+
+interface Props {
+  rawChart: RawChartData;
+  onRequestAnalysis: (planetKey?: string, targetTab?: "signs" | "houses") => void;
+}
+
+type SubTab = "wheel" | "planets" | "houses" | "matrix";
+type AspectFilter = "major" | "all" | "tense" | "harmonious" | "conjunction";
+
+export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis }) => {
+  const [subTab, setSubTab] = useState<SubTab>("wheel");
+  const [selectedPlanetKey, setSelectedPlanetKey] = useState<string | null>("sun");
+  const [showMinorInWheel, setShowMinorInWheel] = useState(true);
+  const [aspectFilter, setAspectFilter] = useState<AspectFilter>("all");
+
+  const meta = rawChart.metadata;
+  const selectedPlanet = rawChart.planets.find((p) => p.key === selectedPlanetKey) || null;
+  const relatedAspects = selectedPlanet
+    ? rawChart.aspects
+        .filter((a) => a.point1Key === selectedPlanet.key || a.point2Key === selectedPlanet.key)
+        .slice(0, 6)
+    : [];
+
+  const filteredAspects = useMemo(() => {
+    return rawChart.aspects.filter((a) => {
+      if (aspectFilter === "major") return a.major;
+      if (aspectFilter === "tense") return a.nature === "tense";
+      if (aspectFilter === "harmonious") return a.nature === "harmonious";
+      if (aspectFilter === "conjunction") return a.nature === "conjunction";
+      return true;
+    });
+  }, [rawChart.aspects, aspectFilter]);
+
+  const totalPoints =
+    rawChart.elementTotals.fire +
+      rawChart.elementTotals.earth +
+      rawChart.elementTotals.air +
+      rawChart.elementTotals.water || 1;
+
+  const formattedDate = formatSlashDateEs(meta.birthDate);
+  const line1 = `${formattedDate} · ${
+    meta.unknownTime ? "Hora desconocida" : `${meta.effectiveLocalTime} hs`
+  } (${meta.utcOffset})`;
+  const line2 = meta.unknownTime ? meta.locationName : `${meta.locationName} · ${meta.houseSystemEs}`;
+
+  const handleShareChart = async () => {
+    const lines = [
+      `✦ Carta natal de ${meta.fullName} · Astro Souvenir`,
+      line1,
+      line2,
+      `Sol en ${meta.sunSignEs} · Luna en ${meta.moonSignEs}${
+        meta.ascendantSignEs ? ` · Ascendente en ${meta.ascendantSignEs}` : ""
+      }`,
+      "",
+      ...rawChart.planets.map(
+        (p) => `${p.nameEs}: ${p.formatted}${p.mathematicalHouse ? ` (Casa ${p.mathematicalHouse})` : ""}`
+      ),
+    ];
+    try {
+      await Share.share({ message: lines.join("\n") });
+    } catch {
+      // Cancelado por el usuario
+    }
+  };
+
+  const sunObj = rawChart.planets.find((p) => p.key === "sun");
+  const moonObj = rawChart.planets.find((p) => p.key === "moon");
+  const acHouse = rawChart.houses[0];
+
+  return (
+    <View style={styles.container}>
+      {/* Cabecera Ceremonial Resumida */}
+      <ArcaneCard style={styles.summaryCard}>
+        <View style={styles.summaryTop}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.kicker}>CARTA NATAL</Text>
+            <Text style={styles.personName}>{meta.fullName}</Text>
+          </View>
+          <TouchableOpacity style={styles.shareBtn} onPress={handleShareChart} activeOpacity={0.8}>
+            <IconShareArcane size={14} color={COLORS.goldBright} />
+            <Text style={styles.shareBtnTxt}>Compartir</Text>
+          </TouchableOpacity>
+        </View>
+
+        <Text style={styles.metaLine}>{line1}</Text>
+        <Text style={styles.metaSubLine}>{line2}</Text>
+
+        {/* Medallones de Tríada con glifos vectoriales */}
+        <View style={styles.triadRow}>
+          <View style={styles.triadMedallion}>
+            <AstroGlyph name="sun" size={16} color={COLORS.goldBright} />
+            <View>
+              <Text style={styles.triadLabel}>SOL</Text>
+              <Text style={styles.triadVal}>{sunObj?.signEs || meta.sunSignEs}</Text>
+            </View>
+          </View>
+          <View style={styles.triadMedallion}>
+            <AstroGlyph name="moon" size={16} color={COLORS.amethyst} />
+            <View>
+              <Text style={styles.triadLabel}>LUNA{meta.unknownTime ? " ±6.5°" : ""}</Text>
+              <Text style={styles.triadVal}>{moonObj?.signEs || meta.moonSignEs}</Text>
+            </View>
+          </View>
+          <View style={styles.triadMedallion}>
+            <AstroGlyph name={acHouse ? acHouse.signKey : "aries"} size={16} color={COLORS.goldAccent} />
+            <View>
+              <Text style={styles.triadLabel}>ASCENDENTE</Text>
+              <Text style={styles.triadVal}>{meta.ascendantSignEs || "Sin hora"}</Text>
+            </View>
+          </View>
+        </View>
+      </ArcaneCard>
+
+      {meta.unknownTime && (
+        <View style={styles.warnBanner}>
+          <Text style={styles.warnTitle}>Carta sin hora de nacimiento</Text>
+          {meta.warnings.map((w, i) => (
+            <Text key={i} style={styles.warnItem}>
+              • {w}
+            </Text>
+          ))}
+        </View>
+      )}
+
+      {/* Sub-pestañas de la Carta natal */}
+      <View style={styles.segRow}>
+        {(
+          [
+            ["wheel", "Rueda"],
+            ["planets", "Planetas"],
+            ["houses", "Casas"],
+            ["matrix", "Elementos"],
+          ] as const
+        ).map(([key, label]) => (
+          <TouchableOpacity
+            key={key}
+            onPress={() => setSubTab(key)}
+            style={[styles.segBtn, subTab === key && styles.segBtnActive]}
+          >
+            <Text style={[styles.segTxt, subTab === key && styles.segTxtActive]}>{label}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* 1. Rueda Astrolabio */}
+      {subTab === "wheel" && (
+        <View style={{ gap: 11 }}>
+          <ArcaneCard style={styles.wheelCard}>
+            <View style={styles.wheelTopBar}>
+              <Text style={styles.wheelTopLbl}>
+                {meta.unknownTime ? "Cielo del mediodía" : `Astrolabio · ${meta.houseSystemEs}`}
+              </Text>
+              <TouchableOpacity
+                onPress={() => setShowMinorInWheel((v) => !v)}
+                style={[styles.miniToggle, showMinorInWheel && styles.miniToggleActive]}
+              >
+                <Text style={[styles.miniToggleTxt, showMinorInWheel && styles.miniToggleTxtActive]}>
+                  {showMinorInWheel ? "Aspectos: Todos" : "Aspectos: Mayores"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            <NatalWheelSvg
+              rawChart={rawChart}
+              selectedPlanetKey={selectedPlanetKey}
+              onSelectPlanet={setSelectedPlanetKey}
+              showMinorAspects={showMinorInWheel}
+            />
+          </ArcaneCard>
+
+          {selectedPlanet && (
+            <ArcaneCard highlighted style={styles.inspectorCard}>
+              <View style={styles.inspectorTop}>
+                <View style={styles.inspectorLeft}>
+                  <View
+                    style={[
+                      styles.inspectorGlyphBox,
+                      {
+                        backgroundColor: ELEMENT_SOFT_COLORS[selectedPlanet.element],
+                        borderColor: ELEMENT_COLORS[selectedPlanet.element],
+                      },
+                    ]}
+                  >
+                    <AstroGlyph name={selectedPlanet.key} size={18} color={ELEMENT_COLORS[selectedPlanet.element]} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.inspectorTitle}>
+                      {selectedPlanet.nameEs} en {selectedPlanet.signEs}
+                      {selectedPlanet.mathematicalHouse ? ` · Casa ${selectedPlanet.mathematicalHouse}` : ""}
+                    </Text>
+                    <Text style={styles.mono}>{selectedPlanet.formatted}</Text>
+                  </View>
+                </View>
+
+                <TouchableOpacity
+                  style={styles.jumpBtn}
+                  onPress={() => onRequestAnalysis(selectedPlanet.key, meta.unknownTime ? "signs" : "houses")}
+                >
+                  <Text style={styles.jumpBtnTxt}>Leer →</Text>
+                </TouchableOpacity>
+              </View>
+
+              <Text style={styles.inspectorSub}>
+                {selectedPlanet.retrograde ? "Movimiento retrógrado" : "Movimiento directo"}
+                {selectedPlanet.inCuspOrb3Deg && selectedPlanet.nextHouse
+                  ? ` · Umbral hacia Casa ${selectedPlanet.nextHouse} (${selectedPlanet.distanceToNextCusp?.toFixed(1)}°)`
+                  : ""}
+              </Text>
+
+              <Text style={styles.inspectorAspects}>
+                <Text style={{ fontWeight: "700", color: COLORS.goldAccent }}>Aspectos: </Text>
+                {relatedAspects.length
+                  ? relatedAspects
+                      .map((a) => {
+                        const other = a.point1Key === selectedPlanet.key ? a.point2Es : a.point1Es;
+                        return `${a.aspectEs} ${other} (${a.orb.toFixed(1)}°)`;
+                      })
+                      .join("  ·  ")
+                  : "Sin aspectos mayores dentro de orbe"}
+              </Text>
+            </ArcaneCard>
+          )}
+        </View>
+      )}
+
+      {/* 2. Posiciones Planetarias */}
+      {subTab === "planets" && (
+        <ArcaneCard style={styles.tableCard}>
+          <View style={styles.tableHeader}>
+            <Text style={[styles.th, { flex: 1.1 }]}>Astro</Text>
+            <Text style={[styles.th, { flex: 1.05 }]}>Signo</Text>
+            <Text style={[styles.th, { flex: 1.45 }]}>Grado</Text>
+            <Text style={[styles.th, { flex: 0.55 }]}>Casa</Text>
+          </View>
+          {rawChart.planets.map((p) => (
+            <TouchableOpacity
+              key={p.key}
+              style={styles.tr}
+              activeOpacity={0.72}
+              onPress={() => onRequestAnalysis(p.key, meta.unknownTime ? "signs" : "houses")}
+            >
+              <View style={[styles.planetCell, { flex: 1.1 }]}>
+                <AstroGlyph name={p.key} size={14} color={ELEMENT_COLORS[p.element]} />
+                <Text style={styles.tdPrimary} numberOfLines={1}>
+                  {p.nameEs}
+                </Text>
+              </View>
+              <View style={[styles.planetCell, { flex: 1.05 }]}>
+                <AstroGlyph name={p.signKey} size={13} color={COLORS.textSecondary} />
+                <Text style={styles.td} numberOfLines={1}>
+                  {p.signEs}
+                </Text>
+              </View>
+              <Text style={[styles.mono, { flex: 1.45 }]} numberOfLines={1} adjustsFontSizeToFit>
+                {p.degree}°{String(p.minute).padStart(2, "0")}'{String(p.second).padStart(2, "0")}"
+                {p.displayRetrograde ? " Rx" : ""}
+              </Text>
+              <Text style={[styles.tdHouse, { flex: 0.55 }]} numberOfLines={1}>
+                {p.mathematicalHouse ? `C.${p.mathematicalHouse}` : "—"}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </ArcaneCard>
+      )}
+
+      {/* 3. Cúspides de Casas */}
+      {subTab === "houses" && (
+        <ArcaneCard style={styles.tableCard}>
+          {meta.unknownTime ? (
+            <View style={{ padding: 16 }}>
+              <Text style={styles.warnTitle}>Casas reservadas a hora exacta</Text>
+              <Text style={[styles.warnItem, { marginTop: 6 }]}>
+                Ingresa la hora de nacimiento para desplegar las doce casas del cielo.
+              </Text>
+            </View>
+          ) : (
+            <>
+              <View style={styles.tableHeader}>
+                <Text style={[styles.th, { flex: 0.95 }]}>Casa</Text>
+                <Text style={[styles.th, { flex: 1.2 }]}>Signo</Text>
+                <Text style={[styles.th, { flex: 1.05 }]}>Cúspide</Text>
+                <Text style={[styles.th, { flex: 0.95 }]}>Regente</Text>
+              </View>
+              {rawChart.houses.map((h) => {
+                const isAngle = h.house === 1 || h.house === 4 || h.house === 7 || h.house === 10;
+                return (
+                  <View key={h.house} style={[styles.tr, isAngle && styles.angleRow]}>
+                    <Text style={[styles.tdPrimary, { flex: 0.95 }, isAngle && { color: COLORS.goldBright }]}>
+                      {isAngle ? `${h.house} (${h.label})` : `Casa ${h.house}`}
+                    </Text>
+                    <View style={[styles.planetCell, { flex: 1.2 }]}>
+                      <AstroGlyph name={h.signKey} size={13} color={isAngle ? COLORS.goldAccent : COLORS.textSecondary} />
+                      <Text style={styles.td}>{h.signEs}</Text>
+                    </View>
+                    <Text style={[styles.mono, { flex: 1.05 }]}>{h.formatted}</Text>
+                    <Text style={[styles.td, { flex: 0.95 }]}>{h.rulerEs}</Text>
+                  </View>
+                );
+              })}
+            </>
+          )}
+        </ArcaneCard>
+      )}
+
+      {/* 4. Elementos, Modalidades y Aspectos */}
+      {subTab === "matrix" && (
+        <View style={{ gap: 12 }}>
+          <ArcaneCard style={styles.barsCard}>
+            <Text style={styles.cardSubTitle}>ALQUIMIA DE ELEMENTOS</Text>
+            {(
+              [
+                ["fire", "Fuego"],
+                ["earth", "Tierra"],
+                ["air", "Aire"],
+                ["water", "Agua"],
+              ] as [ElementKey, string][]
+            ).map(([elKey, elName]) => {
+              const count = rawChart.elementTotals[elKey];
+              const pct = Math.round((count / totalPoints) * 100);
+              return (
+                <View key={elKey} style={styles.barRow}>
+                  <Text style={[styles.barLabel, { color: ELEMENT_COLORS[elKey] }]}>{elName}</Text>
+                  <View style={styles.barTrack}>
+                    <View
+                      style={[
+                        styles.barFill,
+                        { width: `${Math.max(4, pct)}%`, backgroundColor: ELEMENT_COLORS[elKey] },
+                      ]}
+                    />
+                  </View>
+                  <Text style={styles.barVal}>
+                    {count} ({pct}%)
+                  </Text>
+                </View>
+              );
+            })}
+          </ArcaneCard>
+
+          <ArcaneCard style={styles.tableCard}>
+            <View style={styles.tableHeader}>
+              <Text style={[styles.th, { flex: 1 }]}>Elemento</Text>
+              <Text style={[styles.th, { flex: 1 }]}>Cardinal</Text>
+              <Text style={[styles.th, { flex: 1 }]}>Fijo</Text>
+              <Text style={[styles.th, { flex: 1 }]}>Mutable</Text>
+            </View>
+            {(
+              [
+                ["fire", "Fuego"],
+                ["earth", "Tierra"],
+                ["air", "Aire"],
+                ["water", "Agua"],
+              ] as [ElementKey, string][]
+            ).map(([elKey, elName]) => {
+              const row = rawChart.elementModalityMatrix[elKey];
+              return (
+                <View key={elKey} style={styles.tr}>
+                  <Text style={[styles.tdPrimary, { flex: 1, color: ELEMENT_COLORS[elKey] }]}>{elName}</Text>
+                  <Text style={[styles.td, { flex: 1 }]}>{row.cardinal.count || "—"}</Text>
+                  <Text style={[styles.td, { flex: 1 }]}>{row.fixed.count || "—"}</Text>
+                  <Text style={[styles.td, { flex: 1 }]}>{row.mutable.count || "—"}</Text>
+                </View>
+              );
+            })}
+          </ArcaneCard>
+
+          <View style={styles.filterRow}>
+            {(
+              [
+                ["all", "Todos"],
+                ["major", "Mayores"],
+                ["tense", "Tensos"],
+                ["harmonious", "Armónicos"],
+                ["conjunction", "Conjunciones"],
+              ] as const
+            ).map(([k, lbl]) => (
+              <TouchableOpacity
+                key={k}
+                onPress={() => setAspectFilter(k)}
+                style={[styles.filterPill, aspectFilter === k && styles.filterPillActive]}
+              >
+                <Text style={[styles.filterPillTxt, aspectFilter === k && styles.filterPillTxtActive]}>{lbl}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          <ArcaneCard style={styles.tableCard}>
+            <View style={styles.tableHeader}>
+              <Text style={[styles.th, { flex: 1.1 }]}>Astro 1</Text>
+              <Text style={[styles.th, { flex: 1.2 }]}>Aspecto</Text>
+              <Text style={[styles.th, { flex: 1.1 }]}>Astro 2</Text>
+              <Text style={[styles.th, { flex: 0.85 }]}>Orbe</Text>
+            </View>
+            {filteredAspects.map((a, idx) => {
+              const aspColor =
+                a.nature === "tense"
+                  ? COLORS.fire
+                  : a.nature === "harmonious"
+                  ? COLORS.water
+                  : a.nature === "conjunction"
+                  ? COLORS.goldBright
+                  : COLORS.earth;
+              return (
+                <View key={idx} style={styles.tr}>
+                  <Text style={[styles.td, { flex: 1.1 }]}>{a.point1Es}</Text>
+                  <Text style={[styles.tdPrimary, { flex: 1.2, color: aspColor }]}>{a.aspectEs}</Text>
+                  <Text style={[styles.td, { flex: 1.1 }]}>{a.point2Es}</Text>
+                  <Text style={[styles.mono, { flex: 0.85 }]}>
+                    {a.orb.toFixed(1)}° {a.movement}
+                  </Text>
+                </View>
+              );
+            })}
+          </ArcaneCard>
+        </View>
+      )}
+
+      <OrnamentalDivider />
+
+      <ArcaneCard highlighted style={styles.ctaBox}>
+        <Text style={styles.ctaTitle}>Desvelar la lectura de tu cielo</Text>
+        <Text style={styles.ctaDesc}>
+          Adéntrate en el significado de tus signos, tu ascendente, tus casas y tus aspectos.
+        </Text>
+        <TouchableOpacity style={styles.ctaBtn} onPress={() => onRequestAnalysis(undefined, "signs")} activeOpacity={0.86}>
+          <Text style={styles.ctaBtnTxt}>Explorar Interpretación →</Text>
+        </TouchableOpacity>
+      </ArcaneCard>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: { paddingBottom: 28, gap: 12 },
+  summaryCard: { padding: 15 },
+  summaryTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 8 },
+  kicker: { color: COLORS.goldAntique, fontFamily: FONTS.display, fontSize: 9.5, letterSpacing: 2.2 },
+  personName: { color: COLORS.textPrimary, fontFamily: FONTS.display, fontSize: 22, fontWeight: "700", marginTop: 2 },
+  shareBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    backgroundColor: COLORS.bgElevated,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: RADIUS.xs,
+  },
+  shareBtnTxt: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 11.5 },
+  metaLine: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 12.5, marginTop: 6 },
+  metaSubLine: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12, marginTop: 2 },
+  triadRow: { flexDirection: "row", gap: 7, marginTop: 13 },
+  triadMedallion: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    backgroundColor: "rgba(8,6,17,0.75)",
+    borderRadius: RADIUS.xs,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+  },
+  triadLabel: { color: COLORS.goldAntique, fontSize: 8.5, fontWeight: "700", letterSpacing: 1.2 },
+  triadVal: { color: COLORS.textPrimary, fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700", marginTop: 1 },
+  warnBanner: {
+    backgroundColor: COLORS.airSoft,
+    borderWidth: 1,
+    borderColor: "rgba(221,185,106,0.38)",
+    borderRadius: RADIUS.xs,
+    padding: 11,
+  },
+  warnTitle: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 12.5, fontWeight: "700", marginBottom: 3 },
+  warnItem: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 12, lineHeight: 17 },
+  segRow: {
+    flexDirection: "row",
+    backgroundColor: COLORS.bgSurface,
+    borderRadius: RADIUS.xs,
+    padding: 3,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    gap: 3,
+  },
+  segBtn: { flex: 1, paddingVertical: 8, alignItems: "center", borderRadius: 4 },
+  segBtnActive: { backgroundColor: COLORS.goldSoft, borderWidth: 1, borderColor: COLORS.borderGold },
+  segTxt: { color: COLORS.textSecondary, fontFamily: FONTS.display, fontSize: 11.5 },
+  segTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
+  wheelCard: { padding: 10, gap: 6 },
+  wheelTopBar: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 4,
+  },
+  wheelTopLbl: { color: COLORS.goldAntique, fontFamily: FONTS.display, fontSize: 11, letterSpacing: 1 },
+  miniToggle: {
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: RADIUS.xs,
+    backgroundColor: COLORS.bgInput,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+  },
+  miniToggleActive: { borderColor: COLORS.goldAccent, backgroundColor: COLORS.goldSoft },
+  miniToggleTxt: { color: COLORS.textSecondary, fontSize: 10.5 },
+  miniToggleTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
+  inspectorCard: { padding: 13, gap: 7 },
+  inspectorTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 8 },
+  inspectorLeft: { flexDirection: "row", alignItems: "center", gap: 10, flex: 1 },
+  inspectorGlyphBox: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  inspectorTitle: { color: COLORS.textPrimary, fontFamily: FONTS.display, fontSize: 14, fontWeight: "700" },
+  jumpBtn: {
+    backgroundColor: COLORS.goldAccent,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: RADIUS.xs,
+  },
+  jumpBtnTxt: { color: COLORS.bgVoid, fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700" },
+  inspectorSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12 },
+  inspectorAspects: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 12, lineHeight: 18 },
+  tableCard: { overflow: "hidden" },
+  tableHeader: {
+    flexDirection: "row",
+    backgroundColor: "rgba(6,4,12,0.55)",
+    paddingHorizontal: 11,
+    paddingVertical: 9,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+  },
+  th: { color: COLORS.goldAntique, fontSize: 9.5, fontWeight: "700", textTransform: "uppercase", letterSpacing: 1.2 },
+  tr: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 11,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "rgba(217,183,116,0.08)",
+  },
+  angleRow: { backgroundColor: "rgba(217,183,116,0.07)" },
+  planetCell: { flexDirection: "row", alignItems: "center", gap: 6 },
+  tdPrimary: { color: COLORS.textPrimary, fontFamily: FONTS.body, fontSize: 12, fontWeight: "600" },
+  td: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12 },
+  tdHouse: { color: COLORS.goldAccent, fontFamily: FONTS.body, fontSize: 11.5, fontWeight: "700" },
+  mono: { color: COLORS.textBody, fontSize: 11, fontFamily: FONTS.mono },
+  barsCard: { padding: 13, gap: 9 },
+  cardSubTitle: { color: COLORS.goldAntique, fontFamily: FONTS.display, fontSize: 10.5, letterSpacing: 1.8, marginBottom: 2 },
+  barRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  barLabel: { width: 52, fontFamily: FONTS.display, fontSize: 12, fontWeight: "700" },
+  barTrack: {
+    flex: 1,
+    height: 7,
+    backgroundColor: COLORS.bgInput,
+    borderRadius: 99,
+    overflow: "hidden",
+    borderWidth: 1,
+    borderColor: "rgba(217,183,116,0.14)",
+  },
+  barFill: { height: "100%", borderRadius: 99 },
+  barVal: { width: 58, color: COLORS.textSecondary, fontSize: 11, textAlign: "right" },
+  filterRow: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  filterPill: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: RADIUS.xs,
+    backgroundColor: COLORS.bgSurface,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+  },
+  filterPillActive: { borderColor: COLORS.goldAccent, backgroundColor: COLORS.goldSoft },
+  filterPillTxt: { color: COLORS.textSecondary, fontFamily: FONTS.display, fontSize: 11 },
+  filterPillTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
+  ctaBox: { padding: 16, alignItems: "center", gap: 6 },
+  ctaTitle: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 15.5, fontWeight: "700" },
+  ctaDesc: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12.5, textAlign: "center", marginBottom: 6 },
+  ctaBtn: {
+    width: "100%",
+    backgroundColor: COLORS.goldAccent,
+    paddingVertical: 13,
+    borderRadius: RADIUS.xs,
+    alignItems: "center",
+  },
+  ctaBtnTxt: { color: COLORS.bgVoid, fontFamily: FONTS.display, fontSize: 14, fontWeight: "700", letterSpacing: 0.8 },
+});

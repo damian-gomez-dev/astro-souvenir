@@ -1,0 +1,265 @@
+{
+  "planet": "moon",
+  "planet_es": "Luna",
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Manual de Interpretación de la Carta Natal",
+    "chapter": "Luna en los signos"
+  },
+  "signs": {
+    "aries": {
+      "title": "Luna en Aries",
+      "summary": "Quien tiene la Luna en Aries tiende a responder de forma frontal, competitiva, enérgica e impaciente ante lo que vive, canalizando su impulso emocional en una sola dirección. Su sensación de bienestar y resguardo afectivo depende en gran medida de poder reafirmar su propia voluntad e iniciativa frente al entorno.\n\nEn su fuero íntimo, se concibe como una persona resuelta, volcada a la acción y abierta a emprender vivencias nuevas. No obstante, esa misma disposición combativa e impulsiva puede convertirse en un obstáculo a la hora de alcanzar la calma y la estabilidad emocional que necesita.",
+      "keywords": [
+        "autoafirmación",
+        "impaciencia",
+        "competitividad",
+        "iniciativa",
+        "vigor emocional"
+      ],
+      "light": [
+        "Capacidad de respuesta directa, decidida y llena de vitalidad",
+        "Inclinación natural hacia la acción y la apertura a nuevas experiencias",
+        "Fuerte seguridad interior basada en la propia afirmación"
+      ],
+      "shadow": [
+        "Impaciencia y reacciones agresivas o impulsivas ante los estímulos",
+        "Actitud combativa que dificulta alcanzar una verdadera seguridad emocional"
+      ],
+      "pdf_page": 33
+    },
+    "taurus": {
+      "title": "Luna en Tauro",
+      "summary": "Con la Luna en Tauro, las reacciones ante las distintas vivencias se producen con lentitud, conservando la serenidad, la firmeza y el equilibrio frente a las presiones del exterior. El mundo afectivo se nutre a través de la calma, la paciencia y el contacto cercano con la naturaleza, en sintonía con las percepciones corporales, el sentido del tacto y el disfrute pausado del presente.\n\nEn su interior existe una fuerte resistencia al cambio y una tendencia a sostener costumbres arraigadas durante largos períodos. Aunque esto brinda constancia, también puede derivar en obstinación o indolencia, y tanto el apego desmedido a lo material como el afán de control y resguardo pueden terminar bloqueando la libre expresión de sus sentimientos.",
+      "keywords": [
+        "estabilidad",
+        "aplomo",
+        "sensualidad",
+        "hábitos",
+        "posesividad"
+      ],
+      "light": [
+        "Aplomo y estabilidad emocional frente a las exigencias externas",
+        "Disfrute sereno de la quietud, la naturaleza y los placeres físicos del presente",
+        "Capacidad de esperar con paciencia y mantener la calma interior"
+      ],
+      "shadow": [
+        "Terquedad y pereza derivadas de sostener hábitos rígidos y resistirse al cambio",
+        "Apego excesivo a las posesiones y afán de control que frenan el flujo emocional"
+      ],
+      "pdf_page": 34
+    },
+    "gemini": {
+      "title": "Luna en Géminis",
+      "summary": "La Luna en Géminis responde con agilidad, lucidez y versatilidad, impulsada por una curiosidad constante. Su estabilidad afectiva se apoya en la estimulación intelectual múltiple y en la posibilidad de participar simultáneamente en diversas ocupaciones, valiéndose del pensamiento y de la capacidad de asociar ideas para ajustarse a las transformaciones.\n\nEsta posición favorece un vínculo fluido con la propia interioridad, aunque requiere poner en palabras lo que siente para experimentarlo plenamente. El principal escollo aparece cuando reparte su caudal emocional en demasiados frentes a la vez, lo que debilita su sensación de arraigo y seguridad.",
+      "keywords": [
+        "curiosidad",
+        "versatilidad",
+        "comunicación emocional",
+        "adaptabilidad mental",
+        "dispersión"
+      ],
+      "light": [
+        "Respuesta rápida, perceptiva y curiosa ante el entorno",
+        "Adaptación ágil a los cambios mediante el intelecto y la asociación de ideas",
+        "Buena conexión comunicativa con el mundo interno al verbalizar lo que siente"
+      ],
+      "shadow": [
+        "Dispersión de la energía emocional en demasiadas direcciones simultáneas",
+        "Inestabilidad en la sensación de seguridad por la constante necesidad de múltiples estímulos"
+      ],
+      "pdf_page": 34
+    },
+    "cancer": {
+      "title": "Luna en Cáncer",
+      "summary": "Quien posee la Luna en Cáncer reacciona desde una profunda delicadeza afectiva —que en ocasiones roza la susceptibilidad extrema— y con un marcado instinto de cuidado y amparo, tanto propio como hacia su entorno. Encuentra bienestar emocional en el intercambio de afecto y sostén mutuo, contando además con un instinto certero para percibir el momento adecuado y captar matices intuitivos e impresiones sutiles.\n\nAl mismo tiempo, su extrema receptividad frente a los estados de ánimo y respuestas ajenas lo vuelve muy vulnerable a sus propias fluctuaciones anímicas. Puede encerrarse en una defensa excesiva de su intimidad y guardar vivas huellas afectivas del pasado que condicionan su manera de encarar el presente.",
+      "keywords": [
+        "sensibilidad",
+        "protección",
+        "nutrición emocional",
+        "intuición",
+        "memoria afectiva"
+      ],
+      "light": [
+        "Instinto natural para nutrir, cuidar y recibir sostén afectivo",
+        "Finura intuitiva para captar sutilezas emocionales y el momento oportuno",
+        "Espíritu protector y receptivo hacia las necesidades propias y ajenas"
+      ],
+      "shadow": [
+        "Hipersensibilidad y vulnerabilidad frente a los propios altibajos y los humores ajenos",
+        "Autoprotección excesiva y apego a recuerdos emocionales del pasado que tiñen el presente"
+      ],
+      "pdf_page": 34
+    },
+    "leo": {
+      "title": "Luna en Leo",
+      "summary": "En Leo, la Luna responde al mundo con afectuosidad, desprendimiento y un notable fervor vital. Su equilibrio interior se sustenta en la autoestima y la dignidad personal, desde donde irradia impulso creador capaz de animar, respaldar e inspirar a quienes la rodean. Su manera de integrarse a la vida suele tener un tono expresivo y escénico, generando escenarios renovados y entreteniendo a su entorno.\n\nDetrás de cada gesto habita una percepción de sí misma firme e ingeniosa, acompañada con frecuencia por una franqueza casi infantil. Sin embargo, el orgullo constante y el ímpetu por expandirse y sobresalir pueden entorpecer su capacidad de escucha y apertura receptiva.",
+      "keywords": [
+        "calidez",
+        "orgullo",
+        "creatividad",
+        "entusiasmo",
+        "expresividad"
+      ],
+      "light": [
+        "Reacción cálida, generosa y entusiasta que alienta y apoya a los demás",
+        "Fuerte confianza interior y autoimagen creativa presente en sus actos",
+        "Espontaneidad expresiva que aporta alegría y dinamismo al entorno"
+      ],
+      "shadow": [
+        "Orgullo constante que puede interferir en la receptividad emocional",
+        "Deseo desmedido de expansión o protagonismo teatral frente a lo que ocurre"
+      ],
+      "pdf_page": 34
+    },
+    "virgo": {
+      "title": "Luna en Virgo",
+      "summary": "La Luna en Virgo procesa los estímulos con sentido práctico y espíritu examinador, buscando el orden en el ambiente inmediato como condición indispensable para su sosiego. Tiende a refinar y depurar sus propias respuestas afectivas para manifestarlas con mayor precisión, encontrando estabilidad al observar metódicamente tanto la realidad material como sus estados internos con miras a un perfeccionamiento tangible.\n\nBrindar asistencia y percibirse como alguien útil fortalece la valoración personal y contrarresta una inclinación natural a la autocrítica, la inseguridad y el remordimiento. No obstante, el afán constante de diseccionar racionalmente lo que siente puede terminar frenando la espontaneidad de su respuesta emocional.",
+      "keywords": [
+        "practicidad",
+        "análisis",
+        "orden",
+        "servicio",
+        "autocrítica"
+      ],
+      "light": [
+        "Adaptación práctica y trabajo constante por mejoras concretas",
+        "Actitud servicial y útil que refuerza una imagen positiva de sí mismo",
+        "Capacidad de refinar las respuestas emocionales y mantener el orden"
+      ],
+      "shadow": [
+        "Tendencia innata a la culpa y a dudar de la propia valía",
+        "Exceso de análisis racional que inhibe la vivencia espontánea de las emociones"
+      ],
+      "pdf_page": 34
+    },
+    "libra": {
+      "title": "Luna en Libra",
+      "summary": "Con la Luna en Libra, las vivencias se reciben con ecuanimidad y un acusado criterio de justicia, anteponiendo la reflexión al impulso para ponderar todos los ángulos de cada circunstancia. La serenidad afectiva requiere conciliar extremos y sostener la concordia, por lo que muestra una disposición continua a agradar y a tomar en cuenta la perspectiva ajena.\n\nEl resguardo emocional se experimenta principalmente dentro de vínculos cercanos y comprometidos, mientras que la soledad prolongada suele generarle malestar. Sin embargo, esa deliberación constante puede derivar en vacilación, y el empeño por conservar invariablemente la cortesía puede coartar la naturalidad afectiva e impedir una cercanía auténtica.",
+      "keywords": [
+        "imparcialidad",
+        "armonía",
+        "reflexión",
+        "vínculos íntimos",
+        "indecisión"
+      ],
+      "light": [
+        "Respuesta objetiva y guiada por un sólido sentido de la justicia",
+        "Disposición conciliadora para considerar otros puntos de vista y armonizar opuestos",
+        "Capacidad de construir bienestar emocional en relaciones íntimas comprometidas"
+      ],
+      "shadow": [
+        "Indecisión al sopesar en exceso cada faceta antes de actuar o sentir",
+        "Necesidad de mostrarse siempre amable que bloquea la espontaneidad y la intimidad real",
+        "Incomodidad persistente frente a períodos prolongados de soledad"
+      ],
+      "pdf_page": 34
+    },
+    "scorpio": {
+      "title": "Luna en Escorpio",
+      "summary": "La Luna en Escorpio responde con vehemencia y hondura, manteniendo bajo estricta contención una enorme carga afectiva. Su mundo interior atraviesa estados complejos y agitados que inciden directamente en la percepción de sí misma: su confianza puede tambalear ante afectos sombríos o, por el contrario, fortalecerse gracias a una voluntad apasionada. La discreción junto con la intensidad de lo que siente proyectan un aura enigmática y magnética.\n\nImpulsada por el afán de ir más allá de la superficie, logra descifrar las intenciones ocultas de las situaciones, aunque también corre el riesgo de proyectar sospechas oscuras sobre los demás. Se alimenta de intercambios afectivos cargados de intensidad, pero el miedo a exponerse o a perder el dominio propio puede empujarla a reprimir sus emociones.",
+      "keywords": [
+        "intensidad",
+        "autocontrol",
+        "profundidad",
+        "magnetismo",
+        "represión emocional"
+      ],
+      "light": [
+        "Pasión y determinación profunda que sostienen la seguridad interior",
+        "Agudeza para calar hondo en las experiencias y comprender motivaciones ocultas",
+        "Capacidad de dar y recibir una intensa energía emocional con carisma y reserva"
+      ],
+      "shadow": [
+        "Emociones turbulentas o negativas que minan la autoimagen y la estabilidad",
+        "Tendencia a atribuir intenciones terribles o suspicaces a los demás",
+        "Miedo a la vulnerabilidad y a perder el control que conduce a la represión afectiva"
+      ],
+      "pdf_page": 35
+    },
+    "sagittarius": {
+      "title": "Luna en Sagitario",
+      "summary": "Con la Luna en Sagitario, las reacciones brotan con ímpetu entusiasta e idealista, siempre ancladas en una visión filosófica y un sistema de convicciones personales. El contento íntimo surge al perseguir o difundir esos principios y al progresar hacia metas definidas, apoyado en un impulso inconsciente a indagar sentidos profundos desde una postura naturalmente abierta, confiada y tolerante.\n\nHalla verdadero bienestar en la exploración, los desplazamientos y el contacto con espacios abiertos, valorando por encima de todo la vivencia de libertad. No obstante, aferrarse emocionalmente a las propias verdades puede deslizarse hacia la ingenuidad, la soberbia, la intransigencia o un tono doctrinario y altivo.",
+      "keywords": [
+        "idealismo",
+        "libertad",
+        "optimismo",
+        "búsqueda de sentido",
+        "dogmatismo"
+      ],
+      "light": [
+        "Entusiasmo idealista y actitud naturalmente abierta, tolerante y optimista",
+        "Impulso genuino por explorar, viajar, disfrutar del aire libre y buscar significados",
+        "Plenitud interior al avanzar hacia metas coherentes con sus convicciones"
+      ],
+      "shadow": [
+        "Credulidad o apego acrítico a convicciones guiadas por la emoción",
+        "Riesgo de caer en la arrogancia, el fanatismo o una actitud sermoneadora"
+      ],
+      "pdf_page": 35
+    },
+    "capricorn": {
+      "title": "Luna en Capricornio",
+      "summary": "La Luna en Capricornio responde ante la vida con firmeza, contención y una marcada voluntad, aunque en ocasiones aflora de forma automática un severo negativismo. Para sentirse resguardada y avanzar hacia sus propósitos requiere ejercer dominio sobre su entorno y las personas cercanas, siendo capaz de postergar deseos propios con tal de responder a sus obligaciones.\n\nSus reacciones son medidas y prudentes, proyectando una energía resuelta que transmite autoridad. Se desenvuelve con soltura asumiendo funciones de sostén, resguardo y conducción de las circunstancias; sin embargo, el apremio emocional por ocupar posiciones de mando o supremacía puede restringir su apertura a la cercanía afectiva y al cuidado mutuo.",
+      "keywords": [
+        "autocontrol",
+        "determinación",
+        "autoridad",
+        "deber",
+        "contención afectiva"
+      ],
+      "light": [
+        "Firmeza, prudencia y determinación constante para alcanzar objetivos",
+        "Disposición natural para proteger, proveer y asumir la conducción de situaciones",
+        "Sentido del deber capaz de priorizar responsabilidades sobre apetencias inmediatas"
+      ],
+      "shadow": [
+        "Tendencia automática hacia un riguroso negativismo y afán excesivo de control",
+        "Prioridad dada a la autoridad o la supremacía que limita la intimidad y la nutrición emocional"
+      ],
+      "pdf_page": 35
+    },
+    "aquarius": {
+      "title": "Luna en Acuario",
+      "summary": "Quien tiene la Luna en Acuario reacciona de forma imprevisible, original y con una notable distancia objetiva. Su sensación de amparo interior exige plena autonomía para pensar, manifestarse y crear novedades, combinando un marcado sello personal con inquietudes humanitarias y conciencia colectiva. Paradójicamente, el intercambio grupal y social le resulta indispensable para centrarse y sentirse bien consigo mismo.\n\nSu manera de cuidar consiste en estimular la emancipación ajena, y percibe respaldo cuando se respeta íntegramente su propia independencia. No obstante, ese apego a la autonomía afectiva puede generar desconexión respecto de sus emociones genuinas y cierta frialdad frente a la susceptibilidad de quienes lo rodean.",
+      "keywords": [
+        "independencia",
+        "objetividad",
+        "altruismo",
+        "innovación",
+        "desapego"
+      ],
+      "light": [
+        "Espíritu libre, original y con una objetividad serena ante las circunstancias",
+        "Conciencia social y actitud altruista que nutre alentando la libertad ajena",
+        "Bienestar emocional encontrado en la interacción social y la libre expresión"
+      ],
+      "shadow": [
+        "Reacciones impredecibles o excéntricas desde el desapego emocional",
+        "Desconexión de los propios sentimientos e indiferencia hacia la sensibilidad ajena"
+      ],
+      "pdf_page": 35
+    },
+    "pisces": {
+      "title": "Luna en Piscis",
+      "summary": "Con la Luna en Piscis, la respuesta ante el entorno se tiñe de compasión, empatía, idealismo y extrema permeabilidad, alternando la apertura afectiva con el impulso a evadirse. La ensoñación libre y sin rumbo fijo cumple una función apaciguadora, y su seguridad íntima depende de experimentar comunión con la totalidad y el universo. Cuida a quienes la rodean desde una empatía sanadora, encontrando amparo al entregarse a causas humanas o ideales espirituales.\n\nAl mismo tiempo, la percepción emocional de la propia identidad resulta difusa, lo que a menudo entorpece el conocimiento de sí misma y la autoconfianza. Se adapta con suavidad a los cambios continuos y halla plenitud al soltar el control, trascendiendo el ego personal y sus temores.",
+      "keywords": [
+        "empatía",
+        "compasión",
+        "idealismo",
+        "vulnerabilidad",
+        "entrega"
+      ],
+      "light": [
+        "Compasión curativa, empatía profunda y vocación de servicio espiritual o humano",
+        "Fluidez natural para acompañar situaciones cambiantes sin rigidez",
+        "Plenitud alcanzada mediante la entrega y la trascendencia de los miedos personales"
+      ],
+      "shadow": [
+        "Tendencia a la evasión y vulnerabilidad frente a las impresiones emocionales",
+        "Percepción difusa del propio yo que dificulta la autocomprensión y la confianza personal"
+      ],
+      "pdf_page": 35
+    }
+  }
+}

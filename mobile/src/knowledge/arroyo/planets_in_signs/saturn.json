@@ -1,0 +1,271 @@
+{
+  "planet": "saturn",
+  "planet_es": "Saturno",
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Manual de Interpretación de la Carta Natal",
+    "chapter": "Saturno en los signos"
+  },
+  "signs": {
+    "aries": {
+      "title": "Saturno en Aries",
+      "summary": "La persona busca afirmar y resguardar su identidad mediante un impulso vigoroso dirigido hacia experiencias nuevas. Canaliza su esfuerzo de manera dinámica para liberar energía en una sola dirección, fortaleciendo su carácter a través del cultivo de la valentía y la audacia.\n\nSiente una fuerte motivación por alcanzar resultados concretos mediante acciones competitivas y combativas, donde actuar con independencia resulta esencial para lograr sus metas. Sin embargo, puede encontrar trabas al asumir responsabilidades debido a posturas infantiles o egocéntricas, o bien ver restringida su libertad de acción por el miedo y una cautela desmedida.",
+      "keywords": [
+        "empuje enérgico",
+        "coraje",
+        "autonomía",
+        "competitividad",
+        "cautela"
+      ],
+      "light": [
+        "Cultiva la valentía y la audacia para abrirse a experiencias nuevas.",
+        "Canaliza su esfuerzo de forma dinámica y enfocada hacia logros tangibles.",
+        "Actúa con independencia para conquistar sus objetivos."
+      ],
+      "shadow": [
+        "Actitudes infantiles o egocéntricas que obstaculizan la aceptación de responsabilidades.",
+        "Miedo y prudencia excesiva que frenan su libertad de acción.",
+        "Tendencia a imponerse mediante acciones agresivas y competitivas."
+      ],
+      "pdf_page": 46
+    },
+    "taurus": {
+      "title": "Saturno en Tauro",
+      "summary": "La persona procura consolidar y proteger su identidad a través de una productividad constante, la adquisición de bienes y la confianza en sus propios recursos materiales. Su sentido de integridad y resguardo se apoya en la estabilidad, la lealtad y la fiabilidad, además de poseer la capacidad de sostener un esfuerzo dedicado para cultivar una honda apreciación por el arte, la belleza, la naturaleza y las sensaciones físicas.\n\nAsimismo, siente la necesidad de enfocarse en valores fundamentales —con frecuencia tradicionales— para obtener aceptación social. No obstante, sus realizaciones pueden verse frenadas por la pereza, y su afán por poseer y consolidar puede estancar su flujo energético, volviéndola sumamente terca, conservadora, rígida y temerosa de perder el control.",
+      "keywords": [
+        "productividad",
+        "recursos propios",
+        "estabilidad",
+        "terquedad",
+        "valores tradicionales"
+      ],
+      "light": [
+        "Construye seguridad e integridad mediante la lealtad, la estabilidad y la confianza en sus recursos.",
+        "Sostiene un esfuerzo aplicado para valorar con profundidad el arte, la belleza, la naturaleza y lo sensorial.",
+        "Mantiene una productividad firme centrada en valores sólidos."
+      ],
+      "shadow": [
+        "La pereza puede obstaculizar la concreción de sus logros.",
+        "Apego excesivo a poseer y consolidar que bloquea el flujo de su energía.",
+        "Terquedad, inflexibilidad, conservadurismo y temor a perder el control."
+      ],
+      "pdf_page": 46
+    },
+    "gemini": {
+      "title": "Saturno en Géminis",
+      "summary": "La persona intenta afirmar y preservar su identidad apoyándose en su agudeza perceptiva y en el dominio de los hechos. La necesidad de confiar en sus propias facultades intelectuales la lleva a reorganizar continuamente sus procesos de pensamiento, experimentando además el impulso de intelectualizar y defender verbalmente su estructura e integridad personal.\n\nPara alcanzar equilibrio, requiere centrarse en expresar sus ideas de forma coherente y disciplinada, así como pensar con objetividad. En el plano de las dificultades, el deseo de contar con estímulos mentales variados puede interferir con la aceptación de deberes y responsabilidades, mientras que el escepticismo o unos intereses restringidos sin necesidad pueden entorpecer su capacidad de aprender y experimentar de modo razonable.",
+      "keywords": [
+        "capacidad perceptiva",
+        "reestructuración mental",
+        "objetividad",
+        "escepticismo",
+        "expresión coherente"
+      ],
+      "light": [
+        "Desarrolla un pensamiento objetivo y una expresión disciplinada y coherente de sus ideas.",
+        "Reestructura de forma constante sus procesos mentales para sostenerse en sus propios recursos.",
+        "Domina los hechos y defiende con claridad su integridad intelectual."
+      ],
+      "shadow": [
+        "Búsqueda de estímulos mentales diversos que bloquea el cumplimiento de deberes y responsabilidades.",
+        "Actitudes escépticas o intereses innecesariamente limitados que frenan el aprendizaje.",
+        "Tendencia a intelectualizar en exceso para resguardar su propia estructura."
+      ],
+      "pdf_page": 46
+    },
+    "cancer": {
+      "title": "Saturno en Cáncer",
+      "summary": "La persona busca establecer y preservar su yo mediante vivencias de profunda nutrición afectiva y el esclarecimiento de sus raíces e influencias familiares. Reconocer sus propias emociones y manifestarlas con claridad resulta fundamental para ella, aunque con frecuencia le suponga una gran dificultad.\n\nSe esfuerza por superar el temor hacia su propia sensibilidad y vulnerabilidad, sintiendo a la vez un fuerte impulso de autoprotección para sentirse segura y resguardada. Cuando reprime en exceso su mundo emocional, corre el riesgo de caer en la rigidez y en una sensación de vacío interior.",
+      "keywords": [
+        "raíces familiares",
+        "nutrición emocional",
+        "autoprotección",
+        "vulnerabilidad",
+        "represión"
+      ],
+      "light": [
+        "Clarifica sus orígenes e influencias familiares para afianzar una base nutritiva.",
+        "Trabaja por aceptar y expresar sus emociones de una manera definida.",
+        "Se esfuerza por vencer el miedo a su sensibilidad y vulnerabilidad."
+      ],
+      "shadow": [
+        "Fuerte impulso defensivo de autoprotección que dificulta abrirse en lo afectivo.",
+        "Represión emocional excesiva que conduce a la rigidez y a una sensación de vacío."
+      ],
+      "pdf_page": 47
+    },
+    "leo": {
+      "title": "Saturno en Leo",
+      "summary": "La persona busca afirmar y resguardar su identidad a través de la actividad creativa, la autoexpresión y un afecto leal y disciplinado. Para sentirse segura necesita enfocarse en su propia individualidad, aprendiendo a confiar en la sintonía interior de su alma y en sus intereses más sinceros y profundos.\n\nEl temor y la desconfianza respecto a su bondad y valía innata pueden obstaculizar tanto su seguridad personal como su capacidad de expresarse. Asimismo, el orgullo y el anhelo de reconocimiento influyen en su disposición para asumir deberes y responsabilidades; cuando logra afrontarlos con creatividad, puede experimentar una profunda felicidad.",
+      "keywords": [
+        "autoexpresión",
+        "creatividad",
+        "afecto leal",
+        "orgullo",
+        "individualidad"
+      ],
+      "light": [
+        "Se expresa creativamente y ofrece un afecto leal y disciplinado.",
+        "Confía en su individualidad, su sintonía interior y sus intereses más genuinos.",
+        "Asume deberes y responsabilidades de forma creativa, hallando una honda felicidad."
+      ],
+      "shadow": [
+        "Miedo y falta de confianza en su propia bondad y valores innatos que frenan la autoexpresión.",
+        "Orgullo y deseo de reconocimiento que condicionan su aceptación de responsabilidades."
+      ],
+      "pdf_page": 47
+    },
+    "virgo": {
+      "title": "Saturno en Virgo",
+      "summary": "La persona intenta establecer y preservar su yo mediante sus facultades analíticas, el cumplimiento de sus deberes y la ayuda práctica a quienes la necesitan. Canaliza su disciplina y capacidad organizativa hacia el dominio de los detalles y el perfeccionamiento técnico, obteniendo de ello una honda satisfacción.\n\nConcentrar sus esfuerzos en trabajar con eficiencia la conduce a una verdadera realización, mientras que confiar en su espíritu de servicio y en su destreza técnica le permite consolidar un lugar seguro en el mundo y cultivar una humildad auténtica. Por el contrario, dudar de su capacidad para operar eficazmente en el plano físico puede generarle temores y dudas sobre sí misma.",
+      "keywords": [
+        "análisis",
+        "disciplina técnica",
+        "servicio",
+        "eficiencia",
+        "humildad"
+      ],
+      "light": [
+        "Dirige su disciplina organizativa a dominar los detalles y perfeccionar sus habilidades.",
+        "Logra realización y un lugar seguro mediante el trabajo eficiente y el espíritu de servicio.",
+        "Desarrolla una humildad verdadera apoyada en su capacidad técnica."
+      ],
+      "shadow": [
+        "Falta de confianza en su capacidad para trabajar eficazmente con el mundo físico.",
+        "Temores y dudas sobre sí misma respecto a su desempeño práctico."
+      ],
+      "pdf_page": 47
+    },
+    "libra": {
+      "title": "Saturno en Libra",
+      "summary": "La persona busca afirmar y preservar su identidad a través de su capacidad para relacionarse con los demás de manera justa y responsable. Organiza de forma consciente sus proyectos, vínculos y estructuras bajo principios de equilibrio y armonía, dedicando un esfuerzo disciplinado a sostener sus relaciones y valorando compromisos, promesas y deberes, lo cual le aporta una profunda satisfacción.\n\nSu tacto y sentido de imparcialidad suelen granjearle la aprobación social. Sin embargo, el temor a comprometerse en un vínculo cercano puede impedirle realizarse y gozar de una intimidad plena, mientras que el deseo de agradar a los otros puede llevarla a aceptar tareas desagradables.",
+      "keywords": [
+        "equilibrio",
+        "compromiso",
+        "justicia",
+        "relaciones",
+        "tacto"
+      ],
+      "light": [
+        "Estructura sus relaciones y proyectos sobre principios de armonía, equilibrio y responsabilidad.",
+        "Dedica un esfuerzo disciplinado a cuidar sus vínculos y honrar promesas y deberes.",
+        "Obtiene aprobación social gracias a su tacto e imparcialidad."
+      ],
+      "shadow": [
+        "Miedo a comprometerse en una relación íntima que impide la plenitud afectiva.",
+        "Deseo de complacer a los demás que lleva a aceptar tareas desagradables."
+      ],
+      "pdf_page": 47
+    },
+    "scorpio": {
+      "title": "Saturno en Escorpio",
+      "summary": "La persona procura consolidar y proteger su identidad mediante el control de pasiones intensas y de otras reservas de energía. Orienta un esfuerzo disciplinado hacia la transformación integral, la eliminación de todo lo superfluo y, con frecuencia, hacia una significativa labor de reforma.\n\nNo obstante, experimenta un fuerte impulso por defender su estructura emocional, lo que puede debilitar sus metas o bloquear sus vínculos íntimos, y su necesidad obsesiva de apoyarse solo en sus propios recursos puede dificultarle alcanzar logros más amplios. Asimismo, el temor a expresar o compartir emociones intensas puede conducirla a la rigidez, a congelar el flujo de sus sentimientos y a carecer de una satisfacción profunda en la vida.",
+      "keywords": [
+        "autocontrol",
+        "transformación",
+        "intensidad emocional",
+        "autosuficiencia",
+        "rigidez"
+      ],
+      "light": [
+        "Canaliza su esfuerzo disciplinado hacia la transformación total y la eliminación de lo innecesario.",
+        "Lleva adelante importantes tareas de reforma movilizando profundas reservas de energía.",
+        "Controla y dirige pasiones poderosas con determinación."
+      ],
+      "shadow": [
+        "Defensa rígida de su estructura emocional y autosuficiencia obsesiva que traban la intimidad y logros mayores.",
+        "Miedo a expresar o compartir sentimientos intensos que congela el flujo afectivo.",
+        "Rigidez interior y ausencia de una profunda satisfacción vital."
+      ],
+      "pdf_page": 47
+    },
+    "sagittarius": {
+      "title": "Saturno en Sagitario",
+      "summary": "La persona intenta establecer y preservar su yo mediante convicciones firmes y aspiraciones dirigidas hacia metas lejanas. Consagra su esfuerzo a la indagación filosófica y a la clara definición de sus ideales, lo que le brinda una sensación de seguridad y satisfacción.\n\nRequiere una sólida disciplina mental y un enfoque sistemático de sus objetivos, ya que suele organizarse sobre la marcha modificando de continuo sus planes y estructuras para adaptarse a cada situación, además de aceptar de forma expansiva más deberes y responsabilidades de los que puede asumir. Siente también un fuerte impulso por lograr aprobación social para sus creencias, y tanto el miedo como las actitudes sumamente tradicionales pueden obstaculizar su búsqueda libre de la verdad.",
+      "keywords": [
+        "convicciones",
+        "disciplina mental",
+        "búsqueda filosófica",
+        "sistematicidad",
+        "tradicionalismo"
+      ],
+      "light": [
+        "Define con claridad sus ideales y se dedica a la búsqueda filosófica para encontrar seguridad.",
+        "Proyecta sus aspiraciones hacia objetivos amplios y lejanos.",
+        "Adopta un enfoque sistemático y disciplina mental para encauzar sus metas."
+      ],
+      "shadow": [
+        "Asume de forma expansiva más responsabilidades y deberes de los que logra sostener.",
+        "Falta de una estructura estable al organizarse sobre la marcha.",
+        "Actitudes muy tradicionales, miedo o búsqueda de aprobación social que frenan la búsqueda libre de la verdad."
+      ],
+      "pdf_page": 48
+    },
+    "capricorn": {
+      "title": "Saturno en Capricornio",
+      "summary": "La persona busca establecer y preservar su identidad mediante la realización de sus ambiciones, el ejercicio de la autoridad y la consolidación de su posición social. Dirige un esfuerzo firme y disciplinado a planificar el cumplimiento de sus deberes, impulsada por una necesidad profundamente arraigada de mostrarse digna de confianza y valerse por sus propios recursos.\n\nDefiende su estructura e integridad a través de la determinación, el trabajo arduo, el conservadurismo y una conducta cautelosa. Sin embargo, una capacidad organizativa desarrollada en exceso puede llevarla a intentar controlar todas las situaciones con demasiado rigor, mientras que un temor desmedido a la desaprobación puede dificultar el logro de sus objetivos.",
+      "keywords": [
+        "ambición",
+        "autoridad",
+        "planificación",
+        "fiabilidad",
+        "conservadurismo"
+      ],
+      "light": [
+        "Planifica con disciplina firme y metódica el cumplimiento de sus responsabilidades.",
+        "Sostiene su integridad mediante la determinación, el trabajo duro y la confianza en sus recursos.",
+        "Construye autoridad, posición social y una presencia digna de confianza."
+      ],
+      "shadow": [
+        "Exceso de organización que deriva en un intento de controlar con demasiado rigor cada situación.",
+        "Temor excesivo a la desaprobación que obstaculiza el cumplimiento de sus metas.",
+        "Rigidez conservadora y conducta excesivamente cautelosa."
+      ],
+      "pdf_page": 48
+    },
+    "aquarius": {
+      "title": "Saturno en Acuario",
+      "summary": "La persona procura afirmar y resguardar su identidad a través de capacidades mentales disciplinadas, un conocimiento claramente delimitado y el compromiso con metas sociales o futuristas. Posee una destacada aptitud para organizar grupos de personas o sistemas conceptuales, dedicando esfuerzos a conservar un círculo de amistades valiosas y encauzando con frecuencia esa energía grupal hacia logros concretos.\n\nNo obstante, su inclinación por la excentricidad y el extremismo puede poner en riesgo las oportunidades de alcanzar resultados tangibles, y cierta rigidez mental o falta de seguridad pueden restringir su autoexpresión libre e independiente. Requiere de la interacción social para estabilizar su propósito vital y superar el temor a la desaprobación.",
+      "keywords": [
+        "disciplina mental",
+        "objetivos sociales",
+        "organización grupal",
+        "excentricidad",
+        "independencia"
+      ],
+      "light": [
+        "Organiza con destreza tanto grupos humanos como conceptos hacia logros concretos.",
+        "Sostiene amistades significativas y se compromete con propósitos sociales o futuristas.",
+        "Estabiliza su objetivo de vida mediante el intercambio social."
+      ],
+      "shadow": [
+        "Necesidad de excentricidad y extremismo que compromete la obtención de logros tangibles.",
+        "Rigidez mental o inseguridad que dificultan la autoexpresión libre e independiente.",
+        "Miedo a la desaprobación que requiere ser vencido en el contacto social."
+      ],
+      "pdf_page": 48
+    },
+    "pisces": {
+      "title": "Saturno en Piscis",
+      "summary": "La persona intenta establecer y preservar su yo trascendiendo los límites de su personalidad, mediante la unión con otro ser, un grupo o un ideal superior. Manifiesta su compasión sanadora y su empatía a través de un esfuerzo disciplinado, disolviendo la rigidez al empeñarse en la entrega.\n\nPara sentirse segura y estable, necesita expresar su sensibilidad y sus emociones, controlar la tendencia al escapismo y apoyarse en sus propios recursos espirituales para transformar su visión elevada y sus anhelos en algo práctico. Por el contrario, el deseo de huir de la realidad puede retrasar o entorpecer la aceptación de sus deberes, mientras que una timidez excesiva o el conservadurismo pueden trabar la materialización de sus visiones trascendentes.",
+      "keywords": [
+        "trascendencia",
+        "compasión",
+        "escapismo",
+        "sensibilidad",
+        "espiritualidad práctica"
+      ],
+      "light": [
+        "Expresa su compasión sanadora y empatía mediante un esfuerzo disciplinado y entrega.",
+        "Disuelve su rigidez conectándose con ideales elevados y con sus recursos espirituales.",
+        "Convierte sus anhelos y visiones superiores en realizaciones prácticas."
+      ],
+      "shadow": [
+        "Anhelo de evadir la realidad que retrasa o dificulta la aceptación de deberes y responsabilidades.",
+        "Timidez excesiva o conservadurismo que obstaculizan la realización de sus visiones.",
+        "Falta de estabilidad cuando no logra expresar su sensibilidad ni controlar el escapismo."
+      ],
+      "pdf_page": 48
+    }
+  }
+}

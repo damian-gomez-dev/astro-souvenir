@@ -1,0 +1,266 @@
+{
+  "planet": "mars",
+  "planet_es": "Marte",
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Manual de Interpretación de la Carta Natal",
+    "chapter": "Marte en los signos"
+  },
+  "signs": {
+    "aries": {
+      "title": "Marte en Aries",
+      "summary": "Quien posee Marte en Aries tiende a afirmarse con franqueza, competitividad e impaciencia, canalizando su energía en una sola dirección para lanzarse hacia vivencias inéditas. Su forma de actuar se distingue por la iniciativa, la firmeza de voluntad, la inquietud y una captación intuitiva de lo fundamental, lo que le otorga talento para poner en marcha proyectos nuevos, aunque acompañado en ocasiones de una ingenuidad instintiva.\n\nSu empuje tenaz apunta directamente a concretar lo que anhela y a encarar de frente cualquier dificultad, si bien la precipitación puede malograr sus resultados. En el plano corporal y erótico, manifiesta su vitalidad y su deseo con ímpetu, vigor y seguridad.",
+      "keywords": [
+        "iniciativa directa",
+        "competitividad",
+        "impaciencia",
+        "fuerza de voluntad",
+        "impulsividad",
+        "captación intuitiva"
+      ],
+      "light": [
+        "Capacidad decidida para inaugurar empresas y abrir camino hacia experiencias nuevas",
+        "Valentía para confrontar los obstáculos de manera frontal",
+        "Comprensión instintiva de lo esencial unida a un despliegue físico y sexual enérgico y confiado"
+      ],
+      "shadow": [
+        "Atolondramiento e impaciencia que pueden frustrar la culminación exitosa de lo iniciado",
+        "Ingenuidad instintiva y exceso de ímpetu al actuar sin medir consecuencias"
+      ],
+      "pdf_page": 41
+    },
+    "taurus": {
+      "title": "Marte en Tauro",
+      "summary": "Este emplazamiento se expresa mediante una autoafirmación constante, reservada, tradicional y obstinada. Sus esfuerzos firmes buscan afianzar logros, generar resultados concretos y gozar de los placeres simples de la existencia, mostrando con frecuencia inclinaciones artísticas o creativas.\n\nAl mismo tiempo, su empuje e iniciativa suelen estar condicionados por objetivos materiales, el afán de posesión y, por momentos, cierta apatía o ritmo pausado. El conformismo frente a la realidad establecida puede frenar la realización de sus metas, mientras que su vitalidad física y su sexualidad se nutren de una honda sintonía con los sentidos y los ciclos naturales.",
+      "keywords": [
+        "firmeza",
+        "productividad",
+        "posesividad",
+        "sensualidad",
+        "terquedad",
+        "consolidación"
+      ],
+      "light": [
+        "Acción sostenida orientada a consolidar logros y producir resultados tangibles",
+        "Talento creativo o artístico unido al disfrute genuino de los sentidos y ritmos vitales"
+      ],
+      "shadow": [
+        "Complacencia ante lo ya conseguido que obstaculiza el cumplimiento de nuevos deseos",
+        "Posesividad, apego material y tendencia ocasional a la lentitud o la pereza",
+        "Terquedad rígida al defender posturas o hábitos"
+      ],
+      "pdf_page": 41
+    },
+    "gemini": {
+      "title": "Marte en Géminis",
+      "summary": "La autoafirmación se canaliza a través de la palabra, la versatilidad, la agudeza mental y la comunicación, apoyándose en múltiples destrezas específicas. Sin embargo, sus metas e inquietudes fluctúan con gran velocidad, por lo que a menudo carece de claridad respecto a lo que realmente busca y termina dispersando su rumbo.\n\nSu empuje se orienta a vincularse con otros y emplear el intelecto para incorporar conocimientos, cultivar nuevas capacidades y sostener una amplia red social. Las decisiones responden al contexto inmediato y a impresiones del instante, mientras que el deseo sexual y el vigor físico se activan mediante ideas curiosas, estímulos visuales o diálogos intelectualmente atractivos, respaldados por una mente muy receptiva.",
+      "keywords": [
+        "agilidad verbal",
+        "versatilidad",
+        "curiosidad",
+        "dispersión",
+        "contactos sociales",
+        "apertura mental"
+      ],
+      "light": [
+        "Ingenio comunicativo y repertorio variado de habilidades prácticas e intelectuales",
+        "Mentalidad muy abierta orientada a aprender, tejer vínculos y mantener amistades diversas"
+      ],
+      "shadow": [
+        "Cambios frecuentes de deseos e intereses que desvían de los objetivos principales",
+        "Indecisión o falta de norte claro al dejarse llevar por estímulos e impresiones pasajeras"
+      ],
+      "pdf_page": 41
+    },
+    "cancer": {
+      "title": "Marte en Cáncer",
+      "summary": "La manera de afirmarse resulta delicada, reservada, sin rodeos frontales y afectuosa. Para definir qué desea y vislumbrar su propósito vital, esta posición requiere mantener un lazo vivo con su historia personal y sus tradiciones.\n\nAunque la tristeza o una actitud defensiva excesiva pueden frenar su empuje y determinación, es capaz de gestos audaces cuando se trata de auxiliar a quienes ama. Miedos, heridas y emociones inconscientes suelen contener su energía corporal, su erotismo y sus resoluciones, pero todo ello florece en un entorno donde percibe resguardo y afecto; persigue sus anhelos con perseverancia, intuición, sentido de preservación y buen olfato para elegir el momento adecuado.",
+      "keywords": [
+        "sensibilidad",
+        "tenacidad",
+        "autoprotección",
+        "arraigo",
+        "intuición",
+        "cuidado afectivo"
+      ],
+      "light": [
+        "Perseverancia intuitiva y sentido de la oportunidad para alcanzar las metas propuestas",
+        "Valentía decidida para acudir en ayuda y defensa de los seres queridos",
+        "Capacidad de afirmarse con amabilidad y profundo respeto por las propias raíces"
+      ],
+      "shadow": [
+        "Inhibición de la voluntad, la energía física y el deseo sexual por temores o sentimientos inconscientes",
+        "Melancolía y autoprotección cautelosa que dificultan la toma de decisiones y la iniciativa"
+      ],
+      "pdf_page": 41
+    },
+    "leo": {
+      "title": "Marte en Leo",
+      "summary": "Marte en Leo se proyecta con dramatismo, calidez, brillo propio, expresividad y un dejo de altivez. Su manera de manifestar lo que anhela está profundamente marcada por el amor propio y el afán de ser valorado, desplegando sus impulsos e iniciativas con seguridad, ímpetu creador y abundante vitalidad.\n\nPara materializar sus propósitos necesita expresarse de modo activo y contundente, buscando elogios y admiración por sus logros deportivos, eróticos o artísticos; el afecto generoso y la atención ajena avivan su vigor físico y sexual. No obstante, en el trato cotidiano suele volverse demasiado exigente y autoritario frente a quienes lo rodean.",
+      "keywords": [
+        "expresividad",
+        "orgullo",
+        "vitalidad creativa",
+        "reconocimiento",
+        "confianza",
+        "dominación"
+      ],
+      "light": [
+        "Despliegue dinámico, cálido y seguro de la iniciativa y la creatividad personal",
+        "Gran vitalidad capaz de inspirar mediante hazañas creativas o físicas"
+      ],
+      "shadow": [
+        "Arrogancia e insistencia excesiva que llevan a intentar dominar a los demás",
+        "Dependencia del halago, el orgullo herido y la necesidad constante de reconocimiento"
+      ],
+      "pdf_page": 41
+    },
+    "virgo": {
+      "title": "Marte en Virgo",
+      "summary": "Quien cuenta con esta posición se afirma con sencillez, espíritu de colaboración, mentalidad analítica y apego al deber, aunque en ocasiones recurra a la censura o al desdén. Tanto sus resoluciones como su empuje y su conducta están atravesados por la búsqueda de perfección y una aguda capacidad de análisis.\n\nUna vocación profunda de resultar útil a otros moldea su fuerza de voluntad y su energía corporal, dotándolo de inteligencia pragmática y gran resistencia para el trabajo exigente. Aun así, sus esfuerzos sostenidos pueden trabarse a causa de la exigencia excesiva consigo mismo y de quedar atrapado en minucias, ya que sus ideales perfeccionistas demandan mucha dedicación.",
+      "keywords": [
+        "perfeccionismo",
+        "servicio",
+        "discernimiento",
+        "inteligencia práctica",
+        "autocrítica",
+        "trabajo arduo"
+      ],
+      "light": [
+        "Capacidad de trabajo disciplinado respaldada por inteligencia práctica y agudo discernimiento",
+        "Disposición modesta y servicial para poner la energía al servicio de los demás"
+      ],
+      "shadow": [
+        "Autocrítica severa y fijación excesiva en los detalles que bloquean la acción firme",
+        "Tendencia a expresar el enojo o la autoafirmación mediante críticas y desprecios"
+      ],
+      "pdf_page": 42
+    },
+    "libra": {
+      "title": "Marte en Libra",
+      "summary": "Aquí la autoafirmación adquiere un tono cordial, amable, colaborativo y enfocado en el vínculo directo con el otro. Detrás de su impulso a actuar late el propósito de conciliar los opuestos, orientando su energía y su iniciativa hacia la justicia y la armonía mediante el tacto y la estrategia.\n\nTanto su capacidad de resolver como su vigor físico se ven notablemente condicionados por los lazos afectivos cercanos y por el entorno estético. La contracara de este afán equilibrador aparece cuando la necesidad de evaluar cada alternativa lo paraliza en la duda, entorpeciendo la concreción de lo que desea.",
+      "keywords": [
+        "cooperación",
+        "tacto",
+        "equilibrio",
+        "indecisión",
+        "vínculos íntimos",
+        "sentido estético"
+      ],
+      "light": [
+        "Iniciativa diplomática y estratégica orientada a promover la equidad y armonizar polaridades",
+        "Capacidad de afirmarse con encanto y espíritu cooperador dentro de relaciones directas"
+      ],
+      "shadow": [
+        "Indecisión paralizante al sopesar en exceso todas las opciones posibles",
+        "Energía y determinación excesivamente condicionadas por el estado de las relaciones íntimas"
+      ],
+      "pdf_page": 42
+    },
+    "scorpio": {
+      "title": "Marte en Escorpio",
+      "summary": "Esta ubicación confiere una autoafirmación magnética, intensa, vehemente y colmada de fuerza. Sus iniciativas y su vigor corporal están movidos por anhelos profundos, impulsos compulsivos y retos difíciles, respaldados por una notable tenacidad y aguante.\n\nEn el terreno sexual busca un vínculo emocional hondo y una vivencia llevada al límite, por lo que le resulta indispensable encauzar y transmutar su potencia afectiva para lograr sus propósitos con eficacia. Sin embargo, el hermetismo y el empeño por protegerse y mantener un dominio absoluto suelen coartar tanto su espontaneidad expresiva como su firmeza al decidir.",
+      "keywords": [
+        "intensidad",
+        "magnetismo",
+        "resistencia",
+        "intimidad profunda",
+        "control",
+        "transformación"
+      ],
+      "light": [
+        "Extraordinaria resistencia y pasión para afrontar desafíos exigentes",
+        "Capacidad de canalizar y transformar la fuerza emocional en logros efectivos e intimidad profunda"
+      ],
+      "shadow": [
+        "Hermetismo, autoprotección rígida y necesidad de control total que frenan la decisión y la libre expresión",
+        "Impulsos compulsivos derivados de deseos intensos difíciles de moderar"
+      ],
+      "pdf_page": 42
+    },
+    "sagittarius": {
+      "title": "Marte en Sagitario",
+      "summary": "La forma de afirmarse es franca, idealista, entusiasta, precipitada y a menudo poco diplomática. Sus deseos nacen de sus convicciones éticas, su escala de valores y su entusiasmo espiritual, mientras que sus decisiones y actos decididos responden al anhelo de alcanzar una meta elevada o un proyecto de futuro que le dé sentido.\n\nSu empuje y su vitalidad están impregnados de un deseo creciente de superación y una curiosidad inagotable por descubrir horizontes nuevos. En el plano corporal y sexual, el riesgo y la aventura funcionan como los principales detonantes de su excitación.",
+      "keywords": [
+        "idealismo",
+        "franqueza",
+        "exploración",
+        "impulsividad",
+        "convicciones",
+        "superación"
+      ],
+      "light": [
+        "Acción entusiasta y sincera guiada por ideales claros y una visión inspiradora del futuro",
+        "Impulso expansivo hacia la exploración constante y el perfeccionamiento"
+      ],
+      "shadow": [
+        "Falta de tacto e impulsividad al expresar convicciones o actuar sin mesura",
+        "Búsqueda de riesgo que puede derivar en acciones precipitadas"
+      ],
+      "pdf_page": 42
+    },
+    "capricorn": {
+      "title": "Marte en Capricornio",
+      "summary": "Quien tiene Marte en Capricornio se afirma con cautela, formalidad, temple autoritario, ambición y notable dominio propio. Antes de decidir, recurre a la previsión, la estrategia calculada y la calma paciente.\n\nSuele encauzar su empuje y su energía corporal hacia metas materiales personales y proyectos de largo aliento, avanzando hacia ellos con constancia, solidez y respeto por las vías establecidas. Aunque su apetito sexual es intenso y arraigado en lo físico, lo mantiene bajo firme autocontrol.",
+      "keywords": [
+        "autodisciplina",
+        "ambición",
+        "planificación",
+        "persistencia",
+        "cautela",
+        "autocontrol"
+      ],
+      "light": [
+        "Perseverancia sólida y planificación cuidadosa para alcanzar metas a largo plazo",
+        "Fuerte autodisciplina y firmeza para sostener objetivos materiales o profesionales"
+      ],
+      "shadow": [
+        "Exceso de cálculo, rigidez autoritaria o apego estricto a cauces convencionales",
+        "Contención marcada del impulso y del deseo bajo una postura excesivamente seria o precavida"
+      ],
+      "pdf_page": 42
+    },
+    "aquarius": {
+      "title": "Marte en Acuario",
+      "summary": "Este emplazamiento se expresa con lucidez mental, sello propio, originalidad fuera de lo común y autonomía. Tanto su empuje como su determinación reclaman un amplio margen de independencia para manifestarse, estimulándose en el plano físico y erótico mediante la experimentación, el clima de libertad y el entusiasmo por ideas o caminos inéditos.\n\nAunque su actitud contestataria puede dificultarle concretar lo que se propone, dispone de la capacidad de orientar su anhelo de cambio y progreso hacia soluciones originales y creativas. No obstante, una postura excesivamente racional o distante puede entorpecer la vivencia y entrega de sus pasiones.",
+      "keywords": [
+        "independencia",
+        "innovación",
+        "rebeldía",
+        "desapego",
+        "libertad",
+        "experimentación"
+      ],
+      "light": [
+        "Iniciativa inteligente y autónoma capaz de transformar el afán de reforma en innovación creativa",
+        "Vitalidad estimulada por la exploración libre de nuevas ideas y posibilidades"
+      ],
+      "shadow": [
+        "Carácter rebelde que sabotea la consecución práctica de los propios objetivos",
+        "Desapego y objetividad fría que dificultan expresar deseos apasionados"
+      ],
+      "pdf_page": 42
+    },
+    "pisces": {
+      "title": "Marte en Piscis",
+      "summary": "La autoafirmación se despliega con idealismo, trato afable, empatía y una bondad de fondo, tiñendo la voluntad y la iniciativa de compasión y delicadeza hacia los demás. Avanza hacia sus metas de forma discreta y poco evidente, movido fundamentalmente por el presentimiento, la inspiración o un ideal que orienta sus pasos.\n\nPor otro lado, la susceptibilidad afectiva y una marcada fragilidad personal suelen trabar tanto su capacidad de imponerse como la toma de decisiones. Su vigor corporal y su impulso sexual se hallan permanentemente sujetos al vaivén de los estados de ánimo, las ensoñaciones y el mundo emocional.",
+      "keywords": [
+        "empatía",
+        "compasión",
+        "intuición",
+        "vulnerabilidad",
+        "sutileza",
+        "inspiración"
+      ],
+      "light": [
+        "Iniciativa compasiva y amable que persigue metas inspiradas en la intuición y una visión ideal",
+        "Capacidad sutil de actuar con empatía y sensibilidad hacia el sentir ajeno"
+      ],
+      "shadow": [
+        "Vulnerabilidad emocional que dificulta la autoafirmación y la toma firme de decisiones",
+        "Energía física y deseo fluctuantes por quedar a merced de sueños y cambios de humor"
+      ],
+      "pdf_page": 43
+    }
+  }
+}

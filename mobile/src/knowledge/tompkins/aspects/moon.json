@@ -1,0 +1,218 @@
+{
+  "primary_planet": "moon",
+  "source": {
+    "author": "Sue Tompkins",
+    "title": "Los Aspectos en Astrología",
+    "chapter": "Aspectos de Luna"
+  },
+  "pairs": {
+    "moon_mercury": {
+      "title": "Luna – Mercurio",
+      "core": "Combina la razón, el análisis y la comunicación de Mercurio con la sensibilidad, los recuerdos y la disposición comprensiva y protectora de la Luna. Suele aportar amabilidad, flexibilidad mental, buena escucha y sentido común apoyado en la experiencia cotidiana, así como una notable agudeza para observar las pequeñas escenas de la vida diaria. Esta facilidad para captar y relatar lo cotidiano favorece la escritura de diarios, la narración amena, el humor observacional y la conexión cercana con la familia, los vecinos o un público, desempeñando a menudo un rol mediador o maternal entre hermanos y en la comunidad.\n\nAl mismo tiempo, la estrecha mezcla entre pensamiento y emoción puede volver las opiniones cambiantes, demasiado acomodaticias o teñidas por el estado de ánimo, dificultando a veces ir directo al grano o sostener un criterio objetivo. Según qué planeta predomine —o alternando entre ambos polos en distintos momentos—, la persona puede dejarse llevar por la subjetividad sentimental o intentar racionalizar sus propios sentimientos.",
+      "conjunction": "Aunque puede manifestar un sólido sentido común, lograrlo y equilibrar la fuerza instintiva de los sentimientos con la claridad del análisis suele requerir un esfuerzo consciente sostenido.",
+      "harmonious": "Favorece con naturalidad el sentido común y el tacto práctico, permitiendo sopesar los hechos con calma y apoyarse de forma equilibrada en la memoria experiencial y los sentimientos presentes.",
+      "tense": "La mente tiende a dispersarse con facilidad, dificultando la concentración, la síntesis al estudiar o la capacidad de ir al grano al hablar. Acoplar el razonamiento con las reacciones instintivas se vuelve un desafío mayor, por lo que desarrollar sentido común u objetividad —especialmente si predomina la Luna— exige un trabajo deliberado.",
+      "keywords": [
+        "sentido común",
+        "observación cotidiana",
+        "sensibilidad comunicativa",
+        "mente flexible",
+        "subjetividad",
+        "memoria emocional"
+      ],
+      "light": [
+        "Capacidad de suavizar la razón y el análisis con empatía, tacto y comprensión hacia los demás",
+        "Agudeza para observar y narrar la vida cotidiana, escribir diarios o conectar con el público",
+        "Disposición amable y flexible para escuchar y acoger distintos puntos de vista"
+      ],
+      "shadow": [
+        "Dispersión mental que dificulta concentrarse, jerarquizar información o expresarse con precisión",
+        "Opiniones variables e inseguridad intelectual condicionadas por el humor del momento",
+        "Tendencia a racionalizar las emociones o a perder objetividad cuando dominan los sentimientos"
+      ],
+      "pdf_page": 192
+    },
+    "moon_venus": {
+      "title": "Luna – Venus",
+      "core": "Al reunir dos principios benéficos y receptivos, este contacto despierta un notable espíritu de cooperación, calidez, diplomacia y amor por la paz. Quien lo posee suele ser hospitalario, afectuoso y sensible a la belleza, con buen gusto para crear un hogar agradable y afinidad natural por el cuidado, la alimentación, la jardinería o el diseño de interiores. Su sensibilidad hacia lo justo convive con una educación tradicional centrada en valorar o redefinir los roles femeninos y el arquetipo de la madre cariñosa.\n\nLa figura materna suele vivirse como encantadora y dedicada, aunque a veces algo pasiva o sobrecargada de culpa, lo que lleva al sujeto a buscar afecto y armonía evitando roces. Por su naturaleza tan complaciente, le cuesta criticar o pedir de manera directa lo que desea, necesitando cultivar firmeza y honestidad para no ceder en exceso ante personalidades más combativas.",
+      "conjunction": "Acentúa una adaptabilidad excesiva y una gran susceptibilidad emocional, haciendo que la persona se sienta herida o rechazada con facilidad y evite cualquier situación conflictiva.",
+      "harmonious": null,
+      "tense": "Intensifica la hipersensibilidad ante la crítica y el rechazo, junto con una sensación interna de carencia afectiva o falta de contacto físico en la infancia, aun cuando haya recibido muchos cuidados materiales. Puede llevar a vivir por encima de las propias posibilidades buscando comodidad, y a experimentar en la vida amorosa una escisión difícil de integrar entre el arquetipo de la madre protectora y el de la amante.",
+      "keywords": [
+        "armonía",
+        "diplomacia",
+        "sensibilidad estética",
+        "cuidado afectivo",
+        "adaptabilidad",
+        "roles femeninos"
+      ],
+      "light": [
+        "Carácter cálido, hospitalario y conciliador que fomenta ambientes pacíficos y acogedores",
+        "Refinamiento estético y sensibilidad hacia la belleza, el hogar y el cuidado cotidiano",
+        "Generosidad y vocación genuina para nutrir, proteger y apoyar a los seres queridos"
+      ],
+      "shadow": [
+        "Exceso de complacencia, pasividad y dificultad para sostener desacuerdos o pedir de forma directa",
+        "Susceptibilidad extrema ante las críticas y facilidad para sentirse herido o poco querido",
+        "Tendencia a la autoindulgencia material o a disociar el vínculo maternal del erótico"
+      ],
+      "pdf_page": 197
+    },
+    "moon_mars": {
+      "title": "Luna – Marte",
+      "core": "Enlaza la necesidad lunar de seguridad y refugio con el impulso activo, combativo e independiente de Marte. La vida doméstica y emocional es intensa y dinámica: el hogar funciona más como un espacio de movimiento y proyectos prácticos —bricolaje, cocina, carpintería o reformas— que como un remanso pasivo. Quien tiene esta combinación reacciona con gran rapidez e instinto ante el peligro o la discordia, mostrando valentía, franqueza sexual y un carácter ferozmente protector hacia los suyos.\n\nNo obstante, suele resultar complejo integrar el deseo de arraigo y estabilidad familiar con la necesidad de aventura e independencia. A menudo proviene de un entorno voluble o marcado por una figura materna temperamental, dominante o competitiva, por lo que deberá aprender a canalizar la cólera, las disputas por la seguridad y las tensiones en torno a la alimentación sin ponerse a la defensiva fuera de lugar.",
+      "conjunction": "Quienes tienen la Conjunción suelen reconocer de forma directa su propio temperamento iracundo y el enojo hacia la figura materna; si se vincula con la Casa V o su regencia, también puede asociarse a procesos acelerados en la gestación, pérdidas o partos prematuros.",
+      "harmonious": null,
+      "tense": "El impulso protector puede desbordarse y disparar reacciones defensivas prematuras, aunque paradójicamente cueste expresar el enojo con claridad. En la Oposición es frecuente haber percibido en la familia un clima de hostilidad silenciosa donde nunca se discutía abiertamente, tendiendo luego a culpar a los demás de la discordia. También se asocia con mayor frecuencia a molestias digestivas o úlceras, excesos con la comida y la bebida para calmar los nervios o acorazarse, y mayor vulnerabilidad a abortos o nacimientos prematuros.",
+      "keywords": [
+        "protección encarnizada",
+        "reactividad emocional",
+        "cólera",
+        "dinamismo doméstico",
+        "impulsividad",
+        "tensión afectiva"
+      ],
+      "light": [
+        "Valentía, rapidez de reflejos e iniciativa para defender y socorrer a los demás en emergencias",
+        "Energía emprendedora y habilidad manual para construir, reparar y dinamizar el hogar",
+        "Intensidad emocional y respuesta apasionada, directa y honesta en la intimidad"
+      ],
+      "shadow": [
+        "Hipersensibilidad al conflicto que lleva a sobrerreaccionar o ponerse a la defensiva sin motivo real",
+        "Dificultad para canalizar la ira, oscilando entre reprimirla, estallar o proyectarla en otros",
+        "Trastornos digestivos o impulsividad con la comida y la bebida como escudo ante la ansiedad"
+      ],
+      "pdf_page": 203
+    },
+    "moon_jupiter": {
+      "title": "Luna – Júpiter",
+      "core": "Une la necesidad de abrigo y pertenencia de la Luna con el impulso expansivo, optimista y filosófico de Júpiter. Otorga un temperamento cálido, abierto, servicial y generoso, sostenido por una fe innata en la vida que ayuda a hallar sentido a las dificultades y a involucrarse en causas sociales, religiosas o educativas. Existe un marcado deseo de proteger, acoger y compartir convicciones —valorando más el espíritu compasivo que el dogma estricto—, así como atracción por las tradiciones, la docencia, la asistencia social y la vida en el extranjero.\n\nEn el trasfondo familiar suele haber una figura materna dramática o vivencias ligadas a excesos o carencias de protección y alimento emocional, lo que puede derivar en falta de moderación con la comida, indulgencia o gestos desmesurados. A la vez, la inquietud por explorar horizontes amplios y el temor a las ataduras familiares pueden entrar en tensión con su fuerte necesidad de afecto y cobijo.",
+      "conjunction": null,
+      "harmonious": "Inclina hacia la faceta más alegre, indulgente y serena del par, con menor inquietud y menor rigidez moralizante. No impulsa con tanta fuerza a salvar o sobreproteger a todo el mundo y, en el caso del Trígono, puede describir a quien espera ser mimado y consentido por los demás.",
+      "tense": "Acentúa la tendencia a exagerar, a hacer promesas difíciles de sostener y a caer en gestos desmedidos de generosidad o sobreprotección para sentirse imprescindible. Especialmente en la Oposición, puede surgir una arrogancia moral o intolerancia velada hacia los prejuicios ajenos, asumiendo las propias creencias como las únicas válidas.",
+      "keywords": [
+        "expansión emocional",
+        "generosidad",
+        "fe vital",
+        "protección",
+        "exageración",
+        "inquietud"
+      ],
+      "light": [
+        "Optimismo, hospitalidad y calidez expansiva que ofrecen aliento y amparo a quienes rodean al sujeto",
+        "Fe en el sentido de la vida y vocación solidaria orientada a la enseñanza o el bienestar social",
+        "Amplitud de criterio, tolerancia e interés genuino por culturas lejanas y tradiciones"
+      ],
+      "shadow": [
+        "Falta de moderación, desarreglos alimentarios o promesas extravagantes difíciles de cumplir",
+        "Sobreprotección paternalista que mantiene a los demás dependientes o busca protagonismo",
+        "Descuido de los detalles prácticos, exceso de confianza en la suerte o arrogancia moral encubierta"
+      ],
+      "pdf_page": 209
+    },
+    "moon_saturn": {
+      "title": "Luna – Saturno",
+      "core": "Combina la sensibilidad y el anhelo de amparo de la Luna con la contención, el deber y la sobriedad de Saturno. Desde edad temprana suele sentirse que el cariño es condicional y exige mostrarse responsable, discreto o autosuficiente, asumiendo a veces cargas adultas o cuidando de una madre abrumada o poco disponible. De ahí surge la sensación de que los lazos familiares no garantizan un refugio seguro, junto con una mezcla de madurez precoz y cautela afectiva que lleva a buscar estabilidad en la tradición, una casa propia o parejas protectoras.\n\nEn la adultez, la persona se toma los vínculos y la lealtad con enorme seriedad y rara vez falla en el plano práctico, aunque le cueste bajar la guardia y abrirse para recibir afecto por temor al desengaño. Puede sentir incomodidad ante la vulnerabilidad, la feminidad o el cuidado —reflejándose a veces en conflictos con la alimentación o con la maternidad—, hasta descubrir que la verdadera seguridad emocional se alcanza al atreverse a sentir y expresar sus necesidades sin corazas.",
+      "conjunction": "Refuerza la actitud defensiva y la extrema precaución al reaccionar o expresar los sentimientos, alimentadas por un temor constante —a menudo inconsciente— a recibir críticas.",
+      "harmonious": null,
+      "tense": "Acentúa la postura defensiva y el control estricto de las respuestas emocionales, dificultando la espontaneidad por miedo al juicio ajeno y endureciendo la barrera que protege frente al rechazo.",
+      "keywords": [
+        "cautela emocional",
+        "deber",
+        "autosuficiencia",
+        "necesidad de seguridad",
+        "coraza defensiva",
+        "madurez"
+      ],
+      "light": [
+        "Seriedad afectiva, constancia y lealtad inquebrantable que convierten al sujeto en un apoyo fiable",
+        "Capacidad para construir estructuras familiares estables y asumir responsabilidades con entereza",
+        "Posibilidad de sanar heridas tempranas al brindar a los hijos o allegados el cuidado que faltó"
+      ],
+      "shadow": [
+        "Bloqueo emocional y corazas defensivas que impiden la espontaneidad y el recibir sostén afectivo",
+        "Temor profundo al rechazo y la pérdida que favorece el conformismo o las ataduras por obligación",
+        "Incomodidad con la propia vulnerabilidad o la parte femenina, a veces expresada en la alimentación"
+      ],
+      "pdf_page": 214
+    },
+    "moon_uranus": {
+      "title": "Luna – Urano",
+      "core": "Pone en tensión creativa la necesidad de arraigo de la Luna con el impulso de autonomía, ruptura y cambio súbito de Urano. Quien tiene este contacto precisa mucho espacio y libertad en su vida cotidiana y doméstica; rechaza la rutina y las ataduras tradicionales, mostrando inquietud, cambios repentinos de humor o de residencia y atracción por entornos o culturas distintas a las de origen. La infancia suele conllevar una pronta independencia emocional, traslados o una madre percibida como progresista, excéntrica o ambivalente ante la maternidad.\n\nAnte el rechazo o la sobrecarga emocional, tiende a desconectarse tras una coraza fría, brusca o indiferente, por lo que a los demás les cuesta ofrecerle ayuda. Sin embargo, cuando logra abrirse a su mundo interno, destaca por una franqueza instantánea, una intuición aguda, tolerancia hacia los altibajos ajenos y capacidad de tejer lazos de amistad que funcionan como una familia elegida.",
+      "conjunction": null,
+      "harmonious": "Permite convivir con una madre o un entorno familiar excéntrico y poco convencional apreciando esa singularidad, sin sentir la urgencia de rebelarse ni sufrir un conflicto agudo entre arraigo y libertad.",
+      "tense": "Suele asociarse a vivencias infantiles imprevistas o traumáticas de separación emocional y a un fuerte desgarro interno entre el deseo de echar raíces y la necesidad de independencia —así como entre seguir siendo cuidado y valerse por sí mismo—. Impulsa a rebelarse contra la imagen materna y las normas sociales, sentirse extraño en la propia familia y manifestar reacciones cambiantes o bruscas.",
+      "keywords": [
+        "independencia emocional",
+        "necesidad de espacio",
+        "cambios súbitos",
+        "rebeldía",
+        "intuición",
+        "desarraigo"
+      ],
+      "light": [
+        "Sinceridad emocional directa que crea intimidad inmediata y gran tolerancia hacia los demás",
+        "Mentalidad abierta y humanitaria para formar vínculos libres de prejuicios y convenciones",
+        "Capacidad para renovar modelos familiares y promover reformas en el ámbito social o doméstico"
+      ],
+      "shadow": [
+        "Frialdad aparente e incapacidad para pedir apoyo emocional por miedo a perder autonomía o ser rechazado",
+        "Inconstancia afectiva y giros repentinos de ánimo o de rumbo que desconciertan al entorno",
+        "Dificultad para echar raíces o conflicto persistente entre la seguridad del hogar y la libertad"
+      ],
+      "pdf_page": 218
+    },
+    "moon_neptune": {
+      "title": "Luna – Neptuno",
+      "core": "Une la receptividad lunar con la permeabilidad, la fantasía y la disolución de fronteras de Neptuno. Confiere una sensibilidad e intuición excepcionales, profunda empatía ante el dolor ajeno y una imaginación fértil propicia para las artes, la actuación o la ayuda social. Sin embargo, los límites emocionales son tenues: la persona absorbe como una esponja el clima afectivo de quienes la rodean hasta confundir sus propios sentimientos con los ajenos, quedando expuesta a la indecisión emocional o a ser sugestionada.\n\nA menudo la figura materna se percibe como etérea, esquiva, idealizada o en papel de víctima, dejando un anhelo de fusión y el deseo persistente de hallar o construir el «hogar ideal» donde sentirse a salvo de lo vulgar o violento. Para protegerse, tiende a la evasión, la idealización del pasado y la evitación de compromisos o conflictos directos, requiriendo canalizar su compasión hacia acciones concretas.",
+      "conjunction": null,
+      "harmonious": "La evasión y la fantasía operan con tanta fluidez y naturalidad que la persona suele creer que no sueña despierta, desconectándose de la realidad práctica casi sin darse cuenta.",
+      "tense": "El sufrimiento propio y ajeno puede vivirse con una intensidad abrumadora que empuja a huir de la dureza cotidiana buscando amparo en terceros, con el riesgo de caer en una actitud pasiva o parasitaria viviendo a expensas de quien prometa brindar bienestar y cuidados.",
+      "keywords": [
+        "empatía",
+        "límites difusos",
+        "evasión",
+        "idealización",
+        "imaginación",
+        "compasión"
+      ],
+      "light": [
+        "Compasión profunda y capacidad genuina de comprender el sentir ajeno sin juicios",
+        "Imaginación creativa e intuición sutil capaces de expresar emociones universales en el arte",
+        "Sensibilidad para crear hogares y refugios armónicos, bellos y acogedores para otros"
+      ],
+      "shadow": [
+        "Confusión respecto a los propios sentimientos y absorción agotadora de las emociones del entorno",
+        "Evasión ante lo desagradable, dificultad para comprometerse e idealización poco realista del pasado",
+        "Pasividad, autocompasión o inclinación a depender emocional o materialmente de los demás"
+      ],
+      "pdf_page": 225
+    },
+    "moon_pluto": {
+      "title": "Luna – Plutón",
+      "core": "Pone en contacto la vida íntima y familiar de la Luna con la intensidad, el poder y los procesos de crisis y transformación de Plutón. El mundo emocional es profundo, visceral y rara vez apacible: la persona se zambulle por completo en sus vivencias y luego necesita retirarse para digerir lo absorbido, manteniendo su privacidad celosamente resguardada del escrutinio público. Suele captar las corrientes ocultas de su entorno y verse atraída hacia crisis ajenas, actuando a veces como catalizadora que saca a la luz lo que el sistema familiar preferiría mantener enterrado.\n\nEn el origen familiar suele haber una figura materna (o matriarcal) sumamente poderosa, protectora u obsesiva, y un clima donde exponer sentimientos resultaba riesgoso frente al control o el chantaje emocional. Aunque puede surgir desconfianza o el impulso de indagar las debilidades ajenas para no quedar vulnerable, cuando afronta con honestidad sus emociones más intensas —celos, dolor, rencor— logra purificarlas y ofrecer una fortaleza lúcida y terapéutica.",
+      "conjunction": "Acentúa la sensación de que la intimidad personal o el ámbito familiar están expuestos a ser invadidos o perturbados, intensificando la necesidad de proteger el propio espacio.",
+      "harmonious": "Incluso en los contactos armónicos es habitual encontrar una figura materna intensamente obsesiva o controladora, movida por el temor profundo a que algo terrible pueda ocurrirle al hijo.",
+      "tense": "Incrementa el recelo ante cualquier intrusión en la vida privada y la reticencia a confiar sentimientos o secretos a otros. Es muy común pertenecer a una familia con un secreto o trauma oculto que el individuo carga inconscientemente, así como sentir un fuerte temor a dejarse arrastrar por emociones destructivas como los celos, la rabia o el dolor.",
+      "keywords": [
+        "intensidad emocional",
+        "intimidad",
+        "secretos familiares",
+        "control",
+        "transformación",
+        "madre posesiva"
+      ],
+      "light": [
+        "Fortaleza emocional y penetración psicológica para acompañar crisis ajenas sin temor",
+        "Capacidad de sacar a la luz verdades ocultas y purificar heridas emocionales propias y familiares",
+        "Sensibilidad consciente ante los abusos de poder, valiosa en roles terapéuticos o de acompañamiento"
+      ],
+      "shadow": [
+        "Desconfianza profunda, secretismo y tendencia a manipular o usar el chantaje emocional para protegerse",
+        "Invasión psíquica de los límites ajenos o sensación constante de amenaza sobre la intimidad",
+        "Lucha interna con emociones primitivas como celos, rencor y dolor, o vínculos maternos asfixiantes"
+      ],
+      "pdf_page": 231
+    }
+  }
+}

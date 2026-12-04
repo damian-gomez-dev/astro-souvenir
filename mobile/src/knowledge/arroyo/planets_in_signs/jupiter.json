@@ -1,0 +1,276 @@
+{
+  "planet": "jupiter",
+  "planet_es": "Júpiter",
+  "source": {
+    "author": "Stephen Arroyo",
+    "title": "Manual de Interpretación de la Carta Natal",
+    "chapter": "Júpiter en los signos"
+  },
+  "signs": {
+    "aries": {
+      "title": "Júpiter en Aries",
+      "summary": "La expansión personal y el afán de superación se canalizan a través de la acción decidida, la iniciativa propia y una firme autoafirmación. Para sostener su confianza en la vida, necesita apoyarse en su impulso vital y en su espíritu emprendedor, lo que suele traducirse en una notable aptitud para el liderazgo y en una valoración natural del coraje y la seguridad interior.\n\nLas ocasiones favorables surgen al enfocar su energía en una dirección clara hacia vivencias inéditas y nuevos comienzos. No obstante, cuando la impaciencia, el ímpetu desmedido o una actitud demasiado combativa toman el mando, corre el riesgo de extralimitarse, asumir peligros innecesarios y dejar pasar valiosas oportunidades de crecimiento.",
+      "keywords": [
+        "autoafirmación",
+        "iniciativa",
+        "liderazgo",
+        "coraje",
+        "nuevas experiencias",
+        "exceso de ímpetu"
+      ],
+      "light": [
+        "Impulso emprendedor y capacidad natural de liderazgo",
+        "Confianza en la propia energía y comprensión instintiva del valor del coraje",
+        "Apertura decidida hacia experiencias nuevas que abren oportunidades de crecimiento"
+      ],
+      "shadow": [
+        "Exceso de agresividad, fuerza o inquietud que deriva en desmesura",
+        "Asunción de riesgos innecesarios por actuar sin medida",
+        "Pérdida de oportunidades de desarrollo personal debido a la impulsividad"
+      ],
+      "pdf_page": 43
+    },
+    "taurus": {
+      "title": "Júpiter en Tauro",
+      "summary": "El crecimiento y el progreso se alcanzan mediante el trabajo productivo, la constancia y una actitud serena y confiable. Su anhelo de vincularse con un orden superior se expresa a través de una relación profunda con el plano material y una sensualidad muy despierta, acompañada de una mirada comprensiva y tolerante hacia la naturaleza humana y la necesidad fundamental de disfrutar del placer.\n\nSuele manifestar las facetas más generosas y nobles de Tauro, fortaleciendo su fe vital en el contacto cercano con la naturaleza y en una vida sin complicaciones. Sin embargo, si intenta progresar únicamente acumulando bienes materiales, dinero o lujos, puede caer en un materialismo excesivo y en el derroche.",
+      "keywords": [
+        "productividad",
+        "firmeza",
+        "sensualidad",
+        "naturaleza",
+        "generosidad",
+        "materialismo"
+      ],
+      "light": [
+        "Desarrollo basado en la constancia, la confiabilidad y la labor productiva",
+        "Comprensión amplia y tolerante de la necesidad humana de placer",
+        "Fortalecimiento de la fe vital mediante el vínculo con la naturaleza y la sencillez"
+      ],
+      "shadow": [
+        "Búsqueda exclusiva del progreso a través del dinero, las posesiones y el lujo",
+        "Tendencia al hipermaterialismo y al despilfarro de recursos"
+      ],
+      "pdf_page": 43
+    },
+    "gemini": {
+      "title": "Júpiter en Géminis",
+      "summary": "La evolución personal se apoya en el aprendizaje continuo, el intercambio de ideas y el cultivo de aptitudes diversas. Su confianza nace de captar con rapidez las relaciones entre las cosas y expresarlas de inmediato con palabras, mientras la variedad de sus inquietudes intelectuales da propósito a su existencia y alimenta un anhelo lógico y racional de integrarse en un orden mayor.\n\nPara creer en sí mismo y en la vida requiere ejercitar su intelecto y su capacidad de razonamiento; además, intuye el valor esencial de comunicarse bien y procura aportar a otros compartiendo conocimientos útiles. Su talante optimista puede frenarse, no obstante, cuando la curiosidad voluble, el análisis interminable o la preocupación mental lo dispersan.",
+      "keywords": [
+        "comunicación",
+        "aprendizaje",
+        "intelecto",
+        "curiosidad",
+        "versatilidad",
+        "preocupación"
+      ],
+      "light": [
+        "Crecimiento mediante la adquisición de conocimientos y habilidades variadas",
+        "Capacidad de percibir y expresar conexiones con claridad",
+        "Disposición a enriquecer a los demás actuando como fuente de información"
+      ],
+      "shadow": [
+        "Dispersión provocada por una curiosidad inconstante",
+        "Exceso de análisis mental y preocupaciones que enturbian el optimismo"
+      ],
+      "pdf_page": 44
+    },
+    "cancer": {
+      "title": "Júpiter en Cáncer",
+      "summary": "El desarrollo personal pasa por cultivar los vínculos familiares y brindar respaldo afectivo. Las ocasiones de avance llegan cuando manifiesta su empatía protectora y su capacidad instintiva para cuidar y nutrir, reflejando habitualmente las expresiones más generosas de Cáncer y una comprensión espontánea de la necesidad universal de sentirse seguro.\n\nSu propia seguridad interior depende en gran medida de mantenerse receptivo a los estados de ánimo ajenos gracias a una sensibilidad emocional muy afinada. En contrapartida, el miedo, el retraimiento exagerado o una actitud defensiva pueden nublar su confianza en una fuerza superior.",
+      "keywords": [
+        "familia",
+        "empatía",
+        "cuidado",
+        "sensibilidad",
+        "seguridad",
+        "autoprotección"
+      ],
+      "light": [
+        "Crecimiento a través del sostén emocional y los lazos familiares",
+        "Empatía protectora e instinto natural para cuidar a otros",
+        "Comprensión profunda de la necesidad de amparo y seguridad"
+      ],
+      "shadow": [
+        "Excesiva reserva emocional que limita la apertura",
+        "Miedos y conductas defensivas que debilitan la fe en un orden superior"
+      ],
+      "pdf_page": 44
+    },
+    "leo": {
+      "title": "Júpiter en Leo",
+      "summary": "La expansión se logra por medio de la creación personal, el despliegue espontáneo de una vitalidad desbordante y un estímulo cálido que fortalece a quienes lo rodean. Vive su fe en la existencia con un marcado sentido escénico y una alegría natural por desempeñar su rol en el mundo, intuyendo de forma inmediata cuánto necesitan todas las personas ser vistas y creer en sí mismas.\n\nEl orgullo, la búsqueda de admiración y el deseo de causar impacto alimentan su seguridad personal, aunque por lo general conserva un entusiasmo vital casi inagotable. Sin embargo, el egocentrismo, la soberbia, el afán de dominio o una sobrevaloración de su propio protagonismo pueden empañar su conexión con un orden más elevado.",
+      "keywords": [
+        "creatividad",
+        "vitalidad",
+        "reconocimiento",
+        "teatralidad",
+        "orgullo",
+        "generosidad"
+      ],
+      "light": [
+        "Expresión creativa libre y vitalidad contagiosa",
+        "Capacidad de alentar y dar calidez y respaldo a los demás",
+        "Fe espontánea en la vida e intuición sobre la necesidad ajena de valoración"
+      ],
+      "shadow": [
+        "Egoísmo, arrogancia y actitudes dominadoras que bloquean la apertura superior",
+        "Excesiva importancia otorgada al propio papel y dependencia del aplauso"
+      ],
+      "pdf_page": 44
+    },
+    "virgo": {
+      "title": "Júpiter en Virgo",
+      "summary": "El progreso interior se construye desde una disposición natural al servicio, el deseo de resultar útil y una labor disciplinada sobre el propio perfeccionamiento. Se mantiene abierto con humildad a una gracia o instancia superior, depositando una confianza espontánea en la constancia laboral, el autodominio y la mejora continua.\n\nSabe emplear con acierto su agudeza mental y su capacidad de análisis, ejerciendo habitualmente un criterio crítico lúcido que evita la rigidez mental. Únicamente cuando se obsesiona en demasía con los pormenores y minucias puede ver obstaculizada su percepción de un orden más amplio.",
+      "keywords": [
+        "servicio",
+        "autodisciplina",
+        "perfeccionamiento",
+        "análisis",
+        "humildad",
+        "detallismo"
+      ],
+      "light": [
+        "Vocación de servicio espontánea y valoración del trabajo constante",
+        "Apertura humilde a un orden superior combinada con autodisciplina",
+        "Criterio analítico agudo utilizado con amplitud y sin estrechez de miras"
+      ],
+      "shadow": [
+        "Fijación excesiva en los detalles que dificulta captar el panorama superior",
+        "Presión constante derivada de un afán expansivo de perfección"
+      ],
+      "pdf_page": 44
+    },
+    "libra": {
+      "title": "Júpiter en Libra",
+      "summary": "La evolución y la superación se persiguen a través de la objetividad, el sentido de justicia, la mesura y el trato diplomático. Su seguridad interior crece al sostener una postura ecuánime y tolerante, mientras que su anhelo de trascendencia se canaliza cooperando, compartiendo con otros y animándolos, con frecuencia por medio de expresiones artísticas o estéticas.\n\nLas principales puertas de crecimiento se abren en el terreno de los vínculos cercanos, donde suele mostrar una notable aptitud para el diálogo honesto y el intercambio genuino. No obstante, el hábito de evaluar todos los ángulos de cada asunto puede frenar su iniciativa y dificultar decisiones firmes y confiadas.",
+      "keywords": [
+        "equilibrio",
+        "diplomacia",
+        "cooperación",
+        "relaciones",
+        "imparcialidad",
+        "indecisión"
+      ],
+      "light": [
+        "Actitud imparcial, tolerante y objetiva que fortalece la confianza propia",
+        "Capacidad de intercambio sincero y oportunidades surgidas en vínculos íntimos",
+        "Espíritu cooperativo que alienta a otros y se expresa a menudo mediante el arte o la belleza"
+      ],
+      "shadow": [
+        "Necesidad de sopesar cada detalle que paraliza la toma de decisiones",
+        "Contención de las acciones espontáneas y confiadas por exceso de deliberación"
+      ],
+      "pdf_page": 45
+    },
+    "scorpio": {
+      "title": "Júpiter en Escorpio",
+      "summary": "El crecimiento personal se logra transformando los propios impulsos y compulsiones, así como penetrando con lucidez poco común en los mecanismos ocultos de la existencia. Las ocasiones favorables llegan gracias a su agudeza para evaluar personas y circunstancias, sumada a una notable destreza para detectar oportunidades y sacar partido de los recursos disponibles.\n\nSu búsqueda de algo que trascienda al ego se vive mediante emociones profundas y vivencias intensas; de hecho, enfrentar esa intensidad le aporta fe en un orden superior y requiere encauzar una potente fuerza regeneradora para afirmarse. Aunque suele sacar a relucir los rasgos más elevados de Escorpio, el miedo, el hermetismo y la dificultad para entregarse afectivamente pueden frenar su optimismo.",
+      "keywords": [
+        "transformación",
+        "intensidad",
+        "astucia",
+        "profundidad",
+        "recursos",
+        "hermetismo"
+      ],
+      "light": [
+        "Comprensión penetrante de la dinámica interna de la vida y transmutación de deseos",
+        "Criterio agudo para leer situaciones y aprovechar recursos con eficacia",
+        "Conexión con un orden superior a través de la profundidad emocional y el poder regenerador"
+      ],
+      "shadow": [
+        "Temor y reserva excesiva que obstaculizan la expansión optimista",
+        "Dificultad para abrirse en el plano emocional y compartir con confianza"
+      ],
+      "pdf_page": 45
+    },
+    "sagittarius": {
+      "title": "Júpiter en Sagitario",
+      "summary": "La superación personal se orienta hacia metas de amplio alcance y se sostiene en una confianza espontánea en el devenir vital. Una mentalidad filosófica y esperanzada refuerza su fe en un orden superior, acompañada de una valoración natural de la dimensión espiritual o religiosa de la existencia.\n\nPara evolucionar, necesita responder a las ocasiones de indagar tanto en su mundo interior como en horizontes externos. Sin embargo, el ímpetu expansivo sin freno puede generar un derroche excesivo de energía y hacerlo descuidar las oportunidades concretas que tiene justo delante.",
+      "keywords": [
+        "visión lejana",
+        "filosofía",
+        "exploración",
+        "fe innata",
+        "espiritualidad",
+        "exceso"
+      ],
+      "light": [
+        "Orientación optimista y filosófica respaldada por una fe natural en la vida",
+        "Apertura a la exploración interior y exterior en pos de metas amplias",
+        "Sensibilidad innata hacia el sentido religioso o trascendente de la existencia"
+      ],
+      "shadow": [
+        "Desborde de energía por una expansión desmedida",
+        "Descuido de las posibilidades cercanas e inmediatas por mirar solo a lo lejano"
+      ],
+      "pdf_page": 45
+    },
+    "capricorn": {
+      "title": "Júpiter en Capricornio",
+      "summary": "El desarrollo personal se edifica sobre el esfuerzo sostenido, la disciplina y un avance gradual pero firme. Su convicción y su fe se apoyan en los hechos reales, la experiencia vivida y el reconocimiento natural de lo que aportan la historia y la tradición, proyectando una autoridad serena que despierta credibilidad en su entorno.\n\nPara progresar precisa ejercer el dominio propio y una prudencia constructiva; además, las puertas se le abren gracias a su responsabilidad, paciencia y fiabilidad bien consolidadas. Su lado más vulnerable aparece cuando la seriedad extrema o el temor reducen su optimismo y su impulso expansivo.",
+      "keywords": [
+        "disciplina",
+        "responsabilidad",
+        "autoridad",
+        "tradición",
+        "paciencia",
+        "rigidez"
+      ],
+      "light": [
+        "Avance sólido mediante el trabajo constante, la paciencia y la fiabilidad",
+        "Sentido natural de la autoridad y autocontrol que generan confianza ajena",
+        "Fe arraigada en la realidad, la experiencia y el valor de la tradición"
+      ],
+      "shadow": [
+        "Exceso de seriedad y temor que apagan el optimismo",
+        "Contención excesiva que limita la capacidad de expansión"
+      ],
+      "pdf_page": 45
+    },
+    "aquarius": {
+      "title": "Júpiter en Acuario",
+      "summary": "La evolución personal se impulsa a través de aspiraciones humanitarias, el cultivo del intelecto y la disposición a ensayar caminos innovadores y atrevidos. Sostiene una visión propia, poco convencional y personalísima de la fe, respaldada por una mentalidad objetiva de corte científico y una firme convicción en la unidad del saber y de la familia humana.\n\nNecesita gozar de absoluta independencia de pensamiento para afianzar la seguridad en sí mismo, mostrándose habitualmente generoso y sumamente tolerante ante la diversidad de ideas y expresiones. No obstante, su impulso optimista puede enfriarse si adopta una distancia emocional exagerada o rehúye el compromiso.",
+      "keywords": [
+        "humanitarismo",
+        "libertad intelectual",
+        "experimentación",
+        "tolerancia",
+        "originalidad",
+        "desapego"
+      ],
+      "light": [
+        "Impulso de crecimiento guiado por ideales humanitarios y exploración audaz",
+        "Mentalidad científica, generosidad y amplia tolerancia hacia la libre expresión",
+        "Fe original e independiente basada en la unidad de la humanidad y del conocimiento"
+      ],
+      "shadow": [
+        "Desapego excesivo que debilita el optimismo",
+        "Falta de compromiso personal frente a lo que exige implicación directa"
+      ],
+      "pdf_page": 45
+    },
+    "pisces": {
+      "title": "Júpiter en Piscis",
+      "summary": "El crecimiento y la superación se realizan al encarnar los propios ideales y ensanchar la empatía y la amplitud de corazón. Su confianza interior requiere vivir desde la compasión y la sensibilidad, encontrando acceso a la gracia precisamente a través de su solidaridad con quienes atraviesan dolor o sufrimiento.\n\nCuenta con una sólida fe en una instancia superior y valora profundamente entregarse a una causa elevada y abrirse a lo espiritual. En cambio, sus esfuerzos por progresar pueden desdibujarse cuando cae en la confusión, la falta de discernimiento crítico o la evasión de la realidad.",
+      "keywords": [
+        "compasión",
+        "ideales",
+        "espiritualidad",
+        "generosidad",
+        "fe",
+        "escapismo"
+      ],
+      "light": [
+        "Crecimiento mediante la fidelidad a los ideales y la generosidad espiritual",
+        "Compasión genuina hacia el sufrimiento ajeno que abre paso a la gracia",
+        "Confianza profunda en un poder superior y apertura a la dimensión espiritual"
+      ],
+      "shadow": [
+        "Actitud confusa y falta de sentido crítico en la acción",
+        "Tendencia al escapismo que entorpece el progreso concreto"
+      ],
+      "pdf_page": 46
+    }
+  }
+}
