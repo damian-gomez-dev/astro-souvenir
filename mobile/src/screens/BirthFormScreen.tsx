@@ -83,11 +83,14 @@ export const BirthFormScreen: React.FC<Props> = ({
   const [transitDateModalOpen, setTransitDateModalOpen] = useState(false);
 
   const [savedDropdownOpen, setSavedDropdownOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [paramsModalOpen, setParamsModalOpen] = useState(false);
   const [showCitySuggestions, setShowCitySuggestions] = useState(false);
   const [dateModalOpen, setDateModalOpen] = useState(false);
   const [timeModalOpen, setTimeModalOpen] = useState(false);
-  const [savedFeedback, setSavedFeedback] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [mainError, setMainError] = useState<string | null>(null);
+  const [paramsError, setParamsError] = useState<string | null>(null);
 
   useEffect(() => {
     if (savedProfiles.length === 0) {
@@ -118,10 +121,9 @@ export const BirthFormScreen: React.FC<Props> = ({
     savedProfiles.find((p) => p.isFavorite) ||
     savedProfiles[0];
 
-  const loadIntoForm = (p: SavedBirthProfile, openChartImmediately: boolean) => {
-    // Solo activamos modo edición si el usuario tocó el botón "Editar" (openChartImmediately === false)
-    setEditingId(openChartImmediately ? undefined : p.id);
-    setEditingName(openChartImmediately ? null : p.fullName);
+  const loadIntoForm = (p: SavedBirthProfile, selectOnly: boolean) => {
+    setEditingId(selectOnly ? undefined : p.id);
+    setEditingName(selectOnly ? null : p.fullName);
     setFullName(p.fullName);
     setBirthDate(p.birthDate);
     setBirthTime(p.birthTime);
@@ -133,13 +135,16 @@ export const BirthFormScreen: React.FC<Props> = ({
     setCityConfirmed(true);
     setHouseSystem(p.houseSystem);
     setFormError(null);
+    setMainError(null);
     setSavedDropdownOpen(false);
-    if (openChartImmediately) {
+    if (selectOnly) {
       onSelectSavedProfile(p);
+    } else {
+      setProfileModalOpen(true);
     }
   };
 
-  const resetForNewPerson = () => {
+  const openNewProfileModal = () => {
     setEditingId(undefined);
     setEditingName(null);
     setFullName("");
@@ -150,6 +155,7 @@ export const BirthFormScreen: React.FC<Props> = ({
     setCityConfirmed(false);
     setSavedDropdownOpen(false);
     setFormError(null);
+    setProfileModalOpen(true);
   };
 
   const pickCity = (c: OfflineCity) => {
@@ -219,7 +225,40 @@ export const BirthFormScreen: React.FC<Props> = ({
     };
   };
 
-  const handleCalcPress = async () => {
+  // Acción del botón principal "Ver ..." en Datos
+  const handleViewChartPress = async () => {
+    setMainError(null);
+    if (chartType === "synastry" || chartType === "solar_return_composite") {
+      if (savedProfiles.length < 2) {
+        setMainError(
+          chartType === "solar_return_composite"
+            ? "Necesitas al menos 2 cartas guardadas para ver una Revolución Solar Compuesta. Toca '+ Nueva carta' para agregar otra persona."
+            : "Necesitas al menos 2 cartas guardadas para ver una Sinastría de Parejas. Toca '+ Nueva carta' para agregar otra persona."
+        );
+        return;
+      }
+      setParamsError(null);
+      setParamsModalOpen(true);
+      return;
+    }
+
+    if (!activeSaved) {
+      openNewProfileModal();
+      return;
+    }
+
+    if (chartType === "natal") {
+      await onCalculate(activeSaved, "natal", { targetYear: Number(srYearText) || new Date().getFullYear() });
+      return;
+    }
+
+    // Revolución Solar o Tránsitos: pedir datos adicionales en ventana emergente
+    setParamsError(null);
+    setParamsModalOpen(true);
+  };
+
+  // Confirmar datos adicionales desde el modal de parámetros
+  const handleConfirmParamsPress = async () => {
     let parsedYear = Number(srYearText.trim());
     if (!Number.isFinite(parsedYear) || parsedYear < 1920 || parsedYear > 2050) {
       parsedYear = new Date().getFullYear();
@@ -245,45 +284,47 @@ export const BirthFormScreen: React.FC<Props> = ({
 
     if (chartType === "synastry" || chartType === "solar_return_composite") {
       if (savedProfiles.length < 2) {
-        setFormError(
-          chartType === "solar_return_composite"
-            ? "Guarda al menos 2 cartas natales para calcular una Revolución Solar Compuesta."
-            : "Guarda al menos 2 cartas natales para calcular una Sinastría de Parejas."
-        );
+        setParamsError("Necesitas al menos 2 cartas natales guardadas para comparar.");
         return;
       }
       const idA = synAId || savedProfiles[0].id;
       const idB = synBId || savedProfiles.find((p) => p.id !== idA)?.id || null;
       if (!idA || !idB || idA === idB) {
-        setFormError("Selecciona dos personas distintas de tus cartas guardadas.");
+        setParamsError("Selecciona dos personas distintas de tus cartas guardadas.");
         return;
       }
-      setFormError(null);
+      setParamsError(null);
+      setParamsModalOpen(false);
       onCalculatePairChart(idA, idB, chartType, srOpts);
       return;
     }
 
-    const valid = buildValidatedInput();
-    if (!valid) return;
-    setEditingId(undefined);
-    setEditingName(null);
-    await onCalculate(valid, chartType, srOpts, transitDate);
+    if (!activeSaved) {
+      setParamsModalOpen(false);
+      openNewProfileModal();
+      return;
+    }
+
+    setParamsError(null);
+    setParamsModalOpen(false);
+    await onCalculate(activeSaved, chartType, srOpts, transitDate);
   };
 
-  const handleSavePress = async () => {
+  // Guardar carta nueva o editada desde el modal emergente
+  const handleSaveProfileModalPress = async () => {
     const valid = buildValidatedInput();
-    if (valid) {
-      await onSaveProfile(valid);
-      setEditingId(undefined);
-      setEditingName(null);
-      setSavedFeedback(true);
-      setTimeout(() => setSavedFeedback(false), 1800);
-    }
+    if (!valid) return;
+    await onSaveProfile(valid);
+    setEditingId(undefined);
+    setEditingName(null);
+    setProfileModalOpen(false);
+    setMainError(null);
   };
 
   const handleDeleteRow = (id: string) => {
     if (editingId === id) {
-      resetForNewPerson();
+      setEditingId(undefined);
+      setEditingName(null);
     }
     onDeleteProfile(id);
   };
@@ -300,18 +341,21 @@ export const BirthFormScreen: React.FC<Props> = ({
       <View style={styles.savedSection}>
         <View style={styles.savedHeader}>
           <Text style={styles.kicker}>CARTAS GUARDADAS</Text>
-          {savedProfiles.length > 0 && (
-            <TouchableOpacity onPress={resetForNewPerson} style={styles.newPersonBtn}>
-              <Text style={styles.newPersonBtnTxt}>+ Nueva carta</Text>
-            </TouchableOpacity>
-          )}
+          <TouchableOpacity onPress={openNewProfileModal} style={styles.newPersonBtn}>
+            <Text style={styles.newPersonBtnTxt}>+ Nueva carta</Text>
+          </TouchableOpacity>
         </View>
 
         <ArcaneCard style={styles.dropdownCard}>
           <TouchableOpacity
             style={styles.dropdownTrigger}
-            disabled={savedProfiles.length === 0}
-            onPress={() => setSavedDropdownOpen((v) => !v)}
+            onPress={() => {
+              if (savedProfiles.length === 0) {
+                openNewProfileModal();
+              } else {
+                setSavedDropdownOpen((v) => !v);
+              }
+            }}
             activeOpacity={0.78}
           >
             <View style={styles.triggerLeft}>
@@ -334,7 +378,7 @@ export const BirthFormScreen: React.FC<Props> = ({
                     ? `${formatSlashDateEs(activeSaved.birthDate)} · ${
                         activeSaved.unknownTime ? "Sin hora" : `${activeSaved.birthTime} hs`
                       }`
-                    : "Crea tu primera carta natal para comenzar"}
+                    : "Toca para crear tu primera carta natal"}
                 </Text>
               </View>
             </View>
@@ -420,137 +464,14 @@ export const BirthFormScreen: React.FC<Props> = ({
         </Modal>
       </View>
 
-      <OrnamentalDivider label="REGISTRO NATAL" />
+      <OrnamentalDivider label="CONSULTA ASTRAL" />
 
-      <Text style={styles.heading}>Crear carta astral</Text>
-      <Text style={styles.subHeading} numberOfLines={1} adjustsFontSizeToFit>
-        Ingresa el instante y el lugar exactos para crear la carta astral.
+      <Text style={styles.heading}>Elegir carta a consultar</Text>
+      <Text style={styles.subHeading} numberOfLines={2}>
+        Selecciona una persona guardada y el tipo de carta que deseas ver.
       </Text>
 
       <ArcaneCard style={styles.card}>
-        {editingId && (
-          <View style={styles.editBanner}>
-            <Text style={styles.editBannerTxt} numberOfLines={1}>
-              Editando: {editingName || fullName}
-            </Text>
-            <TouchableOpacity onPress={resetForNewPerson}>
-              <Text style={styles.editCancelTxt}>Cancelar</Text>
-            </TouchableOpacity>
-          </View>
-        )}
-        <View style={styles.field}>
-          <Text style={styles.label}>NOMBRE</Text>
-          <TextInput
-            style={styles.input}
-            value={fullName}
-            onChangeText={setFullName}
-            placeholder="Tu nombre completo"
-            placeholderTextColor={COLORS.textMuted}
-          />
-        </View>
-
-        <View style={styles.row2}>
-          <View style={[styles.field, { flex: 1.15 }]}>
-            <Text style={styles.label}>FECHA</Text>
-            <TouchableOpacity style={styles.pickerTrigger} onPress={() => setDateModalOpen(true)}>
-              <IconCalendarArcane size={15} color={COLORS.goldAccent} />
-              <Text style={styles.pickerVal}>{formatSlashDateEs(birthDate)}</Text>
-            </TouchableOpacity>
-          </View>
-
-          <View style={[styles.field, { flex: 0.9 }]}>
-            <Text style={styles.label}>HORA LOCAL</Text>
-            <TouchableOpacity
-              disabled={unknownTime}
-              style={[styles.pickerTrigger, unknownTime && styles.inputDisabled]}
-              onPress={() => setTimeModalOpen(true)}
-            >
-              <IconClockArcane size={15} color={COLORS.goldAccent} />
-              <Text style={styles.pickerVal}>{unknownTime ? "12:00*" : `${birthTime} hs`}</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Interruptor Hora Desconocida — textos en una única línea visual */}
-        <View style={styles.switchRow}>
-          <View style={{ flex: 1, paddingRight: 8 }}>
-            <Text style={styles.switchTitle} numberOfLines={1} adjustsFontSizeToFit>
-              No conozco mi hora exacta de nacimiento
-            </Text>
-            <Text style={styles.switchDesc} numberOfLines={1} adjustsFontSizeToFit>
-              Usa mediodía solar y omite Casas y Ascendente.
-            </Text>
-          </View>
-          <Switch
-            value={unknownTime}
-            onValueChange={setUnknownTime}
-            trackColor={{ false: "#2A2044", true: "rgba(223,190,125,0.45)" }}
-            thumbColor={unknownTime ? COLORS.goldBright : "#9B8DB3"}
-          />
-        </View>
-
-        {unknownTime && (
-          <View style={styles.warnBox}>
-            <Text style={styles.warnTitle}>Observaciones sin hora exacta</Text>
-            <Text style={styles.warnText}>
-              • Se omiten las 12 Casas, el Ascendente y el Medio Cielo para preservar la fidelidad de la lectura.{"\n"}
-              • La Luna recorre ±6.5° durante el día; sus aspectos pueden variar según la hora real.
-            </Text>
-          </View>
-        )}
-
-        {/* Lugar de nacimiento (sin mostrar coordenadas ni zona horaria) */}
-        <View style={styles.field}>
-          <Text style={styles.label}>LUGAR DE NACIMIENTO</Text>
-          <TextInput
-            style={styles.input}
-            value={cityQuery}
-            onFocus={() => setShowCitySuggestions(true)}
-            onChangeText={(txt) => {
-              setCityQuery(txt);
-              setCityConfirmed(false);
-              setShowCitySuggestions(true);
-            }}
-            placeholder="Ciudad, provincia o país..."
-            placeholderTextColor={COLORS.textMuted}
-          />
-          {showCitySuggestions && cityResults.length > 0 && (
-            <View style={styles.dropdown}>
-              {cityResults.map((c) => (
-                <TouchableOpacity key={c.id} style={styles.dropdownItem} onPress={() => pickCity(c)}>
-                  <Text style={styles.dropdownName}>{c.displayName}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          )}
-        </View>
-
-        {/* Sistema de casas */}
-        <View style={styles.field}>
-          <Text style={styles.label}>SISTEMA DE CASAS</Text>
-          <View style={styles.housePillsRow}>
-            {(
-              [
-                ["P", "Placidus"],
-                ["W", "Signos Enteros"],
-                ["E", "Iguales"],
-              ] as const
-            ).map(([code, label]) => {
-              const active = houseSystem === code && !unknownTime;
-              return (
-                <TouchableOpacity
-                  key={code}
-                  disabled={unknownTime}
-                  onPress={() => setHouseSystem(code)}
-                  style={[styles.housePill, active && styles.housePillActive, unknownTime && { opacity: 0.35 }]}
-                >
-                  <Text style={[styles.housePillTxt, active && styles.housePillTxtActive]}>{label}</Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-        </View>
-
         {/* Tipo de carta: separadas entre Completas y Verificadas vs. En Proceso */}
         <View style={styles.field}>
           <Text style={styles.label}>TIPO DE CARTA</Text>
@@ -576,7 +497,7 @@ export const BirthFormScreen: React.FC<Props> = ({
                     onPress={() => {
                       setChartType(key);
                       onChartTypeChange(key);
-                      setFormError(null);
+                      setMainError(null);
                     }}
                     style={[
                       styles.chartTypePill,
@@ -623,7 +544,7 @@ export const BirthFormScreen: React.FC<Props> = ({
                     onPress={() => {
                       setChartType(key);
                       onChartTypeChange(key);
-                      setFormError(null);
+                      setMainError(null);
                     }}
                     style={[
                       styles.chartTypePill,
@@ -659,194 +580,396 @@ export const BirthFormScreen: React.FC<Props> = ({
           )}
         </View>
 
-        {(chartType === "synastry" || chartType === "solar_return_composite") && (
-          <View style={styles.srOptionsBox}>
-            <Text style={styles.label}>
-              {chartType === "solar_return_composite"
-                ? "SELECCIONAR LAS DOS PERSONAS (REVOLUCIONES SOLARES)"
-                : "SELECCIONAR LAS DOS CARTAS NATALES"}
-            </Text>
-            {savedProfiles.length < 2 ? (
-              <Text style={styles.warnText}>
-                Necesitas al menos 2 cartas guardadas para calcular una Sinastría de Parejas. Guarda una segunda carta natal y luego vuelve a elegir esta opción.
-              </Text>
-            ) : (
-              <>
-                <View style={styles.field}>
-                  <Text style={styles.srSubLabel}>Persona 1 (anillo interior dorado)</Text>
-                  <View style={styles.synPickWrap}>
-                    {savedProfiles.map((p) => {
-                      const sel = synAId === p.id;
-                      return (
-                        <TouchableOpacity
-                          key={`a-${p.id}`}
-                          onPress={() => {
-                            setSynAId(p.id);
-                            if (synBId === p.id) {
-                              const other = savedProfiles.find((x) => x.id !== p.id);
-                              if (other) setSynBId(other.id);
-                            }
-                          }}
-                          style={[styles.synPickPill, sel && styles.synPickPillA]}
-                        >
-                          <Text style={[styles.synPickTxt, sel && styles.synPickTxtA]} numberOfLines={1}>
-                            {p.fullName}
-                          </Text>
-                        </TouchableOpacity>
-                      );
-                    })}
-                  </View>
-                </View>
+        {mainError && <Text style={styles.errorTxt}>{mainError}</Text>}
 
-                <View style={styles.field}>
-                  <Text style={styles.srSubLabel}>Persona 2 (anillo exterior amatista)</Text>
-                  <View style={styles.synPickWrap}>
-                    {savedProfiles.map((p) => {
-                      const sel = synBId === p.id;
-                      const sameAsA = synAId === p.id;
-                      return (
-                        <TouchableOpacity
-                          key={`b-${p.id}`}
-                          disabled={sameAsA}
-                          onPress={() => setSynBId(p.id)}
-                          style={[
-                            styles.synPickPill,
-                            sel && styles.synPickPillB,
-                            sameAsA && { opacity: 0.32 },
-                          ]}
-                        >
-                          <Text style={[styles.synPickTxt, sel && styles.synPickTxtB]} numberOfLines={1}>
-                            {p.fullName}
-                          </Text>
-                        </TouchableOpacity>
-                      );
-                    })}
-                  </View>
-                </View>
-              </>
-            )}
-          </View>
-        )}
-
-        {(chartType === "solar_return" || chartType === "solar_return_composite") && (
-          <View style={styles.srOptionsBox}>
-            <Text style={styles.label}>PARÁMETROS DE REVOLUCIÓN SOLAR</Text>
-            <View style={styles.srYearRow}>
-              <Text style={styles.srSubLabel}>Año del retorno</Text>
-              <View style={styles.srStepper}>
-                <TouchableOpacity
-                  style={styles.srStepBtn}
-                  onPress={() => setSrYearText((y) => String(Math.max(1920, (Number(y) || new Date().getFullYear()) - 1)))}
-                >
-                  <Text style={styles.srStepBtnTxt}>−</Text>
-                </TouchableOpacity>
-                <TextInput
-                  style={styles.srYearInput}
-                  value={srYearText}
-                  onChangeText={setSrYearText}
-                  keyboardType="number-pad"
-                  maxLength={4}
-                />
-                <TouchableOpacity
-                  style={styles.srStepBtn}
-                  onPress={() => setSrYearText((y) => String(Math.min(2050, (Number(y) || new Date().getFullYear()) + 1)))}
-                >
-                  <Text style={styles.srStepBtnTxt}>+</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={styles.field}>
-              <Text style={styles.srSubLabel}>Lugar de residencia / cumpleaños (opcional)</Text>
-              <TextInput
-                style={styles.input}
-                value={srCityQuery}
-                onFocus={() => setShowSrCitySuggestions(true)}
-                onChangeText={(txt) => {
-                  setSrCityQuery(txt);
-                  setSrLat(undefined);
-                  setSrLon(undefined);
-                  setSrTz(undefined);
-                  setShowSrCitySuggestions(true);
-                }}
-                placeholder="Mismo lugar de nacimiento"
-                placeholderTextColor={COLORS.textMuted}
-              />
-              {showSrCitySuggestions && srCityQuery.trim().length > 0 && srCityResults.length > 0 && (
-                <View style={styles.dropdown}>
-                  {srCityResults.map((c) => (
-                    <TouchableOpacity
-                      key={c.id}
-                      style={styles.dropdownItem}
-                      onPress={() => {
-                        setSrCityQuery(c.displayName);
-                        setSrLat(c.latitude);
-                        setSrLon(c.longitude);
-                        setSrTz(c.timezone);
-                        setShowSrCitySuggestions(false);
-                      }}
-                    >
-                      <Text style={styles.dropdownName}>{c.displayName}</Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
-            </View>
-          </View>
-        )}
-
-        {chartType === "transits" && (
-          <View style={styles.srOptionsBox}>
-            <Text style={styles.label}>FECHA DE TRÁNSITOS</Text>
-            <View style={styles.srYearRow}>
-              <TouchableOpacity
-                style={[styles.pickerTrigger, { flex: 1 }]}
-                onPress={() => setTransitDateModalOpen(true)}
-              >
-                <IconCalendarArcane size={15} color={COLORS.goldAccent} />
-                <Text style={styles.pickerVal}>{formatSlashDateEs(transitDate)}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.srStepBtn}
-                onPress={() => setTransitDate(getLocalToday())}
-              >
-                <Text style={[styles.srStepBtnTxt, { fontSize: 11 }]}>Hoy</Text>
-              </TouchableOpacity>
-            </View>
-            <Text style={[styles.srSubLabel, { marginTop: 4, fontSize: 11 }]}>
-              Al elegir Hoy se calcula al instante exacto de tu consulta (día y hora).
-            </Text>
-          </View>
-        )}
-
-        {formError && <Text style={styles.errorTxt}>{formError}</Text>}
-
-        <TouchableOpacity style={styles.primaryBtn} onPress={handleCalcPress} activeOpacity={0.86}>
+        <TouchableOpacity style={styles.primaryBtn} onPress={handleViewChartPress} activeOpacity={0.86}>
           <Text style={styles.primaryBtnTxt}>
             {chartType === "synastry"
-              ? "Crear Sinastría de Parejas"
+              ? "Ver Sinastría de Parejas"
               : chartType === "solar_return_composite"
-              ? "Crear Rev. Solar Compuesta"
+              ? "Ver Rev. Solar Compuesta"
               : chartType === "solar_return"
-              ? "Crear Revolución Solar"
+              ? "Ver Revolución Solar"
               : chartType === "transits"
               ? "Ver Tránsitos"
-              : "Crear Carta Natal"}
+              : "Ver Carta Natal"}
           </Text>
         </TouchableOpacity>
-
-        {chartType !== "synastry" && chartType !== "solar_return_composite" && (
-          <TouchableOpacity style={styles.secondaryBtn} onPress={handleSavePress} activeOpacity={0.8}>
-            <Text style={styles.secondaryBtnTxt}>
-              {savedFeedback
-                ? "Guardada en tu registro"
-                : editingId
-                ? "Actualizar carta guardada"
-                : "Guardar en Mis Cartas"}
-            </Text>
-          </TouchableOpacity>
-        )}
       </ArcaneCard>
+
+      {/* Modal 1: Creación y Edición de Cartas Natales */}
+      <Modal
+        visible={profileModalOpen && !dateModalOpen && !timeModalOpen}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setProfileModalOpen(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.formModalSheet}>
+            <View style={styles.floatingHeader}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.kicker}>{editingId ? "EDITAR REGISTRO NATAL" : "REGISTRO NATAL"}</Text>
+                <Text style={styles.modalTitle} numberOfLines={1}>
+                  {editingId ? `Editar: ${editingName || fullName}` : "Nueva carta natal"}
+                </Text>
+              </View>
+              <TouchableOpacity onPress={() => setProfileModalOpen(false)}>
+                <Text style={styles.closeFloatingTxt}>Cerrar</Text>
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ padding: 14, gap: 13 }} keyboardShouldPersistTaps="handled">
+              <View style={styles.field}>
+                <Text style={styles.label}>NOMBRE</Text>
+                <TextInput
+                  style={styles.input}
+                  value={fullName}
+                  onChangeText={setFullName}
+                  placeholder="Tu nombre completo"
+                  placeholderTextColor={COLORS.textMuted}
+                />
+              </View>
+
+              <View style={styles.row2}>
+                <View style={[styles.field, { flex: 1.15 }]}>
+                  <Text style={styles.label}>FECHA</Text>
+                  <TouchableOpacity style={styles.pickerTrigger} onPress={() => setDateModalOpen(true)}>
+                    <IconCalendarArcane size={15} color={COLORS.goldAccent} />
+                    <Text style={styles.pickerVal}>{formatSlashDateEs(birthDate)}</Text>
+                  </TouchableOpacity>
+                </View>
+
+                <View style={[styles.field, { flex: 0.9 }]}>
+                  <Text style={styles.label}>HORA LOCAL</Text>
+                  <TouchableOpacity
+                    disabled={unknownTime}
+                    style={[styles.pickerTrigger, unknownTime && styles.inputDisabled]}
+                    onPress={() => setTimeModalOpen(true)}
+                  >
+                    <IconClockArcane size={15} color={COLORS.goldAccent} />
+                    <Text style={styles.pickerVal}>{unknownTime ? "12:00*" : `${birthTime} hs`}</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              <View style={styles.switchRow}>
+                <View style={{ flex: 1, paddingRight: 8 }}>
+                  <Text style={styles.switchTitle} numberOfLines={1} adjustsFontSizeToFit>
+                    No conozco mi hora exacta de nacimiento
+                  </Text>
+                  <Text style={styles.switchDesc} numberOfLines={1} adjustsFontSizeToFit>
+                    Usa mediodía solar y omite Casas y Ascendente.
+                  </Text>
+                </View>
+                <Switch
+                  value={unknownTime}
+                  onValueChange={setUnknownTime}
+                  trackColor={{ false: "#2A2044", true: "rgba(223,190,125,0.45)" }}
+                  thumbColor={unknownTime ? COLORS.goldBright : "#9B8DB3"}
+                />
+              </View>
+
+              {unknownTime && (
+                <View style={styles.warnBox}>
+                  <Text style={styles.warnTitle}>Observaciones sin hora exacta</Text>
+                  <Text style={styles.warnText}>
+                    • Se omiten las 12 Casas, el Ascendente y el Medio Cielo para preservar la fidelidad de la lectura.{"\n"}
+                    • La Luna recorre ±6.5° durante el día; sus aspectos pueden variar según la hora real.
+                  </Text>
+                </View>
+              )}
+
+              <View style={styles.field}>
+                <Text style={styles.label}>LUGAR DE NACIMIENTO</Text>
+                <TextInput
+                  style={styles.input}
+                  value={cityQuery}
+                  onFocus={() => setShowCitySuggestions(true)}
+                  onChangeText={(txt) => {
+                    setCityQuery(txt);
+                    setCityConfirmed(false);
+                    setShowCitySuggestions(true);
+                  }}
+                  placeholder="Ciudad, provincia o país..."
+                  placeholderTextColor={COLORS.textMuted}
+                />
+                {showCitySuggestions && cityResults.length > 0 && (
+                  <View style={styles.dropdown}>
+                    {cityResults.map((c) => (
+                      <TouchableOpacity key={c.id} style={styles.dropdownItem} onPress={() => pickCity(c)}>
+                        <Text style={styles.dropdownName}>{c.displayName}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+              </View>
+
+              <View style={styles.field}>
+                <Text style={styles.label}>SISTEMA DE CASAS</Text>
+                <View style={styles.housePillsRow}>
+                  {(
+                    [
+                      ["P", "Placidus"],
+                      ["W", "Signos Enteros"],
+                      ["E", "Iguales"],
+                    ] as const
+                  ).map(([code, label]) => {
+                    const active = houseSystem === code && !unknownTime;
+                    return (
+                      <TouchableOpacity
+                        key={code}
+                        disabled={unknownTime}
+                        onPress={() => setHouseSystem(code)}
+                        style={[styles.housePill, active && styles.housePillActive, unknownTime && { opacity: 0.35 }]}
+                      >
+                        <Text style={[styles.housePillTxt, active && styles.housePillTxtActive]}>{label}</Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </View>
+
+              {formError && <Text style={styles.errorTxt}>{formError}</Text>}
+
+              <View style={styles.modalActionsRow}>
+                <TouchableOpacity
+                  style={[styles.secondaryBtn, { flex: 0.9 }]}
+                  onPress={() => setProfileModalOpen(false)}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.secondaryBtnTxt}>Cancelar</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.primaryBtn, { flex: 1.3 }]}
+                  onPress={handleSaveProfileModalPress}
+                  activeOpacity={0.86}
+                >
+                  <Text style={styles.primaryBtnTxt}>{editingId ? "Guardar cambios" : "Guardar carta"}</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Modal 2: Parámetros Adicionales según el tipo de carta elegido */}
+      <Modal
+        visible={paramsModalOpen && !transitDateModalOpen}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setParamsModalOpen(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.formModalSheet}>
+            <View style={styles.floatingHeader}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.kicker}>
+                  {chartType === "solar_return"
+                    ? "REVOLUCIÓN SOLAR"
+                    : chartType === "synastry"
+                    ? "SINASTRÍA DE PAREJAS"
+                    : chartType === "solar_return_composite"
+                    ? "REVOLUCIÓN SOLAR COMPUESTA"
+                    : "TRÁNSITOS ASTROLÓGICOS"}
+                </Text>
+                <Text style={styles.modalTitle} numberOfLines={1}>
+                  {chartType === "solar_return"
+                    ? "Año y lugar del retorno"
+                    : chartType === "synastry"
+                    ? "Seleccionar las dos personas"
+                    : chartType === "solar_return_composite"
+                    ? "Pareja y año del ciclo"
+                    : "Elegir fecha de consulta"}
+                </Text>
+              </View>
+              <TouchableOpacity onPress={() => setParamsModalOpen(false)}>
+                <Text style={styles.closeFloatingTxt}>Cerrar</Text>
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView style={{ maxHeight: 500 }} contentContainerStyle={{ padding: 14, gap: 13 }} keyboardShouldPersistTaps="handled">
+              {(chartType === "synastry" || chartType === "solar_return_composite") && (
+                <View style={styles.srOptionsBox}>
+                  <Text style={styles.label}>
+                    {chartType === "solar_return_composite"
+                      ? "SELECCIONAR LAS DOS PERSONAS (REVOLUCIONES SOLARES)"
+                      : "SELECCIONAR LAS DOS CARTAS NATALES"}
+                  </Text>
+                  <View style={styles.field}>
+                    <Text style={styles.srSubLabel}>Persona 1 (anillo interior dorado)</Text>
+                    <View style={styles.synPickWrap}>
+                      {savedProfiles.map((p) => {
+                        const sel = synAId === p.id;
+                        return (
+                          <TouchableOpacity
+                            key={`a-${p.id}`}
+                            onPress={() => {
+                              setSynAId(p.id);
+                              if (synBId === p.id) {
+                                const other = savedProfiles.find((x) => x.id !== p.id);
+                                if (other) setSynBId(other.id);
+                              }
+                            }}
+                            style={[styles.synPickPill, sel && styles.synPickPillA]}
+                          >
+                            <Text style={[styles.synPickTxt, sel && styles.synPickTxtA]} numberOfLines={1}>
+                              {p.fullName}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+                  </View>
+
+                  <View style={styles.field}>
+                    <Text style={styles.srSubLabel}>Persona 2 (anillo exterior amatista)</Text>
+                    <View style={styles.synPickWrap}>
+                      {savedProfiles.map((p) => {
+                        const sel = synBId === p.id;
+                        const sameAsA = synAId === p.id;
+                        return (
+                          <TouchableOpacity
+                            key={`b-${p.id}`}
+                            disabled={sameAsA}
+                            onPress={() => setSynBId(p.id)}
+                            style={[
+                              styles.synPickPill,
+                              sel && styles.synPickPillB,
+                              sameAsA && { opacity: 0.32 },
+                            ]}
+                          >
+                            <Text style={[styles.synPickTxt, sel && styles.synPickTxtB]} numberOfLines={1}>
+                              {p.fullName}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+                  </View>
+                </View>
+              )}
+
+              {(chartType === "solar_return" || chartType === "solar_return_composite") && (
+                <View style={styles.srOptionsBox}>
+                  <Text style={styles.label}>AÑO Y LUGAR DEL RETORNO SOLAR</Text>
+                  <View style={styles.srYearRow}>
+                    <Text style={styles.srSubLabel}>Año del retorno</Text>
+                    <View style={styles.srStepper}>
+                      <TouchableOpacity
+                        style={styles.srStepBtn}
+                        onPress={() => setSrYearText((y) => String(Math.max(1920, (Number(y) || new Date().getFullYear()) - 1)))}
+                      >
+                        <Text style={styles.srStepBtnTxt}>−</Text>
+                      </TouchableOpacity>
+                      <TextInput
+                        style={styles.srYearInput}
+                        value={srYearText}
+                        onChangeText={setSrYearText}
+                        keyboardType="number-pad"
+                        maxLength={4}
+                      />
+                      <TouchableOpacity
+                        style={styles.srStepBtn}
+                        onPress={() => setSrYearText((y) => String(Math.min(2050, (Number(y) || new Date().getFullYear()) + 1)))}
+                      >
+                        <Text style={styles.srStepBtnTxt}>+</Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+
+                  <View style={styles.field}>
+                    <Text style={styles.srSubLabel}>Lugar de residencia / cumpleaños (opcional)</Text>
+                    <TextInput
+                      style={styles.input}
+                      value={srCityQuery}
+                      onFocus={() => setShowSrCitySuggestions(true)}
+                      onChangeText={(txt) => {
+                        setSrCityQuery(txt);
+                        setSrLat(undefined);
+                        setSrLon(undefined);
+                        setSrTz(undefined);
+                        setShowSrCitySuggestions(true);
+                      }}
+                      placeholder="Mismo lugar de nacimiento"
+                      placeholderTextColor={COLORS.textMuted}
+                    />
+                    {showSrCitySuggestions && srCityQuery.trim().length > 0 && srCityResults.length > 0 && (
+                      <View style={styles.dropdown}>
+                        {srCityResults.map((c) => (
+                          <TouchableOpacity
+                            key={c.id}
+                            style={styles.dropdownItem}
+                            onPress={() => {
+                              setSrCityQuery(c.displayName);
+                              setSrLat(c.latitude);
+                              setSrLon(c.longitude);
+                              setSrTz(c.timezone);
+                              setShowSrCitySuggestions(false);
+                            }}
+                          >
+                            <Text style={styles.dropdownName}>{c.displayName}</Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    )}
+                  </View>
+                </View>
+              )}
+
+              {chartType === "transits" && (
+                <View style={styles.srOptionsBox}>
+                  <Text style={styles.label}>FECHA DE TRÁNSITOS</Text>
+                  <View style={styles.srYearRow}>
+                    <TouchableOpacity
+                      style={[styles.pickerTrigger, { flex: 1 }]}
+                      onPress={() => setTransitDateModalOpen(true)}
+                    >
+                      <IconCalendarArcane size={15} color={COLORS.goldAccent} />
+                      <Text style={styles.pickerVal}>{formatSlashDateEs(transitDate)}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={styles.srStepBtn}
+                      onPress={() => setTransitDate(getLocalToday())}
+                    >
+                      <Text style={[styles.srStepBtnTxt, { fontSize: 11 }]}>Hoy</Text>
+                    </TouchableOpacity>
+                  </View>
+                  <Text style={[styles.srSubLabel, { marginTop: 4, fontSize: 11 }]}>
+                    Al elegir Hoy se calcula al instante exacto de tu consulta (día y hora).
+                  </Text>
+                </View>
+              )}
+
+              {paramsError && <Text style={styles.errorTxt}>{paramsError}</Text>}
+
+              <View style={styles.modalActionsRow}>
+                <TouchableOpacity
+                  style={[styles.secondaryBtn, { flex: 0.9 }]}
+                  onPress={() => setParamsModalOpen(false)}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.secondaryBtnTxt}>Cancelar</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.primaryBtn, { flex: 1.35 }]}
+                  onPress={handleConfirmParamsPress}
+                  activeOpacity={0.86}
+                >
+                  <Text style={styles.primaryBtnTxt}>
+                    {chartType === "synastry"
+                      ? "Ver Sinastría de Parejas"
+                      : chartType === "solar_return_composite"
+                      ? "Ver Rev. Solar Compuesta"
+                      : chartType === "solar_return"
+                      ? "Ver Revolución Solar"
+                      : "Ver Tránsitos"}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
 
       <BirthDatePickerModal
         visible={dateModalOpen}
@@ -1166,6 +1289,27 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   betaNoticeTxt: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 11.5, lineHeight: 16.5 },
+  formModalSheet: {
+    width: "100%",
+    maxWidth: 440,
+    backgroundColor: "#151029",
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    overflow: "hidden",
+  },
+  modalTitle: {
+    color: COLORS.goldBright,
+    fontFamily: FONTS.display,
+    fontSize: 17,
+    fontWeight: "700",
+    marginTop: 2,
+  },
+  modalActionsRow: {
+    flexDirection: "row",
+    gap: 8,
+    marginTop: 4,
+  },
   chartTypePillDisabled: {
     borderColor: COLORS.borderSubtle,
     backgroundColor: COLORS.bgInput,

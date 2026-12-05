@@ -200,8 +200,33 @@
     }
   }
 
+  function showMainActionError(msg) {
+    const el = document.getElementById("mainActionError");
+    if (!el) return;
+    if (!msg) {
+      el.style.display = "none";
+      el.textContent = "";
+    } else {
+      el.style.display = "block";
+      el.textContent = msg;
+    }
+  }
+
+  function showParamsModalError(msg) {
+    const el = document.getElementById("paramsModalError");
+    if (!el) return;
+    if (!msg) {
+      el.style.display = "none";
+      el.textContent = "";
+    } else {
+      el.style.display = "block";
+      el.textContent = msg;
+    }
+  }
+
   function showFormError(msg) {
     const el = document.getElementById("formErrorMsg");
+    if (!el) return;
     if (!msg) {
       el.style.display = "none";
       el.textContent = "";
@@ -229,7 +254,7 @@
     }
 
     const newBtn = document.getElementById("newChartBtn");
-    newBtn.style.display = state.savedProfiles.length > 0 ? "inline-block" : "none";
+    if (newBtn) newBtn.style.display = "inline-block";
   }
 
   function syncResponsiveRawPanes() {
@@ -263,23 +288,6 @@
       btn.setAttribute("aria-pressed", isAct ? "true" : "false");
     });
 
-    const isPairMode = state.chartType === "synastry" || state.chartType === "solar_return_composite";
-    const srBox = document.getElementById("srOptionsBox");
-    if (srBox) srBox.style.display = state.chartType === "solar_return" || state.chartType === "solar_return_composite" ? "block" : "none";
-
-    const synBox = document.getElementById("synOptionsBox");
-    if (synBox) synBox.style.display = isPairMode ? "block" : "none";
-    const synKicker = document.getElementById("synOptionsKicker");
-    if (synKicker) {
-      synKicker.textContent =
-        state.chartType === "solar_return_composite"
-          ? "SELECCIÓN DE PAREJA (REVOLUCIONES SOLARES)"
-          : "SELECCIÓN DE PAREJA (CARTAS NATALES)";
-    }
-
-    const trBox = document.getElementById("transitOptionsBox");
-    if (trBox) trBox.style.display = state.chartType === "transits" ? "block" : "none";
-
     const betaNotice = document.getElementById("betaChartNotice");
     if (betaNotice) {
       const isBetaMode =
@@ -289,23 +297,93 @@
       betaNotice.style.display = isBetaMode ? "block" : "none";
     }
 
-    const saveBtn = document.getElementById("saveProfileBtn");
-    if (saveBtn) saveBtn.style.display = isPairMode ? "none" : "block";
-
     const submitBtn = document.getElementById("birthSubmitBtn");
     if (submitBtn) {
       submitBtn.textContent =
         state.chartType === "synastry"
-          ? "Crear Sinastría de Parejas"
+          ? "Ver Sinastría de Parejas"
           : state.chartType === "solar_return_composite"
-          ? "Crear Rev. Solar Compuesta"
+          ? "Ver Rev. Solar Compuesta"
           : state.chartType === "solar_return"
-          ? "Crear Revolución Solar"
+          ? "Ver Revolución Solar"
           : state.chartType === "transits"
           ? "Ver Tránsitos"
-          : "Crear Carta Natal";
+          : "Ver Carta Natal";
     }
+    showMainActionError(null);
     syncSynastryPickers();
+  }
+
+  function openProfileModal(profileToEdit) {
+    if (profileToEdit) {
+      state.editingId = profileToEdit.id;
+      applyInputToForm(profileToEdit);
+    } else {
+      resetFormToEmpty();
+    }
+    showFormError(null);
+    const ov = document.getElementById("profileModalOverlay");
+    if (ov) ov.style.display = "flex";
+  }
+
+  function closeProfileModal() {
+    state.editingId = undefined;
+    showFormError(null);
+    const ov = document.getElementById("profileModalOverlay");
+    if (ov) ov.style.display = "none";
+  }
+
+  function openChartParamsModal(chartType) {
+    const ov = document.getElementById("chartParamsModalOverlay");
+    const kicker = document.getElementById("chartParamsModalKicker");
+    const title = document.getElementById("chartParamsModalTitle");
+    const srBox = document.getElementById("srOptionsBox");
+    const synBox = document.getElementById("synOptionsBox");
+    const synKicker = document.getElementById("synOptionsKicker");
+    const trBox = document.getElementById("transitOptionsBox");
+    const confirmBtn = document.getElementById("confirmParamsModalBtn");
+    if (!ov) return;
+
+    showParamsModalError(null);
+    syncSynastryPickers();
+    document.getElementById("srYearInput").value = String(state.srYear);
+    document.getElementById("transitDateInput").value = state.transitDate;
+
+    const isPair = chartType === "synastry" || chartType === "solar_return_composite";
+    const needsSr = chartType === "solar_return" || chartType === "solar_return_composite";
+    const needsTr = chartType === "transits";
+
+    if (synBox) synBox.style.display = isPair ? "block" : "none";
+    if (srBox) srBox.style.display = needsSr ? "block" : "none";
+    if (trBox) trBox.style.display = needsTr ? "block" : "none";
+
+    if (chartType === "solar_return") {
+      if (kicker) kicker.textContent = "REVOLUCIÓN SOLAR";
+      if (title) title.textContent = "Año y lugar del retorno";
+      if (confirmBtn) confirmBtn.textContent = "Ver Revolución Solar";
+    } else if (chartType === "synastry") {
+      if (kicker) kicker.textContent = "SINASTRÍA DE PAREJAS";
+      if (title) title.textContent = "Seleccionar las dos personas";
+      if (synKicker) synKicker.textContent = "SELECCIÓN DE PAREJA (CARTAS NATALES)";
+      if (confirmBtn) confirmBtn.textContent = "Ver Sinastría de Parejas";
+    } else if (chartType === "solar_return_composite") {
+      if (kicker) kicker.textContent = "REVOLUCIÓN SOLAR COMPUESTA";
+      if (title) title.textContent = "Pareja y año del ciclo";
+      if (synKicker) synKicker.textContent = "SELECCIÓN DE PAREJA (REVOLUCIONES SOLARES)";
+      if (confirmBtn) confirmBtn.textContent = "Ver Rev. Solar Compuesta";
+    } else if (chartType === "transits") {
+      if (kicker) kicker.textContent = "TRÁNSITOS ASTROLÓGICOS";
+      if (title) title.textContent = "Elegir fecha de consulta";
+      if (confirmBtn) confirmBtn.textContent = "Ver Tránsitos";
+    }
+
+    ov.style.display = "flex";
+  }
+
+  function closeChartParamsModal() {
+    showParamsModalError(null);
+    const ov = document.getElementById("chartParamsModalOverlay");
+    if (ov) ov.style.display = "none";
   }
 
   function recomputeAll() {
@@ -425,17 +503,18 @@
   }
 
   function syncEditingBanner() {
-    const banner = document.getElementById("editingBanner");
-    const txt = document.getElementById("editingBannerTxt");
+    const modalTitle = document.getElementById("profileModalTitle");
+    const modalKicker = document.getElementById("profileModalKicker");
     const saveBtn = document.getElementById("saveProfileBtn");
     const edited = state.editingId ? state.savedProfiles.find((x) => x.id === state.editingId) : null;
     if (edited) {
-      banner.style.display = "flex";
-      txt.textContent = `Editando: ${edited.fullName}`;
-      saveBtn.textContent = "Actualizar carta guardada";
+      if (modalKicker) modalKicker.textContent = "EDITAR REGISTRO NATAL";
+      if (modalTitle) modalTitle.textContent = `Editar: ${edited.fullName}`;
+      if (saveBtn) saveBtn.textContent = "Guardar cambios";
     } else {
-      banner.style.display = "none";
-      saveBtn.textContent = "Guardar en Mis Cartas";
+      if (modalKicker) modalKicker.textContent = "REGISTRO NATAL";
+      if (modalTitle) modalTitle.textContent = "Nueva carta natal";
+      if (saveBtn) saveBtn.textContent = "Guardar carta";
     }
   }
 
@@ -471,11 +550,11 @@
 
     if (!activeProf) {
       state.savedDropdownOpen = false;
-      trigger.disabled = true;
+      trigger.disabled = false;
       chevron.style.display = "none";
       document.getElementById("savedTriggerAvatar").innerHTML = starSvgHtml(false, 14);
       document.getElementById("savedTriggerName").textContent = "Sin cartas guardadas";
-      document.getElementById("savedTriggerMeta").textContent = "Crea tu primera carta natal para comenzar";
+      document.getElementById("savedTriggerMeta").textContent = "Toca para crear tu primera carta natal";
       list.classList.remove("open");
       list.innerHTML = "";
       return;
@@ -544,13 +623,13 @@
     });
 
     list.querySelectorAll("[data-editid]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
         const found = state.savedProfiles.find((x) => x.id === btn.dataset.editid);
         if (found) {
-          state.editingId = found.id;
           state.savedDropdownOpen = false;
-          applyInputToForm(found);
           renderSavedProfilesDropdown();
+          openProfileModal(found);
         }
       });
     });
@@ -1830,19 +1909,22 @@
       recomputeAll();
       renderSavedProfilesDropdown();
       updateNavLockState();
-      switchScreen("raw");
     } else {
       resetFormToEmpty();
       renderSavedProfilesDropdown();
       updateNavLockState();
-      switchScreen("form");
     }
+    // Siempre iniciar en la pantalla principal "Datos" para que el usuario elija persona y tipo de carta
+    switchScreen("form");
 
     window.addEventListener("resize", syncResponsiveRawPanes);
 
     document.getElementById("savedDropdownTrigger").addEventListener("click", (ev) => {
       ev.stopPropagation();
-      if (!state.savedProfiles.length) return;
+      if (!state.savedProfiles.length) {
+        openProfileModal(null);
+        return;
+      }
       state.savedDropdownOpen = !state.savedDropdownOpen;
       renderSavedProfilesDropdown();
     });
@@ -1855,17 +1937,21 @@
     });
 
     document.getElementById("newChartBtn").addEventListener("click", () => {
-      if (state.chartType === "synastry" || state.chartType === "solar_return_composite") {
-        state.chartType = "natal";
-        updateChartTypeUI();
-      }
-      resetFormToEmpty();
+      state.savedDropdownOpen = false;
       renderSavedProfilesDropdown();
+      openProfileModal(null);
     });
 
-    document.getElementById("cancelEditBtn").addEventListener("click", () => {
-      resetFormToEmpty();
-      renderSavedProfilesDropdown();
+    document.getElementById("closeProfileModalBtn").addEventListener("click", closeProfileModal);
+    document.getElementById("cancelProfileModalBtn").addEventListener("click", closeProfileModal);
+    document.getElementById("profileModalOverlay").addEventListener("click", (ev) => {
+      if (ev.target.id === "profileModalOverlay") closeProfileModal();
+    });
+
+    document.getElementById("closeParamsModalBtn").addEventListener("click", closeChartParamsModal);
+    document.getElementById("cancelParamsModalBtn").addEventListener("click", closeChartParamsModal);
+    document.getElementById("chartParamsModalOverlay").addEventListener("click", (ev) => {
+      if (ev.target.id === "chartParamsModalOverlay") closeChartParamsModal();
     });
 
     document.getElementById("unknownTimeCheck").addEventListener("change", syncUnknownTimeFormState);
@@ -2003,8 +2089,58 @@
       btn.addEventListener("click", () => switchSrTab(btn.dataset.srtab));
     });
 
+    // Guardar nueva carta o cambios desde el modal emergente
     document.getElementById("birthForm").addEventListener("submit", (ev) => {
       ev.preventDefault();
+      const valid = readValidatedFormInput();
+      if (!valid) return;
+      state.selectedPlanetKey = null;
+      upsertCurrentProfile(valid);
+      closeProfileModal();
+      showMainActionError(null);
+    });
+
+    // Botón principal "Ver ..." en la pantalla de Datos
+    document.getElementById("birthSubmitBtn").addEventListener("click", () => {
+      showMainActionError(null);
+      if (state.chartType === "synastry" || state.chartType === "solar_return_composite") {
+        if (state.savedProfiles.length < 2) {
+          showMainActionError(
+            state.chartType === "solar_return_composite"
+              ? "Necesitas al menos 2 cartas guardadas para ver una Revolución Solar Compuesta. Usa '+ Nueva carta' para agregar otra persona."
+              : "Necesitas al menos 2 cartas guardadas para ver una Sinastría de Parejas. Usa '+ Nueva carta' para agregar otra persona."
+          );
+          return;
+        }
+        openChartParamsModal(state.chartType);
+        return;
+      }
+
+      if (!state.savedProfiles.length) {
+        openProfileModal(null);
+        return;
+      }
+
+      const activeProf =
+        state.savedProfiles.find((p) => p.id === state.activeProfileId) || getFavoriteProfile();
+      if (activeProf) {
+        state.activeProfileId = activeProf.id;
+        state.currentInput = { ...activeProf };
+      }
+
+      if (state.chartType === "natal") {
+        state.selectedPlanetKey = null;
+        recomputeAll();
+        switchScreen("raw");
+        return;
+      }
+
+      // Revolución Solar o Tránsitos: pedir datos adicionales en ventana emergente
+      openChartParamsModal(state.chartType);
+    });
+
+    // Confirmar parámetros adicionales desde la ventana emergente
+    document.getElementById("confirmParamsModalBtn").addEventListener("click", () => {
       const yVal = Number(document.getElementById("srYearInput").value);
       state.srYear = Number.isFinite(yVal) ? Math.max(1920, Math.min(2050, Math.round(yVal))) : new Date().getFullYear();
       const srLocTxt = document.getElementById("srLocationInput").value.trim();
@@ -2023,39 +2159,20 @@
       if (state.chartType === "synastry" || state.chartType === "solar_return_composite") {
         syncSynastryPickers();
         if (state.savedProfiles.length < 2) {
-          showFormError(
-            state.chartType === "solar_return_composite"
-              ? "Necesitas guardar al menos 2 cartas natales para calcular una Revolución Solar Compuesta."
-              : "Necesitas guardar al menos 2 cartas natales en 'Mis Cartas' para calcular una Sinastría de Parejas."
-          );
+          showParamsModalError("Necesitas al menos 2 cartas natales guardadas para comparar.");
           return;
         }
         if (!state.synAId || !state.synBId || state.synAId === state.synBId) {
-          showFormError("Selecciona dos personas distintas para continuar.");
+          showParamsModalError("Selecciona dos personas distintas para continuar.");
           return;
         }
-        showFormError(null);
-        state.selectedPlanetKey = null;
-        recomputeAll();
-        switchScreen("raw");
-        return;
       }
-      const valid = readValidatedFormInput();
-      if (!valid) return;
-      state.selectedPlanetKey = null;
-      upsertCurrentProfile(valid);
-      switchScreen("raw");
-    });
 
-    document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      const valid = readValidatedFormInput();
-      if (!valid) return;
-      upsertCurrentProfile(valid);
-      const saveBtn = document.getElementById("saveProfileBtn");
-      saveBtn.textContent = "Guardada en tu registro";
-      setTimeout(() => {
-        syncEditingBanner();
-      }, 1500);
+      showParamsModalError(null);
+      state.selectedPlanetKey = null;
+      recomputeAll();
+      closeChartParamsModal();
+      switchScreen("raw");
     });
 
     document.getElementById("favoriteQuickBtn").addEventListener("click", () => {
@@ -2127,8 +2244,8 @@
       img.onload = () => {
         try {
           const canvas = document.createElement("canvas");
-          canvas.width = 1600;
-          canvas.height = 1140;
+          canvas.width = 1240;
+          canvas.height = 1754;
           const ctx = canvas.getContext("2d");
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, canvas.width, canvas.height);

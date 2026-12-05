@@ -986,7 +986,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
         </TouchableOpacity>
       </ArcaneCard>
 
-      {/* Modal de Carta Clásica estilo Astrodienst (1600×1140) para astrólogos */}
+      {/* Modal de Lámina de Carta Natal A4 (1240×1754) para astrólogos */}
       <Modal
         visible={classicModalOpen}
         animationType="slide"
@@ -995,8 +995,8 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
         <View style={styles.classicModalWrap}>
           <View style={styles.classicModalBar}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.classicModalTitle}>Carta Clásica · Vista Astrólogo</Text>
-              <Text style={styles.classicModalSub}>Desliza horizontalmente para inspeccionar en detalle o captura pantalla</Text>
+              <Text style={styles.classicModalTitle}>Lámina de Carta · Vista Astrólogo</Text>
+              <Text style={styles.classicModalSub}>Desliza para ver en detalle o captura pantalla para compartir</Text>
             </View>
             <TouchableOpacity style={styles.classicShareBtn} onPress={handleShareChart}>
               <Text style={styles.classicShareTxt}>Compartir</Text>
@@ -1005,16 +1005,14 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
               <Text style={styles.classicCloseTxt}>Cerrar</Text>
             </TouchableOpacity>
           </View>
-          <ScrollView style={{ flex: 1, backgroundColor: "#FFFFFF" }} contentContainerStyle={{ padding: 8 }}>
-            <ScrollView horizontal showsHorizontalScrollIndicator>
-              {classicSvgXml ? (
-                <SvgXml
-                  xml={classicSvgXml}
-                  width={Math.max(Dimensions.get("window").width - 16, 760)}
-                  height={Math.round(Math.max(Dimensions.get("window").width - 16, 760) * (1140 / 1600))}
-                />
-              ) : null}
-            </ScrollView>
+          <ScrollView style={{ flex: 1, backgroundColor: "#FFFFFF" }} contentContainerStyle={{ padding: 8, alignItems: "center" }}>
+            {classicSvgXml ? (
+              <SvgXml
+                xml={classicSvgXml}
+                width={Math.min(Dimensions.get("window").width - 16, 720)}
+                height={Math.round(Math.min(Dimensions.get("window").width - 16, 720) * (1754 / 1240))}
+              />
+            ) : null}
           </ScrollView>
         </View>
       </Modal>

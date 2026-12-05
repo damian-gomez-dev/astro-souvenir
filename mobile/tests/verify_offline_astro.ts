@@ -242,14 +242,21 @@ assertTrue(
   "Composite SR aspects isPartile must strictly equal orb < 1.0"
 );
 
-// 12. Validar exportador gráfico clásico estilo Astrodienst (1600x1140)
+// 12. Validar exportador gráfico A4 vertical (1240x1754) fiel a la referencia
 const svgAika = buildAstrodienstSvg(rawAika);
-assertTrue(svgAika.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'), "Astrodienst SVG valid XML root");
-assertTrue(svgAika.includes('viewBox="0 0 1600 1140"'), "Astrodienst SVG exact 1600x1140 viewBox");
-assertTrue(svgAika.includes("Aika") && svgAika.includes("Carta Natal") && svgAika.includes("Sagitario"), "Astrodienst SVG includes Aika metadata");
-assertTrue(svgAika.includes("ASTRO SOUVENIR"), "Astrodienst SVG includes Astro Souvenir brand seal");
+assertTrue(svgAika.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'), "Chart SVG valid XML root");
+assertTrue(svgAika.includes('viewBox="0 0 1240 1754"'), "Chart SVG exact 1240x1754 A4 portrait viewBox");
+assertTrue(
+  svgAika.includes("Aika") &&
+    svgAika.includes("Generalidades") &&
+    svgAika.includes("Casas (Placidus)") &&
+    svgAika.includes("Planetas") &&
+    svgAika.includes("Aspectos"),
+  "Chart SVG includes all reference sections (Generalidades, Casas, Planetas, Aspectos)"
+);
+assertTrue(svgAika.includes("Astro Souvenir"), "Chart SVG includes Astro Souvenir branding");
 const svgNoTime = buildAstrodienstSvg(rawNoTime);
-assertTrue(svgNoTime.includes("Sin hora"), "Astrodienst SVG handles unknownTime gracefully");
+assertTrue(svgNoTime.includes("Sin hora"), "Chart SVG handles unknownTime gracefully");
 
 console.log(
   `ALL 12 TESTS PASSED! Aika relevance: ${anaAika.relevanceStats.matchedCount} matched / ${anaAika.relevanceStats.filteredOutCount} filtered. Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG size: ${Math.round(svgAika.length / 1024)} KB.`

@@ -1430,8 +1430,9 @@ body::before {
   color: #DFCEFF;
 }
 
-/* Modal Disclaimer Primera Apertura */
-.disclaimer-overlay {
+/* Modal Disclaimer Primera Apertura + Modales de Datos y Parámetros */
+.disclaimer-overlay,
+.app-modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 120;
@@ -1440,7 +1441,73 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.app-modal-overlay {
+  z-index: 105;
+}
+
+.app-modal-card {
+  width: 100%;
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 16px 16px 14px;
+  background: linear-gradient(180deg, #1b1433 0%, #120d24 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.app-modal-title {
+  margin: 3px 0 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--gold-bright);
+  letter-spacing: 0.03em;
+}
+
+.app-modal-close {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12.5px;
+  flex-shrink: 0;
+}
+
+.app-modal-close:hover {
+  border-color: var(--border-gold);
+  color: var(--gold-bright);
+}
+
+.app-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.app-modal-actions {
+  display: grid;
+  grid-template-columns: 0.9fr 1.35fr;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .disclaimer-modal {
@@ -1455,8 +1522,14 @@ body::before {
   gap: 10px;
 }
 
+.disclaimer-kicker {
+  text-align: center;
+  margin-bottom: 0;
+}
+
 .disclaimer-title {
   margin: 0;
+  text-align: center;
   font-family: var(--font-display);
   font-size: 19px;
   color: var(--gold-bright);

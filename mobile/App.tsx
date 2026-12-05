@@ -92,11 +92,11 @@ export default function App() {
       const fav = getFavoriteProfile(list);
       if (fav) {
         setProfileInput(fav);
-        setActiveTab("raw");
       } else {
         setProfileInput(null);
-        setActiveTab("form");
       }
+      // Siempre iniciar en "Datos" para que el usuario elija qué persona y qué tipo de carta consultar
+      setActiveTab("form");
     });
   }, []);
 
@@ -477,12 +477,14 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.display,
     fontSize: 9.5,
     letterSpacing: 2,
+    textAlign: "center",
   },
   disclaimerTitle: {
     color: COLORS.goldBright,
     fontFamily: FONTS.display,
     fontSize: 20,
     fontWeight: "700",
+    textAlign: "center",
   },
   disclaimerTxt: {
     color: COLORS.textBody,

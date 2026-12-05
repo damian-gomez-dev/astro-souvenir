@@ -7405,9 +7405,12 @@ function buildOfflineCompositeSolarReturnAnalysis(rawChart) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildAstrodienstSvg = buildAstrodienstSvg;
 /**
- * Generador 100% offline de Carta Natal / Revolución Solar en estilo clásico Astrodienst (1600×1140).
- * Produce un SVG vectorial autónomo (sin dependencias de DOM ni fuentes Unicode de símbolos)
- * listo para exportar a PNG de alta resolución en Web o renderizar con react-native-svg en Android.
+ * Generador 100% offline de Carta Natal / Revolución Solar en formato lámina A4 vertical (1240×1754).
+ * Diseñado con estética clara y precisa para lectura directa de astrólogos:
+ * - Cabecera de datos natales + coordenadas + sistema de casas
+ * - Caja "Generalidades" con barras porcentuales de Elementos y Modalidades
+ * - Rueda eclíptica limpia con glifos zodiacales por elemento, ejes AC/MC, casas 1..12 y aspectos
+ * - 3 columnas inferiores: Casas, Planetas (con signo, DMS, R y casa) y Aspectos (ángulo, orbe y A/S)
  */
 const GLYPH_PATHS = {
     // 12 Signos Zodiacales (viewBox 0 0 24 24)
@@ -7528,56 +7531,42 @@ const GLYPH_PATHS = {
         "M 11.5 14.5 L 11.5 5",
         "M 16.2 5.8 L 11.5 10.2 L 16.4 13.6",
     ],
-    // Símbolos de Aspectos Astrológicos (viewBox 0 0 24 24)
-    asp_conjunction: [
-        "M 9.5 11.5 A 4 4 0 1 0 9.5 19.5 A 4 4 0 1 0 9.5 11.5",
-        "M 12.5 12.5 L 19 6",
-    ],
-    asp_opposition: [
-        "M 7 14 A 3.2 3.2 0 1 0 7 20.4 A 3.2 3.2 0 1 0 7 14",
-        "M 17 3.6 A 3.2 3.2 0 1 0 17 10 A 3.2 3.2 0 1 0 17 3.6",
-        "M 9.4 14.6 L 14.6 9.4",
-    ],
-    asp_square: ["M 5.5 5.5 L 18.5 5.5 L 18.5 18.5 L 5.5 18.5 Z"],
-    asp_trine: ["M 12 5 L 19.5 18.5 L 4.5 18.5 Z"],
-    asp_sextile: [
-        "M 12 4.5 L 12 19.5",
-        "M 5.5 8.2 L 18.5 15.8",
-        "M 18.5 8.2 L 5.5 15.8",
-    ],
-    asp_quincunx: [
-        "M 5 11.5 L 19 11.5",
-        "M 12 11.5 L 7 18.5",
-        "M 12 11.5 L 17 18.5",
-    ],
-    asp_semisquare: ["M 18.5 6.5 L 6 18 L 19 18"],
-    asp_sesquiquadrate: [
-        "M 6 6 L 18 6 L 18 15 L 6 15 Z",
-        "M 6 15 L 14 20",
-    ],
 };
 const SIGNS_META = [
-    { key: "aries", abbr: "Ari", element: "fire" },
-    { key: "taurus", abbr: "Tau", element: "earth" },
-    { key: "gemini", abbr: "Gém", element: "air" },
-    { key: "cancer", abbr: "Cán", element: "water" },
-    { key: "leo", abbr: "Leo", element: "fire" },
-    { key: "virgo", abbr: "Vir", element: "earth" },
-    { key: "libra", abbr: "Lib", element: "air" },
-    { key: "scorpio", abbr: "Esc", element: "water" },
-    { key: "sagittarius", abbr: "Sag", element: "fire" },
-    { key: "capricorn", abbr: "Cap", element: "earth" },
-    { key: "aquarius", abbr: "Acu", element: "air" },
-    { key: "pisces", abbr: "Pis", element: "water" },
+    { key: "aries", element: "fire" },
+    { key: "taurus", element: "earth" },
+    { key: "gemini", element: "air" },
+    { key: "cancer", element: "water" },
+    { key: "leo", element: "fire" },
+    { key: "virgo", element: "earth" },
+    { key: "libra", element: "air" },
+    { key: "scorpio", element: "water" },
+    { key: "sagittarius", element: "fire" },
+    { key: "capricorn", element: "earth" },
+    { key: "aquarius", element: "air" },
+    { key: "pisces", element: "water" },
 ];
+const SIGN_ELEMENT_MAP = Object.fromEntries(SIGNS_META.map((s) => [s.key, s.element]));
 const ELEMENT_COLORS = {
-    fire: "#C82828",
-    earth: "#24863C",
-    air: "#D47A1E",
-    water: "#1D54B5",
+    fire: "#CC0000",
+    earth: "#0F8A24",
+    air: "#E68000",
+    water: "#1A60C8",
 };
-const WEEKDAYS_ES = ["Do.", "Lu.", "Ma.", "Mi.", "Ju.", "Vi.", "Sá."];
-const MONTHS_ES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+const WHEEL_PLANET_COLORS = {
+    sun: "#E0A800",
+    moon: "#5B9BD5",
+    mercury: "#7A5230",
+    venus: "#D47A00",
+    mars: "#CC0000",
+    jupiter: "#E67300",
+    saturn: "#5A5A5A",
+    uranus: "#1A60C8",
+    neptune: "#2E4BA8",
+    pluto: "#222222",
+    true_node: "#4A4A4A",
+    chiron: "#4A4A4A",
+};
 const norm360 = (deg) => ((deg % 360) + 360) % 360;
 const degToRad = (deg) => (deg * Math.PI) / 180;
 function escXml(str) {
@@ -7591,35 +7580,34 @@ function escXml(str) {
 function pad2(n) {
     return String(Math.max(0, Math.floor(n))).padStart(2, "0");
 }
-function formatAstrodienstDate(isoDate) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate || "");
-    if (!m)
-        return isoDate || "";
-    const y = Number(m[1]);
-    const mo = Number(m[2]);
-    const d = Number(m[3]);
-    const dt = new Date(Date.UTC(y, mo - 1, d, 12, 0, 0));
-    const wd = WEEKDAYS_ES[dt.getUTCDay()] || "";
-    const mon = MONTHS_ES[mo - 1] || m[2];
-    return `${wd} ${d} ${mon} ${y}`;
+function fmtSlashDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : iso || "";
 }
-function formatAstrodienstCoords(lat, lon) {
-    const fmt = (val, posH, negH) => {
+function fmtUtcLine(utcDateTime) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}:\d{2}:\d{2})/.exec(utcDateTime || "");
+    if (m)
+        return `${m[3]}/${m[2]}/${m[1]} ${m[4]} UT`;
+    return (utcDateTime || "").replace("UTC", "UT");
+}
+function fmtCoordsColon(lat, lon) {
+    const toDms = (val, posH, negH) => {
         const hemi = val >= 0 ? posH : negH;
         const abs = Math.abs(val);
-        const deg = Math.floor(abs);
-        const min = Math.round((abs - deg) * 60);
-        if (min === 60)
-            return `${deg + 1}${hemi}00`;
-        return `${deg}${hemi}${pad2(min)}`;
+        const d = Math.floor(abs);
+        const mFloat = (abs - d) * 60;
+        const m = Math.floor(mFloat);
+        const s = Math.round((mFloat - m) * 60);
+        if (s === 60)
+            return `${pad2(d)}:${pad2(m + 1)}:00${hemi}`;
+        return `${pad2(d)}:${pad2(m)}:${pad2(s)}${hemi}`;
     };
-    return `${fmt(lon, "e", "w")}, ${fmt(lat, "n", "s")}`;
+    return `${toDms(lat, "N", "S")} ${toDms(lon, "E", "W")}`;
 }
-function extractUtcHHMM(utcDateTime) {
-    const m = /(\d{2}:\d{2})/.exec(utcDateTime || "");
-    return m ? m[1] : "--:--";
+function fmtDms(deg, min, sec) {
+    return `${pad2(deg)}°${pad2(min)}'${pad2(sec)}"`;
 }
-function renderGlyph(key, cx, cy, size, color, strokeWidth = 1.75) {
+function renderGlyph(key, cx, cy, size, color, strokeWidth = 1.85) {
     const paths = GLYPH_PATHS[key];
     if (!paths)
         return "";
@@ -7631,36 +7619,30 @@ function renderGlyph(key, cx, cy, size, color, strokeWidth = 1.75) {
 }
 function aspectColor(aspectKey) {
     if (aspectKey === "conjunction" || aspectKey === "square" || aspectKey === "opposition")
-        return "#D42626";
+        return "#CC0000";
     if (aspectKey === "trine" || aspectKey === "sextile")
-        return "#1D54B5";
-    if (aspectKey === "quincunx")
-        return "#24863C";
-    return "#444444";
+        return "#1A60C8";
+    if (aspectKey === "quincunx" || aspectKey === "semisextile")
+        return "#0F8A24";
+    return "#555555";
 }
-function aspectStrokeDash(aspectKey) {
-    if (aspectKey === "quincunx")
-        return ' stroke-dasharray="8,6"';
-    if (aspectKey === "semisquare" || aspectKey === "sesquiquadrate")
-        return ' stroke-dasharray="2.5,5.5"';
-    return "";
-}
-function spreadLongitudes(items, minSepDeg = 7.6) {
-    if (items.length === 0)
-        return new Map();
-    const sorted = items
-        .map((p) => ({ key: p.key, orig: norm360(p.longitude), disp: norm360(p.longitude) }))
+function layoutWheelPlanets(planets) {
+    if (!planets.length)
+        return [];
+    const sorted = planets
+        .map((p) => ({ planet: p, orig: norm360(p.longitude), disp: norm360(p.longitude), tier: 0 }))
         .sort((a, b) => a.orig - b.orig);
+    // Separación angular suave + escalonamiento radial en 2 niveles cuando hay conjunciones cerradas (stelliums)
     const n = sorted.length;
-    for (let pass = 0; pass < 36; pass++) {
+    for (let pass = 0; pass < 30; pass++) {
         let moved = false;
         for (let i = 0; i < n; i++) {
             const next = (i + 1) % n;
             let diff = sorted[next].disp - sorted[i].disp;
             if (next === 0)
                 diff += 360;
-            if (diff < minSepDeg) {
-                const push = (minSepDeg - diff) / 2 + 0.06;
+            if (diff < 8.8) {
+                const push = (8.8 - diff) / 2 + 0.05;
                 sorted[i].disp = norm360(sorted[i].disp - push);
                 sorted[next].disp = norm360(sorted[next].disp + push);
                 moved = true;
@@ -7669,33 +7651,66 @@ function spreadLongitudes(items, minSepDeg = 7.6) {
         if (!moved)
             break;
     }
-    const map = new Map();
-    for (const s of sorted)
-        map.set(s.key, s.disp);
-    return map;
+    for (let i = 0; i < n; i++) {
+        const prev = sorted[(i - 1 + n) % n];
+        let diffPrev = sorted[i].orig - prev.orig;
+        if (diffPrev < 0)
+            diffPrev += 360;
+        if (diffPrev < 9 && prev.tier === 0) {
+            sorted[i].tier = 1;
+        }
+    }
+    return sorted.map((s) => ({
+        planet: s.planet,
+        dispLon: s.disp,
+        radius: s.tier === 1 ? 236 : 272,
+    }));
 }
-function truncateText(str, maxLen) {
-    if (!str)
-        return "";
-    return str.length > maxLen ? `${str.slice(0, maxLen - 1)}…` : str;
+function wrapTextLines(str, maxChars) {
+    const clean = (str || "").trim();
+    if (clean.length <= maxChars)
+        return [clean];
+    const words = clean.split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+        if (!cur) {
+            cur = w;
+        }
+        else if ((cur + " " + w).length <= maxChars) {
+            cur += " " + w;
+        }
+        else {
+            lines.push(cur);
+            cur = w;
+        }
+    }
+    if (cur)
+        lines.push(cur);
+    return lines.slice(0, 2);
 }
+/**
+ * Genera el SVG A4 vertical (1240×1754) fiel a la lámina clásica de Carta Natal Online.
+ */
 function buildAstrodienstSvg(rawChart) {
-    const W = 1600;
-    const H = 1140;
+    const W = 1240;
+    const H = 1754;
     const FONT = "Arial, Helvetica, 'DejaVu Sans', sans-serif";
     const meta = rawChart.metadata;
     const hasHouses = !meta.unknownTime && rawChart.houses.length === 12;
     const ascLon = hasHouses ? rawChart.houses[0].longitude : 0;
-    // Coordenadas de la rueda clásica (derecha)
-    const CX = 1044;
-    const CY = 568;
-    const R_CYAN = 544;
-    const R_ZOD_OUT = 492;
-    const R_ZOD_IN = 420;
-    const R_PLANET_BAND_IN = 300;
-    const R_ASPECT_RING = 294;
-    const R_CENTER = 82;
-    const lonToAngle = (lon) => 180 - (norm360(lon - ascLon));
+    const isSolarReturn = rawChart.chartType === "solar_return" && Boolean(rawChart.solarReturn);
+    const chartKindTitle = isSolarReturn
+        ? `Revolución solar ${rawChart.solarReturn.targetYear}`
+        : "Carta natal";
+    // Coordenadas de la rueda (mitad superior derecha)
+    const CX = 822;
+    const CY = 452;
+    const R_OUT = 388;
+    const R_ZOD_IN = 316;
+    const R_HOUSE_RING_OUT = 198;
+    const R_HOUSE_RING_IN = 160;
+    const lonToAngle = (lon) => 180 - norm360(lon - ascLon);
     const polar = (r, lon) => {
         const rad = degToRad(lonToAngle(lon));
         return {
@@ -7707,275 +7722,141 @@ function buildAstrodienstSvg(rawChart) {
     parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`);
     parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`);
     // =========================================================================
-    // 1. BLOQUE SUPERIOR IZQUIERDO DE METADATOS (Estilo Astrodienst)
+    // 1. ENCABEZADO SUPERIOR IZQUIERDO + METADATOS NATALES
     // =========================================================================
-    const isSolarReturn = rawChart.chartType === "solar_return" && Boolean(rawChart.solarReturn);
-    const displayDate = isSolarReturn
-        ? formatAstrodienstDate(rawChart.solarReturn.exactLocalDate)
-        : formatAstrodienstDate(meta.birthDate);
-    const displayTime = meta.unknownTime
-        ? "Sin hora"
+    const localDateStr = isSolarReturn
+        ? fmtSlashDate(rawChart.solarReturn.exactLocalDate)
+        : fmtSlashDate(meta.birthDate);
+    const localTimeStr = meta.unknownTime
+        ? "Sin hora exacta"
         : isSolarReturn
-            ? rawChart.solarReturn.exactLocalTime
-            : meta.effectiveLocalTime;
-    const displayUtc = isSolarReturn
-        ? extractUtcHHMM(rawChart.solarReturn.exactUtcDateTime)
-        : extractUtcHHMM(meta.utcDateTime);
-    const displaySid = meta.siderealTime || "--:--:--";
-    const coordsStr = formatAstrodienstCoords(meta.latitude, meta.longitude);
-    const chartKindTitle = isSolarReturn
-        ? `Revolución Solar ${rawChart.solarReturn.targetYear}`
-        : "Carta Natal";
+            ? rawChart.solarReturn.exactLocalTimeSeconds || `${rawChart.solarReturn.exactLocalTime}:00`
+            : `${meta.effectiveLocalTime}:00`;
+    const tzTag = meta.utcOffset ? ` (${meta.utcOffset.replace("UTC", "")})` : "";
+    const utcLine = isSolarReturn
+        ? fmtUtcLine(rawChart.solarReturn.exactUtcDateTime)
+        : fmtUtcLine(meta.utcDateTime);
+    const locLines = wrapTextLines(meta.locationName, 34);
+    const coordsLine = fmtCoordsColon(meta.latitude, meta.longitude);
     parts.push(`<g font-family="${FONT}">`);
-    parts.push(`<text x="16" y="34" font-size="21" font-weight="700" fill="#111111">${escXml(truncateText(meta.fullName, 36))}</text>`);
-    parts.push(`<text x="16" y="59" font-size="18.5" fill="#111111">${escXml(displayDate)}</text>`);
-    parts.push(`<text x="234" y="59" font-size="18.5" fill="#111111">Hora:</text>`);
-    parts.push(`<text x="352" y="59" font-size="18.5" fill="#111111">${escXml(displayTime)}</text>`);
-    parts.push(`<text x="16" y="83" font-size="18" fill="#111111">${escXml(truncateText(meta.locationName, 23))}</text>`);
-    parts.push(`<text x="234" y="83" font-size="18.5" fill="#111111">Hora Univ.:</text>`);
-    parts.push(`<text x="352" y="83" font-size="18.5" fill="#111111">${escXml(displayUtc)}</text>`);
-    parts.push(`<text x="16" y="107" font-size="18" fill="#111111">${escXml(coordsStr)}</text>`);
-    parts.push(`<text x="234" y="107" font-size="18.5" fill="#111111">Hora Sid.:</text>`);
-    parts.push(`<text x="352" y="107" font-size="18.5" fill="#111111">${escXml(displaySid)}</text>`);
-    // Líneas rojo carmesí clásicas
-    parts.push(`<text x="16" y="140" font-size="20" fill="#B22222">${escXml(chartKindTitle)}</text>`);
-    parts.push(`<text x="16" y="166" font-size="19.5" fill="#B22222">Método: Astro Souvenir / ${escXml(meta.houseSystemEs)}</text>`);
-    parts.push(`<text x="16" y="192" font-size="19.5" fill="#B22222">Signo Solar: ${escXml(meta.sunSignEs)}</text>`);
-    parts.push(`<text x="16" y="218" font-size="19.5" fill="#B22222">Ascendente: ${escXml(meta.ascendantSignEs || "Sin hora exacta")}</text>`);
-    parts.push(`</g>`);
-    // =========================================================================
-    // 2. TABLA CREMA DE PLANETAS Y CÚSPIDES (Izquierda-Centro)
-    // =========================================================================
-    const boxX = 10;
-    const boxY = 246;
-    const boxW = 456;
-    const rowH = 26.5;
-    const planetsCount = rawChart.planets.length;
-    const dividerY = boxY + 14 + planetsCount * rowH + 6;
-    const boxH = hasHouses ? dividerY - boxY + 62 : dividerY - boxY + 8;
-    parts.push(`<rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" fill="#FFFDF0" stroke="#B5B096" stroke-width="1.35"/>`);
-    parts.push(`<g font-family="${FONT}">`);
-    rawChart.planets.forEach((p, idx) => {
-        const ry = boxY + 25 + idx * rowH;
-        const signObj = SIGNS_META.find((s) => s.key === p.signKey);
-        const abbr = signObj?.abbr || p.signAbbr;
-        parts.push(renderGlyph(p.key, boxX + 18, ry - 6, 17.5, "#111111", 1.75));
-        parts.push(`<text x="${boxX + 36}" y="${ry}" font-size="18.5" fill="#111111">${escXml(p.nameEs)}</text>`);
-        parts.push(`<text x="${boxX + 224}" y="${ry}" text-anchor="end" font-size="18.5" fill="#1D54B5">${p.degree}</text>`);
-        parts.push(`<text x="${boxX + 234}" y="${ry}" font-size="18.5" fill="#1D54B5">${escXml(abbr)}</text>`);
-        const msStr = `${pad2(p.minute)}'${pad2(p.second)}"${p.displayRetrograde ? "r" : ""}`;
-        parts.push(`<text x="${boxX + 286}" y="${ry}" font-size="18.5" fill="#1D54B5">${escXml(msStr)}</text>`);
-    });
-    if (hasHouses) {
-        parts.push(`<line x1="${boxX}" y1="${dividerY}" x2="${boxX + boxW}" y2="${dividerY}" stroke="#B5B096" stroke-width="1.2"/>`);
-        const cuspCols = [
-            [
-                { lbl: "AC", h: rawChart.houses[0] },
-                { lbl: "2:", h: rawChart.houses[1] },
-                { lbl: "3:", h: rawChart.houses[2] },
-            ],
-            [
-                { lbl: "MC", h: rawChart.houses[9] },
-                { lbl: "11:", h: rawChart.houses[10] },
-                { lbl: "12:", h: rawChart.houses[11] },
-            ],
-        ];
-        const colXs = [boxX + 10, boxX + 162, boxX + 312];
-        cuspCols.forEach((row, rIdx) => {
-            const cyRow = dividerY + 24 + rIdx * 26;
-            row.forEach((cell, cIdx) => {
-                const cxCell = colXs[cIdx];
-                const sObj = SIGNS_META.find((s) => s.key === cell.h.signKey);
-                const ab = sObj?.abbr || cell.h.signAbbr;
-                parts.push(`<text x="${cxCell}" y="${cyRow}" font-size="16.5" font-weight="700" fill="#111111">${cell.lbl}</text>`);
-                parts.push(`<text x="${cxCell + 32}" y="${cyRow}" font-size="16.5" fill="#1D54B5">${cell.h.degree} ${escXml(ab)} ${pad2(cell.h.minute)}'</text>`);
-            });
-        });
+    parts.push(`<text x="34" y="44" font-size="20" fill="#3B62A8">Carta Natal Online · Astro Souvenir</text>`);
+    parts.push(`<text x="34" y="84" font-size="22" font-weight="700" fill="#111111">${escXml(chartKindTitle)}</text>`);
+    parts.push(`<text x="34" y="128" font-size="22" font-weight="700" fill="#111111">${escXml(meta.fullName)}</text>`);
+    parts.push(`<text x="34" y="172" font-size="20.5" fill="#111111">${escXml(meta.unknownTime ? `${localDateStr} (${localTimeStr})` : `${localDateStr} ${localTimeStr}${tzTag}`)}</text>`);
+    parts.push(`<text x="34" y="200" font-size="20.5" fill="#111111">${escXml(utcLine)}</text>`);
+    let curY = 240;
+    for (const ln of locLines) {
+        parts.push(`<text x="34" y="${curY}" font-size="20" fill="#111111">${escXml(ln)}</text>`);
+        curY += 26;
     }
+    parts.push(`<text x="34" y="${curY}" font-size="20" fill="#111111">${escXml(coordsLine)}</text>`);
+    curY += 40;
+    parts.push(`<text x="34" y="${curY}" font-size="20" fill="#111111">Tropical/geocéntrico</text>`);
+    parts.push(`<text x="34" y="${curY + 26}" font-size="20" fill="#111111">Carta eclíptica</text>`);
+    parts.push(`<text x="34" y="${curY + 52}" font-size="20" fill="#111111">Casas: ${escXml(hasHouses ? meta.houseSystemEs : "Sin hora exacta")}</text>`);
     parts.push(`</g>`);
     // =========================================================================
-    // 3. MATRIZ ELEMENTOS × MODALIDADES (F/T/A/Ag × C/F/M)
+    // 2. CAJA "GENERALIDADES" (Barras porcentuales de Elementos y Modalidades)
     // =========================================================================
-    const matX = 184;
-    const matY = hasHouses ? boxY + boxH + 34 : boxY + boxH + 40;
-    const matCW = 92;
-    const matCH = 35;
+    const genX = 34;
+    const genY = 406;
+    const genW = 364;
+    const genH = 312;
+    parts.push(`<rect x="${genX}" y="${genY}" width="${genW}" height="${genH}" rx="7" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.4"/>`);
+    parts.push(`<g font-family="${FONT}">`);
+    parts.push(`<text x="${genX + 18}" y="${genY + 40}" font-size="21" fill="#111111">Generalidades</text>`);
+    const totalEl = rawChart.elementTotals.fire +
+        rawChart.elementTotals.earth +
+        rawChart.elementTotals.air +
+        rawChart.elementTotals.water || 1;
+    const totalMod = rawChart.modalityTotals.cardinal +
+        rawChart.modalityTotals.fixed +
+        rawChart.modalityTotals.mutable || 1;
     const elemRows = [
-        { key: "fire", label: "F" },
-        { key: "earth", label: "T" },
-        { key: "air", label: "A" },
-        { key: "water", label: "Ag" },
+        { key: "fire", label: "Fuego", color: "#CC0000" },
+        { key: "earth", label: "Tierra", color: "#0F8A24" },
+        { key: "air", label: "Aire", color: "#FF8800" },
+        { key: "water", label: "Agua", color: "#0066CC" },
     ];
-    const modCols = [
-        { key: "cardinal", label: "C" },
-        { key: "fixed", label: "F" },
-        { key: "mutable", label: "M" },
+    const modRows = [
+        { key: "cardinal", label: "Cardinal", color: "#333333" },
+        { key: "fixed", label: "Fijo", color: "#666666" },
+        { key: "mutable", label: "Mutable", color: "#999999" },
     ];
-    parts.push(`<g font-family="${FONT}">`);
-    modCols.forEach((mc, cIdx) => {
-        parts.push(`<text x="${matX + cIdx * matCW + matCW / 2}" y="${matY - 8}" text-anchor="middle" font-size="16.5" fill="#111111">${mc.label}</text>`);
+    const barStartX = genX + 190;
+    const barMaxW = 154;
+    elemRows.forEach((er, idx) => {
+        const ry = genY + 80 + idx * 29;
+        const pct = (rawChart.elementTotals[er.key] / totalEl) * 100;
+        const bw = Math.max(3, Math.round((pct / 100) * barMaxW));
+        parts.push(`<text x="${genX + 20}" y="${ry}" font-size="19.5" fill="#111111">${er.label}</text>`);
+        parts.push(`<text x="${barStartX - 10}" y="${ry}" text-anchor="end" font-size="19.5" fill="#111111">${pct.toFixed(2)}%</text>`);
+        parts.push(`<rect x="${barStartX}" y="${ry - 17}" width="${bw}" height="21" fill="${er.color}"/>`);
     });
-    elemRows.forEach((er, rIdx) => {
-        const ry = matY + rIdx * matCH;
-        parts.push(`<text x="${matX - 10}" y="${ry + 23}" text-anchor="end" font-size="16.5" fill="#111111">${er.label}</text>`);
-        const elColor = ELEMENT_COLORS[er.key];
-        modCols.forEach((mc, cIdx) => {
-            const rx = matX + cIdx * matCW;
-            parts.push(`<rect x="${rx}" y="${ry}" width="${matCW}" height="${matCH}" fill="#FFFDF0" stroke="#B5B096" stroke-width="1.15"/>`);
-            const cell = rawChart.elementModalityMatrix?.[er.key]?.[mc.key];
-            const items = cell?.items || [];
-            const count = items.length;
-            if (count > 0) {
-                const step = Math.min(20, (matCW - 18) / Math.max(count, 1));
-                items.forEach((itKey, iIdx) => {
-                    const ix = rx + 13 + iIdx * step;
-                    const iy = ry + matCH / 2;
-                    if (itKey === "ac" || itKey === "mc") {
-                        parts.push(`<text x="${ix}" y="${iy + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${elColor}">${itKey.toUpperCase()}</text>`);
-                    }
-                    else {
-                        parts.push(renderGlyph(itKey, ix, iy, 16, elColor, 1.75));
-                    }
-                });
-            }
-        });
+    modRows.forEach((mr, idx) => {
+        const ry = genY + 216 + idx * 29;
+        const pct = (rawChart.modalityTotals[mr.key] / totalMod) * 100;
+        const bw = Math.max(3, Math.round((pct / 100) * barMaxW));
+        parts.push(`<text x="${genX + 20}" y="${ry}" font-size="19.5" fill="#111111">${mr.label}</text>`);
+        parts.push(`<text x="${barStartX - 10}" y="${ry}" text-anchor="end" font-size="19.5" fill="#111111">${pct.toFixed(2)}%</text>`);
+        parts.push(`<rect x="${barStartX}" y="${ry - 17}" width="${bw}" height="21" fill="${mr.color}"/>`);
     });
     parts.push(`</g>`);
     // =========================================================================
-    // 4. MATRIZ TRIANGULAR DE ASPECTOS (ASPECTARIO INFERIOR IZQUIERDO)
+    // 3. RUEDA ECLÍPTICA CLÁSICA (Mitad Superior Derecha)
     // =========================================================================
-    const gridPoints = rawChart.planets.map((p) => ({
-        key: p.key,
-        label: p.nameEs,
-        isAngle: false,
-    }));
-    if (hasHouses) {
-        gridPoints.push({ key: "ac", label: "AC", isAngle: true });
-        gridPoints.push({ key: "mc", label: "MC", isAngle: true });
-    }
-    const aspectLookup = new Map();
-    for (const a of rawChart.aspects) {
-        aspectLookup.set(`${a.point1Key}|${a.point2Key}`, a);
-        aspectLookup.set(`${a.point2Key}|${a.point1Key}`, a);
-    }
-    const aspX0 = 8;
-    const aspCW = 37;
-    const aspCH = 26.5;
-    const aspY0 = H - 10 - gridPoints.length * aspCH;
-    parts.push(`<g font-family="${FONT}">`);
-    for (let row = 0; row < gridPoints.length; row++) {
-        const py = aspY0 + row * aspCH;
-        const ptRow = gridPoints[row];
-        // Celdas de cruce (col < row)
-        for (let col = 0; col < row; col++) {
-            const px = aspX0 + col * aspCW;
-            const ptCol = gridPoints[col];
-            const asp = aspectLookup.get(`${ptRow.key}|${ptCol.key}`);
-            const cellFill = asp?.isPartile ? "#FFF4BF" : "#FFFDF0";
-            parts.push(`<rect x="${px}" y="${py}" width="${aspCW}" height="${aspCH}" fill="${cellFill}" stroke="#B5B096" stroke-width="0.95"/>`);
-            if (asp) {
-                const colHex = aspectColor(asp.aspectKey);
-                const aspGlyphKey = `asp_${asp.aspectKey}`;
-                if (GLYPH_PATHS[aspGlyphKey]) {
-                    parts.push(renderGlyph(aspGlyphKey, px + 11.5, py + aspCH / 2 + 1, 13.5, colHex, 1.8));
-                }
-                else {
-                    parts.push(`<text x="${px + 11}" y="${py + 18}" text-anchor="middle" font-size="12" font-weight="700" fill="${colHex}">${escXml(asp.glyph)}</text>`);
-                }
-                const intOrb = Math.round(asp.signedOrb);
-                const orbStr = `${intOrb}`;
-                parts.push(`<text x="${px + aspCW - 3}" y="${py + 11.5}" text-anchor="end" font-size="10.5" font-weight="${asp.isPartile ? "700" : "400"}" fill="${colHex}">${orbStr}</text>`);
-                parts.push(`<text x="${px + aspCW - 3}" y="${py + 23}" text-anchor="end" font-size="10.5" font-weight="${asp.isPartile ? "700" : "400"}" fill="${colHex}">${asp.movement}</text>`);
-            }
-        }
-        // Glifo de cabecera en la diagonal (col === row)
-        const hx = aspX0 + row * aspCW + aspCW / 2;
-        const hy = py + aspCH / 2;
-        if (ptRow.isAngle) {
-            parts.push(`<text x="${hx}" y="${hy + 5.5}" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111111">${ptRow.label}</text>`);
-        }
-        else {
-            parts.push(renderGlyph(ptRow.key, hx, hy, 17, "#111111", 1.75));
-        }
-    }
-    parts.push(`</g>`);
-    // =========================================================================
-    // 5. RUEDA CLÁSICA ASTRODIENST (Derecha)
-    // =========================================================================
-    // 5.1 Halo exterior cian pálido (#DCFAFA)
-    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_CYAN}" fill="#DCFAFA"/>`);
-    // 5.2 Anillo zodiacal crema (#FFFDF0)
-    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_ZOD_OUT}" fill="#FFFDF0" stroke="#222222" stroke-width="1.5"/>`);
-    // 5.3 Banda interior celeste suave (#F1FCFF) donde van los planetas
-    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_ZOD_IN}" fill="#F1FCFF" stroke="#222222" stroke-width="1.5"/>`);
-    // 5.4 Banda crema muy suave y fondo blanco para los aspectos
-    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_PLANET_BAND_IN}" fill="#FFFDF4"/>`);
-    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_PLANET_BAND_IN - 26}" fill="#FFFFFF"/>`);
-    // 5.5 Divisiones de los 12 signos y glifos zodiacales coloreados por elemento
+    // Anillos base
+    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_OUT}" fill="#FFFFFF" stroke="#2B3B5E" stroke-width="1.8"/>`);
+    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_ZOD_IN}" fill="#FFFFFF" stroke="#2B3B5E" stroke-width="1.6"/>`);
+    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_HOUSE_RING_OUT}" fill="#FFFFFF" stroke="#7A869A" stroke-width="1.25"/>`);
+    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_HOUSE_RING_IN}" fill="#FFFFFF" stroke="#7A869A" stroke-width="1.25"/>`);
+    // Divisiones de los 12 signos y glifos zodiacales coloreados por elemento
     for (let s = 0; s < 12; s++) {
         const startLon = s * 30;
-        const pOut = polar(R_ZOD_OUT, startLon);
+        const pOut = polar(R_OUT, startLon);
         const pIn = polar(R_ZOD_IN, startLon);
-        parts.push(`<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(2)}" stroke="#222222" stroke-width="1.35"/>`);
+        parts.push(`<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(2)}" stroke="#2B3B5E" stroke-width="1.35"/>`);
         const midLon = startLon + 15;
-        const pSym = polar((R_ZOD_OUT + R_ZOD_IN) / 2, midLon);
+        const pSym = polar((R_OUT + R_ZOD_IN) / 2, midLon);
         const signInfo = SIGNS_META[s];
-        parts.push(renderGlyph(signInfo.key, pSym.x, pSym.y, 33, ELEMENT_COLORS[signInfo.element], 1.7));
+        parts.push(renderGlyph(signInfo.key, pSym.x, pSym.y, 32, ELEMENT_COLORS[signInfo.element], 1.9));
     }
-    // 5.6 Marcas finas de 1° y 5° a lo largo del borde interno zodiacal
+    // Marcas de grado (1°, 5°, 10°) a lo largo del borde interno del zodíaco
     for (let d = 0; d < 360; d++) {
         const isTen = d % 10 === 0;
         const isFive = d % 5 === 0;
-        const tickLen = isTen ? 11 : isFive ? 8 : 5;
+        const tickLen = isTen ? 13 : isFive ? 10 : 6;
         const p1 = polar(R_ZOD_IN, d);
         const p2 = polar(R_ZOD_IN - tickLen, d);
-        parts.push(`<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="#333333" stroke-width="${isFive ? "1.1" : "0.7"}"/>`);
+        parts.push(`<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="#3B4B6B" stroke-width="${isFive ? "1.15" : "0.75"}"/>`);
     }
-    // 5.7 Cúspides de las 12 Casas, ejes AC-DC / MC-IC gruesos y números 1..12
+    // Cúspides de Casas (1..12) + Flecha Roja en Ascendente (Casa 1) + Números 1..12
     if (hasHouses) {
         for (let i = 0; i < 12; i++) {
             const cusp = rawChart.houses[i];
-            const isAngle = i === 0 || i === 3 || i === 6 || i === 9;
-            const pInner = polar(R_CENTER, cusp.longitude);
-            const pOuter = polar(isAngle ? R_ZOD_OUT + 11 : R_ZOD_IN, cusp.longitude);
-            if (isAngle) {
-                // Parte interior (desde centro hasta borde zodiacal) + segmento exterior hacia el halo cian
-                const pZIn = polar(R_ZOD_IN, cusp.longitude);
-                const pZOut = polar(R_ZOD_OUT, cusp.longitude);
-                parts.push(`<line x1="${pInner.x.toFixed(2)}" y1="${pInner.y.toFixed(2)}" x2="${pZIn.x.toFixed(2)}" y2="${pZIn.y.toFixed(2)}" stroke="#111111" stroke-width="3.6"/>`);
-                parts.push(`<line x1="${pZOut.x.toFixed(2)}" y1="${pZOut.y.toFixed(2)}" x2="${pOuter.x.toFixed(2)}" y2="${pOuter.y.toFixed(2)}" stroke="#111111" stroke-width="2.2"/>`);
+            const isAc = i === 0;
+            const isMc = i === 9;
+            const pInner = polar(R_HOUSE_RING_IN, cusp.longitude);
+            const pOuter = polar(R_ZOD_IN, cusp.longitude);
+            if (isAc) {
+                // Eje del Ascendente destacado con flecha roja hacia la izquierda (como en la referencia)
+                parts.push(`<line x1="${pInner.x.toFixed(2)}" y1="${pInner.y.toFixed(2)}" x2="${pOuter.x.toFixed(2)}" y2="${pOuter.y.toFixed(2)}" stroke="#CC0000" stroke-width="1.8"/>`);
+                const ax = pOuter.x;
+                const ay = pOuter.y;
+                parts.push(`<polyline points="${(ax + 12).toFixed(1)},${(ay - 8).toFixed(1)} ${(ax + 1).toFixed(1)},${ay.toFixed(1)} ${(ax + 12).toFixed(1)},${(ay + 8).toFixed(1)}" fill="none" stroke="#CC0000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`);
             }
             else {
-                parts.push(`<line x1="${pInner.x.toFixed(2)}" y1="${pInner.y.toFixed(2)}" x2="${pOuter.x.toFixed(2)}" y2="${pOuter.y.toFixed(2)}" stroke="#222222" stroke-width="1.35"/>`);
+                parts.push(`<line x1="${pInner.x.toFixed(2)}" y1="${pInner.y.toFixed(2)}" x2="${pOuter.x.toFixed(2)}" y2="${pOuter.y.toFixed(2)}" stroke="${isMc ? "#3B62A8" : "#999999"}" stroke-width="${isMc ? "1.7" : "1.15"}"/>`);
             }
-            // Número de casa justo por fuera del círculo central
+            // Número de casa centrado en el anillo [160..198]
             const nextCusp = rawChart.houses[(i + 1) % 12];
             const span = norm360(nextCusp.longitude - cusp.longitude);
             const midHouseLon = norm360(cusp.longitude + span / 2);
-            const pNum = polar(R_CENTER + 17, midHouseLon);
-            parts.push(`<text x="${pNum.x.toFixed(2)}" y="${(pNum.y + 5.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="16" font-weight="600" fill="#111111">${i + 1}</text>`);
+            const pNum = polar((R_HOUSE_RING_IN + R_HOUSE_RING_OUT) / 2, midHouseLon);
+            parts.push(`<text x="${pNum.x.toFixed(2)}" y="${(pNum.y + 6.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="18.5" fill="#222222">${i + 1}</text>`);
         }
-        // Etiquetas AC, DC, MC, IC en el halo exterior cian
-        const acCusp = rawChart.houses[0];
-        const icCusp = rawChart.houses[3];
-        const dcCusp = rawChart.houses[6];
-        const mcCusp = rawChart.houses[9];
-        parts.push(`<g font-family="${FONT}" fill="#111111">`);
-        // AC (izquierda)
-        parts.push(`<text x="${(CX - R_ZOD_OUT - 31).toFixed(1)}" y="${(CY - 3).toFixed(1)}" text-anchor="middle" font-size="21" font-weight="700">AC</text>`);
-        parts.push(`<text x="${(CX - R_ZOD_OUT - 31).toFixed(1)}" y="${(CY + 20).toFixed(1)}" text-anchor="middle" font-size="16.5">${acCusp.degree}<tspan dy="-5" font-size="12">${pad2(acCusp.minute)}</tspan></text>`);
-        // DC (derecha)
-        parts.push(`<text x="${(CX + R_ZOD_OUT + 31).toFixed(1)}" y="${(CY - 3).toFixed(1)}" text-anchor="middle" font-size="21" font-weight="700">DC</text>`);
-        parts.push(`<text x="${(CX + R_ZOD_OUT + 31).toFixed(1)}" y="${(CY + 20).toFixed(1)}" text-anchor="middle" font-size="16.5">${dcCusp.degree}<tspan dy="-5" font-size="12">${pad2(dcCusp.minute)}</tspan></text>`);
-        // MC (arriba siguiendo el rayo exacto del MC)
-        const pMcLbl = polar(R_ZOD_OUT + 30, mcCusp.longitude);
-        parts.push(`<text x="${pMcLbl.x.toFixed(1)}" y="${(pMcLbl.y + 6).toFixed(1)}" text-anchor="middle" font-size="21" font-weight="700">MC<tspan font-size="15.5" font-weight="400">${mcCusp.degree}</tspan><tspan dy="-5" font-size="11.5" font-weight="400">${pad2(mcCusp.minute)}</tspan></text>`);
-        // IC (abajo siguiendo el rayo exacto del IC)
-        const pIcLbl = polar(R_ZOD_OUT + 30, icCusp.longitude);
-        parts.push(`<text x="${pIcLbl.x.toFixed(1)}" y="${(pIcLbl.y + 7).toFixed(1)}" text-anchor="middle" font-size="21" font-weight="700">IC<tspan font-size="15.5" font-weight="400">${icCusp.degree}</tspan><tspan dy="-5" font-size="11.5" font-weight="400">${pad2(icCusp.minute)}</tspan></text>`);
-        parts.push(`</g>`);
     }
-    // 5.8 Líneas de Aspectos dentro del círculo interior (Colores clásicos Astrodienst)
+    // Aspectos dentro de la rueda (líneas limpias ancladas en R_HOUSE_RING_OUT)
     const pointLonMap = new Map();
     for (const p of rawChart.planets)
         pointLonMap.set(p.key, p.longitude);
@@ -7983,58 +7864,116 @@ function buildAstrodienstSvg(rawChart) {
         pointLonMap.set("ac", rawChart.houses[0].longitude);
         pointLonMap.set("mc", rawChart.houses[9].longitude);
     }
-    for (const asp of rawChart.aspects) {
-        // En la rueda clásica, las conjunciones se ven por proximidad; dibujamos todos los aspectos no-conjunción
-        // y conjunciones partiles / estrechas entre cuerpos reales
+    // Seleccionar aspectos más relevantes para las líneas y tabla (ordenados por orbe más cerrado)
+    const sortedAspects = rawChart.aspects
+        .slice()
+        .sort((a, b) => {
+        if (a.major !== b.major)
+            return a.major ? -1 : 1;
+        return a.orb - b.orb;
+    });
+    for (const asp of sortedAspects) {
         const lon1 = pointLonMap.get(asp.point1Key);
         const lon2 = pointLonMap.get(asp.point2Key);
         if (lon1 === undefined || lon2 === undefined)
             continue;
-        if (asp.aspectKey === "conjunction" && asp.orb > 4.5)
+        if (asp.aspectKey === "conjunction" && asp.orb > 8.0)
             continue;
-        const p1 = polar(R_ASPECT_RING, lon1);
-        const p2 = polar(R_ASPECT_RING, lon2);
+        const p1 = polar(R_HOUSE_RING_OUT, lon1);
+        const p2 = polar(R_HOUSE_RING_OUT, lon2);
         const colHex = aspectColor(asp.aspectKey);
-        const dash = aspectStrokeDash(asp.aspectKey);
-        const baseW = asp.major ? 1.75 : 1.25;
-        const strokeW = asp.isPartile ? (baseW + 0.85).toFixed(2) : baseW.toFixed(2);
-        parts.push(`<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${colHex}" stroke-width="${strokeW}"${dash} stroke-opacity="0.92"/>`);
+        const strokeW = asp.isPartile ? "2.15" : asp.major ? "1.5" : "1.1";
+        parts.push(`<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${colHex}" stroke-width="${strokeW}" stroke-opacity="0.88"/>`);
     }
-    // Círculo central blanco (por encima del origen de las líneas de casa)
-    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_CENTER}" fill="#FFFFFF" stroke="#222222" stroke-width="1.45"/>`);
-    // 5.9 Glifos planetarios en la rueda + ticks exactos + grados/minutos en superíndice
-    const dispMap = spreadLongitudes(rawChart.planets.map((p) => ({ key: p.key, longitude: p.longitude })), 8.2);
-    for (const p of rawChart.planets) {
-        const dispLon = dispMap.get(p.key) ?? p.longitude;
-        const pEdge = polar(R_ZOD_IN, p.longitude);
+    // Glifos planetarios en la rueda + ticks exactos sobre el borde zodiacal
+    const wheelPlanets = layoutWheelPlanets(rawChart.planets);
+    for (const item of wheelPlanets) {
+        const p = item.planet;
+        const pCol = WHEEL_PLANET_COLORS[p.key] || "#222222";
+        const pTickOut = polar(R_ZOD_IN, p.longitude);
         const pTickIn = polar(R_ZOD_IN - 14, p.longitude);
-        const pGlyph = polar(374, dispLon);
-        const pDeg = polar(329, dispLon);
-        // Marca exacta del grado en el borde zodiacal + pequeña línea guía hacia el glifo
-        parts.push(`<line x1="${pEdge.x.toFixed(2)}" y1="${pEdge.y.toFixed(2)}" x2="${pTickIn.x.toFixed(2)}" y2="${pTickIn.y.toFixed(2)}" stroke="#1D54B5" stroke-width="1.35"/>`);
-        const pGuideEnd = polar(392, dispLon);
-        parts.push(`<line x1="${pTickIn.x.toFixed(2)}" y1="${pTickIn.y.toFixed(2)}" x2="${pGuideEnd.x.toFixed(2)}" y2="${pGuideEnd.y.toFixed(2)}" stroke="#667788" stroke-width="0.9"/>`);
-        // Pequeño punto/tick en el anillo interior de aspectos para marcar su grado real
-        const pAspTickOut = polar(R_ASPECT_RING + 7, p.longitude);
-        const pAspTickIn = polar(R_ASPECT_RING, p.longitude);
-        parts.push(`<line x1="${pAspTickOut.x.toFixed(2)}" y1="${pAspTickOut.y.toFixed(2)}" x2="${pAspTickIn.x.toFixed(2)}" y2="${pAspTickIn.y.toFixed(2)}" stroke="#1D54B5" stroke-width="1.35"/>`);
-        // Glifo negro nítido
-        parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 26, "#111111", 1.85));
-        // Grado + minutos en superíndice + 'r' si retrógrado
-        const retroSup = p.displayRetrograde ? `<tspan dx="2" dy="4" font-size="11.5" fill="#B22222">r</tspan>` : "";
-        parts.push(`<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="14.5" fill="#111111">${p.degree}<tspan dy="-4.5" font-size="10.5">${pad2(p.minute)}</tspan>${retroSup}</text>`);
+        const pPos = polar(item.radius, item.dispLon);
+        parts.push(`<line x1="${pTickOut.x.toFixed(2)}" y1="${pTickOut.y.toFixed(2)}" x2="${pTickIn.x.toFixed(2)}" y2="${pTickIn.y.toFixed(2)}" stroke="${pCol}" stroke-width="1.6"/>`);
+        parts.push(renderGlyph(p.key, pPos.x, pPos.y, 26, pCol, 1.9));
     }
+    // Marca inferior derecha bajo la rueda
+    parts.push(`<text x="1194" y="838" text-anchor="end" font-family="${FONT}" font-size="22" font-weight="700" fill="#1B2A59">astro-souvenir</text>`);
     // =========================================================================
-    // 6. SELLO SUPERIOR DERECHO (ASTRO SOUVENIR) Y PIE INFERIOR DERECHO
+    // 4. TRES COLUMNAS INFERIORES: CASAS · PLANETAS · ASPECTOS
     // =========================================================================
+    const tableHeaderY = 904;
+    const firstRowY = 954;
+    const rowStep = 50;
     parts.push(`<g font-family="${FONT}">`);
-    parts.push(`<rect x="1394" y="18" width="188" height="32" rx="16" fill="#204D8C"/>`);
-    parts.push(`<text x="1488" y="39" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="1.2" fill="#FFFFFF">ASTRO SOUVENIR</text>`);
-    parts.push(`<text x="1488" y="67" text-anchor="middle" font-size="14.5" font-weight="600" fill="#204D8C">A Starosta · Carta Clásica</text>`);
-    // Pie de página inferior derecho
-    const now = new Date();
-    const genDate = `${now.getDate()}-${MONTHS_ES[now.getMonth()]}-${now.getFullYear()}`;
-    parts.push(`<text x="1584" y="1124" text-anchor="end" font-size="15.5" fill="#333333">${escXml(`${chartKindTitle} · ${meta.houseSystemEs} · ${genDate}`)}</text>`);
+    // --- COLUMNA 1: CASAS ---
+    const c1X = 34;
+    const c1W = 362;
+    parts.push(`<text x="${c1X}" y="${tableHeaderY}" font-size="20.5" font-weight="700" fill="#111111">Casas (${escXml(hasHouses ? meta.houseSystemEs : "Sin hora")})</text>`);
+    if (hasHouses) {
+        rawChart.houses.forEach((h, idx) => {
+            const ry = firstRowY + idx * rowStep;
+            const lbl = h.house === 1 ? "C1 (AC)" : h.house === 10 ? "C10 (MC)" : `C${h.house}`;
+            const elCol = ELEMENT_COLORS[SIGN_ELEMENT_MAP[h.signKey] || "fire"];
+            parts.push(`<text x="${c1X + 4}" y="${ry}" font-size="19.5" fill="#222222">${lbl}</text>`);
+            parts.push(renderGlyph(h.signKey, c1X + 228, ry - 6, 22, elCol, 1.85));
+            parts.push(`<text x="${c1X + 245}" y="${ry}" font-size="19.5" fill="#222222">${fmtDms(h.degree, h.minute, h.second)}</text>`);
+            parts.push(`<line x1="${c1X}" y1="${ry + 14}" x2="${c1X + c1W}" y2="${ry + 14}" stroke="#DDDDDD" stroke-width="1.15"/>`);
+        });
+    }
+    else {
+        parts.push(`<text x="${c1X + 4}" y="${firstRowY}" font-size="18" fill="#666666">Requiere hora de nacimiento exacta.</text>`);
+    }
+    // --- COLUMNA 2: PLANETAS ---
+    const c2X = 446;
+    const c2W = 356;
+    parts.push(`<text x="${c2X}" y="${tableHeaderY}" font-size="20.5" font-weight="700" fill="#111111">Planetas</text>`);
+    rawChart.planets.forEach((p, idx) => {
+        const ry = firstRowY + idx * rowStep;
+        const elCol = ELEMENT_COLORS[p.element];
+        parts.push(renderGlyph(p.key, c2X + 18, ry - 6, 22, "#111111", 1.85));
+        parts.push(`<text x="${c2X + 36}" y="${ry - 1}" font-size="14" fill="#666666">${escXml(p.nameEs)}</text>`);
+        parts.push(renderGlyph(p.signKey, c2X + 174, ry - 6, 21, elCol, 1.85));
+        const dmsTxt = `${fmtDms(p.degree, p.minute, p.second)}${p.displayRetrograde ? " R" : ""}`;
+        parts.push(`<text x="${c2X + 190}" y="${ry}" font-size="19" fill="#222222">${escXml(dmsTxt)}</text>`);
+        if (p.mathematicalHouse) {
+            parts.push(`<text x="${c2X + c2W - 4}" y="${ry}" text-anchor="end" font-size="19.5" fill="#CC0000">${p.mathematicalHouse}</text>`);
+        }
+        parts.push(`<line x1="${c2X}" y1="${ry + 14}" x2="${c2X + c2W}" y2="${ry + 14}" stroke="#DDDDDD" stroke-width="1.15"/>`);
+    });
+    // --- COLUMNA 3: ASPECTOS ---
+    const c3X = 854;
+    const c3W = 352;
+    parts.push(`<text x="${c3X}" y="${tableHeaderY}" font-size="20.5" font-weight="700" fill="#111111">Aspectos</text>`);
+    const displayAspects = sortedAspects.slice(0, 12);
+    displayAspects.forEach((asp, idx) => {
+        const ry = firstRowY + idx * rowStep;
+        const aCol = aspectColor(asp.aspectKey);
+        // Punto 1
+        if (asp.point1Key === "ac" || asp.point1Key === "mc") {
+            parts.push(`<text x="${c3X + 18}" y="${ry}" text-anchor="middle" font-size="17" font-weight="700" fill="#111111">${asp.point1Key.toUpperCase()}</text>`);
+        }
+        else {
+            parts.push(renderGlyph(asp.point1Key, c3X + 18, ry - 6, 21, "#111111", 1.85));
+        }
+        // Ángulo exacto coloreado (0°, 60°, 90°, 120°, 180°, etc.)
+        parts.push(`<text x="${c3X + 96}" y="${ry}" text-anchor="middle" font-size="19.5" font-weight="${asp.isPartile ? "700" : "400"}" fill="${aCol}">${asp.exactAngle}°</text>`);
+        // Punto 2
+        if (asp.point2Key === "ac" || asp.point2Key === "mc") {
+            parts.push(`<text x="${c3X + 158}" y="${ry}" text-anchor="middle" font-size="17" font-weight="700" fill="#111111">${asp.point2Key.toUpperCase()}</text>`);
+        }
+        else {
+            parts.push(renderGlyph(asp.point2Key, c3X + 158, ry - 6, 21, "#111111", 1.85));
+        }
+        // Orbe + movimiento (A/S), resaltado si es Partil (< 1°)
+        const orbLabel = `${asp.orb.toFixed(2)}° (${asp.movement})${asp.isPartile ? " ★" : ""}`;
+        parts.push(`<text x="${c3X + c3W - 4}" y="${ry}" text-anchor="end" font-size="18.5" font-weight="${asp.isPartile ? "700" : "400"}" fill="${asp.isPartile ? "#B22222" : "#222222"}">${escXml(orbLabel)}</text>`);
+        parts.push(`<line x1="${c3X}" y1="${ry + 14}" x2="${c3X + c3W}" y2="${ry + 14}" stroke="#DDDDDD" stroke-width="1.15"/>`);
+    });
+    // =========================================================================
+    // 5. PIE DE PÁGINA
+    // =========================================================================
+    parts.push(`<text x="34" y="1708" font-size="19" fill="#3B62A8">Astro Souvenir · A Starosta</text>`);
+    parts.push(`<text x="1206" y="1708" text-anchor="end" font-size="19" fill="#3B62A8">1/1</text>`);
     parts.push(`</g>`);
     parts.push(`</svg>`);
     return parts.join("\n");
