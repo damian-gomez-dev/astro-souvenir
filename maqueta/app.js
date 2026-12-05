@@ -32,12 +32,23 @@
     houseSystem: "P",
   };
 
+  function getLocalTodayIso() {
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+  }
+
+  function getLocalNowHHMM() {
+    const n = new Date();
+    return `${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`;
+  }
+
   const state = {
     activeScreen: "form",
     chartType: "natal",
     srYear: new Date().getFullYear(),
     srLocation: null,
-    transitDate: new Date().toISOString().slice(0, 10),
+    transitDate: getLocalTodayIso(),
+    transitTime: getLocalNowHHMM(),
     synAId: null,
     synBId: null,
     selectedPlanetKey: null,
@@ -298,7 +309,9 @@
       return;
     }
     if (state.chartType === "transits") {
-      state.rawChart = calculateOfflineTransitsChart(state.currentInput, state.transitDate);
+      const trTime = state.transitDate === getLocalTodayIso() ? getLocalNowHHMM() : undefined;
+      state.transitTime = trTime;
+      state.rawChart = calculateOfflineTransitsChart(state.currentInput, state.transitDate, trTime);
     } else if (state.chartType === "solar_return") {
       const opts = { targetYear: state.srYear };
       if (state.srLocation) {
@@ -596,7 +609,7 @@
       document.getElementById("rawChartKicker").textContent = "TRÁNSITOS ASTROLÓGICOS";
       document.getElementById("rawPersonName").textContent = name;
       document.getElementById("anaPersonName").textContent = name;
-      document.getElementById("rawMetaLine").textContent = `Cielo del día: ${fmtSlashDate(tr.targetDate)}`;
+      document.getElementById("rawMetaLine").textContent = `Cielo ${tr.isLiveNow ? "del instante" : "del día"}: ${fmtSlashDate(tr.targetDate)} · ${tr.targetTime} hs`;
       document.getElementById("rawLocLine").textContent = `Base Natal: Sol ${nat.metadata.sunSignEs} · Luna ${nat.metadata.moonSignEs}${
         nat.metadata.ascendantSignEs ? ` · AC ${nat.metadata.ascendantSignEs}` : ""
       }`;
@@ -636,7 +649,7 @@
         synLegendEl.style.display = "flex";
         synLegendEl.innerHTML = `
           <span class="syn-legend-item"><i class="syn-dot gold"></i> Interior: Natal (${escapeHtml(name)})</span>
-          <span class="syn-legend-item"><i class="syn-dot amethyst"></i> Exterior: Tránsitos (${fmtSlashDate(tr.targetDate)})</span>
+          <span class="syn-legend-item"><i class="syn-dot amethyst"></i> Exterior: Tránsitos (${fmtSlashDate(tr.targetDate)} · ${tr.targetTime} hs)</span>
         `;
       }
 
@@ -893,7 +906,7 @@
         : "Desvelar la lectura del vínculo";
       document.getElementById("rawCtaDesc").textContent = isCompSR
         ? "Explora el clima anual compartido, los aspectos entre sus revoluciones solares y el puente con cada carta natal."
-        : "Explora la Carta Compuesta (qué entidad nace juntos), los aspectos cruzados jerarquizados, la superposición de casas y los Nodos Lunares con Quirón.";
+        : "Explora la síntesis de afinidad en 6 pilares, los aspectos cruzados jerarquizados, la superposición de casas, Nodos Lunares y Quirón.";
       document.getElementById("goToAnalysisBtn").textContent = isCompSR
         ? "Explorar Rev. Solar Compuesta →"
         : "Explorar Sinastría →";
@@ -1290,7 +1303,10 @@
               card.extraNotes && card.extraNotes.length
                 ? card.extraNotes
                     .map(
-                      (n) => `<div class="cond-box"><div class="cond-badge">${n.badge}</div><div style="white-space:pre-line;">${n.text}</div></div>`
+                      (n) =>
+                        `<div class="cond-box${
+                          n.tone === "gold" ? " tone-gold" : n.tone === "amethyst" ? " tone-amethyst" : ""
+                        }"><div class="cond-badge">${n.badge}</div><div style="white-space:pre-line;">${n.text}</div></div>`
                     )
                     .join("")
                 : ""
@@ -1368,13 +1384,14 @@
       kickerEl.textContent = "LECTURA DE SINASTRÍA DE PAREJAS";
       document.getElementById("anaPersonName").textContent = `${synAna.personAName} ✦ ${synAna.personBName}`;
       subEl.style.display = "block";
-      subEl.textContent = "Síntesis Compuesta · Aspectos Cruzados · Superposición de Casas · Nodos y Quirón";
+      subEl.textContent = "Afinidad · Aspectos Cruzados · Superposición de Casas · Nodos Lunares · Quirón";
       synWrap.style.display = "block";
 
       document.getElementById("synAffinityMount").innerHTML = renderSrCardsHtml(synAna.affinityCards, "Clave para la pareja");
       document.getElementById("synAspectsMount").innerHTML = renderSrCardsHtml(synAna.aspectCards, "Clave para la pareja");
       document.getElementById("synHousesMount").innerHTML = renderSrCardsHtml(synAna.housesCards, "Clave para la pareja");
-      document.getElementById("synNodesChironMount").innerHTML = renderSrCardsHtml(synAna.nodesAndChironCards, "Clave para la pareja");
+      document.getElementById("synNodesMount").innerHTML = renderSrCardsHtml(synAna.nodesCards, "Clave para la pareja");
+      document.getElementById("synChironMount").innerHTML = renderSrCardsHtml(synAna.chironCards, "Clave para la pareja");
 
       document.querySelectorAll("#synAnalysisWrap .interp-header").forEach((btn) => {
         btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
@@ -1831,7 +1848,8 @@
     });
 
     document.getElementById("transitTodayBtn").addEventListener("click", () => {
-      state.transitDate = new Date().toISOString().slice(0, 10);
+      state.transitDate = getLocalTodayIso();
+      state.transitTime = getLocalNowHHMM();
       document.getElementById("transitDateInput").value = state.transitDate;
     });
 

@@ -641,7 +641,7 @@ export const NatalWheelSvg: React.FC<Props> = ({
             <View style={[styles.synDot, { backgroundColor: "#B99DF6" }]} />
             <Text style={styles.synLegendTxt} numberOfLines={1}>
               {isTransits
-                ? `Exterior: Tránsitos (${trData!.targetDate})`
+                ? `Exterior: Tránsitos (${trData!.targetDate} · ${trData!.targetTime} hs)`
                 : rawChart.chartType === "solar_return_composite"
                 ? `Exterior: RS ${outerChart.metadata.fullName}`
                 : `Exterior: ${outerChart.metadata.fullName}`}

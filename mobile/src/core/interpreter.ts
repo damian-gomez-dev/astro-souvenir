@@ -1383,7 +1383,6 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
   const syn = rawChart.synastry!;
   const pA = syn.personA;
   const pB = syn.personB;
-  const comp = syn.compositeChart;
   const nameA = pA.metadata.fullName;
   const nameB = pB.metadata.fullName;
 
@@ -1415,6 +1414,15 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
       { title: string; harmony: string; summary: string; light: string[]; shadow: string[] }
     >;
   };
+  const moonData = synMoonKb as {
+    signs: Record<string, { summary: string; needs: string; keywords: string[]; light: string[]; shadow: string[] }>;
+  };
+  const venusData = synVenusKb as {
+    signs: Record<string, { summary: string; needs: string; keywords: string[]; light: string[]; shadow: string[] }>;
+  };
+  const marsData = synMarsKb as {
+    signs: Record<string, { summary: string; needs: string; keywords: string[]; light: string[]; shadow: string[] }>;
+  };
   const aspData = synAspectsKb as {
     aspectNatures: Record<string, string>;
     pairDynamics: Record<
@@ -1424,13 +1432,6 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
     bondThemes: Record<string, string>;
   };
   const coData = synCompositeOverlaysKb as {
-    compositeIntro: string;
-    compositeSunSigns: Record<string, { title: string; summary: string; keywords: string[] }>;
-    compositeSunHouses: Record<string, string>;
-    compositeMoonSigns: Record<string, { summary: string; keywords: string[] }>;
-    compositeAscSigns: Record<string, string>;
-    compositeVenusElements: Record<ElementKey, string>;
-    compositeMarsElements: Record<ElementKey, string>;
     houseOverlays: Record<
       string,
       {
@@ -1463,275 +1464,552 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
   const affinityCards: SolarReturnCard[] = [];
   const aspectCards: SolarReturnCard[] = [];
   const housesCards: SolarReturnCard[] = [];
-  const nodesAndChironCards: SolarReturnCard[] = [];
+  const nodesCards: SolarReturnCard[] = [];
+  const chironCards: SolarReturnCard[] = [];
 
-  // =========================================================================
-  // PESTAÑA 1: AFINIDAD (Síntesis Común, Carta Compuesta, Regla de Oro y Patrones Repetidos)
-  // =========================================================================
+  type ExtraNote = { badge: string; text: string; tone?: "default" | "gold" | "amethyst" };
 
-  // 1A. LA ENTIDAD QUE NACE JUNTOS (Carta Compuesta — Sol Compuesto + Ascendente Compuesto)
-  const compSun = comp.planets.find((p) => p.key === "sun");
-  const compMoon = comp.planets.find((p) => p.key === "moon");
-  const compVenus = comp.planets.find((p) => p.key === "venus");
-  const compMars = comp.planets.find((p) => p.key === "mars");
-  if (compSun) {
-    const sunInfo = coData.compositeSunSigns?.[compSun.signKey];
-    const sunHouseTxt = compSun.house ? coData.compositeSunHouses?.[String(compSun.house)] : null;
-    const ascTxt = comp.ascendant ? coData.compositeAscSigns?.[comp.ascendant.signKey] : null;
-    const compNotes: { badge: string; text: string }[] = [];
-    if (sunHouseTxt && compSun.house) {
-      compNotes.push({
-        badge: `✦ Propósito del vínculo en Casa ${ROMAN_HOUSES[compSun.house]} Compuesta`,
-        text: sunHouseTxt,
+  // Helpers internos para sintetizar aspectos y casas de cada pilar de Afinidad
+  const formatExplainedInterAspects = (list: typeof syn.interAspects, maxItems = 5): string =>
+    list
+      .slice(0, maxItems)
+      .map((a) => {
+        const pk = resolveSynastryPairKey(a.person1PointKey, a.person2PointKey);
+        const dyn = aspData.pairDynamics[pk];
+        const detail = dyn
+          ? a.nature === "conjunction"
+            ? dyn.conjunction
+            : a.nature === "harmonious"
+            ? dyn.harmonious
+            : dyn.tense
+          : "";
+        return `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) · ${a.orb.toFixed(1)}°${
+          detail ? `\n  ${detail}` : ""
+        }`;
+      })
+      .join("\n\n");
+
+  const buildOverlayNotesForHouses = (targetHouses: number[], planetFilter?: Set<string>): ExtraNote[] => {
+    const out: ExtraNote[] = [];
+    const filterFn = (o: (typeof syn.houseOverlaysAInB)[number]) =>
+      targetHouses.includes(o.targetHouse) &&
+      o.planetKey !== "true_node" &&
+      o.planetKey !== "chiron" &&
+      (!planetFilter || planetFilter.has(o.planetKey));
+
+    const fmtSide = (items: typeof syn.houseOverlaysAInB, ownerName: string, hostName: string): string => {
+      const byHouse = new Map<number, typeof items>();
+      for (const it of items) {
+        const arr = byHouse.get(it.targetHouse) || [];
+        arr.push(it);
+        byHouse.set(it.targetHouse, arr);
+      }
+      return Array.from(byHouse.entries())
+        .sort((x, y) => x[0] - y[0])
+        .map(([h, list]) => {
+          const hInfo = coData.houseOverlays?.[String(h)];
+          const pNames = list.map((x) => `${x.planetEs} (${x.signEs})`).join(", ");
+          const keys = list.map((x) => x.planetKey);
+          const roleBits: string[] = [];
+          if (keys.some((k) => k === "sun" || k === "moon") && hInfo?.luminaryRole) roleBits.push(hInfo.luminaryRole);
+          if (keys.some((k) => k === "venus" || k === "mars") && hInfo?.venusMarsRole) roleBits.push(hInfo.venusMarsRole);
+          if (keys.some((k) => k === "saturn" || k === "jupiter") && hInfo?.saturnJupiterRole) roleBits.push(hInfo.saturnJupiterRole);
+          return `• ${pNames} de ${ownerName} → Casa ${ROMAN_HOUSES[h]} de ${hostName} (${hInfo?.shortArea || getHouseShort(h)}):\n  ${
+            hInfo?.overview || ""
+          }${roleBits.length ? ` ${roleBits.join(" ")}` : ""}`;
+        })
+        .join("\n\n");
+    };
+
+    const aHits = syn.houseOverlaysAInB.filter(filterFn);
+    const bHits = syn.houseOverlaysBInA.filter(filterFn);
+    if (aHits.length) {
+      out.push({
+        badge: `✦ ${nameA} en las casas de ${nameB}`,
+        text: fmtSide(aHits, nameA, nameB),
+        tone: "gold",
       });
     }
-    if (comp.ascendant && ascTxt) {
-      compNotes.push({
-        badge: `✦ Ascendente Compuesto en ${comp.ascendant.signEs} (${comp.ascendant.formatted})`,
-        text: ascTxt,
+    if (bHits.length) {
+      out.push({
+        badge: `✦ ${nameB} en las casas de ${nameA}`,
+        text: fmtSide(bHits, nameB, nameA),
+        tone: "amethyst",
       });
     }
-    if (comp.midheaven) {
-      compNotes.push({
-        badge: `✦ Medio Cielo Compuesto en ${comp.midheaven.signEs} (${comp.midheaven.formatted})`,
-        text: `Marca la dirección pública, las metas compartidas y cómo el entorno percibe los logros de esta relación bajo el estilo de ${comp.midheaven.signEs}.`,
-      });
-    }
-    affinityCards.push({
-      id: "syn_comp_identity",
-      iconKey: "sun",
-      title: `Qué Entidad Nace Juntos: ${sunInfo?.title || `Sol Compuesto en ${compSun.signEs}`}`,
-      subtitle: `Carta Compuesta (Puntos Medios) · Sol ${compSun.formatted}${
-        compSun.house ? ` · Casa ${ROMAN_HOUSES[compSun.house]}` : ""
-      }${comp.ascendant ? ` · AC ${comp.ascendant.signEs}` : ""}`,
-      summary: `${coData.compositeIntro}\n\n${sunInfo?.summary || ""}`,
-      extraNotes: compNotes.length ? compNotes : undefined,
-      keywords: sunInfo?.keywords || ["Carta Compuesta", "Propósito común"],
-      light: [],
-      shadow: [],
-    });
-  }
-
-  // 1B. CORAZÓN EMOCIONAL, AFECTO Y DINÁMICA INTERNA DE LA CARTA COMPUESTA
-  if (compMoon && compVenus && compMars) {
-    const moonInfo = coData.compositeMoonSigns?.[compMoon.signKey];
-    const venusElTxt = coData.compositeVenusElements?.[compVenus.element] || "";
-    const marsElTxt = coData.compositeMarsElements?.[compMars.element] || "";
-    const compInnerNotes: { badge: string; text: string }[] = [
-      {
-        badge: `✦ Venus Compuesto en ${compVenus.signEs} (${elemNames[compVenus.element]})`,
-        text: venusElTxt,
-      },
-      {
-        badge: `✦ Marte Compuesto en ${compMars.signEs} (${elemNames[compMars.element]})`,
-        text: marsElTxt,
-      },
-    ];
-    // Aspectos internos clave de la Carta Compuesta explicados según su naturaleza real
-    const keyCompAspects = comp.aspects
-      .filter((a) => ["sun", "moon", "venus", "mars"].includes(a.point1Key) || ["sun", "moon", "venus", "mars"].includes(a.point2Key))
-      .slice(0, 4);
-    if (keyCompAspects.length) {
-      const aspLines = keyCompAspects.map((a) => {
-        const exp = explainConcreteAspect(
-          a.point1Key,
-          a.point2Key,
-          a.nature === "minor" ? "tense" : a.nature
-        );
-        return `• ${a.point1Es} ${a.aspectEs} ${a.point2Es} Compuesto (${a.orb.toFixed(1)}°)${exp ? `\n  ${exp}` : ""}`;
-      });
-      compInnerNotes.push({
-        badge: "✦ Dinámicas internas de la Carta Compuesta",
-        text: aspLines.join("\n\n"),
-      });
-    }
-    affinityCards.push({
-      id: "syn_comp_heart",
-      iconKey: "moon",
-      title: `Clima Emocional y Afectivo del Vínculo (Luna Compuesta en ${compMoon.signEs})`,
-      subtitle: `Luna ${compMoon.formatted} · Venus ${compVenus.signEs} · Marte ${compMars.signEs}`,
-      summary: moonInfo?.summary || "",
-      extraNotes: compInnerNotes,
-      keywords: moonInfo?.keywords || ["Emoción compartida", "Afecto", "Acción conjunta"],
-      light: [],
-      shadow: [],
-    });
-  }
-
-  // 1C. REGLA DE ORO: EQUILIBRIO CHISPA VS. FLUIDEZ + SATURNO + CLIMA ELEMENTAL
-  const domPair = elemData.pairs[elementPairKey(syn.dominantElementA, syn.dominantElementB)];
-  const domPol = filterPairPolarities(domPair);
-  const sparkCount = syn.harmonyCounts.conjunction + syn.harmonyCounts.tense;
-  const cushionAspects = syn.interAspects.filter(
-    (a) =>
-      a.nature === "harmonious" &&
-      (["moon", "venus", "jupiter"].includes(a.person1PointKey) ||
-        ["moon", "venus", "jupiter"].includes(a.person2PointKey))
-  );
-  let sparkVerdict = coData.goldenRule.sparkBalanced;
-  let sparkBadge = "✦ Equilibrio Chispa y Fluidez (Dinámica viva y sostenible)";
-  if (sparkCount <= 1 && syn.harmonyCounts.harmonious >= 3) {
-    sparkVerdict = coData.goldenRule.sparkOnlySoft;
-    sparkBadge = "✦ Predominio de aspectos blandos (Comodidad que pide chispa consciente)";
-  } else if (sparkCount >= 4 && cushionAspects.length === 0) {
-    sparkVerdict = coData.goldenRule.sparkHighTension;
-    sparkBadge = "✦ Alta chispa y fricción activa (Motor intenso que pide diálogo)";
-  }
-
-  const saturnPersonalHits = syn.interAspects.filter(
-    (a) =>
-      (a.person1PointKey === "saturn" || a.person2PointKey === "saturn") &&
-      (["sun", "moon", "venus", "mars", "mercury", "ac", "mc"].includes(a.person1PointKey) ||
-        ["sun", "moon", "venus", "mars", "mercury", "ac", "mc"].includes(a.person2PointKey))
-  );
-  const satTenseCount = saturnPersonalHits.filter((a) => a.nature === "tense").length;
-  let satVerdict = coData.goldenRule.saturnAbsent;
-  let satBadge = "✦ Saturno y Compromiso (Sin contactos estrechos)";
-  if (saturnPersonalHits.length > 0 && satTenseCount >= 2 && satTenseCount > saturnPersonalHits.length - satTenseCount) {
-    satVerdict = coData.goldenRule.saturnHeavyTense;
-    satBadge = `✦ Saturno y Estructura (${saturnPersonalHits.length} contactos · predominio tenso)`;
-  } else if (saturnPersonalHits.length > 0) {
-    satVerdict = coData.goldenRule.saturnBalanced;
-    satBadge = `✦ Saturno como Pegamento del Vínculo (${saturnPersonalHits.length} contacto${saturnPersonalHits.length > 1 ? "s" : ""})`;
-  }
-
-  const synthesisNotes: { badge: string; text: string }[] = [
-    {
-      badge: sparkBadge,
-      text: `${sparkVerdict}\n\nRegistro real: ${syn.harmonyCounts.conjunction} conjunciones y ${syn.harmonyCounts.tense} aspectos tensos (chispa y movimiento) frente a ${syn.harmonyCounts.harmonious} aspectos armónicos (${cushionAspects.length} con Luna, Venus o Júpiter como amortiguador).`,
-    },
-    {
-      badge: satBadge,
-      text: satVerdict,
-    },
-  ];
-  if (syn.complementaryElements.length) {
-    synthesisNotes.push({
-      badge: "✦ Elementos complementarios entre ambos",
-      text: `${syn.complementaryElements
-        .map(
-          (c) =>
-            `• ${c.providesPersonName} aporta abundante ${elemNames[c.element]} frente a la baja presencia de ese elemento en ${c.lacksPersonName}.`
-        )
-        .join("\n")}\n\n${elemData.missingElementNote}`,
-    });
-  }
-
-  affinityCards.push({
-    id: "syn_golden_synthesis",
-    iconKey: "jupiter",
-    title: `Síntesis y Clima Elemental: ${elemNames[syn.dominantElementA]} y ${elemNames[syn.dominantElementB]}`,
-    subtitle: `${harmonyLabels[domPair.harmony] || ""} · Elemento Compuesto: ${elemNames[comp.dominantElement]}`,
-    summary: domPair.summary,
-    extraNotes: synthesisNotes,
-    keywords: [elemNames[syn.dominantElementA], elemNames[syn.dominantElementB], `Compuesta ${elemNames[comp.dominantElement]}`],
-    light: domPol.light,
-    shadow: domPol.shadow,
-  });
-
-  // 1D. DETECCIÓN DE PATRONES REPETIDOS (Ejes centrales que aparecen por múltiples vías)
-  const allOverlays = [...syn.houseOverlaysAInB, ...syn.houseOverlaysBInA];
-  const repeatedAxes: { key: string; signals: string[] }[] = [];
-
-  const checkAxis = (key: string, signals: string[]) => {
-    if (signals.length >= 2) repeatedAxes.push({ key, signals });
+    return out;
   };
 
-  // Eje Libertad / Urano
-  const uraSignals: string[] = [];
-  const uraInter = syn.interAspects.filter((a) => a.person1PointKey === "uranus" || a.person2PointKey === "uranus");
-  if (uraInter.length) uraSignals.push(`${uraInter.length} aspecto${uraInter.length > 1 ? "s" : ""} exacto${uraInter.length > 1 ? "s" : ""} de Urano entre ambos`);
-  if (allOverlays.filter((o) => o.targetHouse === 11 && ["sun", "moon", "venus", "mars"].includes(o.planetKey)).length) {
-    uraSignals.push("planetas personales activando la Casa XI (amistad, futuro y espacio libre)");
-  }
-  if ((syn.dominantElementA === "air" && syn.dominantElementB === "air") || comp.dominantElement === "air") {
-    uraSignals.push("predominio de Aire (necesidad de diálogo, mente abierta e independencia)");
-  }
-  if (comp.aspects.some((a) => (a.point1Key === "uranus" || a.point2Key === "uranus") && ["sun", "moon", "venus", "mars"].includes(a.point1Key === "uranus" ? a.point2Key : a.point1Key))) {
-    uraSignals.push("Urano aspectando planetas personales en la Carta Compuesta");
-  }
-  checkAxis("freedom_uranus", uraSignals);
+  const evaluatePillarPolarity = (
+    aspects: typeof syn.interAspects,
+    fallbackHarmony: string,
+    lightPool: string[],
+    shadowPool: string[]
+  ): { light: string[]; shadow: string[] } => {
+    const harm = aspects.filter((a) => a.nature === "harmonious").length;
+    const tense = aspects.filter((a) => a.nature === "tense").length;
+    const conj = aspects.filter((a) => a.nature === "conjunction").length;
+    if (aspects.length === 0) {
+      if (fallbackHarmony === "natural") return { light: lightPool, shadow: [] };
+      if (fallbackHarmony === "challenging") return { light: [], shadow: shadowPool };
+      return { light: lightPool, shadow: shadowPool };
+    }
+    if (harm + conj > 0 && tense === 0) return { light: lightPool, shadow: [] };
+    if (tense > 0 && harm === 0 && conj === 0) return { light: [], shadow: shadowPool };
+    return { light: lightPool, shadow: shadowPool };
+  };
 
-  // Eje Compromiso / Saturno
-  const satSignals: string[] = [];
-  if (saturnPersonalHits.length) satSignals.push(`${saturnPersonalHits.length} contacto${saturnPersonalHits.length > 1 ? "s" : ""} de Saturno a planetas personales/ángulos`);
-  if (allOverlays.filter((o) => (o.targetHouse === 10 || o.targetHouse === 4) && ["sun", "moon", "saturn", "venus"].includes(o.planetKey)).length) {
-    satSignals.push("planetas clave activando Casas IV o X (hogar, estructura y proyecto compartido)");
-  }
-  if ((syn.dominantElementA === "earth" && syn.dominantElementB === "earth") || comp.dominantElement === "earth") {
-    satSignals.push("predominio de Tierra (vocación de estabilidad y concreción)");
-  }
-  if (comp.aspects.some((a) => (a.point1Key === "saturn" || a.point2Key === "saturn") && ["sun", "moon", "venus"].includes(a.point1Key === "saturn" ? a.point2Key : a.point1Key))) {
-    satSignals.push("Saturno estructurando luminarias o Venus en la Carta Compuesta");
-  }
-  checkAxis("commitment_saturn", satSignals);
+  const sunA = pA.planets[0];
+  const moonA = pA.planets[1];
+  const mercA = pA.planets[2];
+  const venusA = pA.planets.find((p) => p.key === "venus")!;
+  const marsA = pA.planets.find((p) => p.key === "mars")!;
 
-  // Eje Intensidad / Plutón
-  const pluSignals: string[] = [];
-  const pluInter = syn.interAspects.filter((a) => a.person1PointKey === "pluto" || a.person2PointKey === "pluto");
-  if (pluInter.length) pluSignals.push(`${pluInter.length} aspecto${pluInter.length > 1 ? "s" : ""} exacto${pluInter.length > 1 ? "s" : ""} de Plutón entre ambos`);
-  if (allOverlays.filter((o) => o.targetHouse === 8 && ["sun", "moon", "venus", "mars", "pluto"].includes(o.planetKey)).length) {
-    pluSignals.push("planetas clave activando la Casa VIII (intimidad profunda y transformación)");
-  }
-  if (comp.aspects.some((a) => (a.point1Key === "pluto" || a.point2Key === "pluto") && ["sun", "moon", "venus", "mars"].includes(a.point1Key === "pluto" ? a.point2Key : a.point1Key))) {
-    pluSignals.push("Plutón vinculado a planetas personales en la Carta Compuesta");
-  }
-  checkAxis("intensity_pluto", pluSignals);
+  const sunB = pB.planets[0];
+  const moonB = pB.planets[1];
+  const mercB = pB.planets[2];
+  const venusB = pB.planets.find((p) => p.key === "venus")!;
+  const marsB = pB.planets.find((p) => p.key === "mars")!;
 
-  // Eje Romanticismo e Idealización / Neptuno
-  const nepSignals: string[] = [];
-  const nepInter = syn.interAspects.filter((a) => a.person1PointKey === "neptune" || a.person2PointKey === "neptune");
-  if (nepInter.length) nepSignals.push(`${nepInter.length} contacto${nepInter.length > 1 ? "s" : ""} exacto${nepInter.length > 1 ? "s" : ""} de Neptuno`);
-  if (allOverlays.filter((o) => o.targetHouse === 12 && ["sun", "moon", "venus", "mars", "neptune"].includes(o.planetKey)).length) {
-    nepSignals.push("planetas clave activando la Casa XII (empatía sutil y dinámicas inconscientes)");
-  }
-  if (comp.aspects.some((a) => (a.point1Key === "neptune" || a.point2Key === "neptune") && ["sun", "moon", "venus"].includes(a.point1Key === "neptune" ? a.point2Key : a.point1Key))) {
-    nepSignals.push("Neptuno aspectando Sol, Luna o Venus en la Carta Compuesta");
-  }
-  checkAxis("idealism_neptune", nepSignals);
+  const nodeAspects = syn.nodesAndChironAspects.filter(
+    (a) =>
+      a.person1PointKey === "north_node" ||
+      a.person2PointKey === "north_node" ||
+      a.person1PointKey === "south_node" ||
+      a.person2PointKey === "south_node"
+  );
+  const chironAspects = syn.nodesAndChironAspects.filter(
+    (a) => a.person1PointKey === "chiron" || a.person2PointKey === "chiron"
+  );
 
-  // Eje Magnetismo y Pasión / Venus-Marte
-  const vmSignals: string[] = [];
-  const vmInter = syn.interAspects.filter((a) => a.tier === "venus_mars");
-  if (vmInter.length >= 2) vmSignals.push(`${vmInter.length} aspectos cruzados activos de Venus y Marte`);
-  if (allOverlays.filter((o) => (o.targetHouse === 5 || o.targetHouse === 1 || o.targetHouse === 7) && ["venus", "mars", "sun"].includes(o.planetKey)).length) {
-    vmSignals.push("Venus, Marte o Sol activando Casas I, V o VII (atracción directa y romance)");
-  }
-  if ((syn.dominantElementA === "fire" && syn.dominantElementB === "fire") || comp.dominantElement === "fire") {
-    vmSignals.push("predominio de Fuego (vitalidad, entusiasmo y chispa)");
-  }
-  checkAxis("passion_venus_mars", vmSignals);
+  // =========================================================================
+  // PESTAÑA 1: AFINIDAD — SÍNTESIS COMPLETA Y PROFUNDA DE LA SINASTRÍA (6 PILARES)
+  // =========================================================================
 
-  // Eje Hogar y Convivencia / Luna
-  const moonSignals: string[] = [];
-  const lumInter = syn.interAspects.filter((a) => a.tier === "luminaries_angles");
-  if (lumInter.length >= 2) moonSignals.push(`${lumInter.length} contactos entre Luminarias y Ángulos`);
-  if (allOverlays.filter((o) => (o.targetHouse === 4 || o.targetHouse === 6) && ["sun", "moon", "venus"].includes(o.planetKey)).length) {
-    moonSignals.push("planetas personales activando Casas IV o VI (hogar, cuidado y rutina cotidiana)");
-  }
-  if (comp.dominantElement === "water" || (syn.dominantElementA === "water" && syn.dominantElementB === "water")) {
-    moonSignals.push("predominio de Agua (sensibilidad emocional y apego profundo)");
-  }
-  checkAxis("home_moon", moonSignals);
+  // PILAR 1: Vínculo afectivo y química sexual (Venus, Marte, Luna, Sol + Casas V, VII y VIII)
+  {
+    const loveAspects = syn.interAspects.filter((a) => {
+      const s = new Set([a.person1PointKey, a.person2PointKey]);
+      const hasVM = s.has("venus") || s.has("mars");
+      const allInCore =
+        ["venus", "mars", "moon", "sun", "ac"].includes(a.person1PointKey) &&
+        ["venus", "mars", "moon", "sun", "ac"].includes(a.person2PointKey);
+      return hasVM && allInCore;
+    });
+    const vm1 = elemData.pairs[elementPairKey(venusA.element, marsB.element)];
+    const vm2 = elemData.pairs[elementPairKey(venusB.element, marsA.element)];
+    const vvPair = elemData.pairs[elementPairKey(venusA.element, venusB.element)];
+    const houseNotes = buildOverlayNotesForHouses([5, 7, 8]);
 
-  if (repeatedAxes.length) {
+    const harmC = loveAspects.filter((a) => a.nature === "harmonious").length;
+    const conjC = loveAspects.filter((a) => a.nature === "conjunction").length;
+    const tenseC = loveAspects.filter((a) => a.nature === "tense").length;
+
+    let lead = `Entre ${nameA} y ${nameB}, la química afectiva y el deseo se apoyan en el encuentro entre Venus en ${venusA.signEs} / Marte en ${marsA.signEs} y Venus en ${venusB.signEs} / Marte en ${marsB.signEs}. `;
+    if (loveAspects.length > 0) {
+      if (tenseC > 0 && harmC + conjC > 0) {
+        lead += `Sus ${loveAspects.length} aspectos afectivo-eróticos combinan magnetismo y fricción (${tenseC} tenso${tenseC > 1 ? "s" : ""}) con fluidez y ternura (${harmC + conjC} armónico${harmC + conjC > 1 ? "s" : ""}/conjunción), manteniendo viva la atracción con momentos de intensidad.`;
+      } else if (tenseC > 0) {
+        lead += `Sus ${loveAspects.length} aspectos en tensión activan una chispa intensa y pasional que enciende el deseo, pero pide cuidar los ritmos y evitar luchas de orgullo.`;
+      } else {
+        lead += `Sus ${loveAspects.length} aspectos fluidos y de conjunción generan un enamoramiento cálido, receptividad natural y disfrute compartido sin esfuerzo excesivo.`;
+      }
+    } else {
+      lead += `Al no existir aspectos cerrados directos entre Venus y Marte, la atracción se expresa principalmente a través de la química elemental (${vm1.title} / ${vm2.title}) y de las casas románticas e íntimas activadas.`;
+    }
+
+    const vNeedA = venusData.signs[venusA.signKey]?.needs || "";
+    const vNeedB = venusData.signs[venusB.signKey]?.needs || "";
+    const notes: ExtraNote[] = [];
+    if (loveAspects.length) {
+      notes.push({
+        badge: `✦ Aspectos clave de afecto y deseo (${loveAspects.length})`,
+        text: formatExplainedInterAspects(loveAspects, 6),
+      });
+    }
+    notes.push({
+      badge: "✦ Química cruzada Venus ↔ Marte y valores afectivos",
+      text: `• Afecto de ${nameA} (Venus ${venusA.signEs}) ↔ Deseo de ${nameB} (Marte ${marsB.signEs}) — ${vm1.title}: ${vm1.summary}\n\n• Afecto de ${nameB} (Venus ${venusB.signEs}) ↔ Deseo de ${nameA} (Marte ${marsA.signEs}) — ${vm2.title}: ${vm2.summary}\n\n• Cómo se dan afecto mutuamente: ${nameA} valora ${vNeedA.charAt(0).toLowerCase() + vNeedA.slice(1)} mientras ${nameB} busca ${vNeedB.charAt(0).toLowerCase() + vNeedB.slice(1)}`,
+    });
+    notes.push(...houseNotes);
+
+    const pol = evaluatePillarPolarity(
+      loveAspects,
+      vvPair.harmony,
+      [...vm1.light.slice(0, 1), ...vm2.light.slice(0, 1), ...vvPair.light.slice(0, 1)],
+      [...vm1.shadow.slice(0, 1), ...vm2.shadow.slice(0, 1), ...vvPair.shadow.slice(0, 1)]
+    );
+
     affinityCards.push({
-      id: "syn_repeated_patterns",
-      iconKey: "pluto",
-      title: "Ejes Centrales Repetidos de la Relación",
-      subtitle: `${repeatedAxes.length} patrón${repeatedAxes.length > 1 ? "es" : ""} confirmado${repeatedAxes.length > 1 ? "s" : ""} por múltiples vías`,
-      summary:
-        "Un aspecto aislado nunca define un vínculo; cuando un mismo tema se repite en los interaspectos, las casas superpuestas y la Carta Compuesta, se convierte en un eje vertebral de la pareja:",
-      extraNotes: repeatedAxes.map(({ key, signals }) => {
+      id: "syn_aff_love_chemistry",
+      iconKey: "venus",
+      title: "1. Vínculo Afectivo y Química Sexual",
+      subtitle: `${loveAspects.length} aspecto${loveAspects.length !== 1 ? "s" : ""} Venus/Marte/Luminarias · Casas V, VII y VIII`,
+      summary: lead,
+      extraNotes: notes,
+      keywords: ["Atracción", "Romance", "Deseo", vvPair.title],
+      light: pol.light,
+      shadow: pol.shadow,
+      growthAdvice:
+        "Sostener la chispa requiere alternar gestos concretos de ternura con espacios de juego, seducción y franqueza sobre lo que cada uno desea.",
+    });
+  }
+
+  // PILAR 2: Conexión emocional y ritmo cotidiano (Lunas, Luna con Sol/Venus/AC + Casas IV y VI)
+  {
+    const emoAspects = syn.interAspects.filter((a) => {
+      const k1 = a.person1PointKey;
+      const k2 = a.person2PointKey;
+      const hasMoon = k1 === "moon" || k2 === "moon";
+      const other = k1 === "moon" ? k2 : k1;
+      return (hasMoon && ["moon", "sun", "venus", "ac"].includes(other)) ||
+        (k1 === "sun" && k2 === "ac") || (k1 === "ac" && k2 === "sun");
+    });
+    const moonPair = elemData.pairs[elementPairKey(moonA.element, moonB.element)];
+    const mNeedsA = moonData.signs[moonA.signKey]?.needs || "";
+    const mNeedsB = moonData.signs[moonB.signKey]?.needs || "";
+    const houseNotes = buildOverlayNotesForHouses([4, 6]);
+
+    const harmC = emoAspects.filter((a) => a.nature === "harmonious" || a.nature === "conjunction").length;
+    const tenseC = emoAspects.filter((a) => a.nature === "tense").length;
+
+    let lead = `La sintonía emocional y el ritmo cotidiano unen una Luna en ${moonA.signEs} (${nameA}) con una Luna en ${moonB.signEs} (${nameB}) — ${moonPair.title} (${harmonyLabels[moonPair.harmony]}). `;
+    if (emoAspects.length > 0) {
+      lead +=
+        tenseC === 0
+          ? `Con ${harmC} contacto${harmC > 1 ? "s" : ""} fluido${harmC > 1 ? "s" : ""} entre luminarias y ángulos, resulta natural compartir estados de ánimo, descansar juntos y acompañarse en la rutina.`
+          : harmC > 0
+          ? `Alternan ${harmC} apoyo${harmC > 1 ? "s" : ""} emocional${harmC > 1 ? "es" : ""} directo${harmC > 1 ? "s" : ""} con ${tenseC} tensión${tenseC > 1 ? "es" : ""} de ritmo, por lo que convivir bien implica respetar distintos tiempos de descanso y reacción.`
+          : `Presentan ${tenseC} contacto${tenseC > 1 ? "s" : ""} tenso${tenseC > 1 ? "s" : ""} en el plano emocional, lo que exige cuidado explícito para no malinterpretar las reacciones cotidianas del otro.`;
+    } else {
+      lead += `${moonPair.summary}`;
+    }
+
+    const notes: ExtraNote[] = [];
+    if (emoAspects.length) {
+      notes.push({
+        badge: `✦ Contactos emocionales y de reconocimiento (${emoAspects.length})`,
+        text: formatExplainedInterAspects(emoAspects, 5),
+      });
+    }
+    notes.push({
+      badge: `✦ Cómo conviven sus necesidades emocionales (Luna ${moonA.signEs} ↔ Luna ${moonB.signEs})`,
+      text: `${moonPair.summary}\n\nEn lo cotidiano, ${nameA} se siente cuidado cuando ${mNeedsA.charAt(0).toLowerCase() + mNeedsA.slice(1)} mientras ${nameB} encuentra calma cuando ${mNeedsB.charAt(0).toLowerCase() + mNeedsB.slice(1)}`,
+    });
+    notes.push(...houseNotes);
+
+    const pol = evaluatePillarPolarity(emoAspects, moonPair.harmony, moonPair.light, moonPair.shadow);
+
+    affinityCards.push({
+      id: "syn_aff_emotional_rhythm",
+      iconKey: "moon",
+      title: "2. Conexión Emocional y Ritmo Cotidiano",
+      subtitle: `Luna ${moonA.signEs} ↔ Luna ${moonB.signEs} · ${emoAspects.length} contacto${emoAspects.length !== 1 ? "s" : ""} · Casas IV y VI`,
+      summary: lead,
+      extraNotes: notes,
+      keywords: ["Convivencia", "Cuidado mutuo", "Ritmo diario"],
+      light: pol.light,
+      shadow: pol.shadow,
+      growthAdvice:
+        "Acordar pequeños rituales de descanso, orden y contención evita que las diferencias de estado de ánimo desgasten la rutina diaria.",
+    });
+  }
+
+  // PILAR 3: Comunicación, ideas y complicidad mental (Aspectos de Mercurio + Casas III y IX)
+  {
+    const mercAspects = syn.interAspects.filter(
+      (a) => a.person1PointKey === "mercury" || a.person2PointKey === "mercury"
+    );
+    const mercPair = elemData.pairs[elementPairKey(mercA.element, mercB.element)];
+    const houseNotes = buildOverlayNotesForHouses([3, 9]);
+
+    const harmC = mercAspects.filter((a) => a.nature === "harmonious" || a.nature === "conjunction").length;
+    const tenseC = mercAspects.filter((a) => a.nature === "tense").length;
+
+    let lead = `El intercambio mental reúne a Mercurio en ${mercA.signEs} (${nameA}) con Mercurio en ${mercB.signEs} (${nameB}) — ${mercPair.title}. `;
+    if (mercAspects.length > 0) {
+      if (harmC > 0 && tenseC === 0) {
+        lead += `Sus ${mercAspects.length} contactos de Mercurio facilitan conversaciones ágiles, humor compartido y facilidad para tomar decisiones cotidianas de común acuerdo.`;
+      } else if (tenseC > 0 && harmC === 0) {
+        lead += `Sus ${mercAspects.length} aspectos tensos con Mercurio generan debates intensos y diferencias de criterio cuando no piensan igual, pidiendo escucha activa antes de responder.`;
+      } else {
+        lead += `Combinan complicidad intelectual (${harmC} contacto${harmC > 1 ? "s" : ""} fluido${harmC > 1 ? "s" : ""}) con choques de perspectiva (${tenseC} tenso${tenseC > 1 ? "s" : ""}) que estimulan el intercambio si evitan querer tener siempre la última palabra.`;
+      }
+    } else {
+      lead += `No se registran aspectos cerrados directos de Mercurio entre ambos, por lo que la dinámica de conversación se define por la relación elemental entre sus signos mentales (${mercPair.title}) y por la activación de las Casas III y IX.`;
+    }
+
+    const notes: ExtraNote[] = [];
+    if (mercAspects.length) {
+      notes.push({
+        badge: `✦ Aspectos de Mercurio entre ambos (${mercAspects.length})`,
+        text: formatExplainedInterAspects(mercAspects, 5),
+      });
+    }
+    notes.push({
+      badge: `✦ Estilo de diálogo y decisiones (Mercurio ${mercA.signEs} ↔ Mercurio ${mercB.signEs})`,
+      text: mercPair.summary,
+    });
+    notes.push(...houseNotes);
+
+    const pol = evaluatePillarPolarity(mercAspects, mercPair.harmony, mercPair.light, mercPair.shadow);
+
+    affinityCards.push({
+      id: "syn_aff_communication",
+      iconKey: "mercury",
+      title: "3. Comunicación, Ideas y Complicidad Mental",
+      subtitle: `Mercurio ${mercA.signEs} ↔ ${mercB.signEs} · ${mercAspects.length} aspecto${mercAspects.length !== 1 ? "s" : ""} · Casas III y IX`,
+      summary: lead,
+      extraNotes: notes,
+      keywords: ["Diálogo", "Decisiones", "Humor", "Visión compartida"],
+      light: pol.light,
+      shadow: pol.shadow,
+      growthAdvice:
+        "Diferenciar cuándo el otro necesita ser escuchado y cuándo busca resolver un problema práctico multiplica la complicidad mental.",
+    });
+  }
+
+  // PILAR 4: Hogar, intimidad y arraigo (Casas IV y VIII + aspectos con Luna, Saturno o Plutón)
+  {
+    const homeAspects = syn.interAspects.filter((a) =>
+      ["saturn", "pluto"].includes(a.person1PointKey) || ["saturn", "pluto"].includes(a.person2PointKey) ||
+      (a.person1PointKey === "moon" && a.person2PointKey === "moon")
+    );
+    const satHits = syn.interAspects.filter(
+      (a) => a.person1PointKey === "saturn" || a.person2PointKey === "saturn"
+    );
+    const pluHits = syn.interAspects.filter(
+      (a) => a.person1PointKey === "pluto" || a.person2PointKey === "pluto"
+    );
+    const houseNotes = buildOverlayNotesForHouses([4, 8]);
+
+    const satTense = satHits.filter((a) => a.nature === "tense").length;
+    const satSummary =
+      satHits.length === 0
+        ? coData.goldenRule.saturnAbsent
+        : satTense >= 2 && satTense > satHits.length - satTense
+        ? coData.goldenRule.saturnHeavyTense
+        : coData.goldenRule.saturnBalanced;
+
+    let lead = `Puertas adentro, la construcción de estabilidad, confianza profunda y hogar se evalúa a partir de Saturno (${satHits.length} contacto${satHits.length !== 1 ? "s" : ""}), Plutón (${pluHits.length} contacto${pluHits.length !== 1 ? "s" : ""} exacto${pluHits.length !== 1 ? "s" : ""}) y la activación de las Casas IV y VIII. `;
+    lead += satSummary;
+
+    const notes: ExtraNote[] = [];
+    if (houseNotes.length) notes.push(...houseNotes);
+    if (satHits.length) {
+      notes.push({
+        badge: `✦ Estabilidad y compromiso con Saturno (${satHits.length})`,
+        text: `${aspData.bondThemes.enduring_saturn}\n\n${formatExplainedInterAspects(satHits, 4)}`,
+      });
+    }
+    if (pluHits.length) {
+      notes.push({
+        badge: `✦ Intimidad profunda y transformación con Plutón (${pluHits.length})`,
+        text: `${aspData.bondThemes.intensity_pluto}\n\n${formatExplainedInterAspects(pluHits, 4)}`,
+      });
+    }
+    if (!houseNotes.length && !satHits.length && !pluHits.length) {
+      notes.push({
+        badge: "✦ Arraigo construido de forma consciente",
+        text: "No se concentran contactos estrechos de Saturno ni Plutón ni sobrecarga en Casas IV/VIII; la estabilidad puertas adentro dependerá de los acuerdos explícitos de convivencia y confianza que decidan cultivar.",
+      });
+    }
+
+    const domPair = elemData.pairs[elementPairKey(syn.dominantElementA, syn.dominantElementB)];
+    const pol = evaluatePillarPolarity(homeAspects, domPair.harmony, domPair.light, domPair.shadow);
+
+    affinityCards.push({
+      id: "syn_aff_home_intimacy",
+      iconKey: "saturn",
+      title: "4. Hogar, Intimidad y Arraigo",
+      subtitle: `Saturno (${satHits.length}) · Plutón (${pluHits.length}) · Casas IV y VIII`,
+      summary: lead,
+      extraNotes: notes,
+      keywords: ["Estabilidad", "Confianza profunda", "Hogar", "Compromiso"],
+      light: pol.light,
+      shadow: pol.shadow,
+      growthAdvice:
+        "La intimidad duradera crece cuando la vulnerabilidad se acompaña de lealtad concreta, respeto por los límites y acuerdos claros sobre el hogar.",
+    });
+  }
+
+  // PILAR 5: Proyectos compartidos y proyección pública (MC, Júpiter, Saturno, Nodos + Casas X y XI)
+  {
+    const projAspects = syn.interAspects.filter(
+      (a) =>
+        a.person1PointKey === "mc" ||
+        a.person2PointKey === "mc" ||
+        a.person1PointKey === "jupiter" ||
+        a.person2PointKey === "jupiter" ||
+        (a.person1PointKey === "saturn" && ["sun", "mc", "jupiter"].includes(a.person2PointKey)) ||
+        (a.person2PointKey === "saturn" && ["sun", "mc", "jupiter"].includes(a.person1PointKey))
+    );
+    const jupHits = syn.interAspects.filter(
+      (a) => a.person1PointKey === "jupiter" || a.person2PointKey === "jupiter"
+    );
+    const mcHits = syn.interAspects.filter(
+      (a) => a.person1PointKey === "mc" || a.person2PointKey === "mc"
+    );
+    const houseNotes = buildOverlayNotesForHouses([10, 11]);
+    const sunPair = elemData.pairs[elementPairKey(sunA.element, sunB.element)];
+
+    let lead = `Hacia afuera y en sus metas de mediano y largo plazo, la pareja cuenta con el cruce solar ${sunA.signEs} ↔ ${sunB.signEs} (${sunPair.title}), ${jupHits.length} contacto${jupHits.length !== 1 ? "s" : ""} de Júpiter (expansión y optimismo), ${mcHits.length} contacto${mcHits.length !== 1 ? "s" : ""} con el Medio Cielo y ${nodeAspects.length} enlace${nodeAspects.length !== 1 ? "s" : ""} con los Nodos Lunares. `;
+    if (jupHits.length + mcHits.length + nodeAspects.length >= 2) {
+      lead += "Existen palancas claras para impulsarse mutuamente, celebrar logros como equipo y proyectar metas comunes hacia el entorno.";
+    } else {
+      lead += "El potencial de equipo se nutre sobre todo del respaldo mutuo a las metas individuales y de definir proyectos concretos que los entusiasmen a ambos.";
+    }
+
+    const notes: ExtraNote[] = [];
+    if (projAspects.length) {
+      notes.push({
+        badge: `✦ Aspectos de expansión, equipo y proyección (${projAspects.length})`,
+        text: formatExplainedInterAspects(projAspects, 5),
+      });
+    }
+    if (nodeAspects.length) {
+      const nnLines = nodeAspects.slice(0, 3).map((a) => {
+        const isNorth = a.person1PointKey === "north_node" || a.person2PointKey === "north_node";
+        const blk = isNorth ? coData.nodesAndChiron.northNode : coData.nodesAndChiron.southNode;
+        const txt = a.nature === "conjunction" ? blk.conjunction : a.nature === "harmonious" ? blk.harmonious : blk.tense;
+        return `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) · ${a.orb.toFixed(1)}°\n  ${txt}`;
+      });
+      notes.push({
+        badge: `✦ Dirección evolutiva compartida por Nodos Lunares (${nodeAspects.length})`,
+        text: nnLines.join("\n\n"),
+      });
+    }
+    notes.push(...houseNotes);
+
+    const pol = evaluatePillarPolarity(projAspects, sunPair.harmony, sunPair.light, sunPair.shadow);
+
+    affinityCards.push({
+      id: "syn_aff_projects_public",
+      iconKey: "jupiter",
+      title: "5. Proyectos Compartidos y Proyección Pública",
+      subtitle: `Júpiter (${jupHits.length}) · Medio Cielo (${mcHits.length}) · Nodos (${nodeAspects.length}) · Casas X y XI`,
+      summary: lead,
+      extraNotes: notes,
+      keywords: ["Equipo", "Metas a futuro", "Expansión", "Proyección"],
+      light: pol.light,
+      shadow: pol.shadow,
+      growthAdvice:
+        "Alinear metas prácticas y respaldar la vocación del otro convierte a la pareja en una plataforma real de crecimiento mutuo.",
+    });
+  }
+
+  // PILAR 6: Fricciones, límites y aprendizaje (Cuadraturas/Oposiciones cerradas + Saturno/Urano/Plutón tensos + Quirón + Regla de Oro + Patrones repetidos)
+  {
+    const tenseAll = syn.interAspects
+      .filter((a) => a.nature === "tense")
+      .slice()
+      .sort((a, b) => a.orb - b.orb);
+    const heavyTense = tenseAll.filter((a) =>
+      ["saturn", "uranus", "pluto"].includes(a.person1PointKey) ||
+      ["saturn", "uranus", "pluto"].includes(a.person2PointKey)
+    );
+    const sparkCount = syn.harmonyCounts.conjunction + syn.harmonyCounts.tense;
+    const cushionAspects = syn.interAspects.filter(
+      (a) =>
+        a.nature === "harmonious" &&
+        (["moon", "venus", "jupiter"].includes(a.person1PointKey) ||
+          ["moon", "venus", "jupiter"].includes(a.person2PointKey))
+    );
+
+    let goldenVerdict = coData.goldenRule.sparkBalanced;
+    if (sparkCount <= 1 && syn.harmonyCounts.harmonious >= 3) {
+      goldenVerdict = coData.goldenRule.sparkOnlySoft;
+    } else if (sparkCount >= 4 && cushionAspects.length === 0) {
+      goldenVerdict = coData.goldenRule.sparkHighTension;
+    }
+
+    const mPair = elemData.pairs[elementPairKey(marsA.element, marsB.element)];
+    const maNeedA = marsData.signs[marsA.signKey]?.needs || "";
+    const maNeedB = marsData.signs[marsB.signKey]?.needs || "";
+
+    let lead = `${goldenVerdict}\n\n`;
+    lead += `En concreto, esta sinastría registra ${tenseAll.length} aspecto${tenseAll.length !== 1 ? "s" : ""} tenso${tenseAll.length !== 1 ? "s" : ""} (cuadraturas/oposiciones), ${heavyTense.length} fricción${heavyTense.length !== 1 ? "es" : ""} estructural${heavyTense.length !== 1 ? "es" : ""} con Saturno, Urano o Plutón y ${chironAspects.length} contacto${chironAspects.length !== 1 ? "s" : ""} sensible${chironAspects.length !== 1 ? "s" : ""} con Quirón. ${aspData.bondThemes.hard_aspects_growth}`;
+
+    const notes: ExtraNote[] = [];
+    if (tenseAll.length) {
+      notes.push({
+        badge: `✦ Cuadraturas y oposiciones de orbe más cerrado (${tenseAll.length})`,
+        text: formatExplainedInterAspects(tenseAll, 6),
+      });
+    } else {
+      notes.push({
+        badge: "✦ Ausencia de cuadraturas u oposiciones cerradas",
+        text: "Al no presentarse aspectos tensos directos de orbe estrecho, el aprendizaje principal consiste en no caer en la inercia ni evitar las conversaciones incómodas por mantener la paz.",
+      });
+    }
+    if (chironAspects.length) {
+      const chLines = chironAspects.slice(0, 4).map((a) => {
+        const blk = coData.nodesAndChiron.chiron;
+        const txt = a.nature === "conjunction" ? blk.conjunction : a.nature === "harmonious" ? blk.harmonious : blk.tense;
+        const otherKey = a.person1PointKey === "chiron" ? a.person2PointKey : a.person1PointKey;
+        const nuance = coData.nodesAndChiron.chironPlanetNuances?.[otherKey] || "";
+        return `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) · ${a.orb.toFixed(1)}°\n  ${txt}${nuance ? ` ${nuance}` : ""}`;
+      });
+      notes.push({
+        badge: `✦ Zonas sensibles y heridas activadas por Quirón (${chironAspects.length})`,
+        text: chLines.join("\n\n"),
+      });
+    }
+    notes.push({
+      badge: `✦ Cómo discuten y marcan límites (Marte ${marsA.signEs} ↔ Marte ${marsB.signEs})`,
+      text: `${mPair.summary}\n\nAnte el desacuerdo, ${nameA} acciona desde ${maNeedA.charAt(0).toLowerCase() + maNeedA.slice(1)} mientras ${nameB} responde desde ${maNeedB.charAt(0).toLowerCase() + maNeedB.slice(1)}`,
+    });
+
+    // Patrones repetidos detectados en la sinastría (Regla de Oro #2)
+    const allOverlays = [...syn.houseOverlaysAInB, ...syn.houseOverlaysBInA];
+    const repeatedLines: string[] = [];
+    const addPatternIf = (key: string, signals: string[]) => {
+      if (signals.length >= 2) {
         const info = coData.repeatedPatternThemes?.[key];
-        return {
-          badge: `✦ ${info?.title || key} (${signals.length} señales convergentes)`,
-          text: `${info?.summary || ""}\n\nSeñales detectadas: ${signals.join(" · ")}.`,
-        };
-      }),
-      keywords: ["Patrones repetidos", "Eje central", "Síntesis"],
+        repeatedLines.push(`• ${info?.title || key} (${signals.length} vías): ${info?.summary || ""} [${signals.join(" · ")}]`);
+      }
+    };
+    const uraSigs: string[] = [];
+    if (syn.interAspects.some((a) => a.person1PointKey === "uranus" || a.person2PointKey === "uranus")) uraSigs.push("Urano exacto ≤ 2°");
+    if (allOverlays.some((o) => o.targetHouse === 11 && ["sun", "moon", "venus", "mars"].includes(o.planetKey))) uraSigs.push("Casa XI activada");
+    if (syn.dominantElementA === "air" && syn.dominantElementB === "air") uraSigs.push("doble dominio de Aire");
+    addPatternIf("freedom_uranus", uraSigs);
+
+    const satSigs: string[] = [];
+    if (syn.interAspects.some((a) => a.person1PointKey === "saturn" || a.person2PointKey === "saturn")) satSigs.push("contactos de Saturno");
+    if (allOverlays.some((o) => (o.targetHouse === 10 || o.targetHouse === 4) && ["sun", "moon", "saturn", "venus"].includes(o.planetKey))) satSigs.push("Casas IV/X activadas");
+    if (syn.dominantElementA === "earth" && syn.dominantElementB === "earth") satSigs.push("doble dominio de Tierra");
+    addPatternIf("commitment_saturn", satSigs);
+
+    const pluSigs: string[] = [];
+    if (syn.interAspects.some((a) => a.person1PointKey === "pluto" || a.person2PointKey === "pluto")) pluSigs.push("Plutón exacto ≤ 2°");
+    if (allOverlays.some((o) => o.targetHouse === 8 && ["sun", "moon", "venus", "mars", "pluto"].includes(o.planetKey))) pluSigs.push("Casa VIII activada");
+    addPatternIf("intensity_pluto", pluSigs);
+
+    const nepSigs: string[] = [];
+    if (syn.interAspects.some((a) => a.person1PointKey === "neptune" || a.person2PointKey === "neptune")) nepSigs.push("Neptuno exacto ≤ 2°");
+    if (allOverlays.some((o) => o.targetHouse === 12 && ["sun", "moon", "venus", "mars", "neptune"].includes(o.planetKey))) nepSigs.push("Casa XII activada");
+    addPatternIf("idealism_neptune", nepSigs);
+
+    if (repeatedLines.length) {
+      notes.push({
+        badge: `✦ Patrones repetidos en la sinastría (${repeatedLines.length})`,
+        text: repeatedLines.join("\n\n"),
+      });
+    }
+
+    affinityCards.push({
+      id: "syn_aff_frictions_learning",
+      iconKey: "mars",
+      title: "6. Fricciones, Límites y Aprendizaje",
+      subtitle: `${tenseAll.length} aspecto${tenseAll.length !== 1 ? "s" : ""} tenso${tenseAll.length !== 1 ? "s" : ""} · ${chironAspects.length} Quirón · Equilibrio chispa/fluidez`,
+      summary: lead,
+      extraNotes: notes,
+      keywords: ["Límites claros", "Acuerdos", "Aprendizaje evolutivo"],
       light: [],
-      shadow: [],
+      shadow: tenseAll.length > 0 ? mPair.shadow : [],
+      growthAdvice:
+        "Nombrar a tiempo los límites y acuerdos concretos transforma las tensiones recurrentes en motor de madurez y evita desgastes silenciosos.",
     });
   }
 
@@ -1766,7 +2044,7 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
   }
 
   // =========================================================================
-  // PESTAÑA 3: SUPERPOSICIÓN DE CASAS (BASE BIDIRECCIONAL A→B Y B→A)
+  // PESTAÑA 3: SUPERPOSICIÓN DE CASAS (4 TIPOS · COLOR A→B DORADO vs B→A AMATISTA)
   // =========================================================================
   const hasAnyHouses = syn.houseOverlaysAInB.length > 0 || syn.houseOverlaysBInA.length > 0;
   if (!hasAnyHouses) {
@@ -1834,19 +2112,21 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
           .join("\n\n");
       };
 
-      const notes: { badge: string; text: string }[] = [];
+      const notes: ExtraNote[] = [];
       const txtAB = formatDirection(aInB, nameA, nameB);
       if (txtAB) {
         notes.push({
-          badge: `✦ Planetas de ${nameA} en las casas de ${nameB}`,
+          badge: `● Planetas de ${nameA} en las casas de ${nameB}`,
           text: txtAB,
+          tone: "gold",
         });
       }
       const txtBA = formatDirection(bInA, nameB, nameA);
       if (txtBA) {
         notes.push({
-          badge: `✦ Planetas de ${nameB} en las casas de ${nameA}`,
+          badge: `● Planetas de ${nameB} en las casas de ${nameA}`,
           text: txtBA,
+          tone: "amethyst",
         });
       }
       if (!notes.length) return;
@@ -1899,131 +2179,153 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
   }
 
   // =========================================================================
-  // PESTAÑA 4: NODOS LUNARES Y QUIRÓN (DIRECCIÓN EVOLUTIVA Y VULNERABILIDAD)
+  // PESTAÑA 4: NODOS LUNARES (MÓDULO INDIVIDUAL)
   // =========================================================================
-  const nodeAspects = syn.nodesAndChironAspects.filter(
-    (a) =>
-      a.person1PointKey === "north_node" ||
-      a.person2PointKey === "north_node" ||
-      a.person1PointKey === "south_node" ||
-      a.person2PointKey === "south_node"
-  );
-  const chironAspects = syn.nodesAndChironAspects.filter(
-    (a) => a.person1PointKey === "chiron" || a.person2PointKey === "chiron"
-  );
+  {
+    const nodeContactNotes: ExtraNote[] = [];
+    for (const asp of nodeAspects.slice(0, 8)) {
+      const isNorth = asp.person1PointKey === "north_node" || asp.person2PointKey === "north_node";
+      const block = isNorth ? coData.nodesAndChiron.northNode : coData.nodesAndChiron.southNode;
+      const text =
+        asp.nature === "conjunction"
+          ? block.conjunction
+          : asp.nature === "harmonious"
+          ? block.harmonious
+          : block.tense;
+      nodeContactNotes.push({
+        badge: `✦ ${asp.person1PointEs} (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} (${nameB}) · Orbe ${asp.orb.toFixed(1)}°`,
+        text,
+      });
+    }
+    nodesCards.push({
+      id: "syn_nodes_contacts",
+      iconKey: "true_node",
+      title: "Contactos con los Nodos Lunares",
+      subtitle: nodeAspects.length
+        ? `${nodeAspects.length} contacto${nodeAspects.length > 1 ? "s" : ""} nodal${nodeAspects.length > 1 ? "es" : ""} directo${nodeAspects.length > 1 ? "s" : ""} (≤ 3.5°)`
+        : "Sin aspectos nodales directos (≤ 3.5°)",
+      summary: `${coData.nodesAndChiron.northNode.overview}\n\n${coData.nodesAndChiron.southNode.overview}`,
+      extraNotes: nodeContactNotes.length
+        ? nodeContactNotes
+        : [
+            {
+              badge: "✦ Sin contactos nodales estrechos",
+              text: "No se registran aspectos mayores dentro de 3.5° entre planetas personales y los Nodos Lunares de ambos; el aprendizaje evolutivo compartido se observa principalmente a través de las casas donde cae cada Nodo.",
+            },
+          ],
+      keywords: ["Nodo Norte · Futuro", "Nodo Sur · Familiaridad", "Evolución"],
+      light: [],
+      shadow: [],
+    });
 
-  // 4A. Nodos Lunares (Aspectos + Casas superpuestas de los Nodos)
-  const nodeNotes: { badge: string; text: string }[] = [];
-  for (const asp of nodeAspects.slice(0, 8)) {
-    const isNorth = asp.person1PointKey === "north_node" || asp.person2PointKey === "north_node";
-    const block = isNorth ? coData.nodesAndChiron.northNode : coData.nodesAndChiron.southNode;
-    const text =
-      asp.nature === "conjunction"
-        ? block.conjunction
-        : asp.nature === "harmonious"
-        ? block.harmonious
-        : block.tense;
-    nodeNotes.push({
-      badge: `✦ ${asp.person1PointEs} (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} (${nameB}) · Orbe ${asp.orb.toFixed(1)}°`,
-      text,
-    });
-  }
-  const nnAInB = syn.houseOverlaysAInB.find((o) => o.planetKey === "true_node");
-  const nnBInA = syn.houseOverlaysBInA.find((o) => o.planetKey === "true_node");
-  if (nnAInB || nnBInA) {
-    const hLines: string[] = [];
-    if (nnAInB) {
-      hLines.push(
-        `• Nodo Norte de ${nameA} en Casa ${ROMAN_HOUSES[nnAInB.targetHouse]} de ${nameB} (${getHouseShort(nnAInB.targetHouse)}): ${nameA} estimula el crecimiento futuro de ${nameB} en ${getHouseAreaDesc(nnAInB.targetHouse)}.`
-      );
+    const nnAInB = syn.houseOverlaysAInB.find((o) => o.planetKey === "true_node");
+    const nnBInA = syn.houseOverlaysBInA.find((o) => o.planetKey === "true_node");
+    if (nnAInB || nnBInA) {
+      const houseNodeNotes: ExtraNote[] = [];
+      if (nnAInB) {
+        const snHouseB = ((nnAInB.targetHouse + 5) % 12) + 1;
+        houseNodeNotes.push({
+          badge: `● Eje Nodal de ${nameA} en las casas de ${nameB}`,
+          text: `• Nodo Norte de ${nameA} en Casa ${ROMAN_HOUSES[nnAInB.targetHouse]} de ${nameB} (${getHouseShort(nnAInB.targetHouse)}): ${nameA} impulsa el crecimiento futuro de ${nameB} en ${getHouseAreaDesc(nnAInB.targetHouse)}.\n\n• Nodo Sur de ${nameA} en Casa ${ROMAN_HOUSES[snHouseB]} de ${nameB} (${getHouseShort(snHouseB)}): aporta una sensación inmediata de familiaridad en ${getHouseAreaDesc(snHouseB)}.`,
+          tone: "gold",
+        });
+      }
+      if (nnBInA) {
+        const snHouseA = ((nnBInA.targetHouse + 5) % 12) + 1;
+        houseNodeNotes.push({
+          badge: `● Eje Nodal de ${nameB} en las casas de ${nameA}`,
+          text: `• Nodo Norte de ${nameB} en Casa ${ROMAN_HOUSES[nnBInA.targetHouse]} de ${nameA} (${getHouseShort(nnBInA.targetHouse)}): ${nameB} estimula la evolución de ${nameA} en ${getHouseAreaDesc(nnBInA.targetHouse)}.\n\n• Nodo Sur de ${nameB} en Casa ${ROMAN_HOUSES[snHouseA]} de ${nameA} (${getHouseShort(snHouseA)}): despierta reconocimiento espontáneo y zona conocida en ${getHouseAreaDesc(snHouseA)}.`,
+          tone: "amethyst",
+        });
+      }
+      nodesCards.push({
+        id: "syn_nodes_houses",
+        iconKey: "true_node",
+        title: "Eje Nodal en las Casas del Otro",
+        subtitle: "Dónde se sienten el impulso evolutivo y la familiaridad",
+        summary:
+          "La casa natal del otro donde cae el Nodo Norte señala el terreno hacia el que la relación empuja a crecer; la casa opuesta (Nodo Sur) muestra dónde existe complicidad inmediata o patrones ya conocidos.",
+        extraNotes: houseNodeNotes,
+        keywords: ["Dirección evolutiva", "Casas Nodales"],
+        light: [],
+        shadow: [],
+      });
     }
-    if (nnBInA) {
-      hLines.push(
-        `• Nodo Norte de ${nameB} en Casa ${ROMAN_HOUSES[nnBInA.targetHouse]} de ${nameA} (${getHouseShort(nnBInA.targetHouse)}): ${nameB} impulsa la evolución de ${nameA} en ${getHouseAreaDesc(nnBInA.targetHouse)}.`
-      );
-    }
-    nodeNotes.push({
-      badge: "✦ Dirección evolutiva por Casas Natales",
-      text: hLines.join("\n\n"),
-    });
   }
-  nodesAndChironCards.push({
-    id: "syn_lunar_nodes",
-    iconKey: "true_node",
-    title: "Nodos Lunares · Familiaridad y Dirección Evolutiva",
-    subtitle: nodeAspects.length
-      ? `${nodeAspects.length} contacto${nodeAspects.length > 1 ? "s" : ""} nodal${nodeAspects.length > 1 ? "es" : ""} directo${nodeAspects.length > 1 ? "s" : ""} (≤ 3.5°)`
-      : "Sin aspectos nodales estrechos · Lectura por casas",
-    summary: `${coData.nodesAndChiron.northNode.overview}\n\n${coData.nodesAndChiron.southNode.overview}`,
-    extraNotes: nodeNotes.length
-      ? nodeNotes
-      : [
-          {
-            badge: "✦ Sin activación nodal directa",
-            text: "No se registran aspectos mayores dentro de 3.5° entre los planetas personales y los Nodos Lunares de ambos; el propósito compartido se expresa principalmente a través de la Carta Compuesta y las casas angulares.",
-          },
-        ],
-    keywords: ["Nodo Norte · Futuro", "Nodo Sur · Familiaridad", "Evolución"],
-    light: [],
-    shadow: [],
-  });
 
-  // 4B. Quirón (Aspectos + Casas superpuestas de Quirón)
-  const chironNotes: { badge: string; text: string }[] = [];
-  for (const asp of chironAspects.slice(0, 8)) {
-    const chBlock = coData.nodesAndChiron.chiron;
-    const baseTxt =
-      asp.nature === "conjunction"
-        ? chBlock.conjunction
-        : asp.nature === "harmonious"
-        ? chBlock.harmonious
-        : chBlock.tense;
-    const otherKey = asp.person1PointKey === "chiron" ? asp.person2PointKey : asp.person1PointKey;
-    const nuance = coData.nodesAndChiron.chironPlanetNuances?.[otherKey] || "";
-    chironNotes.push({
-      badge: `✦ ${asp.person1PointEs} (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} (${nameB}) · Orbe ${asp.orb.toFixed(1)}°`,
-      text: `${baseTxt}${nuance ? ` ${nuance}` : ""}`,
-    });
-  }
-  const chAInB = syn.houseOverlaysAInB.find((o) => o.planetKey === "chiron");
-  const chBInA = syn.houseOverlaysBInA.find((o) => o.planetKey === "chiron");
-  if (chAInB || chBInA) {
-    const cLines: string[] = [];
-    if (chAInB) {
-      cLines.push(
-        `• Quirón de ${nameA} en Casa ${ROMAN_HOUSES[chAInB.targetHouse]} de ${nameB} (${getHouseShort(chAInB.targetHouse)}): ${nameA} toca una fibra sensible en ${getHouseAreaDesc(chAInB.targetHouse)} de ${nameB}, abriendo la posibilidad de acompañamiento y sanación mutua.`
-      );
+  // =========================================================================
+  // PESTAÑA 5: QUIRÓN (MÓDULO INDIVIDUAL)
+  // =========================================================================
+  {
+    const chironContactNotes: ExtraNote[] = [];
+    for (const asp of chironAspects.slice(0, 8)) {
+      const chBlock = coData.nodesAndChiron.chiron;
+      const baseTxt =
+        asp.nature === "conjunction"
+          ? chBlock.conjunction
+          : asp.nature === "harmonious"
+          ? chBlock.harmonious
+          : chBlock.tense;
+      const otherKey = asp.person1PointKey === "chiron" ? asp.person2PointKey : asp.person1PointKey;
+      const nuance = coData.nodesAndChiron.chironPlanetNuances?.[otherKey] || "";
+      chironContactNotes.push({
+        badge: `✦ ${asp.person1PointEs} (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} (${nameB}) · Orbe ${asp.orb.toFixed(1)}°`,
+        text: `${baseTxt}${nuance ? ` ${nuance}` : ""}`,
+      });
     }
-    if (chBInA) {
-      cLines.push(
-        `• Quirón de ${nameB} en Casa ${ROMAN_HOUSES[chBInA.targetHouse]} de ${nameA} (${getHouseShort(chBInA.targetHouse)}): ${nameB} activa una zona vulnerable y sanadora en ${getHouseAreaDesc(chBInA.targetHouse)} de ${nameA}.`
-      );
-    }
-    chironNotes.push({
-      badge: "✦ Áreas sensibles activadas por Quirón en Casas",
-      text: cLines.join("\n\n"),
+    chironCards.push({
+      id: "syn_chiron_contacts",
+      iconKey: "chiron",
+      title: "Contactos de Quirón · Herida Sensible y Sanación",
+      subtitle: chironAspects.length
+        ? `${chironAspects.length} contacto${chironAspects.length > 1 ? "s" : ""} de Quirón activo${chironAspects.length > 1 ? "s" : ""} (≤ 3.5°)`
+        : "Sin aspectos directos de Quirón (≤ 3.5°)",
+      summary: coData.nodesAndChiron.chiron.overview,
+      extraNotes: chironContactNotes.length
+        ? chironContactNotes
+        : [
+            {
+              badge: "✦ Sin activación directa de Quirón",
+              text: "No se registran aspectos mayores estrechos (≤ 3.5°) entre planetas personales y Quirón del otro; las zonas de vulnerabilidad se trabajan con menor fricción directa.",
+            },
+          ],
+      keywords: ["Vulnerabilidad", "Confianza", "Sanación en pareja"],
+      light: [],
+      shadow: [],
     });
+
+    const chAInB = syn.houseOverlaysAInB.find((o) => o.planetKey === "chiron");
+    const chBInA = syn.houseOverlaysBInA.find((o) => o.planetKey === "chiron");
+    if (chAInB || chBInA) {
+      const houseChironNotes: ExtraNote[] = [];
+      if (chAInB) {
+        houseChironNotes.push({
+          badge: `● Quirón de ${nameA} en Casa ${ROMAN_HOUSES[chAInB.targetHouse]} de ${nameB}`,
+          text: `${nameA} toca una fibra sensible en ${getHouseAreaDesc(chAInB.targetHouse)} de ${nameB}, abriendo la posibilidad de un acompañamiento honesto y sanador si se evita la crítica.`,
+          tone: "gold",
+        });
+      }
+      if (chBInA) {
+        houseChironNotes.push({
+          badge: `● Quirón de ${nameB} en Casa ${ROMAN_HOUSES[chBInA.targetHouse]} de ${nameA}`,
+          text: `${nameB} activa una zona vulnerable pero profundamente sanadora en ${getHouseAreaDesc(chBInA.targetHouse)} de ${nameA}, pidiendo cuidado y empatía mutua.`,
+          tone: "amethyst",
+        });
+      }
+      chironCards.push({
+        id: "syn_chiron_houses",
+        iconKey: "chiron",
+        title: "Quirón en las Casas del Otro",
+        subtitle: "En qué área de la vida se despierta la sensibilidad",
+        summary:
+          "La casa natal donde cae el Quirón de la pareja muestra el terreno en el que ambos pueden volver conscientes inseguridades pasadas y transformarlas mediante el cuidado mutuo.",
+        extraNotes: houseChironNotes,
+        keywords: ["Sensibilidad", "Acompañamiento", "Casas de Quirón"],
+        light: [],
+        shadow: [],
+      });
+    }
   }
-  nodesAndChironCards.push({
-    id: "syn_chiron_healing",
-    iconKey: "chiron",
-    title: "Quirón · Vulnerabilidad, Confianza y Sanación",
-    subtitle: chironAspects.length
-      ? `${chironAspects.length} contacto${chironAspects.length > 1 ? "s" : ""} de Quirón activo${chironAspects.length > 1 ? "s" : ""} (≤ 3.5°)`
-      : "Sin aspectos directos de Quirón · Lectura por casas",
-    summary: coData.nodesAndChiron.chiron.overview,
-    extraNotes: chironNotes.length
-      ? chironNotes
-      : [
-          {
-            badge: "✦ Sin activación directa de Quirón",
-            text: "No se registran aspectos estrechos (≤ 3.5°) entre planetas personales y Quirón del otro; las zonas de vulnerabilidad se trabajan con menor fricción directa.",
-          },
-        ],
-    keywords: ["Sensibilidad", "Confianza", "Sanación en pareja"],
-    light: [],
-    shadow: [],
-  });
 
   return {
     personAName: nameA,
@@ -2031,7 +2333,8 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
     affinityCards,
     aspectCards,
     housesCards,
-    nodesAndChironCards,
+    nodesCards,
+    chironCards,
   };
 }
 
@@ -2043,7 +2346,7 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
 export function buildOfflineTransitsAnalysis(rawChart: RawChartData): TransitsAnalysisData {
   const tr = rawChart.transits!;
   const personName = tr.natalChart.metadata.fullName;
-  const targetDateLabel = fmtSlashDateSimple(tr.targetDate);
+  const targetDateLabel = `${fmtSlashDateSimple(tr.targetDate)} · ${tr.targetTime} hs${tr.isLiveNow ? " (Ahora)" : ""}`;
   const housesAvailable = !tr.natalChart.metadata.unknownTime && tr.natalChart.houses.length === 12;
 
   const majorTransitsCards: SolarReturnCard[] = [];

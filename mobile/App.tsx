@@ -49,13 +49,24 @@ const CHART_TYPE_LABELS: Record<ChartTypeKey, string> = {
   transits: "Tránsitos",
 };
 
+function getLocalTodayIso(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
+function getLocalNowHHMM(): string {
+  const now = new Date();
+  return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<MainTab>("form");
   const [chartType, setChartType] = useState<ChartTypeKey>("natal");
   const [solarReturnOptions, setSolarReturnOptions] = useState<SolarReturnOptions>({
     targetYear: new Date().getFullYear(),
   });
-  const [transitDate, setTransitDate] = useState<string>(new Date().toISOString().slice(0, 10));
+  const [transitDate, setTransitDate] = useState<string>(getLocalTodayIso);
+  const [transitTime, setTransitTime] = useState<string | undefined>(getLocalNowHHMM);
   const [synastryIds, setSynastryIds] = useState<{ aId: string | null; bId: string | null }>({
     aId: null,
     bId: null,
@@ -99,13 +110,13 @@ export default function App() {
     }
     if (!profileInput) return null;
     if (chartType === "transits") {
-      return calculateOfflineTransitsChart(profileInput, transitDate);
+      return calculateOfflineTransitsChart(profileInput, transitDate, transitTime);
     }
     if (chartType === "solar_return") {
       return calculateOfflineSolarReturnChart(profileInput, solarReturnOptions).solarReturnChart;
     }
     return calculateOfflineRawChart(profileInput);
-  }, [profileInput, chartType, solarReturnOptions, transitDate, savedProfiles, synastryIds]);
+  }, [profileInput, chartType, solarReturnOptions, transitDate, transitTime, savedProfiles, synastryIds]);
   // Regla fija de 3° (Dual / Puente silencioso)
   const analysis = useMemo(
     () => (rawChart ? buildOfflineCuratedAnalysis(rawChart, "bridge_3", 3.0) : null),
@@ -135,7 +146,10 @@ export default function App() {
     setProfileInput(saved);
     setChartType(selectedChartType);
     setSolarReturnOptions(srOpts);
-    if (trDate) setTransitDate(trDate);
+    if (trDate) {
+      setTransitDate(trDate);
+      setTransitTime(trDate === getLocalTodayIso() ? getLocalNowHHMM() : undefined);
+    }
     setNavGuardNotice(null);
     setActiveTab("raw");
     scrollRef.current?.scrollTo({ y: 0, animated: false });

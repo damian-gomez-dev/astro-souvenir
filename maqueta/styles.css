@@ -1450,3 +1450,32 @@ body::before {
 .syn-el-pill.amethyst {
   border-color: rgba(185, 157, 242, 0.34);
 }
+
+.segmented-tabs.tabs-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.segmented-tabs.tabs-5 .seg-btn {
+  font-size: 9.8px;
+  padding: 8px 2px;
+}
+
+.cond-box.tone-gold {
+  background: rgba(217, 183, 116, 0.095);
+  border-color: rgba(217, 183, 116, 0.36);
+  border-left: 3px solid var(--gold-accent);
+}
+
+.cond-box.tone-gold .cond-badge {
+  color: var(--gold-bright);
+}
+
+.cond-box.tone-amethyst {
+  background: rgba(185, 157, 242, 0.115);
+  border-color: rgba(185, 157, 242, 0.42);
+  border-left: 3px solid #b99df2;
+}
+
+.cond-box.tone-amethyst .cond-badge {
+  color: #e2d4ff;
+}

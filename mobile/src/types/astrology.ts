@@ -409,7 +409,7 @@ export interface SolarReturnCard {
   title: string;
   subtitle: string;
   summary: string;
-  extraNotes?: { badge: string; text: string }[];
+  extraNotes?: { badge: string; text: string; tone?: "default" | "gold" | "amethyst" }[];
   keywords: string[];
   light: string[];
   shadow: string[];
@@ -500,7 +500,8 @@ export interface SynastryAnalysisData {
   affinityCards: SolarReturnCard[];
   aspectCards: SolarReturnCard[];
   housesCards: SolarReturnCard[];
-  nodesAndChironCards: SolarReturnCard[];
+  nodesCards: SolarReturnCard[];
+  chironCards: SolarReturnCard[];
 }
 
 export interface TransitAspectItem {
@@ -540,6 +541,8 @@ export interface TransitHouseItem {
 
 export interface TransitsData {
   targetDate: string;
+  targetTime: string;
+  isLiveNow: boolean;
   natalChart: RawChartData;
   skyChart: RawChartData;
   transitAspects: TransitAspectItem[];

@@ -138,7 +138,9 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
         <ArcaneCard style={styles.summaryCard}>
           <Text style={styles.kicker}>TRÁNSITOS ASTROLÓGICOS</Text>
           <Text style={styles.personName}>{nat.metadata.fullName}</Text>
-          <Text style={styles.metaLine}>Cielo del día: {formatSlashDateEs(trInfo.targetDate)}</Text>
+          <Text style={styles.metaLine}>
+            Cielo {trInfo.isLiveNow ? "del instante" : "del día"}: {formatSlashDateEs(trInfo.targetDate)} · {trInfo.targetTime} hs
+          </Text>
           <Text style={styles.metaSubLine}>
             Base Natal: Sol {nat.metadata.sunSignEs} · Luna {nat.metadata.moonSignEs}
             {nat.metadata.ascendantSignEs ? ` · Asc ${nat.metadata.ascendantSignEs}` : ""}
@@ -558,7 +560,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
           <Text style={styles.ctaDesc}>
             {isCompositeSR
               ? "Explora el clima anual compartido, los aspectos entre sus revoluciones solares y el puente con cada carta natal."
-              : "Explora la Carta Compuesta (qué entidad nace juntos), los aspectos cruzados jerarquizados, la superposición de casas y los Nodos Lunares con Quirón."}
+              : "Explora la síntesis de afinidad en 6 pilares, los aspectos cruzados jerarquizados, la superposición de casas, Nodos Lunares y Quirón."}
           </Text>
           <TouchableOpacity style={styles.ctaBtn} onPress={() => onRequestAnalysis(undefined, "signs")} activeOpacity={0.86}>
             <Text style={styles.ctaBtnTxt}>

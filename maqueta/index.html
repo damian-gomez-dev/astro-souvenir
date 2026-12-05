@@ -176,6 +176,9 @@
                   </div>
                   <button type="button" id="transitTodayBtn" class="sr-step-btn" style="width:auto;padding:0 12px;font-size:11px;">Hoy</button>
                 </div>
+                <div style="font-size:10.5px;color:var(--text-secondary);margin-top:5px;">
+                  Al elegir Hoy se calcula al instante exacto de tu consulta (día y hora).
+                </div>
               </div>
 
               <div id="formErrorMsg" class="form-error-msg" style="display:none;"></div>
@@ -348,11 +351,12 @@
             </div>
 
             <div id="synAnalysisWrap" style="display:none;">
-              <div class="segmented-tabs" style="grid-template-columns:repeat(4,1fr);">
+              <div class="segmented-tabs tabs-5">
                 <button type="button" class="seg-btn active" data-syntab="affinity">Afinidad</button>
                 <button type="button" class="seg-btn" data-syntab="aspects">Aspectos</button>
                 <button type="button" class="seg-btn" data-syntab="houses">Casas</button>
-                <button type="button" class="seg-btn" data-syntab="nodes_chiron">Nodos · Quirón</button>
+                <button type="button" class="seg-btn" data-syntab="nodes">Nodos</button>
+                <button type="button" class="seg-btn" data-syntab="chiron">Quirón</button>
               </div>
 
               <div id="synpane-affinity" class="syn-subpane">
@@ -364,8 +368,11 @@
               <div id="synpane-houses" class="syn-subpane" style="display:none;">
                 <div id="synHousesMount" class="interp-list"></div>
               </div>
-              <div id="synpane-nodes_chiron" class="syn-subpane" style="display:none;">
-                <div id="synNodesChironMount" class="interp-list"></div>
+              <div id="synpane-nodes" class="syn-subpane" style="display:none;">
+                <div id="synNodesMount" class="interp-list"></div>
+              </div>
+              <div id="synpane-chiron" class="syn-subpane" style="display:none;">
+                <div id="synChironMount" class="interp-list"></div>
               </div>
             </div>
 

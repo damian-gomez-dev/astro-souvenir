@@ -75,7 +75,11 @@ export const BirthFormScreen: React.FC<Props> = ({
   const [srLon, setSrLon] = useState<number | undefined>(initialSolarReturnOptions.longitude);
   const [srTz, setSrTz] = useState<string | undefined>(initialSolarReturnOptions.timezone);
   const [showSrCitySuggestions, setShowSrCitySuggestions] = useState(false);
-  const [transitDate, setTransitDate] = useState<string>(initialTransitDate || new Date().toISOString().slice(0, 10));
+  const getLocalToday = () => {
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+  };
+  const [transitDate, setTransitDate] = useState<string>(initialTransitDate || getLocalToday());
   const [transitDateModalOpen, setTransitDateModalOpen] = useState(false);
 
   const [savedDropdownOpen, setSavedDropdownOpen] = useState(false);
@@ -739,11 +743,14 @@ export const BirthFormScreen: React.FC<Props> = ({
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.srStepBtn}
-                onPress={() => setTransitDate(new Date().toISOString().slice(0, 10))}
+                onPress={() => setTransitDate(getLocalToday())}
               >
                 <Text style={[styles.srStepBtnTxt, { fontSize: 11 }]}>Hoy</Text>
               </TouchableOpacity>
             </View>
+            <Text style={[styles.srSubLabel, { marginTop: 4, fontSize: 11 }]}>
+              Al elegir Hoy se calcula al instante exacto de tu consulta (día y hora).
+            </Text>
           </View>
         )}
 

@@ -1708,28 +1708,61 @@ function getTransitPriority(transitKey: string, natalKey: string): number {
   return base;
 }
 
+function getLocalNowParts(): { dateIso: string; timeHHMM: string; timezone: string } {
+  const now = new Date();
+  let tz = "UTC";
+  try {
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    tz = "UTC";
+  }
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  return {
+    dateIso: `${y}-${m}-${d}`,
+    timeHHMM: `${hh}:${mm}`,
+    timezone: tz,
+  };
+}
+
 /**
- * Calcula los Tránsitos Astrológicos del cielo en una fecha dada (por defecto hoy)
+ * Calcula los Tránsitos Astrológicos del cielo en una fecha dada (por defecto hoy al instante exacto de consulta)
  * cruzados sobre las posiciones fijas de la Carta Natal del usuario.
  */
 export function calculateOfflineTransitsChart(
   natalInput: BirthProfileInput,
-  targetDateIso?: string
+  targetDateIso?: string,
+  targetTimeHHMM?: string
 ): RawChartData {
   const natalChart = calculateOfflineRawChart(natalInput);
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const localNow = getLocalNowParts();
   const safeDate =
-    targetDateIso && /^\d{4}-\d{2}-\d{2}$/.test(targetDateIso) ? targetDateIso : todayIso;
+    targetDateIso && /^\d{4}-\d{2}-\d{2}$/.test(targetDateIso) ? targetDateIso : localNow.dateIso;
 
+  const isToday = safeDate === localNow.dateIso;
+  const hasExplicitTime = Boolean(targetTimeHHMM && /^\d{2}:\d{2}$/.test(targetTimeHHMM));
+  const effectiveTime = hasExplicitTime
+    ? targetTimeHHMM!
+    : isToday
+    ? localNow.timeHHMM
+    : "12:00";
+  const isLiveNow = isToday && (!hasExplicitTime || effectiveTime === localNow.timeHHMM);
+  const skyTimezone = isToday ? localNow.timezone || natalInput.timezone : natalInput.timezone;
+
+  // unknownTime: false para que calcule las posiciones planetarias (especialmente Luna y personales)
+  // al instante exacto (día y hora), sin fijar mediodía; las casas que importan son las de la Carta Natal.
   const skyInput: BirthProfileInput = {
-    fullName: `Tránsitos (${safeDate})`,
+    fullName: `Tránsitos (${safeDate} ${effectiveTime})`,
     birthDate: safeDate,
-    birthTime: "12:00",
-    unknownTime: true,
+    birthTime: effectiveTime,
+    unknownTime: false,
     locationName: natalInput.locationName,
     latitude: natalInput.latitude,
     longitude: natalInput.longitude,
-    timezone: natalInput.timezone,
+    timezone: skyTimezone,
     houseSystem: natalInput.houseSystem,
   };
   const skyChart = calculateOfflineRawChart(skyInput);
@@ -1848,6 +1881,8 @@ export function calculateOfflineTransitsChart(
 
   const transitsData: TransitsData = {
     targetDate: safeDate,
+    targetTime: effectiveTime,
+    isLiveNow,
     natalChart,
     skyChart,
     transitAspects,

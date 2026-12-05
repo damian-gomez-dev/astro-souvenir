@@ -15,7 +15,7 @@ interface Props {
 // Orden solicitado: Signos (con Ascendente) - Casas - Aspectos - Cúspides
 type AnaTab = "signs" | "houses" | "aspects" | "cusps";
 type SrAnaTab = "overview" | "planets" | "comparison";
-type SynAnaTab = "affinity" | "aspects" | "houses" | "nodes_chiron";
+type SynAnaTab = "affinity" | "aspects" | "houses" | "nodes" | "chiron";
 type TrAnaTab = "major" | "personal" | "houses";
 type CompSrAnaTab = "climate" | "aspects" | "bridge";
 
@@ -23,7 +23,8 @@ const SolarReturnCardView: React.FC<{
   card: SolarReturnCard;
   isOpen: boolean;
   onToggle: () => void;
-}> = ({ card, isOpen, onToggle }) => (
+  adviceLabel?: string;
+}> = ({ card, isOpen, onToggle, adviceLabel = "Aprendizaje del año" }) => (
   <ArcaneCard highlighted={isOpen} style={styles.card}>
     <TouchableOpacity style={styles.cardHeader} onPress={onToggle} activeOpacity={0.75}>
       <View style={[styles.glyphSeal, isOpen && styles.glyphSealOpen]}>
@@ -52,8 +53,23 @@ const SolarReturnCardView: React.FC<{
         {card.extraNotes && card.extraNotes.length > 0 && (
           <View style={styles.condStack}>
             {card.extraNotes.map((note, idx) => (
-              <View key={idx} style={styles.condBox}>
-                <Text style={styles.condBadge}>{note.badge}</Text>
+              <View
+                key={idx}
+                style={[
+                  styles.condBox,
+                  note.tone === "gold" && styles.condBoxGold,
+                  note.tone === "amethyst" && styles.condBoxAmethyst,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.condBadge,
+                    note.tone === "gold" && styles.condBadgeGold,
+                    note.tone === "amethyst" && styles.condBadgeAmethyst,
+                  ]}
+                >
+                  {note.badge}
+                </Text>
                 <Text style={styles.condTxt}>{note.text}</Text>
               </View>
             ))}
@@ -84,7 +100,7 @@ const SolarReturnCardView: React.FC<{
 
         {Boolean(card.growthAdvice) && (
           <View style={styles.adviceBox}>
-            <Text style={styles.adviceTitle}>Aprendizaje del año</Text>
+            <Text style={styles.adviceTitle}>{adviceLabel}</Text>
             <Text style={styles.adviceTxt}>{card.growthAdvice}</Text>
           </View>
         )}
@@ -381,7 +397,9 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
         ? synAna.aspectCards
         : synTab === "houses"
         ? synAna.housesCards
-        : synAna.nodesAndChironCards;
+        : synTab === "nodes"
+        ? synAna.nodesCards
+        : synAna.chironCards;
 
     return (
       <View style={styles.container}>
@@ -398,7 +416,8 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
               ["affinity", "Afinidad"],
               ["aspects", "Aspectos"],
               ["houses", "Casas"],
-              ["nodes_chiron", "Nodos · Quirón"],
+              ["nodes", "Nodos"],
+              ["chiron", "Quirón"],
             ] as const
           ).map(([k, label]) => (
             <TouchableOpacity
@@ -412,7 +431,9 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
                     ? synAna.aspectCards
                     : k === "houses"
                     ? synAna.housesCards
-                    : synAna.nodesAndChironCards;
+                    : k === "nodes"
+                    ? synAna.nodesCards
+                    : synAna.chironCards;
                 setOpenSrCardId(list[0]?.id || null);
               }}
               style={[styles.tabPill, synTab === k && styles.tabPillActive]}
@@ -429,6 +450,7 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
             <SolarReturnCardView
               key={card.id}
               card={card}
+              adviceLabel="Clave para la pareja"
               isOpen={openSrCardId === card.id}
               onToggle={() => setOpenSrCardId(openSrCardId === card.id ? null : card.id)}
             />
@@ -1035,7 +1057,21 @@ const styles = StyleSheet.create({
     padding: 11,
     gap: 4,
   },
+  condBoxGold: {
+    backgroundColor: "rgba(223, 190, 125, 0.095)",
+    borderColor: "rgba(223, 190, 125, 0.36)",
+    borderLeftWidth: 3,
+    borderLeftColor: COLORS.goldAccent,
+  },
+  condBoxAmethyst: {
+    backgroundColor: "rgba(185, 157, 242, 0.115)",
+    borderColor: "rgba(185, 157, 242, 0.42)",
+    borderLeftWidth: 3,
+    borderLeftColor: "#B99DF2",
+  },
   condBadge: { color: "#DDD0FF", fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700" },
+  condBadgeGold: { color: COLORS.goldBright },
+  condBadgeAmethyst: { color: "#E2D4FF" },
   condTxt: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 13, lineHeight: 20 },
   kwWrap: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   kwChip: {

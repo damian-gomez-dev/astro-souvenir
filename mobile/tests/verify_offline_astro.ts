@@ -166,17 +166,26 @@ assertTrue(rawSyn.synastry!.houseOverlaysBInA.length >= 10, "Bidirectional overl
 assertTrue(rawSyn.synastry!.compositeChart.planets.length === 12, "Composite Midpoint Chart has 12 planets");
 assertTrue(Boolean(rawSyn.synastry!.compositeChart.ascendant), "Composite Midpoint Ascendant computed");
 const synAna = buildOfflineSynastryAnalysis(rawSyn);
-assertTrue(synAna.affinityCards.length >= 3, `Expected >=3 synastry affinity/composite cards, got ${synAna.affinityCards.length}`);
+assertEq(synAna.affinityCards.length, 6, "Synastry 6-pillar affinity synthesis");
 assertTrue(synAna.aspectCards.length >= 5, `Expected >=5 synastry aspect cards, got ${synAna.aspectCards.length}`);
 assertTrue(synAna.housesCards.length >= 2, `Expected >=2 synastry house overlay cards, got ${synAna.housesCards.length}`);
-assertEq(synAna.nodesAndChironCards.length, 2, "Nodes and Chiron module has 2 cards (Nodos Lunares + Quirón)");
+assertTrue(
+  synAna.housesCards.some((c) => c.extraNotes?.some((n) => n.tone === "gold") && c.extraNotes?.some((n) => n.tone === "amethyst")),
+  "House overlays must distinguish A->B (gold) and B->A (amethyst)"
+);
+assertTrue(synAna.nodesCards.length >= 1, "Separate Lunar Nodes module populated");
+assertTrue(synAna.chironCards.length >= 1, "Separate Chiron module populated");
 const synCurated = buildOfflineCuratedAnalysis(rawSyn, "bridge_3");
 assertEq(synCurated.chartType, "synastry", "Curated synastry chartType");
 assertTrue(Boolean(synCurated.synastryAnalysis), "Curated synastryAnalysis attached");
 
-// 8. Validar Tránsitos Astrológicos (cielo actual cruzado sobre Carta Natal)
-const rawTr = calculateOfflineTransitsChart(aikaInput, "2026-12-04");
-assertEq(rawTr.chartType, "transits", "Transits chartType");
+// 8. Validar Tránsitos Astrológicos (fecha/hora en vivo cuando es Hoy + fecha personalizada)
+const rawTrLive = calculateOfflineTransitsChart(aikaInput);
+assertEq(rawTrLive.chartType, "transits", "Live transits chartType");
+assertTrue(rawTrLive.transits!.isLiveNow, "Default today transits uses live current time");
+assertTrue(/^\d{2}:\d{2}$/.test(rawTrLive.transits!.targetTime), "Live transits has exact HH:MM time");
+const rawTr = calculateOfflineTransitsChart(aikaInput, "2026-12-04", "15:30");
+assertEq(rawTr.transits!.targetTime, "15:30", "Custom transit time preserved");
 assertTrue(Boolean(rawTr.transits), "Transits payload present");
 assertTrue(rawTr.transits!.transitsInHouses.length >= 10, "Transits in natal houses populated");
 const trAna = buildOfflineTransitsAnalysis(rawTr);
