@@ -255,6 +255,10 @@ assertTrue(
   "Chart SVG includes all reference sections (Generalidades, Casas, Planetas, Aspectos)"
 );
 assertTrue(svgAika.includes("Astro Souvenir"), "Chart SVG includes Astro Souvenir branding");
+const svgSr2026 = buildAstrodienstSvg(sr2026);
+assertTrue(svgSr2026.includes("Revolución solar 2026"), "SR 2026 SVG includes Solar Return title");
+assertTrue(svgSr2026.includes("23°") && svgSr2026.includes("48'"), "SR 2026 SVG includes radial Sun degree/minute");
+assertTrue(svgSr2026.includes("00°26'") && svgSr2026.includes("04°10'"), "SR 2026 SVG matches AC/MC exact degrees");
 const svgNoTime = buildAstrodienstSvg(rawNoTime);
 assertTrue(svgNoTime.includes("Sin hora"), "Chart SVG handles unknownTime gracefully");
 

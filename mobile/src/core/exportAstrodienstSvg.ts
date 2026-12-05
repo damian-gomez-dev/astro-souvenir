@@ -242,23 +242,23 @@ function aspectColor(aspectKey: string): string {
 }
 
 function layoutWheelPlanets(
-  planets: PlanetPosition[]
-): { planet: PlanetPosition; dispLon: number; radius: number }[] {
+  planets: PlanetPosition[],
+  minSepDeg = 10.6
+): { planet: PlanetPosition; dispLon: number }[] {
   if (!planets.length) return [];
   const sorted = planets
-    .map((p) => ({ planet: p, orig: norm360(p.longitude), disp: norm360(p.longitude), tier: 0 }))
+    .map((p) => ({ planet: p, orig: norm360(p.longitude), disp: norm360(p.longitude) }))
     .sort((a, b) => a.orig - b.orig);
 
-  // Separación angular suave + escalonamiento radial en 2 niveles cuando hay conjunciones cerradas (stelliums)
   const n = sorted.length;
-  for (let pass = 0; pass < 30; pass++) {
+  // Separación circular real (usa norm360 en todos los pares para evitar saltos de 180° al cruzar 0° Aries)
+  for (let pass = 0; pass < 60; pass++) {
     let moved = false;
     for (let i = 0; i < n; i++) {
       const next = (i + 1) % n;
-      let diff = sorted[next].disp - sorted[i].disp;
-      if (next === 0) diff += 360;
-      if (diff < 8.8) {
-        const push = (8.8 - diff) / 2 + 0.05;
+      const diff = norm360(sorted[next].disp - sorted[i].disp);
+      if (diff < minSepDeg) {
+        const push = (minSepDeg - diff) / 2 + 0.05;
         sorted[i].disp = norm360(sorted[i].disp - push);
         sorted[next].disp = norm360(sorted[next].disp + push);
         moved = true;
@@ -267,19 +267,9 @@ function layoutWheelPlanets(
     if (!moved) break;
   }
 
-  for (let i = 0; i < n; i++) {
-    const prev = sorted[(i - 1 + n) % n];
-    let diffPrev = sorted[i].orig - prev.orig;
-    if (diffPrev < 0) diffPrev += 360;
-    if (diffPrev < 9 && prev.tier === 0) {
-      sorted[i].tier = 1;
-    }
-  }
-
   return sorted.map((s) => ({
     planet: s.planet,
     dispLon: s.disp,
-    radius: s.tier === 1 ? 236 : 272,
   }));
 }
 
@@ -319,13 +309,13 @@ export function buildAstrodienstSvg(rawChart: RawChartData): string {
     ? `Revolución solar ${rawChart.solarReturn!.targetYear}`
     : "Carta natal";
 
-  // Coordenadas de la rueda (mitad superior derecha)
-  const CX = 822;
+  // Coordenadas de la rueda (mitad superior derecha, con banda amplia para glifo + grado + signo + minuto radiales)
+  const CX = 812;
   const CY = 452;
-  const R_OUT = 388;
-  const R_ZOD_IN = 316;
-  const R_HOUSE_RING_OUT = 198;
-  const R_HOUSE_RING_IN = 160;
+  const R_OUT = 396;
+  const R_ZOD_IN = 332;
+  const R_HOUSE_RING_OUT = 178;
+  const R_HOUSE_RING_IN = 146;
 
   const lonToAngle = (lon: number): number => 180 - norm360(lon - ascLon);
   const polar = (r: number, lon: number): { x: number; y: number } => {
@@ -499,17 +489,19 @@ export function buildAstrodienstSvg(rawChart: RawChartData): string {
     );
   }
 
-  // Cúspides de Casas (1..12) + Flecha Roja en Ascendente (Casa 1) + Números 1..12
+  // Cúspides de Casas (1..12) + Flecha Roja en Ascendente (C1) y eje DC (C7) + Números 1..12
   if (hasHouses) {
     for (let i = 0; i < 12; i++) {
       const cusp = rawChart.houses[i];
       const isAc = i === 0;
+      const isDc = i === 6;
       const isMc = i === 9;
       const pInner = polar(R_HOUSE_RING_IN, cusp.longitude);
+      const pHouseOut = polar(R_HOUSE_RING_OUT, cusp.longitude);
       const pOuter = polar(R_ZOD_IN, cusp.longitude);
 
       if (isAc) {
-        // Eje del Ascendente destacado con flecha roja hacia la izquierda (como en la referencia)
+        // Eje del Ascendente destacado con flecha roja hacia la izquierda
         parts.push(
           `<line x1="${pInner.x.toFixed(2)}" y1="${pInner.y.toFixed(2)}" x2="${pOuter.x.toFixed(
             2
@@ -522,30 +514,42 @@ export function buildAstrodienstSvg(rawChart: RawChartData): string {
             1
           )} ${(ax + 12).toFixed(1)},${(ay + 8).toFixed(1)}" fill="none" stroke="#CC0000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
         );
+      } else if (isDc) {
+        // Eje Descendente: trazo rojo en el anillo de casas y gris fino hacia afuera (como la referencia)
+        parts.push(
+          `<line x1="${pInner.x.toFixed(2)}" y1="${pInner.y.toFixed(2)}" x2="${pHouseOut.x.toFixed(
+            2
+          )}" y2="${pHouseOut.y.toFixed(2)}" stroke="#CC0000" stroke-width="1.6"/>`
+        );
+        parts.push(
+          `<line x1="${pHouseOut.x.toFixed(2)}" y1="${pHouseOut.y.toFixed(2)}" x2="${pOuter.x.toFixed(
+            2
+          )}" y2="${pOuter.y.toFixed(2)}" stroke="#8A96A8" stroke-width="1.25"/>`
+        );
       } else {
         parts.push(
           `<line x1="${pInner.x.toFixed(2)}" y1="${pInner.y.toFixed(2)}" x2="${pOuter.x.toFixed(
             2
-          )}" y2="${pOuter.y.toFixed(2)}" stroke="${isMc ? "#3B62A8" : "#999999"}" stroke-width="${
-            isMc ? "1.7" : "1.15"
+          )}" y2="${pOuter.y.toFixed(2)}" stroke="${isMc ? "#3B62A8" : "#9AA3B2"}" stroke-width="${
+            isMc ? "1.65" : "1.1"
           }"/>`
         );
       }
 
-      // Número de casa centrado en el anillo [160..198]
+      // Número de casa centrado en el anillo [146..178]
       const nextCusp = rawChart.houses[(i + 1) % 12];
       const span = norm360(nextCusp.longitude - cusp.longitude);
       const midHouseLon = norm360(cusp.longitude + span / 2);
       const pNum = polar((R_HOUSE_RING_IN + R_HOUSE_RING_OUT) / 2, midHouseLon);
       parts.push(
-        `<text x="${pNum.x.toFixed(2)}" y="${(pNum.y + 6.5).toFixed(
+        `<text x="${pNum.x.toFixed(2)}" y="${(pNum.y + 6).toFixed(
           2
-        )}" text-anchor="middle" font-family="${FONT}" font-size="18.5" fill="#222222">${i + 1}</text>`
+        )}" text-anchor="middle" font-family="${FONT}" font-size="16.5" fill="#222222">${i + 1}</text>`
       );
     }
   }
 
-  // Aspectos dentro de la rueda (líneas limpias ancladas en R_HOUSE_RING_OUT)
+  // Aspectos dentro del círculo central (anclados en R_HOUSE_RING_IN para no pisar los números de casa)
   const pointLonMap = new Map<string, number>();
   for (const p of rawChart.planets) pointLonMap.set(p.key, p.longitude);
   if (hasHouses) {
@@ -553,7 +557,6 @@ export function buildAstrodienstSvg(rawChart: RawChartData): string {
     pointLonMap.set("mc", rawChart.houses[9].longitude);
   }
 
-  // Seleccionar aspectos más relevantes para las líneas y tabla (ordenados por orbe más cerrado)
   const sortedAspects = rawChart.aspects
     .slice()
     .sort((a, b) => {
@@ -561,44 +564,102 @@ export function buildAstrodienstSvg(rawChart: RawChartData): string {
       return a.orb - b.orb;
     });
 
+  // En la rueda dibujamos aspectos mayores + quincuncio entre planetas reales (sin enredar el centro)
   for (const asp of sortedAspects) {
+    if (!asp.major && asp.aspectKey !== "quincunx") continue;
+    if (asp.point1Key === "ac" || asp.point1Key === "mc" || asp.point2Key === "ac" || asp.point2Key === "mc") continue;
+    if (asp.point1Key === "true_node" || asp.point2Key === "true_node" || asp.point1Key === "chiron" || asp.point2Key === "chiron") continue;
+    if (asp.aspectKey === "conjunction" && asp.orb > 6.5) continue;
+
     const lon1 = pointLonMap.get(asp.point1Key);
     const lon2 = pointLonMap.get(asp.point2Key);
     if (lon1 === undefined || lon2 === undefined) continue;
-    if (asp.aspectKey === "conjunction" && asp.orb > 8.0) continue;
 
-    const p1 = polar(R_HOUSE_RING_OUT, lon1);
-    const p2 = polar(R_HOUSE_RING_OUT, lon2);
+    const p1 = polar(R_HOUSE_RING_IN, lon1);
+    const p2 = polar(R_HOUSE_RING_IN, lon2);
     const colHex = aspectColor(asp.aspectKey);
-    const strokeW = asp.isPartile ? "2.15" : asp.major ? "1.5" : "1.1";
+    const strokeW = asp.isPartile ? "1.95" : asp.major ? "1.35" : "1.1";
 
     parts.push(
       `<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(
         2
-      )}" stroke="${colHex}" stroke-width="${strokeW}" stroke-opacity="0.88"/>`
+      )}" stroke="${colHex}" stroke-width="${strokeW}" stroke-opacity="0.86"/>`
     );
   }
 
-  // Glifos planetarios en la rueda + ticks exactos sobre el borde zodiacal
-  const wheelPlanets = layoutWheelPlanets(rawChart.planets);
+  // Glifos planetarios en la rueda + ticks exactos + grados, signo y minutos radialmente hacia el centro
+  // (Planeta arriba -> grado abajo; planeta abajo -> grado arriba; planeta a la derecha -> grado a la izquierda; izquierda -> derecha)
+  const wheelPlanets = layoutWheelPlanets(rawChart.planets, 10.6);
   for (const item of wheelPlanets) {
     const p = item.planet;
     const pCol = WHEEL_PLANET_COLORS[p.key] || "#222222";
-    const pTickOut = polar(R_ZOD_IN, p.longitude);
-    const pTickIn = polar(R_ZOD_IN - 14, p.longitude);
-    const pPos = polar(item.radius, item.dispLon);
+    const signCol = ELEMENT_COLORS[p.element];
 
+    const pTickOut = polar(R_ZOD_IN, p.longitude);
+    const pTickIn = polar(R_ZOD_IN - 12, p.longitude);
+    const pGuideEnd = polar(310, item.dispLon);
+    const pGlyph = polar(294, item.dispLon);
+    const pDeg = polar(264, item.dispLon);
+    const pSign = polar(244, item.dispLon);
+    const pMin = polar(225, item.dispLon);
+    const pRx = polar(207, item.dispLon);
+
+    // Marca exacta del grado verdadero sobre el borde zodiacal
     parts.push(
       `<line x1="${pTickOut.x.toFixed(2)}" y1="${pTickOut.y.toFixed(2)}" x2="${pTickIn.x.toFixed(
         2
       )}" y2="${pTickIn.y.toFixed(2)}" stroke="${pCol}" stroke-width="1.6"/>`
     );
-    parts.push(renderGlyph(p.key, pPos.x, pPos.y, 26, pCol, 1.9));
+    // Línea guía fina desde el grado verdadero hasta el glifo (mantiene referencia visual exacta con la cúspide)
+    parts.push(
+      `<line x1="${pTickIn.x.toFixed(2)}" y1="${pTickIn.y.toFixed(2)}" x2="${pGuideEnd.x.toFixed(
+        2
+      )}" y2="${pGuideEnd.y.toFixed(2)}" stroke="#B0BAC8" stroke-width="0.9"/>`
+    );
+    // Marca fina en el borde del círculo interno de aspectos en su longitud real
+    const pInTickOut = polar(R_HOUSE_RING_IN + 5, p.longitude);
+    const pInTickIn = polar(R_HOUSE_RING_IN, p.longitude);
+    parts.push(
+      `<line x1="${pInTickOut.x.toFixed(2)}" y1="${pInTickOut.y.toFixed(2)}" x2="${pInTickIn.x.toFixed(
+        2
+      )}" y2="${pInTickIn.y.toFixed(2)}" stroke="${pCol}" stroke-width="1.15"/>`
+    );
+
+    // 1. Glifo planetario
+    parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 24, pCol, 1.9));
+
+    // 2. Grado (DD°) hacia el interior radial
+    parts.push(
+      `<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 4.5).toFixed(
+        2
+      )}" text-anchor="middle" font-family="${FONT}" font-size="13.5" font-weight="700" fill="#111111">${pad2(
+        p.degree
+      )}°</text>`
+    );
+
+    // 3. Glifo pequeño del signo (coloreado por elemento)
+    parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 13, signCol, 1.9));
+
+    // 4. Minutos (MM') hacia el interior radial
+    parts.push(
+      `<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4).toFixed(
+        2
+      )}" text-anchor="middle" font-family="${FONT}" font-size="12" fill="#555555">${pad2(p.minute)}'</text>`
+    );
+
+    // 5. Indicador de retrógrado (Rx) si corresponde
+    if (p.displayRetrograde) {
+      parts.push(
+        `<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 4).toFixed(
+          2
+        )}" text-anchor="middle" font-family="${FONT}" font-size="11.5" font-weight="700" fill="#222222">Rx</text>`
+      );
+    }
   }
 
   // Marca inferior derecha bajo la rueda
   parts.push(
-    `<text x="1194" y="838" text-anchor="end" font-family="${FONT}" font-size="22" font-weight="700" fill="#1B2A59">astro-souvenir</text>`
+    `<text x="1202" y="852" text-anchor="end" font-family="${FONT}" font-size="22" font-weight="700" fill="#1B2A59">astro-souvenir</text>`
   );
 
   // =========================================================================

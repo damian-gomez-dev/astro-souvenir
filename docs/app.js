@@ -288,15 +288,6 @@
       btn.setAttribute("aria-pressed", isAct ? "true" : "false");
     });
 
-    const betaNotice = document.getElementById("betaChartNotice");
-    if (betaNotice) {
-      const isBetaMode =
-        state.chartType === "solar_return_composite" ||
-        state.chartType === "synastry" ||
-        state.chartType === "transits";
-      betaNotice.style.display = isBetaMode ? "block" : "none";
-    }
-
     const submitBtn = document.getElementById("birthSubmitBtn");
     if (submitBtn) {
       submitBtn.textContent =
@@ -2144,7 +2135,9 @@
       const yVal = Number(document.getElementById("srYearInput").value);
       state.srYear = Number.isFinite(yVal) ? Math.max(1920, Math.min(2050, Math.round(yVal))) : new Date().getFullYear();
       const srLocTxt = document.getElementById("srLocationInput").value.trim();
-      if (srLocTxt && !state.srLocation) {
+      if (!srLocTxt) {
+        state.srLocation = null;
+      } else if (!state.srLocation) {
         const bestSr = searchOfflineCities(srLocTxt, 1)[0];
         if (bestSr) {
           state.srLocation = bestSr;

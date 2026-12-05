@@ -569,15 +569,6 @@ export const BirthFormScreen: React.FC<Props> = ({
               })}
             </View>
           </View>
-
-          {(chartType === "solar_return_composite" || chartType === "synastry" || chartType === "transits") && (
-            <View style={styles.betaNoticeBox}>
-              <Text style={styles.betaNoticeTxt}>
-                <Text style={{ fontWeight: "700", color: "#DFCEFF" }}>Modalidad en proceso: </Text>
-                esta sección continúa en calibración y sus resultados son orientativos.
-              </Text>
-            </View>
-          )}
         </View>
 
         {mainError && <Text style={styles.errorTxt}>{mainError}</Text>}
