@@ -139,6 +139,7 @@ export interface AspectItem {
   actualAngle: number;
   orb: number;
   signedOrb: number;
+  isPartile: boolean;
   movement: "A" | "S";
   nature: "harmonious" | "tense" | "conjunction" | "minor";
   major: boolean;
@@ -289,6 +290,8 @@ export interface CuratedAspectCard {
   aspectEs: string;
   aspectGlyph: string;
   orb: number;
+  isPartile: boolean;
+  partileNote?: string | null;
   movement: "A" | "S";
   nature: "harmonious" | "tense" | "conjunction" | "minor";
   timeSensitive: boolean;
@@ -331,6 +334,7 @@ export interface SolarReturnCrossAspect {
   aspectEs: string;
   aspectGlyph: string;
   orb: number;
+  isPartile: boolean;
   nature: "harmonious" | "tense" | "conjunction";
   isCuspContact: boolean;
 }
@@ -408,6 +412,7 @@ export interface SolarReturnCard {
   iconKey: string;
   title: string;
   subtitle: string;
+  isPartile?: boolean;
   summary: string;
   extraNotes?: { badge: string; text: string; tone?: "default" | "gold" | "amethyst" }[];
   keywords: string[];
@@ -440,6 +445,7 @@ export interface SynastryAspectItem {
   aspectGlyph: string;
   exactAngle: number;
   orb: number;
+  isPartile: boolean;
   nature: "harmonious" | "tense" | "conjunction";
   tier: "luminaries_angles" | "venus_mars" | "saturn_jupiter" | "transpersonal" | "mercury" | "nodes_chiron";
   priority: number;
@@ -522,6 +528,7 @@ export interface TransitAspectItem {
   aspectGlyph: string;
   exactAngle: number;
   orb: number;
+  isPartile: boolean;
   movement: "A" | "S";
   nature: "harmonious" | "tense" | "conjunction";
   priority: number;

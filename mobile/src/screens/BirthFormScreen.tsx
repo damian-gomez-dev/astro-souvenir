@@ -551,47 +551,112 @@ export const BirthFormScreen: React.FC<Props> = ({
           </View>
         </View>
 
-        {/* Tipo de carta (todas las 5 modalidades activas) */}
+        {/* Tipo de carta: separadas entre Completas y Verificadas vs. En Proceso */}
         <View style={styles.field}>
           <Text style={styles.label}>TIPO DE CARTA</Text>
-          <View style={styles.chartTypeGrid}>
-            {(
-              [
-                ["natal", "Carta Natal"],
-                ["solar_return", "Revolución Solar"],
-                ["solar_return_composite", "Revolución Solar Compuesta"],
-                ["synastry", "Sinastría de Parejas"],
-                ["transits", "Tránsitos"],
-              ] as const
-            ).map(([key, label]) => {
-              const isSelected = chartType === key;
-              return (
-                <TouchableOpacity
-                  key={key}
-                  activeOpacity={0.85}
-                  onPress={() => {
-                    setChartType(key);
-                    onChartTypeChange(key);
-                    setFormError(null);
-                  }}
-                  style={[
-                    styles.chartTypePill,
-                    isSelected ? styles.chartTypePillActive : styles.chartTypePillIdle,
-                  ]}
-                >
-                  <Text
+
+          {/* Grupo 1: Completas y verificadas */}
+          <View style={[styles.chartTierBox, styles.chartTierBoxVerified]}>
+            <View style={styles.chartTierHead}>
+              <View style={[styles.tierDot, styles.tierDotVerified]} />
+              <Text style={[styles.chartTierTitle, styles.chartTierTitleVerified]}>COMPLETAS Y VERIFICADAS</Text>
+            </View>
+            <View style={styles.chartTypeGrid}>
+              {(
+                [
+                  ["natal", "Carta Natal"],
+                  ["solar_return", "Revolución Solar"],
+                ] as const
+              ).map(([key, label]) => {
+                const isSelected = chartType === key;
+                return (
+                  <TouchableOpacity
+                    key={key}
+                    activeOpacity={0.85}
+                    onPress={() => {
+                      setChartType(key);
+                      onChartTypeChange(key);
+                      setFormError(null);
+                    }}
                     style={[
-                      styles.chartTypeTxt,
-                      isSelected ? styles.chartTypeTxtActive : styles.chartTypeTxtIdle,
+                      styles.chartTypePill,
+                      isSelected ? styles.chartTypePillActive : styles.chartTypePillIdle,
                     ]}
-                    numberOfLines={2}
                   >
-                    {label}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
+                    <Text
+                      style={[
+                        styles.chartTypeTxt,
+                        isSelected ? styles.chartTypeTxtActive : styles.chartTypeTxtIdle,
+                      ]}
+                      numberOfLines={2}
+                    >
+                      {label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </View>
+
+          {/* Grupo 2: En proceso · En calibración */}
+          <View style={[styles.chartTierBox, styles.chartTierBoxBeta]}>
+            <View style={styles.chartTierHead}>
+              <View style={[styles.tierDot, styles.tierDotBeta]} />
+              <Text style={[styles.chartTierTitle, styles.chartTierTitleBeta]}>EN PROCESO · EN CALIBRACIÓN</Text>
+            </View>
+            <Text style={styles.chartTierNote}>
+              Estas modalidades están en desarrollo y sus lecturas aún no son tan confiables como las anteriores.
+            </Text>
+            <View style={styles.chartTypeGrid}>
+              {(
+                [
+                  ["solar_return_composite", "Revolución Solar Compuesta", false],
+                  ["synastry", "Sinastría de Parejas", false],
+                  ["transits", "Tránsitos", true],
+                ] as const
+              ).map(([key, label, fullRow]) => {
+                const isSelected = chartType === key;
+                return (
+                  <TouchableOpacity
+                    key={key}
+                    activeOpacity={0.85}
+                    onPress={() => {
+                      setChartType(key);
+                      onChartTypeChange(key);
+                      setFormError(null);
+                    }}
+                    style={[
+                      styles.chartTypePill,
+                      fullRow && { width: "100%" },
+                      isSelected ? styles.chartTypePillActive : styles.chartTypePillBeta,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.chartTypeTxt,
+                        isSelected ? styles.chartTypeTxtActive : styles.chartTypeTxtIdle,
+                      ]}
+                      numberOfLines={2}
+                    >
+                      {label}
+                    </Text>
+                    <View style={styles.betaTag}>
+                      <Text style={styles.betaTagTxt}>EN PROCESO</Text>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
+
+          {(chartType === "solar_return_composite" || chartType === "synastry" || chartType === "transits") && (
+            <View style={styles.betaNoticeBox}>
+              <Text style={styles.betaNoticeTxt}>
+                <Text style={{ fontWeight: "700", color: "#DFCEFF" }}>Modalidad en proceso: </Text>
+                esta sección continúa en calibración y sus resultados son orientativos.
+              </Text>
+            </View>
+          )}
         </View>
 
         {(chartType === "synastry" || chartType === "solar_return_composite") && (
@@ -1056,6 +1121,51 @@ const styles = StyleSheet.create({
   },
   chartTypePillActive: { borderColor: COLORS.goldAccent, backgroundColor: COLORS.goldSoft },
   chartTypePillIdle: { borderColor: COLORS.borderSubtle, backgroundColor: COLORS.bgInput },
+  chartTypePillBeta: { borderColor: "rgba(185, 157, 242, 0.28)", backgroundColor: COLORS.bgInput },
+  chartTierBox: {
+    borderRadius: RADIUS.sm,
+    padding: 10,
+    borderWidth: 1,
+    gap: 7,
+  },
+  chartTierBoxVerified: {
+    borderColor: "rgba(116, 176, 142, 0.34)",
+    backgroundColor: "rgba(116, 176, 142, 0.05)",
+  },
+  chartTierBoxBeta: {
+    marginTop: 4,
+    borderStyle: "dashed",
+    borderColor: "rgba(185, 157, 242, 0.36)",
+    backgroundColor: "rgba(185, 157, 242, 0.05)",
+  },
+  chartTierHead: { flexDirection: "row", alignItems: "center", gap: 6 },
+  tierDot: { width: 7, height: 7, borderRadius: 4 },
+  tierDotVerified: { backgroundColor: "#74B08E" },
+  tierDotBeta: { backgroundColor: "#B99DF2" },
+  chartTierTitle: { fontFamily: FONTS.display, fontSize: 9.5, fontWeight: "700", letterSpacing: 1.4 },
+  chartTierTitleVerified: { color: "#8FD1A9" },
+  chartTierTitleBeta: { color: "#CBB6F7" },
+  chartTierNote: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 11, lineHeight: 15.5 },
+  betaTag: {
+    marginTop: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 1.5,
+    borderRadius: 3,
+    backgroundColor: "rgba(185, 157, 242, 0.16)",
+    borderWidth: 1,
+    borderColor: "rgba(185, 157, 242, 0.34)",
+  },
+  betaTagTxt: { color: "#D9C8FC", fontFamily: FONTS.display, fontSize: 8.5, fontWeight: "700", letterSpacing: 0.7 },
+  betaNoticeBox: {
+    marginTop: 4,
+    backgroundColor: "rgba(185, 157, 242, 0.1)",
+    borderWidth: 1,
+    borderColor: "rgba(185, 157, 242, 0.36)",
+    borderRadius: RADIUS.xs,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  betaNoticeTxt: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 11.5, lineHeight: 16.5 },
   chartTypePillDisabled: {
     borderColor: COLORS.borderSubtle,
     backgroundColor: COLORS.bgInput,

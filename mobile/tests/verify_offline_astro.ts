@@ -12,6 +12,7 @@ import {
   buildOfflineSynastryAnalysis,
   buildOfflineTransitsAnalysis,
 } from "../src/core/interpreter";
+import { buildAstrodienstSvg } from "../src/core/exportAstrodienstSvg";
 import { BirthProfileInput } from "../src/types/astrology";
 
 function assertEq<T>(actual: T, expected: T, msg = ""): void {
@@ -211,6 +212,45 @@ assertTrue(
   "Retrograde planet includes bibliographic retrograde note"
 );
 
+// 11. Validar concepto de "Partil" (orbe < 1.0°) en TODOS los tipos de carta
+assertTrue(
+  rawAika.aspects.every((a) => a.isPartile === (a.orb < 1.0)),
+  "Natal aspects isPartile must strictly equal orb < 1.0"
+);
+assertTrue(
+  anaAika.aspectsAnalysis.every((c) => c.isPartile === (c.orb < 1.0) && (!c.isPartile || Boolean(c.partileNote))),
+  "Curated natal aspects must include partileNote whenever isPartile is true"
+);
+assertTrue(
+  (sr2026.solarReturn?.crossAspects || []).every((c) => c.isPartile === (c.orb < 1.0)),
+  "Solar Return crossAspects isPartile must strictly equal orb < 1.0"
+);
+assertTrue(
+  rawSyn.synastry!.interAspects.every((a) => a.isPartile === (a.orb < 1.0)),
+  "Synastry interAspects isPartile must strictly equal orb < 1.0"
+);
+assertTrue(
+  rawSyn.synastry!.nodesAndChironAspects.every((a) => a.isPartile === (a.orb < 1.0)),
+  "Synastry nodes/chiron aspects isPartile must strictly equal orb < 1.0"
+);
+assertTrue(
+  rawTr.transits!.transitAspects.every((a) => a.isPartile === (a.orb < 1.0)),
+  "Transits aspects isPartile must strictly equal orb < 1.0"
+);
+assertTrue(
+  rawCompSr.compositeSolarReturn!.interSynastry.interAspects.every((a) => a.isPartile === (a.orb < 1.0)),
+  "Composite SR aspects isPartile must strictly equal orb < 1.0"
+);
+
+// 12. Validar exportador gráfico clásico estilo Astrodienst (1600x1140)
+const svgAika = buildAstrodienstSvg(rawAika);
+assertTrue(svgAika.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'), "Astrodienst SVG valid XML root");
+assertTrue(svgAika.includes('viewBox="0 0 1600 1140"'), "Astrodienst SVG exact 1600x1140 viewBox");
+assertTrue(svgAika.includes("Aika") && svgAika.includes("Carta Natal") && svgAika.includes("Sagitario"), "Astrodienst SVG includes Aika metadata");
+assertTrue(svgAika.includes("ASTRO SOUVENIR"), "Astrodienst SVG includes Astro Souvenir brand seal");
+const svgNoTime = buildAstrodienstSvg(rawNoTime);
+assertTrue(svgNoTime.includes("Sin hora"), "Astrodienst SVG handles unknownTime gracefully");
+
 console.log(
-  `ALL 10 TESTS PASSED! Aika relevance: ${anaAika.relevanceStats.matchedCount} matched / ${anaAika.relevanceStats.filteredOutCount} filtered. SR 2026 UTC: ${sr2026.metadata.utcDateTime}. Synastry: ${rawSyn.synastry!.interAspects.length} aspects. Transits (2026-12-04): ${rawTr.transits!.transitAspects.length} active. CompSR 2026: ${rawCompSr.compositeSolarReturn!.interSynastry.interAspects.length} inter-SR aspects.`
+  `ALL 12 TESTS PASSED! Aika relevance: ${anaAika.relevanceStats.matchedCount} matched / ${anaAika.relevanceStats.filteredOutCount} filtered. Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG size: ${Math.round(svgAika.length / 1024)} KB.`
 );

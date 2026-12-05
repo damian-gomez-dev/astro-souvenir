@@ -8,9 +8,11 @@
     calculateOfflineTransitsChart,
     calculateOfflineCompositeSolarReturnChart,
     buildOfflineCuratedAnalysis,
+    buildAstrodienstSvg,
   } = window.AstroOfflineEngine;
 
   const STORAGE_KEY = "astro_souvenir_profiles_v2";
+  const DISCLAIMER_KEY = "astro_souvenir_disclaimer_v1";
   const EL_COLOR = { fire: "#E0755C", earth: "#74B08E", air: "#E3C072", water: "#75A3E0" };
   const CHART_TYPE_LABELS = {
     natal: "Carta natal",
@@ -277,6 +279,15 @@
 
     const trBox = document.getElementById("transitOptionsBox");
     if (trBox) trBox.style.display = state.chartType === "transits" ? "block" : "none";
+
+    const betaNotice = document.getElementById("betaChartNotice");
+    if (betaNotice) {
+      const isBetaMode =
+        state.chartType === "solar_return_composite" ||
+        state.chartType === "synastry" ||
+        state.chartType === "transits";
+      betaNotice.style.display = isBetaMode ? "block" : "none";
+    }
 
     const saveBtn = document.getElementById("saveProfileBtn");
     if (saveBtn) saveBtn.style.display = isPairMode ? "none" : "block";
@@ -626,6 +637,8 @@
 
     const minorToggleBtn = document.getElementById("wheelMinorToggle");
     if (minorToggleBtn) minorToggleBtn.style.display = isSynLike || isTr ? "none" : "";
+    const dlBtn = document.getElementById("downloadChartBtn");
+    if (dlBtn) dlBtn.style.display = isSynLike || isTr ? "none" : "";
 
     const synLegendEl = document.getElementById("synLegendRow");
 
@@ -726,7 +739,7 @@
                   a.nature === "tense" ? "#E0755C" : a.nature === "harmonious" ? "#75A3E0" : "#F6E5BF"
                 }">${a.aspectGlyph} ${a.aspectEs}</td>
                 <td><span class="syn-dot gold"></span>${a.natalPointEs}</td>
-                <td class="mono-deg">${a.orb.toFixed(1)}° ${a.movement}</td>
+                <td class="mono-deg">${a.orb.toFixed(1)}° ${a.movement}${a.isPartile ? '<span class="partil-badge">PARTIL</span>' : ""}</td>
               </tr>`
               )
               .join("")
@@ -891,7 +904,7 @@
                   a.nature === "tense" ? "#E0755C" : a.nature === "harmonious" ? "#75A3E0" : "#F6E5BF"
                 }">${a.aspectGlyph} ${a.aspectEs}</td>
                 <td><span class="syn-dot amethyst"></span>${a.person2PointEs}</td>
-                <td class="mono-deg">${a.orb.toFixed(1)}°</td>
+                <td class="mono-deg">${a.orb.toFixed(1)}°${a.isPartile ? '<span class="partil-badge">PARTIL</span>' : ""}</td>
               </tr>`
               )
               .join("")
@@ -1096,7 +1109,7 @@
             a.nature === "tense" ? "#E0755C" : a.nature === "harmonious" ? "#75A3E0" : a.nature === "conjunction" ? "#F6E5BF" : "#74B08E"
           }">${a.aspectEs}</td>
           <td>${a.point2Es}</td>
-          <td class="mono-deg">${a.orb.toFixed(1)}° ${a.movement}</td>
+          <td class="mono-deg">${a.orb.toFixed(1)}° ${a.movement}${a.isPartile ? '<span class="partil-badge">PARTIL</span>' : ""}</td>
         </tr>`
       )
       .join("");
@@ -1120,8 +1133,8 @@
         .slice(0, 6)
         .map((a) =>
           side === "A"
-            ? `${a.transitPointEs} en tránsito ${a.aspectEs} (${a.orb.toFixed(1)}°)`
-            : `${a.aspectEs} ${a.natalPointEs} natal (${a.orb.toFixed(1)}°)`
+            ? `${a.transitPointEs} en tránsito ${a.aspectEs} (${a.orb.toFixed(1)}°${a.isPartile ? " · ★ Partil" : ""})`
+            : `${a.aspectEs} ${a.natalPointEs} natal (${a.orb.toFixed(1)}°${a.isPartile ? " · ★ Partil" : ""})`
         );
       box.innerHTML = `
         <div class="planet-inspector-head">
@@ -1170,7 +1183,7 @@
       const contacts = syn.interAspects
         .filter((a) => (side === "A" ? a.person1PointKey === key : a.person2PointKey === key))
         .slice(0, 7)
-        .map((a) => `${a.aspectEs} ${side === "A" ? a.person2PointEs : a.person1PointEs} de ${partnerName} (${a.orb.toFixed(1)}°)`);
+        .map((a) => `${a.aspectEs} ${side === "A" ? a.person2PointEs : a.person1PointEs} de ${partnerName} (${a.orb.toFixed(1)}°${a.isPartile ? " · ★ Partil" : ""})`);
 
       box.innerHTML = `
         <div class="planet-inspector-head">
@@ -1207,7 +1220,7 @@
     const relAspects = raw.aspects
       .filter((a) => a.point1Key === p.key || a.point2Key === p.key)
       .slice(0, 6)
-      .map((a) => `${a.aspectEs} ${a.point1Key === p.key ? a.point2Es : a.point1Es} (${a.orb.toFixed(1)}°)`);
+      .map((a) => `${a.aspectEs} ${a.point1Key === p.key ? a.point2Es : a.point1Es} (${a.orb.toFixed(1)}°${a.isPartile ? " · ★ Partil" : ""})`);
 
     box.innerHTML = `
       <div class="planet-inspector-head">
@@ -1311,7 +1324,7 @@
             <div class="interp-title-wrap">
               <div class="interp-seal">${window.astroGlyphHtml(card.iconKey, 17, "#F6E5BF")}</div>
               <div>
-                <div class="interp-title">${card.title}</div>
+                <div class="interp-title">${card.title}${card.isPartile ? '<span class="partil-badge">PARTIL</span>' : ""}</div>
                 <div class="interp-sub">${card.subtitle}</div>
               </div>
             </div>
@@ -1583,8 +1596,8 @@
                 a.nature === "tense" ? "#E0755C" : a.nature === "harmonious" ? "#75A3E0" : "#F6E5BF"
               }">${a.aspectGlyph}</div>
               <div>
-                <div class="interp-title">${a.title}</div>
-                <div class="interp-sub">Orbe ${a.orb.toFixed(1)}° · ${a.movement === "A" ? "Aplicativo" : "Separativo"}</div>
+                <div class="interp-title">${a.title}${a.isPartile ? '<span class="partil-badge">PARTIL</span>' : ""}</div>
+                <div class="interp-sub">Orbe ${a.orb.toFixed(1)}°${a.isPartile ? " · Exacto" : ""} · ${a.movement === "A" ? "Aplicativo" : "Separativo"}</div>
               </div>
             </div>
             <span style="color:var(--gold-accent);">▾</span>
@@ -1592,6 +1605,11 @@
           <div class="interp-body">
             <div class="kw-row">${a.keywords.map((kw) => `<span class="kw-chip">${kw}</span>`).join("")}</div>
             <div class="interp-summary">${a.coreSummary}</div>
+            ${
+              a.partileNote
+                ? `<div class="cond-box tone-gold"><div class="cond-badge">★ Aspecto Partil (orbe ${a.orb.toFixed(1)}°)</div><div>${a.partileNote}</div></div>`
+                : ""
+            }
             ${
               a.specificNatureText
                 ? `<div class="cond-box"><div class="cond-badge">✦ Dinámica de ${a.aspectEs}</div><div>${a.specificNatureText}</div></div>`
@@ -1772,9 +1790,36 @@
     return next;
   }
 
+  function setupFirstLaunchDisclaimer() {
+    const overlay = document.getElementById("disclaimerModalOverlay");
+    const acceptBtn = document.getElementById("disclaimerAcceptBtn");
+    if (!overlay || !acceptBtn) return;
+
+    let accepted = false;
+    try {
+      accepted = localStorage.getItem(DISCLAIMER_KEY) === "1";
+    } catch {
+      accepted = false;
+    }
+
+    if (!accepted) {
+      overlay.style.display = "flex";
+    }
+
+    acceptBtn.addEventListener("click", () => {
+      try {
+        localStorage.setItem(DISCLAIMER_KEY, "1");
+      } catch {
+        // Ignorar si almacenamiento local no está disponible
+      }
+      overlay.style.display = "none";
+    });
+  }
+
   function init() {
     loadProfiles();
     setupCityAutocomplete();
+    setupFirstLaunchDisclaimer();
 
     const fav = getFavoriteProfile();
     if (fav) {
@@ -1855,6 +1900,14 @@
       minorToggle.textContent = state.showMinorInWheel ? "Aspectos: Todos" : "Aspectos: Mayores";
       renderRawChart();
     });
+
+    const downloadBtn = document.getElementById("downloadChartBtn");
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", () => {
+        if (!state.rawChart || typeof buildAstrodienstSvg !== "function") return;
+        downloadAstrodienstPng(state.rawChart, downloadBtn);
+      });
+    }
 
     document.getElementById("srYearInput").value = String(state.srYear);
     document.getElementById("transitDateInput").value = state.transitDate;
@@ -2036,6 +2089,78 @@
         if (q && match) card.classList.add("open");
       });
     });
+  }
+
+  function downloadAstrodienstPng(rawChart, btnEl) {
+    const svgString = buildAstrodienstSvg(rawChart);
+    const safeName = (rawChart.metadata.fullName || "Carta")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9_-]+/g, "_")
+      .replace(/^_+|_+$/g, "") || "Carta";
+    const suffix =
+      rawChart.chartType === "solar_return" && rawChart.solarReturn
+        ? `Revolucion_Solar_${rawChart.solarReturn.targetYear}`
+        : "Carta_Natal";
+    const baseFile = `${safeName}_${suffix}`;
+
+    const triggerDownload = (url, ext) => {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${baseFile}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (btnEl) {
+        btnEl.textContent = "✓ Descargada";
+        setTimeout(() => {
+          btnEl.textContent = "↓ Descargar";
+        }, 1600);
+      }
+    };
+
+    if (btnEl) btnEl.textContent = "Generando…";
+    try {
+      const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+      const svgUrl = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1600;
+          canvas.height = 1140;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(svgUrl);
+          if (canvas.toBlob) {
+            canvas.toBlob((pngBlob) => {
+              if (!pngBlob) {
+                triggerDownload(canvas.toDataURL("image/png"), "png");
+                return;
+              }
+              const pngUrl = URL.createObjectURL(pngBlob);
+              triggerDownload(pngUrl, "png");
+              setTimeout(() => URL.revokeObjectURL(pngUrl), 5000);
+            }, "image/png");
+          } else {
+            triggerDownload(canvas.toDataURL("image/png"), "png");
+          }
+        } catch {
+          triggerDownload(svgUrl, "svg");
+          setTimeout(() => URL.revokeObjectURL(svgUrl), 5000);
+        }
+      };
+      img.onerror = () => {
+        triggerDownload(svgUrl, "svg");
+        setTimeout(() => URL.revokeObjectURL(svgUrl), 5000);
+      };
+      img.src = svgUrl;
+    } catch {
+      const fallbackUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
+      triggerDownload(fallbackUrl, "svg");
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

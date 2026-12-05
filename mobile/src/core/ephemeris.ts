@@ -662,6 +662,7 @@ function buildChartAtUtcDate(params: BuildChartAtUtcParams): RawChartData {
         if (orb <= effOrb) {
           const angNext = shortestAngle(p1.lon + p1.spd * dtDays, p2.lon + p2.spd * dtDays);
           const movement = Math.abs(angNext - def.exact) < orb ? "A" : "S";
+          const roundedOrb = Number(orb.toFixed(2));
           aspects.push({
             point1Key: p1.key,
             point1Es: p1.es,
@@ -674,8 +675,9 @@ function buildChartAtUtcDate(params: BuildChartAtUtcParams): RawChartData {
             glyph: def.glyph,
             exactAngle: def.exact,
             actualAngle: Number(angNow.toFixed(4)),
-            orb: Number(orb.toFixed(2)),
+            orb: roundedOrb,
             signedOrb: Number(signedOrb.toFixed(2)),
+            isPartile: roundedOrb < 1.0,
             movement,
             nature: def.nature,
             major: def.major,
@@ -1098,6 +1100,7 @@ export function calculateOfflineSolarReturnChart(
       for (const def of majorDefs) {
         const orb = Math.abs(ang - def.exact);
         if (orb <= 4.0) {
+          const roundedOrb = Number(orb.toFixed(2));
           crossAspects.push({
             srPointKey: srP.key,
             srPointEs: `${srP.nameEs} RS`,
@@ -1108,7 +1111,8 @@ export function calculateOfflineSolarReturnChart(
             aspectKey: def.key,
             aspectEs: def.es,
             aspectGlyph: def.glyph,
-            orb: Number(orb.toFixed(2)),
+            orb: roundedOrb,
+            isPartile: roundedOrb < 1.0,
             nature: def.nature as "harmonious" | "tense" | "conjunction",
             isCuspContact: false,
           });
@@ -1129,6 +1133,7 @@ export function calculateOfflineSolarReturnChart(
         for (const def of majorDefs) {
           const orb = Math.abs(ang - def.exact);
           if (orb <= 2.0) {
+            const roundedOrb = Number(orb.toFixed(2));
             crossAspects.push({
               srPointKey: angPt.key,
               srPointEs: angPt.es,
@@ -1139,7 +1144,8 @@ export function calculateOfflineSolarReturnChart(
               aspectKey: def.key,
               aspectEs: def.es,
               aspectGlyph: def.glyph,
-              orb: Number(orb.toFixed(2)),
+              orb: roundedOrb,
+              isPartile: roundedOrb < 1.0,
               nature: def.nature as "harmonious" | "tense" | "conjunction",
               isCuspContact: true,
             });
@@ -1158,6 +1164,7 @@ export function calculateOfflineSolarReturnChart(
         for (const nAng of natAngles) {
           const orb = shortestAngle(srP.longitude, nAng.lon);
           if (orb <= 3.0) {
+            const roundedOrb = Number(orb.toFixed(2));
             crossAspects.push({
               srPointKey: srP.key,
               srPointEs: `${srP.nameEs} RS`,
@@ -1168,7 +1175,8 @@ export function calculateOfflineSolarReturnChart(
               aspectKey: "conjunction",
               aspectEs: "Conjunción",
               aspectGlyph: "☌",
-              orb: Number(orb.toFixed(2)),
+              orb: roundedOrb,
+              isPartile: roundedOrb < 1.0,
               nature: "conjunction",
               isCuspContact: true,
             });
@@ -1401,6 +1409,7 @@ function computeCompositeMidpointChart(personA: RawChartData, personB: RawChartD
       for (const def of majorDefs) {
         const orb = Math.abs(ang - def.exact);
         if (orb <= maxOrb) {
+          const roundedOrb = Number(orb.toFixed(2));
           aspects.push({
             point1Key: a.key,
             point1Es: a.nameEs,
@@ -1413,8 +1422,9 @@ function computeCompositeMidpointChart(personA: RawChartData, personB: RawChartD
             glyph: def.glyph,
             exactAngle: def.exact,
             actualAngle: Number(ang.toFixed(2)),
-            orb: Number(orb.toFixed(2)),
+            orb: roundedOrb,
             signedOrb: Number((ang - def.exact).toFixed(2)),
+            isPartile: roundedOrb < 1.0,
             movement: "A",
             nature: def.nature as "harmonious" | "tense" | "conjunction",
             major: true,
@@ -1487,6 +1497,8 @@ function computeInterChartSynastry(personA: RawChartData, personB: RawChartData)
       for (const def of majorDefs) {
         const orb = Math.abs(ang - def.exact);
         if (orb <= maxOrb) {
+          const roundedOrb = Number(orb.toFixed(2));
+          const isPartile = roundedOrb < 1.0;
           interAspects.push({
             id: `${a.key}_${def.key}_${b.key}`,
             person1PointKey: a.key,
@@ -1499,10 +1511,11 @@ function computeInterChartSynastry(personA: RawChartData, personB: RawChartData)
             aspectEs: def.es,
             aspectGlyph: def.glyph,
             exactAngle: def.exact,
-            orb: Number(orb.toFixed(2)),
+            orb: roundedOrb,
+            isPartile,
             nature: def.nature as "harmonious" | "tense" | "conjunction",
             tier,
-            priority,
+            priority: priority + (isPartile ? 6 : 0),
           });
         }
       }
@@ -1556,8 +1569,10 @@ function computeInterChartSynastry(personA: RawChartData, personB: RawChartData)
       if (isNode && def.key === "opposition") continue;
       const orb = Math.abs(ang - def.exact);
       if (orb <= 3.5) {
+        const roundedOrb = Number(orb.toFixed(2));
+        const isPartile = roundedOrb < 1.0;
         const isConj = def.key === "conjunction";
-        const prio = (isConj ? 95 : 78) + (p1.key === "chiron" || p2.key === "chiron" ? 2 : 0);
+        const prio = (isConj ? 95 : 78) + (p1.key === "chiron" || p2.key === "chiron" ? 2 : 0) + (isPartile ? 8 : 0);
         nodesAndChironAspects.push({
           id: `nc_${p1.key}_${def.key}_${p2.key}`,
           person1PointKey: p1.key,
@@ -1570,7 +1585,8 @@ function computeInterChartSynastry(personA: RawChartData, personB: RawChartData)
           aspectEs: def.es,
           aspectGlyph: def.glyph,
           exactAngle: def.exact,
-          orb: Number(orb.toFixed(2)),
+          orb: roundedOrb,
+          isPartile,
           nature: def.nature as "harmonious" | "tense" | "conjunction",
           tier: "nodes_chiron",
           priority: prio,
@@ -1839,6 +1855,8 @@ export function calculateOfflineTransitsChart(
           const futureLon = norm360(trP.longitude + trP.speed * 0.25);
           const futureOrb = Math.abs(shortestAngle(futureLon, natP.lon) - def.exact);
           const movement: "A" | "S" = futureOrb < orb ? "A" : "S";
+          const roundedOrb = Number(orb.toFixed(2));
+          const isPartile = roundedOrb < 1.0;
 
           transitAspects.push({
             id: `tr_${trP.key}_${def.key}_${natP.key}`,
@@ -1857,10 +1875,11 @@ export function calculateOfflineTransitsChart(
             aspectEs: def.es,
             aspectGlyph: def.glyph,
             exactAngle: def.exact,
-            orb: Number(orb.toFixed(2)),
+            orb: roundedOrb,
+            isPartile,
             movement,
             nature: def.nature as "harmonious" | "tense" | "conjunction",
-            priority: getTransitPriority(trP.key, natP.key),
+            priority: getTransitPriority(trP.key, natP.key) + (isPartile ? 10 : 0),
           });
         }
       }

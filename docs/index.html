@@ -128,22 +128,48 @@
 
           <div class="field-group">
             <label>Tipo de carta</label>
-            <div class="chart-type-grid" role="group" aria-label="Tipo de carta">
-              <button type="button" class="chart-type-pill active" data-charttype="natal" aria-pressed="true">
-                <span>Carta Natal</span>
-              </button>
-              <button type="button" class="chart-type-pill" data-charttype="solar_return" aria-pressed="false">
-                <span>Revolución Solar</span>
-              </button>
-              <button type="button" class="chart-type-pill" data-charttype="solar_return_composite" aria-pressed="false">
-                <span>Revolución Solar Compuesta</span>
-              </button>
-              <button type="button" class="chart-type-pill" data-charttype="synastry" aria-pressed="false">
-                <span>Sinastría de Parejas</span>
-              </button>
-              <button type="button" class="chart-type-pill" data-charttype="transits" aria-pressed="false" style="grid-column:1/-1;">
-                <span>Tránsitos</span>
-              </button>
+
+            <div class="chart-tier-box verified">
+              <div class="chart-tier-head verified">
+                <span class="tier-dot verified"></span>
+                <span>COMPLETAS Y VERIFICADAS</span>
+              </div>
+              <div class="chart-type-grid" role="group" aria-label="Cartas completas y verificadas">
+                <button type="button" class="chart-type-pill active" data-charttype="natal" aria-pressed="true">
+                  <span>Carta Natal</span>
+                </button>
+                <button type="button" class="chart-type-pill" data-charttype="solar_return" aria-pressed="false">
+                  <span>Revolución Solar</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="chart-tier-box beta">
+              <div class="chart-tier-head beta">
+                <span class="tier-dot beta"></span>
+                <span>EN PROCESO · EN CALIBRACIÓN</span>
+              </div>
+              <div class="chart-tier-note">
+                Estas modalidades están en desarrollo y sus lecturas aún no son tan confiables como las anteriores.
+              </div>
+              <div class="chart-type-grid" role="group" aria-label="Cartas en proceso">
+                <button type="button" class="chart-type-pill beta-pill" data-charttype="solar_return_composite" aria-pressed="false">
+                  <span>Revolución Solar Compuesta</span>
+                  <span class="beta-tag">En proceso</span>
+                </button>
+                <button type="button" class="chart-type-pill beta-pill" data-charttype="synastry" aria-pressed="false">
+                  <span>Sinastría de Parejas</span>
+                  <span class="beta-tag">En proceso</span>
+                </button>
+                <button type="button" class="chart-type-pill beta-pill" data-charttype="transits" aria-pressed="false" style="grid-column:1/-1;">
+                  <span>Tránsitos</span>
+                  <span class="beta-tag">En proceso</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="betaChartNotice" class="beta-inline-notice" style="display:none;">
+              <strong>Modalidad en proceso:</strong> esta sección continúa en calibración y sus resultados son orientativos.
             </div>
           </div>
 
@@ -237,7 +263,10 @@
             <div class="arcane-card wheel-box">
               <div class="wheel-topbar">
                 <span id="wheelTitleSpan">ASTROLABIO · PLACIDUS</span>
-                <button type="button" id="wheelMinorToggle" class="mini-toggle active">Aspectos: Todos</button>
+                <div class="wheel-topbar-actions">
+                  <button type="button" id="downloadChartBtn" class="mini-toggle download-btn" title="Descargar carta clásica (estilo Astrodienst) en alta resolución">↓ Descargar</button>
+                  <button type="button" id="wheelMinorToggle" class="mini-toggle active">Aspectos: Todos</button>
+                </div>
               </div>
               <div id="wheelSvgMount"></div>
               <div id="synLegendRow" class="syn-legend-row" style="display:none;"></div>
@@ -474,6 +503,25 @@
       <span>Lectura</span>
     </button>
   </nav>
+
+  <!-- Modal Disclaimer de Primera Apertura -->
+  <div id="disclaimerModalOverlay" class="disclaimer-overlay" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle" style="display:none;">
+    <div class="arcane-card highlighted disclaimer-modal">
+      <div class="kicker" style="margin-bottom:6px;">AVISO IMPORTANTE · BIENVENIDA</div>
+      <h2 id="disclaimerTitle" class="disclaimer-title">Antes de comenzar</h2>
+      <p class="disclaimer-text">
+        La finalidad de esta aplicación es sintetizar la bibliografía utilizada y transmitirla a los usuarios de la forma más completa posible.
+      </p>
+      <p class="disclaimer-text">
+        Por favor, <strong>no permitas que esta información condicione tu vida</strong>; utilízala como un método de introspección y análisis personal para acompañarte y ayudarte en tu camino.
+      </p>
+      <div class="disclaimer-contact">
+        Cualquier duda, consulta o sugerencia podés comunicarte conmigo al mail:
+        <a href="mailto:aikaix1304@gmail.com">aikaix1304@gmail.com</a>
+      </div>
+      <button type="button" id="disclaimerAcceptBtn" class="primary-cta" style="margin-top:6px;">Entendido, comenzar</button>
+    </div>
+  </div>
 
   <script src="./offline_engine.js"></script>
   <script src="./wheel.js"></script>

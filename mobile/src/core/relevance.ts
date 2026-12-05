@@ -297,13 +297,15 @@ export function evaluatePlanetAspectBalance(
 
   let harmScore = 0;
   let tenseScore = 0;
+  let partileCount = 0;
 
   for (const asp of rawChart.aspects) {
     if (!asp.major) continue;
     if (asp.point1Key !== planetKey && asp.point2Key !== planetKey) continue;
     const otherKey = asp.point1Key === planetKey ? asp.point2Key : asp.point1Key;
     const otherEs = asp.point1Key === planetKey ? asp.point2Es : asp.point1Es;
-    const lbl = `${asp.aspectEs} ${otherEs} (${asp.orb.toFixed(1)}°)`;
+    if (asp.isPartile) partileCount += 1;
+    const lbl = `${asp.aspectEs} ${otherEs} (${asp.orb.toFixed(1)}°${asp.isPartile ? " · Partil" : ""})`;
 
     if (asp.nature === "harmonious") {
       harmoniousLabels.push(lbl);
@@ -327,7 +329,8 @@ export function evaluatePlanetAspectBalance(
   if (rawChart.chartType === "solar_return" && rawChart.solarReturn?.crossAspects?.length) {
     for (const ca of rawChart.solarReturn.crossAspects) {
       if (ca.srPointKey !== planetKey) continue;
-      const lbl = `${ca.aspectEs} ${ca.natalPointEs} (${ca.orb.toFixed(1)}°)`;
+      if (ca.isPartile) partileCount += 1;
+      const lbl = `${ca.aspectEs} ${ca.natalPointEs} (${ca.orb.toFixed(1)}°${ca.isPartile ? " · Partil" : ""})`;
       if (ca.nature === "harmonious") {
         harmoniousLabels.push(lbl);
         harmScore += 1;
@@ -360,6 +363,13 @@ export function evaluatePlanetAspectBalance(
   } else if (harmScore > 0 && tenseScore > 0) {
     status = "mixed";
     summaryText = `Combina apoyos armónicos (${harmoniousLabels.slice(0, 3).join(", ")}) con tensiones activas (${tenseLabels.slice(0, 3).join(", ")}), alternando facilidad y desafío.`;
+  }
+
+  if (partileCount > 0) {
+    summaryText +=
+      partileCount === 1
+        ? " Incluye un aspecto partil (orbe < 1°), cuya manifestación resulta especialmente directa, intensa y visible en la vida cotidiana."
+        : ` Incluye ${partileCount} aspectos partiles (orbe < 1°), cuya manifestación resulta especialmente directa, intensa y visible en la vida cotidiana.`;
   }
 
   return {

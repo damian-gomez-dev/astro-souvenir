@@ -31,7 +31,14 @@ const SolarReturnCardView: React.FC<{
         <AstroGlyph name={card.iconKey} size={17} color={COLORS.goldBright} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={styles.cardTitle}>{card.title}</Text>
+        <View style={styles.titleBadgeRow}>
+          <Text style={styles.cardTitle}>{card.title}</Text>
+          {card.isPartile && (
+            <View style={styles.partilBadge}>
+              <Text style={styles.partilBadgeTxt}>PARTIL</Text>
+            </View>
+          )}
+        </View>
         <Text style={styles.cardSub}>{card.subtitle}</Text>
       </View>
       <Text style={styles.chevron}>{isOpen ? "▴" : "▾"}</Text>
@@ -833,9 +840,16 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
                       <Text style={[styles.aspGlyphTxt, { color: aspColor }]}>{asp.aspectGlyph}</Text>
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={styles.cardTitle}>{asp.title}</Text>
+                      <View style={styles.titleBadgeRow}>
+                        <Text style={styles.cardTitle}>{asp.title}</Text>
+                        {asp.isPartile && (
+                          <View style={styles.partilBadge}>
+                            <Text style={styles.partilBadgeTxt}>PARTIL</Text>
+                          </View>
+                        )}
+                      </View>
                       <Text style={styles.cardSub}>
-                        Orbe {asp.orb.toFixed(1)}° · {asp.movement === "A" ? "Aplicativo" : "Separativo"}
+                        Orbe {asp.orb.toFixed(1)}°{asp.isPartile ? " · Exacto" : ""} · {asp.movement === "A" ? "Aplicativo" : "Separativo"}
                         {asp.timeSensitive ? " · Sujeto a hora" : ""}
                       </Text>
                     </View>
@@ -852,6 +866,15 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
                         ))}
                       </View>
                       <Text style={styles.summaryTxt}>{asp.coreSummary}</Text>
+
+                      {Boolean(asp.partileNote) && (
+                        <View style={[styles.condBox, styles.condBoxGold]}>
+                          <Text style={[styles.condBadge, styles.condBadgeGold]}>
+                            ★ Aspecto Partil (orbe {asp.orb.toFixed(1)}°)
+                          </Text>
+                          <Text style={styles.condTxt}>{asp.partileNote}</Text>
+                        </View>
+                      )}
 
                       {asp.specificNatureText && (
                         <View style={styles.condBox}>
@@ -1072,6 +1095,16 @@ const styles = StyleSheet.create({
   condBadge: { color: "#DDD0FF", fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700" },
   condBadgeGold: { color: COLORS.goldBright },
   condBadgeAmethyst: { color: "#E2D4FF" },
+  titleBadgeRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 6 },
+  partilBadge: {
+    backgroundColor: "rgba(223, 190, 125, 0.2)",
+    borderWidth: 1,
+    borderColor: "rgba(223, 190, 125, 0.55)",
+    borderRadius: 3,
+    paddingHorizontal: 6,
+    paddingVertical: 1.5,
+  },
+  partilBadgeTxt: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 8.5, fontWeight: "700", letterSpacing: 0.8 },
   condTxt: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 13, lineHeight: 20 },
   kwWrap: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   kwChip: {

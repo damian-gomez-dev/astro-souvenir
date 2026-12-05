@@ -228,6 +228,12 @@ const TRANSIT_ASPECTS_DATA = transitAspectsKb as {
   >;
 };
 
+const PARTILE_EXPLANATION =
+  "Al formarse en el mismo grado exacto (orbe menor a 1°), este aspecto es partil: constituye la manifestación más directa, intensa y visible de esta energía, reflejándose con mucha fuerza en la vida real.";
+
+const PARTILE_TRANSIT_EXPLANATION =
+  "Al encontrarse en orbe partil (menor a 1°), este tránsito está en su punto exacto de máxima intensidad: es el momento en que su impacto se percibe con mayor claridad y fuerza en la vida real.";
+
 function getHouseShort(houseNum: number): string {
   return RETRO_HOUSES_DATA.houseThemes?.[String(houseNum)]?.shortName || `área de Casa ${ROMAN_HOUSES[houseNum]}`;
 }
@@ -511,6 +517,8 @@ function buildAspectsAnalysis(rawChart: RawChartData): {
       aspectEs: asp.aspectEs,
       aspectGlyph: asp.glyph,
       orb: asp.orb,
+      isPartile: asp.isPartile,
+      partileNote: asp.isPartile ? PARTILE_EXPLANATION : null,
       movement: asp.movement,
       nature: asp.nature,
       timeSensitive: asp.timeSensitive,
@@ -518,7 +526,7 @@ function buildAspectsAnalysis(rawChart: RawChartData): {
       coreSummary: entry.core || "",
       specificNatureLabel: specificLabel,
       specificNatureText: specificText,
-      keywords: entry.keywords || [],
+      keywords: asp.isPartile ? ["Partil", ...(entry.keywords || [])] : entry.keywords || [],
       light: aspLight,
       shadow: aspShadow,
       citation: {
@@ -909,8 +917,12 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
           ? ` — activa tu Casa ${ROMAN_HOUSES[natLink.natalHouse]} natal (${getHouseShort(natLink.natalHouse)})`
           : "";
         const meaning = explainConcreteAspect(c.srPointKey, c.natalPointKey, c.nature);
+        const partilTag = c.isPartile ? " · ★ PARTIL" : "";
+        const partilTail = c.isPartile
+          ? "\n  [Aspecto Partil: al darse con orbe menor a 1°, esta activación anual se manifiesta de forma directa, intensa y muy visible en la vida real.]"
+          : "";
         const explained = meaning ? `\n  ${meaning}` : "";
-        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs} (${c.orb.toFixed(1)}°)${natArea}.${explained}`;
+        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs} (${c.orb.toFixed(1)}°${partilTag})${natArea}.${explained}${partilTail}`;
       })
       .join("\n\n");
   };
@@ -1261,8 +1273,12 @@ export function buildOfflineSolarReturnAnalysis(srChart: RawChartData): SolarRet
           ? ` (activa tu Casa ${ROMAN_HOUSES[natLink.natalHouse]} natal: ${getHouseShort(natLink.natalHouse)})`
           : "";
         const meaning = explainConcreteAspect(c.srPointKey, c.natalPointKey, c.nature);
+        const partilTag = c.isPartile ? " · ★ PARTIL" : "";
+        const partilTail = c.isPartile
+          ? "\n  [Aspecto Partil: orbe menor a 1°, manifestación más directa e intensa de este contacto en el año.]"
+          : "";
         const explained = meaning ? `\n  ${meaning}` : "";
-        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs} (${c.orb.toFixed(1)}°)${natCtx}.${explained}`;
+        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs} (${c.orb.toFixed(1)}°${partilTag})${natCtx}.${explained}${partilTail}`;
       };
       const cuspContacts = ov.crossAspects.filter((c) => c.isCuspContact);
       const planetContacts = ov.crossAspects.filter((c) => !c.isCuspContact);
@@ -1484,8 +1500,8 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
             : dyn.tense
           : "";
         return `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) · ${a.orb.toFixed(1)}°${
-          detail ? `\n  ${detail}` : ""
-        }`;
+          a.isPartile ? " · ★ PARTIL (manifestación directa e intensa)" : ""
+        }${detail ? `\n  ${detail}` : ""}`;
       })
       .join("\n\n");
 
@@ -1948,7 +1964,9 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
         const txt = a.nature === "conjunction" ? blk.conjunction : a.nature === "harmonious" ? blk.harmonious : blk.tense;
         const otherKey = a.person1PointKey === "chiron" ? a.person2PointKey : a.person1PointKey;
         const nuance = coData.nodesAndChiron.chironPlanetNuances?.[otherKey] || "";
-        return `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) · ${a.orb.toFixed(1)}°\n  ${txt}${nuance ? ` ${nuance}` : ""}`;
+        return `• ${a.person1PointEs} (${nameA}) ${a.aspectEs} ${a.person2PointEs} (${nameB}) · ${a.orb.toFixed(1)}°${
+          a.isPartile ? " · ★ PARTIL (impacto directo e intenso)" : ""
+        }\n  ${txt}${nuance ? ` ${nuance}` : ""}`;
       });
       notes.push({
         badge: `✦ Zonas sensibles y heridas activadas por Quirón (${chironAspects.length})`,
@@ -2028,16 +2046,31 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
         : dyn.tense;
     const aspectNatureNote = aspData.aspectNatures[asp.aspectKey];
 
+    const aspExtraNotes: ExtraNote[] = [];
+    if (asp.isPartile) {
+      aspExtraNotes.push({
+        badge: `★ Aspecto Partil (exacto · orbe ${asp.orb.toFixed(1)}°)`,
+        text: PARTILE_EXPLANATION,
+        tone: "gold",
+      });
+    }
+    if (aspectNatureNote) {
+      aspExtraNotes.push({ badge: `✦ Qué aporta esta ${asp.aspectEs} al vínculo`, text: aspectNatureNote });
+    }
+
     aspectCards.push({
       id: `syn_asp_${asp.id}`,
       iconKey: asp.person1PointKey === "ac" || asp.person1PointKey === "mc" ? pA.houses[0]?.signKey || "aries" : asp.person1PointKey,
       title: `${asp.person1PointEs} de ${nameA} ${asp.aspectEs} ${asp.person2PointEs} de ${nameB}`,
-      subtitle: `${tierLabels[asp.tier] || dyn.title} · Orbe ${asp.orb.toFixed(1)}°`,
+      subtitle: `${tierLabels[asp.tier] || dyn.title} · Orbe ${asp.orb.toFixed(1)}°${asp.isPartile ? " · PARTIL" : ""}`,
+      isPartile: asp.isPartile,
       summary: `${dyn.core}\n\n${specificText}`,
-      extraNotes: aspectNatureNote
-        ? [{ badge: `✦ Qué aporta esta ${asp.aspectEs} al vínculo`, text: aspectNatureNote }]
-        : undefined,
-      keywords: [tierLabels[asp.tier]?.split(" · ")[1] || dyn.title, ...dyn.keywords.slice(0, 2)],
+      extraNotes: aspExtraNotes.length ? aspExtraNotes : undefined,
+      keywords: [
+        ...(asp.isPartile ? ["Partil"] : []),
+        tierLabels[asp.tier]?.split(" · ")[1] || dyn.title,
+        ...dyn.keywords.slice(0, 2),
+      ],
       light: [],
       shadow: [],
     });
@@ -2193,8 +2226,9 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
           ? block.harmonious
           : block.tense;
       nodeContactNotes.push({
-        badge: `✦ ${asp.person1PointEs} (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} (${nameB}) · Orbe ${asp.orb.toFixed(1)}°`,
-        text,
+        badge: `${asp.isPartile ? "★" : "✦"} ${asp.person1PointEs} (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} (${nameB}) · Orbe ${asp.orb.toFixed(1)}°${asp.isPartile ? " · PARTIL" : ""}`,
+        text: asp.isPartile ? `${text}\n\n${PARTILE_EXPLANATION}` : text,
+        tone: asp.isPartile ? "gold" : undefined,
       });
     }
     nodesCards.push({
@@ -2269,8 +2303,9 @@ export function buildOfflineSynastryAnalysis(rawChart: RawChartData): SynastryAn
       const otherKey = asp.person1PointKey === "chiron" ? asp.person2PointKey : asp.person1PointKey;
       const nuance = coData.nodesAndChiron.chironPlanetNuances?.[otherKey] || "";
       chironContactNotes.push({
-        badge: `✦ ${asp.person1PointEs} (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} (${nameB}) · Orbe ${asp.orb.toFixed(1)}°`,
-        text: `${baseTxt}${nuance ? ` ${nuance}` : ""}`,
+        badge: `${asp.isPartile ? "★" : "✦"} ${asp.person1PointEs} (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} (${nameB}) · Orbe ${asp.orb.toFixed(1)}°${asp.isPartile ? " · PARTIL" : ""}`,
+        text: `${baseTxt}${nuance ? ` ${nuance}` : ""}${asp.isPartile ? `\n\n${PARTILE_EXPLANATION}` : ""}`,
+        tone: asp.isPartile ? "gold" : undefined,
       });
     }
     chironCards.push({
@@ -2364,7 +2399,14 @@ export function buildOfflineTransitsAnalysis(rawChart: RawChartData): TransitsAn
         ? trEntry.harmonious
         : trEntry.tense;
 
-    const extraNotes: { badge: string; text: string }[] = [];
+    const extraNotes: { badge: string; text: string; tone?: "default" | "gold" | "amethyst" }[] = [];
+    if (asp.isPartile) {
+      extraNotes.push({
+        badge: `★ Tránsito Partil (exacto · orbe ${asp.orb.toFixed(1)}°)`,
+        text: PARTILE_TRANSIT_EXPLANATION,
+        tone: "gold",
+      });
+    }
     const aspNatureDesc = TRANSIT_ASPECTS_DATA.aspectNatures?.[asp.aspectKey];
     if (aspNatureDesc) {
       extraNotes.push({
@@ -2403,12 +2445,13 @@ export function buildOfflineTransitsAnalysis(rawChart: RawChartData): TransitsAn
       id: asp.id,
       iconKey: asp.transitPointKey,
       title: `${asp.transitPointEs}${asp.transitRetrograde ? " Rx" : ""} ${asp.aspectEs} ${asp.natalPointEs} Natal`,
-      subtitle: `${asp.transitSignEs} · Orbe ${asp.orb.toFixed(1)}° · ${
+      subtitle: `${asp.transitSignEs} · Orbe ${asp.orb.toFixed(1)}°${asp.isPartile ? " · PARTIL" : ""} · ${
         asp.movement === "A" ? "Aplicativo" : "Separativo"
       }`,
+      isPartile: asp.isPartile,
       summary: `${trEntry.core}\n\n${specificText}`,
       extraNotes: extraNotes.length ? extraNotes : undefined,
-      keywords: trEntry.keywords || [],
+      keywords: asp.isPartile ? ["Partil", ...(trEntry.keywords || [])] : trEntry.keywords || [],
       light: [],
       shadow: [],
     };
@@ -2450,7 +2493,7 @@ export function buildOfflineTransitsAnalysis(rawChart: RawChartData): TransitsAn
           badge: "✦ Aspectos activos que forma ahora",
           text: activeHits
             .slice(0, 4)
-            .map((a) => `• ${a.aspectEs} ${a.natalPointEs} natal (${a.orb.toFixed(1)}°)`)
+            .map((a) => `• ${a.aspectEs} ${a.natalPointEs} natal (${a.orb.toFixed(1)}°${a.isPartile ? " · ★ PARTIL" : ""})`)
             .join("\n"),
         });
       }
@@ -2610,9 +2653,19 @@ export function buildOfflineCompositeSolarReturnAnalysis(
       id: `comp_sr_asp_${asp.id}`,
       iconKey: asp.person1PointKey === "ac" ? srA.houses[0]?.signKey || "aries" : asp.person1PointKey,
       title: `${asp.person1PointEs} RS (${nameA}) ${asp.aspectEs} ${asp.person2PointEs} RS (${nameB})`,
-      subtitle: `Orbe ${asp.orb.toFixed(1)}° · Vínculo del ciclo ${targetYear}`,
+      subtitle: `Orbe ${asp.orb.toFixed(1)}°${asp.isPartile ? " · PARTIL" : ""} · Vínculo del ciclo ${targetYear}`,
+      isPartile: asp.isPartile,
       summary: `${dyn.core}\n\n${specificText}`,
-      keywords: dyn.keywords,
+      extraNotes: asp.isPartile
+        ? [
+            {
+              badge: `★ Aspecto Partil (exacto · orbe ${asp.orb.toFixed(1)}°)`,
+              text: PARTILE_EXPLANATION,
+              tone: "gold",
+            },
+          ]
+        : undefined,
+      keywords: asp.isPartile ? ["Partil", ...dyn.keywords] : dyn.keywords,
       light: [],
       shadow: [],
     });
@@ -2641,7 +2694,7 @@ export function buildOfflineCompositeSolarReturnAnalysis(
     if (ov?.crossAspects?.length) {
       const topHits = ov.crossAspects.slice(0, 4).map((c) => {
         const exp = explainConcreteAspect(c.srPointKey, c.natalPointKey, c.nature);
-        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs} (${c.orb.toFixed(1)}°)${exp ? `\n  ${exp}` : ""}`;
+        return `• ${c.srPointEs} ${c.aspectEs} ${c.natalPointEs} (${c.orb.toFixed(1)}°${c.isPartile ? " · ★ PARTIL" : ""})${exp ? `\n  ${exp}` : ""}`;
       });
       notes.push({
         badge: `✦ Activaciones directas sobre la Carta Natal de ${personName}`,

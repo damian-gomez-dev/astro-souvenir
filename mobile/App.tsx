@@ -1,6 +1,8 @@
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Linking,
+  Modal,
   Platform,
   SafeAreaView,
   ScrollView,
@@ -29,7 +31,9 @@ import { buildOfflineCuratedAnalysis } from "./src/core/interpreter";
 import {
   deleteSavedProfile,
   getFavoriteProfile,
+  hasAcceptedDisclaimer,
   loadSavedProfiles,
+  markDisclaimerAccepted,
   saveBirthProfile,
   setFavoriteProfile,
 } from "./src/core/storage";
@@ -76,9 +80,13 @@ export default function App() {
   const [navGuardNotice, setNavGuardNotice] = useState<string | null>(null);
   const [focusedPlanetKey, setFocusedPlanetKey] = useState<string | null>(null);
   const [focusedAnaTab, setFocusedAnaTab] = useState<"signs" | "houses" | null>(null);
+  const [showDisclaimer, setShowDisclaimer] = useState<boolean>(false);
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   useEffect(() => {
+    hasAcceptedDisclaimer().then((accepted) => {
+      if (!accepted) setShowDisclaimer(true);
+    });
     loadSavedProfiles().then((list) => {
       setSavedProfiles(list);
       const fav = getFavoriteProfile(list);
@@ -324,6 +332,46 @@ export default function App() {
           <Text style={[styles.tabLabel, activeTab === "analysis" && styles.tabTxtActive]}>Lectura</Text>
         </TouchableOpacity>
       </View>
+
+      {/* Modal Disclaimer de Primera Apertura */}
+      <Modal visible={showDisclaimer} transparent animationType="fade" onRequestClose={() => {}}>
+        <View style={styles.disclaimerOverlay}>
+          <View style={styles.disclaimerModal}>
+            <Text style={styles.disclaimerKicker}>AVISO IMPORTANTE · BIENVENIDA</Text>
+            <Text style={styles.disclaimerTitle}>Antes de comenzar</Text>
+            <Text style={styles.disclaimerTxt}>
+              La finalidad de esta aplicación es sintetizar la bibliografía utilizada y transmitirla a los usuarios de
+              la forma más completa posible.
+            </Text>
+            <Text style={styles.disclaimerTxt}>
+              Por favor,{" "}
+              <Text style={styles.disclaimerBold}>no permitas que esta información condicione tu vida</Text>; utilízala
+              como un método de introspección y análisis personal para acompañarte y ayudarte en tu camino.
+            </Text>
+            <View style={styles.disclaimerContactBox}>
+              <Text style={styles.disclaimerContactLbl}>
+                Cualquier duda, consulta o sugerencia podés comunicarte conmigo al mail:
+              </Text>
+              <TouchableOpacity
+                onPress={() => Linking.openURL("mailto:aikaix1304@gmail.com").catch(() => {})}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.disclaimerMail}>aikaix1304@gmail.com</Text>
+              </TouchableOpacity>
+            </View>
+            <TouchableOpacity
+              style={styles.disclaimerBtn}
+              activeOpacity={0.85}
+              onPress={async () => {
+                await markDisclaimerAccepted();
+                setShowDisclaimer(false);
+              }}
+            >
+              <Text style={styles.disclaimerBtnTxt}>Entendido, comenzar</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -407,4 +455,78 @@ const styles = StyleSheet.create({
   },
   tabLabel: { color: COLORS.textMuted, fontFamily: FONTS.display, fontSize: 10.5, letterSpacing: 0.6 },
   tabTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
+  disclaimerOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(6, 4, 14, 0.84)",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 20,
+  },
+  disclaimerModal: {
+    width: "100%",
+    maxWidth: 420,
+    backgroundColor: "#151029",
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    borderRadius: RADIUS.md,
+    padding: 20,
+    gap: 11,
+  },
+  disclaimerKicker: {
+    color: COLORS.goldAntique,
+    fontFamily: FONTS.display,
+    fontSize: 9.5,
+    letterSpacing: 2,
+  },
+  disclaimerTitle: {
+    color: COLORS.goldBright,
+    fontFamily: FONTS.display,
+    fontSize: 20,
+    fontWeight: "700",
+  },
+  disclaimerTxt: {
+    color: COLORS.textBody,
+    fontFamily: FONTS.body,
+    fontSize: 13.5,
+    lineHeight: 21,
+  },
+  disclaimerBold: {
+    color: COLORS.textPrimary,
+    fontWeight: "700",
+  },
+  disclaimerContactBox: {
+    backgroundColor: "rgba(223, 190, 125, 0.08)",
+    borderWidth: 1,
+    borderColor: "rgba(223, 190, 125, 0.3)",
+    borderRadius: RADIUS.xs,
+    padding: 11,
+    gap: 4,
+  },
+  disclaimerContactLbl: {
+    color: COLORS.textSecondary,
+    fontFamily: FONTS.body,
+    fontSize: 12.5,
+    lineHeight: 18,
+  },
+  disclaimerMail: {
+    color: COLORS.goldBright,
+    fontFamily: FONTS.body,
+    fontSize: 13.5,
+    fontWeight: "700",
+    textDecorationLine: "underline",
+  },
+  disclaimerBtn: {
+    backgroundColor: COLORS.goldAccent,
+    paddingVertical: 13,
+    borderRadius: RADIUS.xs,
+    alignItems: "center",
+    marginTop: 4,
+  },
+  disclaimerBtnTxt: {
+    color: COLORS.bgVoid,
+    fontFamily: FONTS.display,
+    fontSize: 13.5,
+    fontWeight: "700",
+    letterSpacing: 0.7,
+  },
 });

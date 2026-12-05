@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Share, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Dimensions, Modal, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { SvgXml } from "react-native-svg";
 import { AstroGlyph, IconShareArcane } from "../components/AstroGlyphs";
 import { formatSlashDateEs } from "../components/DateTimePickerModal";
 import { ArcaneCard, OrnamentalDivider } from "../components/MysticChrome";
 import { NatalWheelSvg } from "../components/NatalWheelSvg";
+import { buildAstrodienstSvg } from "../core/exportAstrodienstSvg";
 import { COLORS, ELEMENT_COLORS, ELEMENT_SOFT_COLORS, FONTS, RADIUS } from "../theme/colors";
 import { ElementKey, RawChartData } from "../types/astrology";
 
@@ -20,6 +22,12 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
   const [selectedPlanetKey, setSelectedPlanetKey] = useState<string | null>(null);
   const [showMinorInWheel, setShowMinorInWheel] = useState(true);
   const [aspectFilter, setAspectFilter] = useState<AspectFilter>("all");
+  const [classicModalOpen, setClassicModalOpen] = useState(false);
+
+  const classicSvgXml = useMemo(() => {
+    if (!classicModalOpen) return null;
+    return buildAstrodienstSvg(rawChart);
+  }, [classicModalOpen, rawChart]);
 
   useEffect(() => {
     setSelectedPlanetKey(null);
@@ -119,8 +127,8 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
           .slice(0, 6)
           .map((a) =>
             side === "A"
-              ? `${a.transitPointEs} en tránsito ${a.aspectEs} (${a.orb.toFixed(1)}°)`
-              : `${a.aspectEs} ${a.natalPointEs} natal (${a.orb.toFixed(1)}°)`
+              ? `${a.transitPointEs} en tránsito ${a.aspectEs} (${a.orb.toFixed(1)}°${a.isPartile ? " · ★ Partil" : ""})`
+              : `${a.aspectEs} ${a.natalPointEs} natal (${a.orb.toFixed(1)}°${a.isPartile ? " · ★ Partil" : ""})`
           );
         selectedTrSummary = {
           title:
@@ -286,7 +294,14 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
                   <Text style={[styles.tdPrimary, { flex: 1.0 }]} numberOfLines={1}>
                     {a.natalPointEs}
                   </Text>
-                  <Text style={[styles.mono, { flex: 0.55 }]}>{a.orb.toFixed(1)}°</Text>
+                  <View style={{ flex: 0.75, alignItems: "flex-end", gap: 2 }}>
+                    <Text style={styles.mono}>{a.orb.toFixed(1)}°</Text>
+                    {a.isPartile && (
+                      <View style={styles.partilBadge}>
+                        <Text style={styles.partilBadgeTxt}>PARTIL</Text>
+                      </View>
+                    )}
+                  </View>
                 </View>
               ))}
             </ArcaneCard>
@@ -524,7 +539,14 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
                   <Text style={[styles.td, { flex: 1, color: "#DECFFF" }]} numberOfLines={1}>
                     {a.person2PointEs}
                   </Text>
-                  <Text style={[styles.mono, { flex: 0.55 }]}>{a.orb.toFixed(1)}°</Text>
+                  <View style={{ flex: 0.75, alignItems: "flex-end", gap: 2 }}>
+                    <Text style={styles.mono}>{a.orb.toFixed(1)}°</Text>
+                    {a.isPartile && (
+                      <View style={styles.partilBadge}>
+                        <Text style={styles.partilBadgeTxt}>PARTIL</Text>
+                      </View>
+                    )}
+                  </View>
                 </View>
               ))}
             </ArcaneCard>
@@ -658,17 +680,25 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
         <View style={{ gap: 11 }}>
           <ArcaneCard style={styles.wheelCard}>
             <View style={styles.wheelTopBar}>
-              <Text style={styles.wheelTopLbl}>
+              <Text style={styles.wheelTopLbl} numberOfLines={1}>
                 {meta.unknownTime ? "Cielo del mediodía" : `Astrolabio · ${meta.houseSystemEs}`}
               </Text>
-              <TouchableOpacity
-                onPress={() => setShowMinorInWheel((v) => !v)}
-                style={[styles.miniToggle, showMinorInWheel && styles.miniToggleActive]}
-              >
-                <Text style={[styles.miniToggleTxt, showMinorInWheel && styles.miniToggleTxtActive]}>
-                  {showMinorInWheel ? "Aspectos: Todos" : "Aspectos: Mayores"}
-                </Text>
-              </TouchableOpacity>
+              <View style={styles.wheelTopActions}>
+                <TouchableOpacity
+                  onPress={() => setClassicModalOpen(true)}
+                  style={[styles.miniToggle, styles.downloadBtn]}
+                >
+                  <Text style={[styles.miniToggleTxt, styles.miniToggleTxtActive]}>↓ Descargar</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setShowMinorInWheel((v) => !v)}
+                  style={[styles.miniToggle, showMinorInWheel && styles.miniToggleActive]}
+                >
+                  <Text style={[styles.miniToggleTxt, showMinorInWheel && styles.miniToggleTxtActive]}>
+                    {showMinorInWheel ? "Aspectos: Todos" : "Aspectos: Mayores"}
+                  </Text>
+                </TouchableOpacity>
+              </View>
             </View>
 
             <NatalWheelSvg
@@ -724,7 +754,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
                   ? relatedAspects
                       .map((a) => {
                         const other = a.point1Key === selectedPlanet.key ? a.point2Es : a.point1Es;
-                        return `${a.aspectEs} ${other} (${a.orb.toFixed(1)}°)`;
+                        return `${a.aspectEs} ${other} (${a.orb.toFixed(1)}°${a.isPartile ? " · ★ Partil" : ""})`;
                       })
                       .join("  ·  ")
                   : "Sin aspectos mayores dentro de orbe"}
@@ -921,9 +951,16 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
                   <Text style={[styles.td, { flex: 1.1 }]}>{a.point1Es}</Text>
                   <Text style={[styles.tdPrimary, { flex: 1.2, color: aspColor }]}>{a.aspectEs}</Text>
                   <Text style={[styles.td, { flex: 1.1 }]}>{a.point2Es}</Text>
-                  <Text style={[styles.mono, { flex: 0.85 }]}>
-                    {a.orb.toFixed(1)}° {a.movement}
-                  </Text>
+                  <View style={{ flex: 0.95, alignItems: "flex-end", gap: 2 }}>
+                    <Text style={styles.mono}>
+                      {a.orb.toFixed(1)}° {a.movement}
+                    </Text>
+                    {a.isPartile && (
+                      <View style={styles.partilBadge}>
+                        <Text style={styles.partilBadgeTxt}>PARTIL</Text>
+                      </View>
+                    )}
+                  </View>
                 </View>
               );
             })}
@@ -948,6 +985,39 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
           </Text>
         </TouchableOpacity>
       </ArcaneCard>
+
+      {/* Modal de Carta Clásica estilo Astrodienst (1600×1140) para astrólogos */}
+      <Modal
+        visible={classicModalOpen}
+        animationType="slide"
+        onRequestClose={() => setClassicModalOpen(false)}
+      >
+        <View style={styles.classicModalWrap}>
+          <View style={styles.classicModalBar}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.classicModalTitle}>Carta Clásica · Vista Astrólogo</Text>
+              <Text style={styles.classicModalSub}>Desliza horizontalmente para inspeccionar en detalle o captura pantalla</Text>
+            </View>
+            <TouchableOpacity style={styles.classicShareBtn} onPress={handleShareChart}>
+              <Text style={styles.classicShareTxt}>Compartir</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.classicCloseBtn} onPress={() => setClassicModalOpen(false)}>
+              <Text style={styles.classicCloseTxt}>Cerrar</Text>
+            </TouchableOpacity>
+          </View>
+          <ScrollView style={{ flex: 1, backgroundColor: "#FFFFFF" }} contentContainerStyle={{ padding: 8 }}>
+            <ScrollView horizontal showsHorizontalScrollIndicator>
+              {classicSvgXml ? (
+                <SvgXml
+                  xml={classicSvgXml}
+                  width={Math.max(Dimensions.get("window").width - 16, 760)}
+                  height={Math.round(Math.max(Dimensions.get("window").width - 16, 760) * (1140 / 1600))}
+                />
+              ) : null}
+            </ScrollView>
+          </ScrollView>
+        </View>
+      </Modal>
     </View>
   );
 };
@@ -1017,9 +1087,53 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    flexWrap: "wrap",
+    gap: 6,
     paddingHorizontal: 4,
   },
+  wheelTopActions: { flexDirection: "row", alignItems: "center", gap: 6 },
   wheelTopLbl: { color: COLORS.goldAntique, fontFamily: FONTS.display, fontSize: 11, letterSpacing: 1 },
+  downloadBtn: { borderColor: COLORS.borderGold, backgroundColor: COLORS.goldSoft },
+  partilBadge: {
+    backgroundColor: "rgba(223, 190, 125, 0.2)",
+    borderWidth: 1,
+    borderColor: "rgba(223, 190, 125, 0.55)",
+    borderRadius: 3,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+  },
+  partilBadgeTxt: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 8.5, fontWeight: "700", letterSpacing: 0.7 },
+  classicModalWrap: { flex: 1, backgroundColor: COLORS.bgVoid },
+  classicModalBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    backgroundColor: COLORS.bgSurface,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderGold,
+  },
+  classicModalTitle: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 13.5, fontWeight: "700" },
+  classicModalSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 11, marginTop: 1 },
+  classicShareBtn: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: RADIUS.xs,
+    backgroundColor: COLORS.goldSoft,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+  },
+  classicShareTxt: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 11, fontWeight: "700" },
+  classicCloseBtn: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: RADIUS.xs,
+    backgroundColor: COLORS.bgInput,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+  },
+  classicCloseTxt: { color: COLORS.textPrimary, fontFamily: FONTS.display, fontSize: 11, fontWeight: "700" },
   miniToggle: {
     paddingHorizontal: 9,
     paddingVertical: 4,
