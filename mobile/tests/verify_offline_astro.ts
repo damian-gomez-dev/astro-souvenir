@@ -153,19 +153,26 @@ const partnerInput: BirthProfileInput = {
 const rawSyn = calculateOfflineSynastryChart(aikaInput, partnerInput);
 assertEq(rawSyn.chartType, "synastry", "Synastry chartType");
 assertTrue(Boolean(rawSyn.synastry), "Synastry payload present");
-assertTrue(rawSyn.synastry!.interAspects.length >= 10, `Expected >=10 synastry inter-aspects, got ${rawSyn.synastry!.interAspects.length}`);
+assertTrue(rawSyn.synastry!.interAspects.length >= 6, `Expected >=6 synastry inter-aspects, got ${rawSyn.synastry!.interAspects.length}`);
+// Verificar orbe estricto para transpersonales (<= 2.0°)
+assertTrue(
+  rawSyn.synastry!.interAspects
+    .filter((a) => a.tier === "transpersonal")
+    .every((a) => a.orb <= 2.0),
+  "Transpersonal synastry aspects must have orb <= 2.0°"
+);
+assertTrue(rawSyn.synastry!.houseOverlaysAInB.length >= 10, "Bidirectional overlays A in B");
+assertTrue(rawSyn.synastry!.houseOverlaysBInA.length >= 10, "Bidirectional overlays B in A");
+assertTrue(rawSyn.synastry!.compositeChart.planets.length === 12, "Composite Midpoint Chart has 12 planets");
+assertTrue(Boolean(rawSyn.synastry!.compositeChart.ascendant), "Composite Midpoint Ascendant computed");
 const synAna = buildOfflineSynastryAnalysis(rawSyn);
-assertEq(synAna.affinityCards.length, 4, "Synastry 4 affinity cards");
+assertTrue(synAna.affinityCards.length >= 3, `Expected >=3 synastry affinity/composite cards, got ${synAna.affinityCards.length}`);
 assertTrue(synAna.aspectCards.length >= 5, `Expected >=5 synastry aspect cards, got ${synAna.aspectCards.length}`);
-assertTrue(synAna.stylesAndDynamicsCards.length >= 2, `Expected >=2 synastry styles/dynamics cards, got ${synAna.stylesAndDynamicsCards.length}`);
+assertTrue(synAna.housesCards.length >= 2, `Expected >=2 synastry house overlay cards, got ${synAna.housesCards.length}`);
+assertEq(synAna.nodesAndChironCards.length, 2, "Nodes and Chiron module has 2 cards (Nodos Lunares + Quirón)");
 const synCurated = buildOfflineCuratedAnalysis(rawSyn, "bridge_3");
 assertEq(synCurated.chartType, "synastry", "Curated synastry chartType");
 assertTrue(Boolean(synCurated.synastryAnalysis), "Curated synastryAnalysis attached");
-// Verificar enfoque 100% vincular (sin tarjetas individuales "Estilo Vincular de ...")
-assertTrue(
-  synAna.stylesAndDynamicsCards.every((c) => !c.title.startsWith("Estilo Vincular de ")),
-  "Synastry must focus on relational dynamics, not individual chart bios"
-);
 
 // 8. Validar Tránsitos Astrológicos (cielo actual cruzado sobre Carta Natal)
 const rawTr = calculateOfflineTransitsChart(aikaInput, "2026-12-04");

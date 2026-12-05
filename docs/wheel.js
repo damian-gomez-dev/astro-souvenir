@@ -346,8 +346,14 @@
       const lonB = {};
       syn.personA.planets.forEach((p) => { lonA[p.key] = p.longitude; });
       syn.personB.planets.forEach((p) => { lonB[p.key] = p.longitude; });
-      if (syn.personA.houses.length === 12) lonA.ac = syn.personA.houses[0].longitude;
-      if (syn.personB.houses.length === 12) lonB.ac = syn.personB.houses[0].longitude;
+      if (syn.personA.houses.length === 12) {
+        lonA.ac = syn.personA.houses[0].longitude;
+        lonA.mc = syn.personA.houses[9].longitude;
+      }
+      if (syn.personB.houses.length === 12) {
+        lonB.ac = syn.personB.houses[0].longitude;
+        lonB.mc = syn.personB.houses[9].longitude;
+      }
       chords = syn.interAspects
         .slice(0, 40)
         .map((asp) => {

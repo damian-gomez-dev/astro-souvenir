@@ -15,7 +15,7 @@ interface Props {
 // Orden solicitado: Signos (con Ascendente) - Casas - Aspectos - Cúspides
 type AnaTab = "signs" | "houses" | "aspects" | "cusps";
 type SrAnaTab = "overview" | "planets" | "comparison";
-type SynAnaTab = "affinity" | "aspects" | "styles";
+type SynAnaTab = "affinity" | "aspects" | "houses" | "nodes_chiron";
 type TrAnaTab = "major" | "personal" | "houses";
 type CompSrAnaTab = "climate" | "aspects" | "bridge";
 
@@ -379,7 +379,9 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
         ? synAna.affinityCards
         : synTab === "aspects"
         ? synAna.aspectCards
-        : synAna.stylesAndDynamicsCards;
+        : synTab === "houses"
+        ? synAna.housesCards
+        : synAna.nodesAndChironCards;
 
     return (
       <View style={styles.container}>
@@ -395,7 +397,8 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
             [
               ["affinity", "Afinidad"],
               ["aspects", "Aspectos"],
-              ["styles", "Dinámica Vincular"],
+              ["houses", "Casas"],
+              ["nodes_chiron", "Nodos · Quirón"],
             ] as const
           ).map(([k, label]) => (
             <TouchableOpacity
@@ -407,12 +410,16 @@ export const AnalysisScreen: React.FC<Props> = ({ rawChart, analysis, focusedPla
                     ? synAna.affinityCards
                     : k === "aspects"
                     ? synAna.aspectCards
-                    : synAna.stylesAndDynamicsCards;
+                    : k === "houses"
+                    ? synAna.housesCards
+                    : synAna.nodesAndChironCards;
                 setOpenSrCardId(list[0]?.id || null);
               }}
               style={[styles.tabPill, synTab === k && styles.tabPillActive]}
             >
-              <Text style={[styles.tabPillTxt, synTab === k && styles.tabPillTxtActive]}>{label}</Text>
+              <Text style={[styles.tabPillTxt, synTab === k && styles.tabPillTxtActive]} numberOfLines={1}>
+                {label}
+              </Text>
             </TouchableOpacity>
           ))}
         </View>

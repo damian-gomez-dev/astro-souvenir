@@ -5,6 +5,8 @@ import {
   BalanceCell,
   BirthProfileInput,
   ChartTypeKey,
+  CompositeMidpointChart,
+  CompositeMidpointPlanet,
   CompositeSolarReturnData,
   ElementKey,
   HouseCusp,
@@ -19,6 +21,7 @@ import {
   SolarReturnRepeatedAspect,
   SynastryAspectItem,
   SynastryData,
+  SynastryHouseOverlayItem,
   TransitAspectItem,
   TransitHouseItem,
   TransitsData,
@@ -1227,35 +1230,216 @@ function getDominantElement(totals: Record<ElementKey, number>): ElementKey {
   return best;
 }
 
-function synastryPairPriority(k1: string, k2: string): number {
+function synastryTierAndPriority(
+  k1: string,
+  k2: string
+): { tier: SynastryAspectItem["tier"]; priority: number } {
+  const lumAng = new Set(["sun", "moon", "ac", "mc"]);
+  const vm = new Set(["venus", "mars"]);
+  const sj = new Set(["saturn", "jupiter"]);
+  const transp = new Set(["uranus", "neptune", "pluto"]);
   const pair = [k1, k2].sort().join("_");
-  if (pair === "moon_sun") return 100;
-  if (pair === "mars_venus") return 96;
-  if (pair === "sun_venus" || pair === "moon_venus") return 92;
-  if (pair === "mars_sun" || pair === "mars_moon") return 88;
-  if (pair === "moon_moon" || pair === "sun_sun" || pair === "venus_venus") return 86;
-  if (k1 === "ac" || k2 === "ac") {
-    const other = k1 === "ac" ? k2 : k1;
-    if (["sun", "moon", "venus", "mars", "ac"].includes(other)) return 90;
-    return 72;
+
+  // Nivel 1: Luminarias y Ángulos (Sol, Luna, AC, MC)
+  if (lumAng.has(k1) && lumAng.has(k2)) {
+    if (pair === "moon_sun") return { tier: "luminaries_angles", priority: 100 };
+    if (pair === "moon_moon") return { tier: "luminaries_angles", priority: 97 };
+    if (k1 === "ac" || k2 === "ac") return { tier: "luminaries_angles", priority: 95 };
+    if (pair === "sun_sun") return { tier: "luminaries_angles", priority: 93 };
+    return { tier: "luminaries_angles", priority: 90 };
   }
-  if (k1 === "saturn" || k2 === "saturn" || k1 === "pluto" || k2 === "pluto") {
-    const other = k1 === "saturn" || k1 === "pluto" ? k2 : k1;
-    if (["sun", "moon", "venus", "mars"].includes(other)) return 82;
-    return 60;
+
+  // Nivel 2: Química afectiva y sexual (Venus y Marte)
+  if (vm.has(k1) || vm.has(k2)) {
+    const other = vm.has(k1) ? k2 : k1;
+    if (vm.has(k1) && vm.has(k2)) {
+      if (pair === "mars_venus") return { tier: "venus_mars", priority: 86 };
+      if (pair === "venus_venus") return { tier: "venus_mars", priority: 81 };
+      return { tier: "venus_mars", priority: 80 };
+    }
+    if (other === "sun" || other === "moon") {
+      return { tier: "venus_mars", priority: k1 === "venus" || k2 === "venus" ? 84 : 82 };
+    }
+    if (other === "ac" || other === "mc") {
+      return { tier: "venus_mars", priority: 78 };
+    }
+    if (sj.has(other)) {
+      return { tier: "saturn_jupiter", priority: other === "saturn" ? 73 : 70 };
+    }
+    if (transp.has(other)) {
+      return { tier: "transpersonal", priority: other === "pluto" ? 64 : 62 };
+    }
+    return { tier: "mercury", priority: 56 };
   }
-  if (["jupiter", "neptune", "uranus", "mercury", "chiron"].includes(k1) || ["jupiter", "neptune", "uranus", "mercury", "chiron"].includes(k2)) {
-    const personal = ["sun", "moon", "venus", "mars", "mercury"];
-    if (personal.includes(k1) || personal.includes(k2)) return 74;
-    return 45;
+
+  // Nivel 3: Estructura y Expansión (Saturno y Júpiter)
+  if (sj.has(k1) || sj.has(k2)) {
+    const hasSat = k1 === "saturn" || k2 === "saturn";
+    const hasLumAng = lumAng.has(k1) || lumAng.has(k2);
+    return {
+      tier: "saturn_jupiter",
+      priority: hasSat ? (hasLumAng ? 74 : 69) : hasLumAng ? 71 : 66,
+    };
   }
-  return 50;
+
+  // Nivel 4: Transpersonales exactos a personales/ángulos
+  if (transp.has(k1) || transp.has(k2)) {
+    const hasPlu = k1 === "pluto" || k2 === "pluto";
+    return { tier: "transpersonal", priority: hasPlu ? 65 : 61 };
+  }
+
+  // Nivel 5: Mercurio (comunicación)
+  return { tier: "mercury", priority: 55 };
+}
+
+function houseOverlayCategory(h: number): SynastryHouseOverlayItem["category"] {
+  if (h === 1 || h === 4 || h === 7 || h === 10) return "angular";
+  if (h === 5 || h === 8) return "intimate";
+  if (h === 6 || h === 12) return "routine";
+  return "complementary";
+}
+
+function formatSignPosition(lon: number) {
+  const { signIdx, deg, min } = lonToDms(lon);
+  const sign = SIGNS_META[signIdx];
+  return {
+    sign,
+    deg,
+    min,
+    formatted: `${String(deg).padStart(2, " ")}° ${sign.abbr} ${String(min).padStart(2, "0")}'`,
+  };
+}
+
+function shortestMidpoint(lon1: number, lon2: number): number {
+  let diff = ((lon2 - lon1) % 360 + 360) % 360;
+  if (diff > 180) diff -= 360;
+  return norm360(lon1 + diff / 2);
+}
+
+/**
+ * Calcula la Carta Compuesta matemática por puntos medios (Midpoint Composite Chart)
+ * entre las dos cartas: muestra qué entidad nace cuando ambas personas están juntas.
+ */
+function computeCompositeMidpointChart(personA: RawChartData, personB: RawChartData): CompositeMidpointChart {
+  const bothHaveHouses =
+    !personA.metadata.unknownTime &&
+    !personB.metadata.unknownTime &&
+    personA.houses.length === 12 &&
+    personB.houses.length === 12;
+
+  let ascendant: CompositeMidpointChart["ascendant"] = null;
+  let midheaven: CompositeMidpointChart["midheaven"] = null;
+
+  if (bothHaveHouses) {
+    const mcLon = shortestMidpoint(personA.houses[9].longitude, personB.houses[9].longitude);
+    let acLon = shortestMidpoint(personA.houses[0].longitude, personB.houses[0].longitude);
+    // Consistencia de hemisferio: el Ascendente compuesto debe estar ~60°-120° adelante del MC en sentido zodiacal
+    const mcToAc = norm360(acLon - mcLon);
+    if (mcToAc > 180) {
+      acLon = norm360(acLon + 180);
+    }
+    const acFmt = formatSignPosition(acLon);
+    const mcFmt = formatSignPosition(mcLon);
+    ascendant = {
+      longitude: Number(acLon.toFixed(4)),
+      signKey: acFmt.sign.key,
+      signEs: acFmt.sign.es,
+      signGlyph: acFmt.sign.glyph,
+      formatted: acFmt.formatted,
+    };
+    midheaven = {
+      longitude: Number(mcLon.toFixed(4)),
+      signKey: mcFmt.sign.key,
+      signEs: mcFmt.sign.es,
+      signGlyph: mcFmt.sign.glyph,
+      formatted: mcFmt.formatted,
+    };
+  }
+
+  const planets: CompositeMidpointPlanet[] = [];
+  const elementTotals: Record<ElementKey, number> = { fire: 0, earth: 0, air: 0, water: 0 };
+
+  for (const pA of personA.planets) {
+    const pB = personB.planets.find((x) => x.key === pA.key);
+    if (!pB) continue;
+    const midLon = shortestMidpoint(pA.longitude, pB.longitude);
+    const fmt = formatSignPosition(midLon);
+    const compHouse = ascendant ? Math.floor(norm360(midLon - ascendant.longitude) / 30) + 1 : null;
+    planets.push({
+      key: pA.key,
+      nameEs: pA.nameEs,
+      glyph: pA.glyph,
+      longitude: Number(midLon.toFixed(4)),
+      signKey: fmt.sign.key,
+      signEs: fmt.sign.es,
+      signGlyph: fmt.sign.glyph,
+      element: fmt.sign.element,
+      degree: fmt.deg,
+      minute: fmt.min,
+      formatted: fmt.formatted,
+      house: compHouse,
+    });
+    if (pA.key !== "true_node" && pA.key !== "chiron") {
+      elementTotals[fmt.sign.element] += 1;
+    }
+  }
+
+  // Aspectos internos mayores de la Carta Compuesta (orbe estricto: 5.5° luminarias, 4.0° planetas)
+  const aspects: AspectItem[] = [];
+  const majorDefs = ASPECT_DEFS.filter((d) => d.major);
+  const compBodies = planets.filter((p) => p.key !== "true_node");
+  for (let i = 0; i < compBodies.length; i++) {
+    for (let j = i + 1; j < compBodies.length; j++) {
+      const a = compBodies[i];
+      const b = compBodies[j];
+      if (["uranus", "neptune", "pluto", "chiron"].includes(a.key) && ["uranus", "neptune", "pluto", "chiron"].includes(b.key)) {
+        continue;
+      }
+      const isLum = a.key === "sun" || a.key === "moon" || b.key === "sun" || b.key === "moon";
+      const maxOrb = isLum ? 5.5 : 4.0;
+      const ang = shortestAngle(a.longitude, b.longitude);
+      for (const def of majorDefs) {
+        const orb = Math.abs(ang - def.exact);
+        if (orb <= maxOrb) {
+          aspects.push({
+            point1Key: a.key,
+            point1Es: a.nameEs,
+            point1Glyph: a.glyph,
+            point2Key: b.key,
+            point2Es: b.nameEs,
+            point2Glyph: b.glyph,
+            aspectKey: def.key,
+            aspectEs: def.es,
+            glyph: def.glyph,
+            exactAngle: def.exact,
+            actualAngle: Number(ang.toFixed(2)),
+            orb: Number(orb.toFixed(2)),
+            signedOrb: Number((ang - def.exact).toFixed(2)),
+            movement: "A",
+            nature: def.nature as "harmonious" | "tense" | "conjunction",
+            major: true,
+            timeSensitive: false,
+          });
+        }
+      }
+    }
+  }
+  aspects.sort((x, y) => x.orb - y.orb);
+
+  return {
+    planets,
+    ascendant,
+    midheaven,
+    aspects,
+    elementTotals,
+    dominantElement: getDominantElement(elementTotals),
+  };
 }
 
 function computeInterChartSynastry(personA: RawChartData, personB: RawChartData): SynastryData {
-  const buildPoints = (chart: RawChartData) => {
+  const buildMainPoints = (chart: RawChartData) => {
     const pts = chart.planets
-      .filter((p) => p.key !== "true_node")
+      .filter((p) => p.key !== "true_node" && p.key !== "chiron")
       .map((p) => ({
         key: p.key,
         es: p.nameEs,
@@ -1263,34 +1447,42 @@ function computeInterChartSynastry(personA: RawChartData, personB: RawChartData)
         lon: p.longitude,
       }));
     if (!chart.metadata.unknownTime && chart.houses.length === 12) {
-      pts.push({
-        key: "ac",
-        es: "Ascendente",
-        glyph: "AC",
-        lon: chart.houses[0].longitude,
-      });
+      pts.push(
+        { key: "ac", es: "Ascendente", glyph: "AC", lon: chart.houses[0].longitude },
+        { key: "mc", es: "Medio Cielo", glyph: "MC", lon: chart.houses[9].longitude }
+      );
     }
     return pts;
   };
 
-  const ptsA = buildPoints(personA);
-  const ptsB = buildPoints(personB);
+  const ptsA = buildMainPoints(personA);
+  const ptsB = buildMainPoints(personB);
   const majorDefs = ASPECT_DEFS.filter((d) => d.major);
   const interAspects: SynastryAspectItem[] = [];
-  const luminariesOrAc = new Set(["sun", "moon", "ac"]);
-  const personalSet = new Set(["mercury", "venus", "mars"]);
-  const outerSet = new Set(["uranus", "neptune", "pluto", "chiron"]);
+
+  const lumAngSet = new Set(["sun", "moon", "ac", "mc"]);
+  const personalOrAngleSet = new Set(["sun", "moon", "mercury", "venus", "mars", "ac", "mc"]);
+  const transpersonalSet = new Set(["uranus", "neptune", "pluto"]);
 
   for (const a of ptsA) {
     for (const b of ptsB) {
-      // Omitimos aspectos generacionales lento-lento entre pares externos que no distinguen a la pareja
-      if (outerSet.has(a.key) && outerSet.has(b.key)) continue;
+      const aTransp = transpersonalSet.has(a.key);
+      const bTransp = transpersonalSet.has(b.key);
+      // Transpersonales: solo relevantes con orbe exacto (<= 2.0°) a planetas personales o ángulos del otro
+      if (aTransp && bTransp) continue;
+      if ((aTransp && !personalOrAngleSet.has(b.key)) || (bTransp && !personalOrAngleSet.has(a.key))) {
+        continue;
+      }
+
+      let maxOrb = 4.0;
+      if (aTransp || bTransp) {
+        maxOrb = 2.0;
+      } else if (lumAngSet.has(a.key) || lumAngSet.has(b.key)) {
+        maxOrb = 5.5;
+      }
 
       const ang = shortestAngle(a.lon, b.lon);
-      let maxOrb = 4.5;
-      if (luminariesOrAc.has(a.key) || luminariesOrAc.has(b.key)) maxOrb = 6.0;
-      else if (personalSet.has(a.key) || personalSet.has(b.key)) maxOrb = 5.0;
-      if (a.key === "chiron" || b.key === "chiron") maxOrb = Math.min(maxOrb, 3.5);
+      const { tier, priority } = synastryTierAndPriority(a.key, b.key);
 
       for (const def of majorDefs) {
         const orb = Math.abs(ang - def.exact);
@@ -1309,18 +1501,91 @@ function computeInterChartSynastry(personA: RawChartData, personB: RawChartData)
             exactAngle: def.exact,
             orb: Number(orb.toFixed(2)),
             nature: def.nature as "harmonious" | "tense" | "conjunction",
-            priority: synastryPairPriority(a.key, b.key),
+            tier,
+            priority,
           });
         }
       }
     }
   }
 
+  const tierOrder: Record<SynastryAspectItem["tier"], number> = {
+    luminaries_angles: 1,
+    venus_mars: 2,
+    saturn_jupiter: 3,
+    transpersonal: 4,
+    mercury: 5,
+    nodes_chiron: 6,
+  };
   interAspects.sort((x, y) => {
-    const scoreX = x.priority - x.orb * 4;
-    const scoreY = y.priority - y.orb * 4;
+    if (tierOrder[x.tier] !== tierOrder[y.tier]) return tierOrder[x.tier] - tierOrder[y.tier];
+    const scoreX = x.priority - x.orb * 2.5;
+    const scoreY = y.priority - y.orb * 2.5;
     return scoreY - scoreX;
   });
+
+  // Módulo dedicado: Nodos Lunares (Nodo Norte + Nodo Sur) y Quirón (personales y ángulos tocando Nodos/Quirón del otro, orbe <= 3.5°)
+  const nodesAndChironAspects: SynastryAspectItem[] = [];
+  const buildNodeChironTargets = (chart: RawChartData) => {
+    const out: { key: string; es: string; glyph: string; lon: number }[] = [];
+    const nn = chart.planets.find((p) => p.key === "true_node");
+    const ch = chart.planets.find((p) => p.key === "chiron");
+    if (nn) {
+      out.push({ key: "north_node", es: "Nodo Norte", glyph: "☊", lon: nn.longitude });
+      out.push({ key: "south_node", es: "Nodo Sur", glyph: "☋", lon: norm360(nn.longitude + 180) });
+    }
+    if (ch) {
+      out.push({ key: "chiron", es: "Quirón", glyph: "⚷", lon: ch.longitude });
+    }
+    return out;
+  };
+
+  const personalPtsA = ptsA.filter((p) => personalOrAngleSet.has(p.key));
+  const personalPtsB = ptsB.filter((p) => personalOrAngleSet.has(p.key));
+  const ncTargetsA = buildNodeChironTargets(personA);
+  const ncTargetsB = buildNodeChironTargets(personB);
+
+  const pushNodeChironMatches = (
+    p1: { key: string; es: string; glyph: string; lon: number },
+    p2: { key: string; es: string; glyph: string; lon: number }
+  ) => {
+    const ang = shortestAngle(p1.lon, p2.lon);
+    const isNode = p1.key.includes("node") || p2.key.includes("node");
+    for (const def of majorDefs) {
+      // Evitamos duplicar oposición al Nodo Norte (que equivale a Conjunción al Nodo Sur) y viceversa
+      if (isNode && def.key === "opposition") continue;
+      const orb = Math.abs(ang - def.exact);
+      if (orb <= 3.5) {
+        const isConj = def.key === "conjunction";
+        const prio = (isConj ? 95 : 78) + (p1.key === "chiron" || p2.key === "chiron" ? 2 : 0);
+        nodesAndChironAspects.push({
+          id: `nc_${p1.key}_${def.key}_${p2.key}`,
+          person1PointKey: p1.key,
+          person1PointEs: p1.es,
+          person1PointGlyph: p1.glyph,
+          person2PointKey: p2.key,
+          person2PointEs: p2.es,
+          person2PointGlyph: p2.glyph,
+          aspectKey: def.key,
+          aspectEs: def.es,
+          aspectGlyph: def.glyph,
+          exactAngle: def.exact,
+          orb: Number(orb.toFixed(2)),
+          nature: def.nature as "harmonious" | "tense" | "conjunction",
+          tier: "nodes_chiron",
+          priority: prio,
+        });
+      }
+    }
+  };
+
+  for (const a of personalPtsA) {
+    for (const tb of ncTargetsB) pushNodeChironMatches(a, tb);
+  }
+  for (const ta of ncTargetsA) {
+    for (const b of personalPtsB) pushNodeChironMatches(ta, b);
+  }
+  nodesAndChironAspects.sort((x, y) => y.priority - y.orb * 6 - (x.priority - x.orb * 6));
 
   const elements: ElementKey[] = ["fire", "earth", "air", "water"];
   const dominantElementA = getDominantElement(personA.elementTotals);
@@ -1352,19 +1617,21 @@ function computeInterChartSynastry(personA: RawChartData, personB: RawChartData)
     tense: interAspects.filter((a) => a.nature === "tense").length,
   };
 
-  // Superposición de planetas personales en las casas del otro
-  const overlayKeys = new Set(["sun", "moon", "venus", "mars", "jupiter", "saturn"]);
-  const houseOverlaysAInB: SynastryData["houseOverlaysAInB"] = [];
-  const houseOverlaysBInA: SynastryData["houseOverlaysBInA"] = [];
+  // Superposición completa de planetas de A en las Casas de B y de B en las Casas de A
+  const houseOverlaysAInB: SynastryHouseOverlayItem[] = [];
+  const houseOverlaysBInA: SynastryHouseOverlayItem[] = [];
 
   if (!personB.metadata.unknownTime && personB.houses.length === 12) {
     const cuspsB = personB.houses.map((h) => h.longitude);
     for (const p of personA.planets) {
-      if (!overlayKeys.has(p.key)) continue;
+      const h = findHouseForLongitude(p.longitude, cuspsB).house;
       houseOverlaysAInB.push({
         planetKey: p.key,
         planetEs: p.nameEs,
-        targetHouse: findHouseForLongitude(p.longitude, cuspsB).house,
+        planetGlyph: p.glyph,
+        signEs: p.signEs,
+        targetHouse: h,
+        category: houseOverlayCategory(h),
       });
     }
   }
@@ -1372,19 +1639,25 @@ function computeInterChartSynastry(personA: RawChartData, personB: RawChartData)
   if (!personA.metadata.unknownTime && personA.houses.length === 12) {
     const cuspsA = personA.houses.map((h) => h.longitude);
     for (const p of personB.planets) {
-      if (!overlayKeys.has(p.key)) continue;
+      const h = findHouseForLongitude(p.longitude, cuspsA).house;
       houseOverlaysBInA.push({
         planetKey: p.key,
         planetEs: p.nameEs,
-        targetHouse: findHouseForLongitude(p.longitude, cuspsA).house,
+        planetGlyph: p.glyph,
+        signEs: p.signEs,
+        targetHouse: h,
+        category: houseOverlayCategory(h),
       });
     }
   }
+
+  const compositeChart = computeCompositeMidpointChart(personA, personB);
 
   return {
     personA,
     personB,
     interAspects,
+    nodesAndChironAspects,
     dominantElementA,
     dominantElementB,
     missingElementsA,
@@ -1393,6 +1666,7 @@ function computeInterChartSynastry(personA: RawChartData, personB: RawChartData)
     harmonyCounts,
     houseOverlaysAInB,
     houseOverlaysBInA,
+    compositeChart,
   };
 }
 

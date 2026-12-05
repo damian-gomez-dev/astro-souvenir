@@ -1,0 +1,332 @@
+{
+  "source": {
+    "author": "Liz Greene · Stephen Arroyo · Howard Sasportas",
+    "title": "Carta Compuesta, Superposición de Casas, Nodos y Quirón en Sinastría"
+  },
+  "compositeIntro": "La Carta Compuesta se calcula con los puntos medios de ambas cartas natales y describe a la «tercera entidad» que nace cuando las dos personas están juntas, con un campo energético y una dinámica propios que no pertenecen a ninguno por separado. Muestra de qué está hecho el vínculo, cuál es su propósito compartido, qué clima emocional se respira en su interior y cómo se presenta la pareja ante el mundo.",
+  "compositeSunSigns": {
+    "aries": {
+      "title": "Sol Compuesto en Aries",
+      "summary": "La identidad de esta pareja se forja a través de la acción directa, la iniciativa compartida y el impulso de abrir caminos nuevos. El propósito central del vínculo consiste en mantenerse vivos mediante retos, proyectos dinámicos y una franqueza que evita el estancamiento. Necesitan espacio para afirmarse como individuos enérgicos sin convertir su empuje mutuo en una competencia constante.",
+      "keywords": ["iniciativa compartida", "vitalidad directa", "desafío y empuje"]
+    },
+    "taurus": {
+      "title": "Sol Compuesto en Tauro",
+      "summary": "El corazón de esta relación busca construir bases tangibles, estabilidad duradera y un disfrute sereno de los placeres concretos de la vida. Como entidad, el vínculo florece cuando materializa seguridad, confort cotidiano y constancia a través del tiempo y los sentidos. Su mayor aprendizaje consiste en cuidar esa solidez sin dejar que el apego a la costumbre vuelva rígida la convivencia.",
+      "keywords": ["estabilidad tangible", "sensualidad serena", "constancia práctica"]
+    },
+    "gemini": {
+      "title": "Sol Compuesto en Géminis",
+      "summary": "La esencia de esta pareja gira en torno al diálogo continuo, la curiosidad compartida y el intercambio ágil de ideas, viajes breves y descubrimientos. El propósito del vínculo es mantener despierta la mente de ambos mediante la conversación, el humor y la apertura a múltiples perspectivas. Se revitalizan cuando circulan libremente en lo intelectual y social, evitando caer en la dispersión o en evitar temas profundos.",
+      "keywords": ["diálogo vivo", "curiosidad mental", "movimiento y frescura"]
+    },
+    "cancer": {
+      "title": "Sol Compuesto en Cáncer",
+      "summary": "El propósito central de este vínculo consiste en crear un refugio emocional, sentido de pertenencia y una historia compartida que se sienta como hogar. La pareja adquiere su verdadera fuerza al nutrirse mutuamente, proteger su intimidad y honrar las raíces afectivas y familiares que construyen juntos. Su desafío es sostener esa cercanía cálida sin encerrarse en una defensividad que aísle a ambos del exterior.",
+      "keywords": ["refugio afectivo", "pertenencia y hogar", "cuidado mutuo"]
+    },
+    "leo": {
+      "title": "Sol Compuesto en Leo",
+      "summary": "Esta relación nace para brillar con calidez, creatividad compartida y una vitalidad generosa que celebra la alegría de vivir. Como pareja, su propósito se expresa cuando se admiran mutuamente, crean proyectos con sello propio y contagian entusiasmo y nobleza a su entorno. El vínculo se fortalece cuando el corazón abierto prevalece por encima del orgullo o de la necesidad de competir por el protagonismo.",
+      "keywords": ["creatividad radiante", "generosidad cálida", "orgullo compartido"]
+    },
+    "virgo": {
+      "title": "Sol Compuesto en Virgo",
+      "summary": "La identidad de esta pareja se sostiene en la cooperación práctica, la atención a los pequeños detalles y el deseo de construir un día a día ordenado, útil y saludable. El vínculo encuentra su mayor sentido cuando trabajan codo a codo en tareas concretas, se apoyan con hechos tangibles y perfeccionan juntos sus hábitos o proyectos. Su reto es cultivar la ternura y la aceptación humana para que la exigencia o la crítica minuciosa no enfríen el trato.",
+      "keywords": ["cooperación práctica", "cuidado cotidiano", "mejora constante"]
+    },
+    "libra": {
+      "title": "Sol Compuesto en Libra",
+      "summary": "El eje esencial de esta relación es el arte del encuentro equilibrado, la reciprocidad justa y la creación de un clima armónico y estético. Como pareja, su propósito se realiza al tomar decisiones en conjunto, escuchar ambos puntos de vista y proyectar una presencia amable y conciliadora hacia los demás. Les hace bien afrontar las diferencias con honestidad directa en lugar de postergarlas por sostener una paz aparente.",
+      "keywords": ["reciprocidad justa", "armonía estética", "acuerdo consciente"]
+    },
+    "scorpio": {
+      "title": "Sol Compuesto en Escorpio",
+      "summary": "Esta relación posee una naturaleza intensa, profunda y seria que rechaza lo superficial para explorar las verdades emocionales más hondas. Su propósito central implica atravesar transformaciones compartidas, cultivar una lealtad inquebrantable y regenerarse juntos frente a las crisis de la vida. Al elegir la honestidad emocional por sobre el control o el secretismo, el vínculo desarrolla una intimidad extraordinariamente resistente.",
+      "keywords": ["profundidad intensa", "transformación mutua", "lealtad visceral"]
+    },
+    "sagittarius": {
+      "title": "Sol Compuesto en Sagitario",
+      "summary": "La razón de ser de esta pareja está ligada a la expansión de horizontes, la aventura, el aprendizaje y la búsqueda de un sentido compartido para la vida. El vínculo se llena de vitalidad cuando exploran nuevas ideas, culturas, viajes o ideales filosóficos que alimentan su entusiasmo y optimismo. Necesitan preservar un margen saludable de libertad y sinceridad para que la rutina no apague su visión de futuro.",
+      "keywords": ["expansión vital", "horizontes compartidos", "entusiasmo libre"]
+    },
+    "capricorn": {
+      "title": "Sol Compuesto en Capricornio",
+      "summary": "Esta relación tiene un propósito serio, estructurado y orientado a construir logros duraderos que resistan el paso del tiempo. Como entidad, invita a ambos a asumir compromisos realistas, definir metas concretas y sostenerse con madurez, disciplina y respeto mutuo. El vínculo florece cuando equilibran el esfuerzo y la responsabilidad compartida con espacios genuinos de descanso y calidez afectiva.",
+      "keywords": ["estructura duradera", "madurez realista", "metas a largo plazo"]
+    },
+    "aquarius": {
+      "title": "Sol Compuesto en Acuario",
+      "summary": "La identidad de esta pareja se basa en la amistad genuina, la originalidad y la libertad de diseñar un vínculo a su propia medida, lejos de moldes convencionales. Su propósito central apunta a compartir ideales progresistas, estimularse mentalmente y participar en proyectos o comunidades con visión de futuro. Se fortalecen cuando honran tanto la independencia individual como el compromiso leal con la visión que los une.",
+      "keywords": ["amistad y libertad", "vínculo original", "ideales compartidos"]
+    },
+    "pisces": {
+      "title": "Sol Compuesto en Piscis",
+      "summary": "Esta pareja se orienta hacia una conexión sutil, empática e imaginativa donde la compasión, el arte o la búsqueda espiritual ocupan un lugar especial. Su propósito consiste en abrir el corazón con sensibilidad, sostenerse desde la ternura y trascender lo meramente práctico hacia una comprensión más amplia de la vida. Cuidar límites claros y acuerdos concretos les permite disfrutar de su magia compartida sin caer en confusiones ni evasiones.",
+      "keywords": ["empatía profunda", "inspiración sensible", "compasión compartida"]
+    }
+  },
+  "compositeSunHouses": {
+    "1": "El propósito de la pareja se proyecta de manera directa y visible hacia el entorno inmediato, irradiando una presencia con fuerte personalidad que suele llamar la atención y movilizar a quienes los rodean. Juntos actúan como un catalizador de energía y movimiento, afirmando con claridad quiénes son cuando están lado a lado.",
+    "2": "La vitalidad del vínculo se enfoca en construir seguridad material, administrar recursos compartidos y definir una escala de valores propia que dé sostén concreto a la relación. Crecen cuando transforman sus talentos en logros tangibles y cultivan el disfrute sereno de lo que edifican juntos.",
+    "3": "El propósito compartido se canaliza a través de la comunicación constante, el intercambio de ideas, el aprendizaje y la vida activa en el entorno cercano. La pareja brilla cuando conversa con fluidez, comparte intereses intelectuales y mantiene el vínculo en movimiento cotidiano.",
+    "4": "El corazón de la relación impulsa a echar raíces, crear un hogar propio y construir una base emocional segura e íntima. Más allá de la vivienda física, el vínculo invita a ambos a mirar hacia adentro y elaborar juntos su sentido de pertenencia y su historia familiar.",
+    "5": "La energía vital de la pareja florece en el romance, el juego, la expresión creativa y el placer compartido de disfrutar la vida con espontaneidad. Este emplazamiento favorece los proyectos artísticos, la calidez afectiva y, cuando está en sus planes, la vivencia alegre de la crianza o de creaciones en común.",
+    "6": "El propósito del vínculo se expresa en el aquí y ahora mediante la cooperación diaria, el trabajo compartido, el cuidado mutuo y la creación de un orden cotidiano saludable. Encuentran una satisfacción genuina al hacer algo útil juntos, ya sea en un oficio, en el servicio a otros o en el bienestar práctico de su rutina.",
+    "7": "La pareja cobra plena conciencia de su identidad a través del espejo de otras personas, las alianzas y el reconocimiento social de su unión. El vínculo se vitaliza cuando comparten vida social, colaboran con colegas o se ofrecen mutuamente un compromiso claro y equitativo.",
+    "8": "Se trata de una relación intensamente privada cuyo propósito consiste en explorar las profundidades emocionales, la intimidad transformadora y los recursos compartidos. El vínculo impulsa a ambos a atravesar cambios irrevocables y a ganar conciencia de fuerzas psicológicas más hondas que la superficie cotidiana.",
+    "9": "La vitalidad de la pareja se dirige hacia la expansión de horizontes mediante viajes, estudios, ideales compartidos y una filosofía de vida en común. Se mantienen encendidos cuando exploran el mundo con curiosidad, debaten grandes preguntas y renuevan su fe en un sentido más amplio.",
+    "10": "El vínculo posee una vocación visible en el mundo exterior y una motivación natural para concretar metas públicas, proyectos profesionales o un legado reconocido. Juntos suelen despertar ambición constructiva y una imagen de pareja efectiva que desea dejar una huella concreta en la sociedad.",
+    "11": "El propósito de la relación trasciende lo estrictamente doméstico para conectarse con amistades, grupos, causas sociales o ideales orientados al futuro. La pareja funciona mejor cuando conserva una sólida base de camaradería y aporta su visión o ejemplo a una comunidad más amplia.",
+    "12": "La energía central del vínculo se orienta hacia una intimidad reservada, el mundo interior, la sensibilidad empática y el servicio a un propósito que supera el mero interés individual. La relación invita a trabajar la compasión, la imaginación y los hilos invisibles de la psique, encontrando fuerza en momentos de retiro compartido."
+  },
+  "compositeMoonSigns": {
+    "aries": {
+      "summary": "El clima emocional de la pareja es directo, espontáneo y vivaz, con reacciones rápidas que prefieren despejar el aire de inmediato antes que guardar rencores silenciosos. En el día a día necesitan dinamismo, sinceridad franca y espacio para la iniciativa individual dentro del hogar.",
+      "keywords": ["espontaneidad afectiva", "reacción directa", "convivencia activa"]
+    },
+    "taurus": {
+      "summary": "La intimidad cotidiana se caracteriza por la calma, la calidez física y un fuerte deseo de comodidad, estabilidad y placeres sencillos compartidos en casa. Se sienten emocionalmente seguros cuando sostienen rutinas confiables, lealtad firme y un ambiente acogedor.",
+      "keywords": ["calma doméstica", "ternura física", "seguridad estable"]
+    },
+    "gemini": {
+      "summary": "El intercambio emocional pasa primero por la palabra, el ingenio y la necesidad de conversar sobre lo que sienten para comprenderse mejor. En la convivencia disfrutan de un ritmo variado, ligero y curioso, evitando que la rutina pesada apague la complicidad diaria.",
+      "keywords": ["complicidad verbal", "ritmo variado", "ligereza cotidiana"]
+    },
+    "cancer": {
+      "summary": "El ambiente interno de la pareja es profundamente tierno, protector y hogareño, con una sensibilidad muy receptiva a los estados de ánimo mutuos. Encuentran su mayor bienestar al cuidarse con devoción, construir tradiciones familiares y resguardar su espacio íntimo.",
+      "keywords": ["cuidado tierno", "hogar protector", "empatía íntima"]
+    },
+    "leo": {
+      "summary": "La vida afectiva del vínculo se expresa con calidez abierta, entusiasmo lúdico y gestos generosos que buscan hacer sentir especial al otro. En el trato diario necesitan afecto visible, reconocimiento mutuo y momentos de disfrute que mantengan encendido el corazón de la casa.",
+      "keywords": ["calidez expresiva", "afecto generoso", "alegría compartida"]
+    },
+    "virgo": {
+      "summary": "El cariño cotidiano se demuestra a través de gestos prácticos, atención a las pequeñas necesidades del otro y el cuidado del orden y bienestar en el hogar. Se sienten en paz cuando la vida diaria funciona con claridad y cooperación, cuidando de no volver rígida la ternura con excesivo análisis.",
+      "keywords": ["cuidado práctico", "atención al detalle", "orden cotidiano"]
+    },
+    "libra": {
+      "summary": "El clima íntimo busca serenidad, consideración mutua y un ambiente armonioso donde ambos se sientan escuchados y tratados con delicadeza. En lo cotidiano priorizan la convivencia amable y el diálogo equilibrado, procurando expresar los desacuerdos antes de que se acumule incomodidad.",
+      "keywords": ["trato considerado", "armonía en casa", "diálogo sereno"]
+    },
+    "scorpio": {
+      "summary": "Las emociones dentro de la pareja son intensas, reservadas y sumamente leales, creando una intimidad que exige autenticidad total. En el día a día perciben con agudeza lo no dicho y se fortalecen cuando confían lo suficiente como para mostrarse vulnerables sin temor.",
+      "keywords": ["intimidad profunda", "lealtad emocional", "intensidad privada"]
+    },
+    "sagittarius": {
+      "summary": "El ritmo emocional del vínculo es optimista, franco y expansivo, encontrando alivio en el buen humor, los paseos y los planes que renuevan el aire cotidiano. Para sentirse bien en casa necesitan libertad de movimiento, sinceridad abierta y proyectos que mantengan vivo el entusiasmo.",
+      "keywords": ["humor y franqueza", "clima expansivo", "libertad emocional"]
+    },
+    "capricorn": {
+      "summary": "La vida afectiva se apoya en la confiabilidad, la paciencia y el compromiso silencioso de estar presentes con hechos cuando realmente importa. Aunque el tono cotidiano puede resultar sobrio o reservado, con el tiempo construyen un refugio resistente basado en la lealtad y el respeto mutuo.",
+      "keywords": ["lealtad sobria", "sostén confiable", "compromiso firme"]
+    },
+    "aquarius": {
+      "summary": "El clima emocional combina cercanía amistosa con una clara necesidad de aire, independencia y respeto por los tiempos individuales. En la convivencia cotidiana fluyen mejor con acuerdos flexibles y poco convencionales, sin exigirse una fusión emocional constante.",
+      "keywords": ["espacio personal", "complicidad amistosa", "ritmo flexible"]
+    },
+    "pisces": {
+      "summary": "La atmósfera íntima es romántica, soñadora y muy empática, con fronteras emocionales permeables que permiten captar el sentir del otro casi sin palabras. En el hogar disfrutan de la calma, la música y el refugio compartido, beneficiándose de mantener también acuerdos claros con la realidad cotidiana.",
+      "keywords": ["atmósfera romántica", "empatía silenciosa", "sensibilidad permeable"]
+    }
+  },
+  "compositeAscSigns": {
+    "aries": "Hacia afuera, la pareja proyecta una energía directa, vital y emprendedora que suele percibirse de inmediato al entrar en un lugar. Los demás los sienten como un equipo dinámico, franco y listo para tomar la iniciativa sin rodeos.",
+    "taurus": "Ante el entorno, el vínculo transmite serenidad, solidez y una calidez sensual y confiable que invita al disfrute tranquilo. Quienes los rodean suelen percibirlos como una pareja estable, arraigada y de trato amable y constante.",
+    "gemini": "La pareja se presenta al mundo con una vibración ágil, conversadora y juvenil, siempre interesada en intercambiar ideas y novedades. Los demás suelen verlos como dos cómplices curiosos, sociables y muy entretenidos para compartir charlas y planes.",
+    "cancer": "El primer impacto del vínculo resulta acogedor, cercano y protector, irradiando un aire familiar que hace sentir bienvenidos a quienes los visitan. Al mismo tiempo, pueden mostrarse reservados con su intimidad hasta entrar en verdadera confianza.",
+    "leo": "Ante los demás, esta pareja despliega una presencia luminosa, cálida y magnética que difícilmente pasa inadvertida. Proyectan vitalidad, generosidad y un estilo propio que suele despertar simpatía, admiración y entusiasmo en su entorno.",
+    "virgo": "La pareja proyecta una imagen discreta, prolija y servicial, mostrando atención práctica y sentido común en su trato con el entorno. Los demás suelen valorarlos como personas confiables, observadoras y dispuestas a ofrecer ayuda concreta.",
+    "libra": "Hacia el mundo exterior, el vínculo irradia encanto, elegancia y una armonía visible que facilita las relaciones sociales. Otros suelen percibirlos como una pareja equilibrada, amable y muy atenta a la belleza y al buen trato.",
+    "scorpio": "La energía que rodea a esta pareja es magnética, intensa y reservada, despertando curiosidad sin revelar fácilmente lo que ocurre puertas adentro. Quienes los tratan perciben un lazo serio, profundo y muy protegido frente a miradas ajenas.",
+    "sagittarius": "Ante su entorno, la pareja transmite apertura, buen humor y un espíritu aventurero que contagia optimismo. Los demás suelen verlos como compañeros de viaje vitales, francos y siempre abiertos a nuevas experiencias e ideas.",
+    "capricorn": "El vínculo se presenta con seriedad, aplomo y una impresión inmediata de madurez y solidez ante la sociedad. Quienes los conocen suelen percibirlos como una pareja responsable, enfocada en sus metas y capaz de sostener compromisos firmes.",
+    "aquarius": "Hacia afuera, la pareja proyecta una impronta original, libre y poco convencional que no se guía por lo que esperan los demás. Otros suelen verlos primero como grandes amigos con intereses singulares, modernos e independientes.",
+    "pisces": "La energía que rodea al vínculo es suave, empática y algo enigmática, generando una atmósfera receptiva y comprensiva en su entorno. Quienes se acercan suelen sentir una pareja sensible, imaginativa y dispuesta a escuchar sin juzgar."
+  },
+  "compositeVenusElements": {
+    "fire": "El afecto en esta pareja se expresa con calidez entusiasta, espontaneidad y gestos románticos francos que mantienen viva la chispa del entusiasmo. Disfrutan compartiendo aventuras, juegos y momentos vibrantes donde el cariño se demuestra de manera abierta y apasionada.",
+    "earth": "La pareja expresa su amor a través de hechos concretos, contacto físico sensual y el cuidado paciente del bienestar cotidiano. Encuentran placer compartido en la estabilidad, la buena mesa, la naturaleza y los gestos tangibles que confirman su lealtad.",
+    "air": "El vínculo romántico se nutre del diálogo cómplice, la afinidad intelectual, el humor y la vida social compartida con ligereza y respeto. Expresan el cariño conversando, escuchándose con curiosidad y cuidando un clima de igualdad y frescura mental.",
+    "water": "El afecto fluye de manera tierna, profunda y altamente empática, priorizando la cercanía del corazón y el cuidado mutuo por sobre las apariencias. Disfrutan de una intimidad romántica y protectora donde la sensibilidad compartida fortalece el lazo día a día."
+  },
+  "compositeMarsElements": {
+    "fire": "La pareja canaliza el deseo y la iniciativa con empuje directo, pasión inmediata y mucho coraje para lanzarse a nuevos proyectos juntos. Cuando surgen conflictos tienden a estallar con franqueza y rapidez, resolviéndolos mejor si descargan energía en actividades compartidas sin herirse por impaciencia.",
+    "earth": "La acción conjunta y la sensualidad avanzan con ritmo firme, resistencia paciente y un claro enfoque en resultados concretos y duraderos. Frente a los desacuerdos prefieren soluciones prácticas y hechos palpables, cuidando de no aferrarse con terquedad a posturas rígidas.",
+    "air": "El deseo y la iniciativa conjunta se encienden a través del estímulo mental, la estrategia compartida y la coordinación ágil de proyectos en equipo. Ante los conflictos buscan debatir y razonar los puntos de vista, evitando que el exceso de discusión reemplace la acción o desconecte de lo sentido.",
+    "water": "La energía y la pasión de la pareja se mueven guiadas por el instinto, la emoción profunda y una fuerte voluntad protectora de lo que aman. Cuando aparecen tensiones suelen reaccionar de forma indirecta o defensiva, por lo que nombrar con honestidad lo que molesta despeja resentimientos y profundiza el deseo."
+  },
+  "houseOverlays": {
+    "1": {
+      "category": "angular",
+      "categoryLabel": "Casas Angulares",
+      "shortArea": "Identidad y presencia inmediata",
+      "overview": "Cuando los planetas de una persona caen en la Casa I de la otra, el impacto es inmediato, físico y muy visible en el encuentro cotidiano. Quien aporta los planetas estimula directamente la identidad, la vitalidad y la manera en que el dueño de la casa se muestra al mundo.",
+      "luminaryRole": "El Sol o la Luna aquí iluminan y vitalizan la presencia personal del otro, generando reconocimiento instantáneo, simpatía natural y la sensación de poder mostrarse con mayor confianza y autenticidad.",
+      "venusMarsRole": "Venus despierta encanto, agrado mutuo y atracción estética inmediata, mientras que Marte inyecta chispa física, iniciativa y un magnetismo directo que acelera el ritmo del encuentro.",
+      "saturnJupiterRole": "Júpiter alienta la confianza, el entusiasmo y las ganas de expandirse del dueño de la casa, mientras que Saturno aporta seriedad y anclaje realista pero puede hacerle sentir evaluado o contenido en su espontaneidad."
+    },
+    "2": {
+      "category": "complementary",
+      "categoryLabel": "Casas Complementarias",
+      "shortArea": "Recursos, valores y autovalía",
+      "overview": "Los planetas que caen en la Casa II de la pareja activan el terreno de la seguridad material, el disfrute sensorial, los talentos propios y la escala de valores. Esta superposición invita a revisar cómo administran los recursos y de qué manera el vínculo respalda o desafía la autovaloración.",
+      "luminaryRole": "El Sol o la Luna en esta casa enfocan la atención en la estabilidad práctica y el sostén afectivo tangible, motivando a construir seguridad concreta y a valorar los recursos del otro.",
+      "venusMarsRole": "Venus favorece el placer compartido, el gusto por el confort y la generosidad material, mientras que Marte impulsa a generar recursos y defender valores propios, pudiendo avivar roces si difieren en cómo gastar o ahorrar.",
+      "saturnJupiterRole": "Júpiter trae optimismo, apoyo práctico y una mirada abundante sobre el potencial del otro, mientras que Saturno pide orden financiero, prudencia y construir la autoestima y la estabilidad paso a paso."
+    },
+    "3": {
+      "category": "complementary",
+      "categoryLabel": "Casas Complementarias",
+      "shortArea": "Comunicación, mente y entorno",
+      "overview": "Cuando los planetas de uno ocupan la Casa III del otro, el vínculo se dinamiza mediante la conversación, la curiosidad intelectual y el intercambio cotidiano de ideas. Esta superposición favorece el aprendizaje mutuo, los paseos frecuentes y una mente más despierta al compartir la palabra.",
+      "luminaryRole": "El Sol o la Luna aquí estimulan el diálogo diario y la cercanía mental, haciendo que conversar sobre intereses comunes y sentimientos cotidianos resulte clave para sentirse comprendidos.",
+      "venusMarsRole": "Venus suaviza la comunicación con amabilidad, ingenio y afinidad de gustos, mientras que Marte aviva debates intensos, franqueza directa y un intercambio intelectual muy enérgico.",
+      "saturnJupiterRole": "Júpiter amplía la mirada con ideas estimulantes, lecturas y entusiasmo por aprender juntos, mientras que Saturno aporta rigor, seriedad y estructura al pensamiento, pidiendo evitar un tono excesivamente crítico al conversar."
+    },
+    "4": {
+      "category": "angular",
+      "categoryLabel": "Casas Angulares",
+      "shortArea": "Hogar, raíces y mundo interior",
+      "overview": "La presencia de planetas en la Casa IV de la pareja toca fibras muy profundas ligadas al hogar, la intimidad, la historia familiar y la necesidad de refugio. Suele despertar una sensación fuerte de familiaridad y el deseo de compartir techo o construir raíces emocionales duraderas.",
+      "luminaryRole": "El Sol o la Luna en este sector despiertan una cercanía afectiva muy cálida y hogareña, haciendo que el dueño de la casa sienta al otro como parte de su mundo íntimo y su familia elegida.",
+      "venusMarsRole": "Venus embellece la convivencia con ternura y calidez doméstica, mientras que Marte moviliza el espacio privado con gran energía e iniciativa, pidiendo cuidar la impaciencia para no alterar la paz del hogar.",
+      "saturnJupiterRole": "Júpiter aporta amplitud, calidez protectora y optimismo en la vida familiar, mientras que Saturno consolida un compromiso hogareño serio y duradero, aunque puede activar memorias de exigencia o reserva en la intimidad."
+    },
+    "5": {
+      "category": "intimate",
+      "categoryLabel": "Casas Vinculares e Íntimas",
+      "shortArea": "Romance, juego y creatividad",
+      "overview": "Cuando los planetas de una persona caen en la Casa V de la otra, se encienden la chispa romántica, el juego, el placer y la inspiración creativa. Es una superposición alegre y vital que invita a enamorarse, disfrutar del tiempo libre juntos y expresar el corazón con autenticidad.",
+      "luminaryRole": "El Sol o la Luna aquí iluminan el entusiasmo, la ternura lúdica y el orgullo mutuo, animando al dueño de la casa a crear, brillar y compartir momentos llenos de calidez.",
+      "venusMarsRole": "Venus multiplica el encanto, el cortejo y el disfrute romántico compartido, mientras que Marte despierta fuerte atracción pasional, audacia y una energía ardiente y juguetona en la intimidad.",
+      "saturnJupiterRole": "Júpiter potencia la alegría, la generosidad afectiva y la sensación de aventura amorosa, mientras que Saturno busca darle continuidad y compromiso serio al romance, pidiendo no enfriar la espontaneidad con cautela excesiva."
+    },
+    "6": {
+      "category": "routine",
+      "categoryLabel": "Casas de Rutina e Inconsciente",
+      "shortArea": "Rutinas, trabajo y cuidado diario",
+      "overview": "Los planetas en la Casa VI de la pareja ponen el acento en la vida cotidiana, la cooperación práctica, el trabajo compartido y el cuidado del cuerpo y los hábitos. Muestran cómo se organizan las tareas diarias y cuánto se apoyan mutuamente en los pequeños asuntos que sostienen la convivencia.",
+      "luminaryRole": "El Sol o la Luna aquí vuelven central el cuidado cotidiano y el apoyo útil, logrando que la cercanía crezca cuando se organizan juntos y se acompañan en sus responsabilidades diarias.",
+      "venusMarsRole": "Venus hace más grata la rutina mediante gestos considerados y armonía en las tareas compartidas, mientras que Marte aporta gran empuje para resolver pendientes juntos, cuidando de no discutir por el ritmo o el método de trabajo.",
+      "saturnJupiterRole": "Júpiter aligera las obligaciones diarias con buena disposición y mejoras prácticas en la salud o el oficio, mientras que Saturno fortalece la disciplina y el cumplimiento mutuo, pidiendo evitar que la exigencia vuelva pesada la convivencia."
+    },
+    "7": {
+      "category": "angular",
+      "categoryLabel": "Casas Angulares",
+      "shortArea": "Pareja, alianzas y espejo vincular",
+      "overview": "Esta es una de las superposiciones más significativas para el amor y las asociaciones: los planetas que caen en la Casa VII actúan como un potente imán vincular y espejo psicológico. Quien ubica planetas aquí suele encarnar cualidades que la otra persona busca, admira o necesita integrar a través del compromiso.",
+      "luminaryRole": "El Sol o la Luna en esta casa generan una fuerte sensación de complementariedad, cercanía y deseo de compartir la vida en pareja, vitalizando el vínculo con reconocimiento y empatía mutua.",
+      "venusMarsRole": "Venus aporta magnetismo romántico, dulzura y deseo natural de armonía en la pareja, mientras que Marte enciende una atracción intensa y directa que mantiene vivo el pulso pasional aunque puede provocar chispas de carácter.",
+      "saturnJupiterRole": "Júpiter brinda generosidad, optimismo y una alianza estimulante que ayuda a crecer juntos, mientras que Saturno actúa como un firme lazo de lealtad y compromiso serio, invitando a cuidar la flexibilidad frente al sentido del deber."
+    },
+    "8": {
+      "category": "intimate",
+      "categoryLabel": "Casas Vinculares e Íntimas",
+      "shortArea": "Intimidad profunda y transformación",
+      "overview": "Cuando los planetas de una persona caen en la Casa VIII de la otra, el encuentro se vuelve magnético, intenso y profundamente transformador. Se activan la entrega sexual y emocional, los recursos compartidos y las capas más privadas de la psique, sacando a la luz lo que suele permanecer oculto.",
+      "luminaryRole": "El Sol o la Luna en este sector iluminan zonas íntimas y vulnerables del otro, creando un apego hondo que invita a la honestidad emocional y a atravesar cambios internos significativos.",
+      "venusMarsRole": "Venus y Marte aquí intensifican notablemente la química erótica, el magnetismo y el deseo de fusión profunda, pidiendo conciencia para canalizar esa pasión sin caer en celos ni juegos de poder.",
+      "saturnJupiterRole": "Júpiter aporta confianza para abrirse emocionalmente y puede favorecer la gestión conjunta de bienes compartidos, mientras que Saturno pide lealtad, responsabilidad con los acuerdos profundos y paciencia frente a los temores a entregarse."
+    },
+    "9": {
+      "category": "complementary",
+      "categoryLabel": "Casas Complementarias",
+      "shortArea": "Horizontes, ideales y visión de vida",
+      "overview": "Los planetas situados en la Casa IX de la pareja abren la mente y expanden la visión del mundo a través de ideales, viajes, estudios y búsquedas de sentido compartidas. Quien aporta los planetas suele inspirar al dueño de la casa a mirar más allá de lo conocido y renovar su entusiasmo vital.",
+      "luminaryRole": "El Sol o la Luna aquí fomentan la admiración intelectual, el deseo de explorar juntos nuevos horizontes y una afinidad inspiradora en torno a creencias, aprendizajes o proyectos de viaje.",
+      "venusMarsRole": "Venus despierta disfrute por la cultura, los viajes placenteros y la sintonía estética o filosófica, mientras que Marte estimula debates apasionados y ganas de aventurarse juntos, cuidando de respetar opiniones distintas.",
+      "saturnJupiterRole": "Júpiter potencia enormemente la fe compartida, la aventura y el crecimiento educativo o espiritual, mientras que Saturno aporta seriedad ética y solidez a las convicciones, invitando a evitar posturas dogmáticas entre ambos."
+    },
+    "10": {
+      "category": "angular",
+      "categoryLabel": "Casas Angulares",
+      "shortArea": "Vocación, metas y proyección pública",
+      "overview": "Cuando los planetas de uno caen en la Casa X del otro, la relación adquiere relieve público e influye de manera directa en la vocación, las metas profesionales y la reputación. Esta superposición suele despertar admiración, apoyo a las ambiciones mutuas o aprendizajes importantes en torno a la autoridad.",
+      "luminaryRole": "El Sol o la Luna en este ángulo respaldan la visibilidad, la confianza vocacional y el reconocimiento del dueño de la casa, haciendo que la pareja se sienta un impulso real para alcanzar objetivos concretos.",
+      "venusMarsRole": "Venus aporta armonía social, respaldo amable y buena imagen conjunta ante el entorno, mientras que Marte empuja con determinación hacia logros profesionales y metas ambiciosas, pudiendo activar roces si compiten por el liderazgo.",
+      "saturnJupiterRole": "Júpiter abre puertas, alienta grandes metas y eleva la confianza en el propio camino profesional, mientras que Saturno consolida proyectos serios y duraderos pero exige cuidar el respeto mutuo para no percibir control o presión."
+    },
+    "11": {
+      "category": "complementary",
+      "categoryLabel": "Casas Complementarias",
+      "shortArea": "Amistad, grupos y proyectos futuros",
+      "overview": "Los planetas en la Casa XI de la pareja fortalecen la camaradería, el intercambio libre de ideas y la participación conjunta en círculos de amigos, grupos o causas afines. Es una superposición refrescante que orienta al vínculo hacia metas futuras y a una amistad sincera como base de la relación.",
+      "luminaryRole": "El Sol o la Luna aquí cultivan una complicidad amistosa y abierta, integrando al otro con naturalidad en la vida social y estimulando sueños y proyectos a futuro compartidos.",
+      "venusMarsRole": "Venus fomenta la simpatía en grupo, el disfrute social y una afectividad libre de posesividad, mientras que Marte moviliza iniciativas colectivas y entusiasmo por concretar planes originales en equipo.",
+      "saturnJupiterRole": "Júpiter expande la red de contactos, los ideales y el optimismo respecto al futuro en común, mientras que Saturno aporta constancia para volver reales los proyectos a largo plazo y pide seriedad en las promesas dentro del círculo compartido."
+    },
+    "12": {
+      "category": "routine",
+      "categoryLabel": "Casas de Rutina e Inconsciente",
+      "shortArea": "Inconsciente, empatía y mundo sutil",
+      "overview": "Cuando los planetas de una persona caen en la Casa XII de la otra, se activa una resonancia silenciosa, intuitiva y difícil de explicar solo con palabras. El vínculo toca capas inconscientes, memorias profundas y una sensibilidad compasiva que puede resultar sanadora si ambos cuidan la claridad y los límites.",
+      "luminaryRole": "El Sol o la Luna aquí iluminan aspectos ocultos o sensibles del mundo interior del otro, despertando una empatía casi telepática que pide honestidad para no proyectar fantasías ni guardar sentimientos en silencio.",
+      "venusMarsRole": "Venus teje una ternura romántica, discreta y compasiva muy inclinada al ensueño, mientras que Marte puede remover impulsos o tensiones reprimidas bajo la superficie, invitando a hablar abiertamente en lugar de acumular frustración.",
+      "saturnJupiterRole": "Júpiter actúa como un bálsamo protector que trae comprensión espiritual y alivio en momentos de retiro, mientras que Saturno saca a la luz miedos antiguos o límites inconscientes para elaborarlos con paciencia y realismo."
+    }
+  },
+  "nodesAndChiron": {
+    "northNode": {
+      "overview": "En sinastría, el Nodo Norte señala la dirección evolutiva hacia el futuro y aquellas experiencias nuevas que aún no se dominan pero que impulsan un crecimiento genuino. Cuando los planetas de una persona contactan el Nodo Norte de la otra, el encuentro aporta un estímulo desafiante que saca de la inercia y abre un horizonte de realización compartida.",
+      "conjunction": "La conjunción con el Nodo Norte del otro suele sentirse como un encuentro con marcado sentido de destino, donde quien aporta el planeta encarna o impulsa justo el rumbo hacia el cual su pareja necesita evolucionar. Aunque al principio puede generar cierto vértigo por invitar a terreno desconocido, resulta profundamente estimulante y ayuda a desplegar potenciales dormidos.",
+      "harmonious": "El trígono o sextil hacia el Nodo Norte del otro acompaña el camino de crecimiento de forma alentadora, fluida y constructiva. Sin forzar cambios bruscos, ambos sienten que el vínculo abre puertas, confirma su dirección de futuro y facilita dar pasos valiosos hacia adelante.",
+      "tense": "La cuadratura o la oposición al Nodo Norte generan una fricción creativa con el eje evolutivo de la pareja, obligando a revisar hábitos que frenan el avance. Este contacto puede provocar incomodidad o resistencias iniciales, pero actúa como un motor concreto para tomar decisiones conscientes y madurar juntos."
+    },
+    "southNode": {
+      "overview": "El Nodo Sur simboliza el bagaje acumulado, las reacciones automáticas y la zona de confort que resulta conocida y segura sin esfuerzo. En sinastría, sus contactos explican esa sensación instantánea de familiaridad profunda, aunque invitan a vigilar que la comodidad no detenga el crecimiento individual ni repita viejos patrones.",
+      "conjunction": "La conjunción con el Nodo Sur despierta un reconocimiento inmediato y magnético, como si ambos se conocieran desde hace mucho tiempo y entendieran de memoria sus códigos afectivos. Es un refugio cálido y cómodo al inicio, pero necesita aire fresco y metas nuevas para no quedar atrapado en inercias o dependencias del pasado.",
+      "harmonious": "El trígono o sextil con el Nodo Sur aporta una sintonía tranquila, natural y reconfortante que facilita apoyarse en talentos ya adquiridos y sentirse en terreno seguro. Esta base de confianza resulta muy valiosa cuando sirve como trampolín para avanzar juntos en lugar de limitarse a lo conocido.",
+      "tense": "La cuadratura o la oposición al Nodo Sur remueven la zona de confort y sacan a la superficie actitudes automáticas o defensas heredadas que ya cumplieron su ciclo. Aunque el roce puede despertar nostalgia o resistencia al cambio, impulsa a soltar inercias repetitivas para abrir paso a una dinámica más consciente."
+    },
+    "chiron": {
+      "overview": "Quirón en sinastría señala el punto donde el encuentro toca una vulnerabilidad profunda, viejas sensibilidades al rechazo o limitaciones humanas que no pueden borrarse de la historia personal. Cuando ese contacto se atraviesa con honestidad en vez de defensas, despierta una compasión realista que ayuda a soltar ideales imposibles y a amar de manera más humana y sanadora.",
+      "conjunction": "La conjunción con Quirón del otro toca de manera directa una fibra muy sensible, pudiendo reabrir viejas inseguridades o hacer sentir de inmediato que la otra persona comprende una herida que pocos ven. Si ambos evitan encerrarse en el miedo a ser lastimados y conversan con sinceridad, el contacto se vuelve un puente poderoso de empatía y reparación emocional.",
+      "harmonious": "El trígono o sextil con Quirón aporta una presencia comprensiva, paciente y respetuosa que acompaña las fragilidades del otro sin invadirlas ni juzgarlas. Favorece la aceptación serena de las imperfecciones humanas y crea un clima de confianza donde es más fácil sanar viejas desconfianzas.",
+      "tense": "La cuadratura o la oposición con Quirón activan susceptibilidad, temor al rechazo o reacciones defensivas cuando se rozan temas dolorosos del pasado. Más que buscar culpables, este aspecto pide tacto, escucha honesta y límites claros para transformar la hipersensibilidad en comprensión mutua."
+    },
+    "chironPlanetNuances": {
+      "sun": "Cuando el Sol toca al Quirón de la pareja, su presencia vital ilumina directamente esa herida sensible, pudiendo despertar tanto orgullo defensivo como un fuerte aliento para aceptar y valorar la propia identidad.",
+      "moon": "El contacto de la Luna con Quirón remueve memorias emocionales tempranas y necesidades de cuidado, invitando a ofrecer ternura sincera para calmar la desconfianza afectiva.",
+      "venus": "Venus sobre Quirón enlaza el amor y la autoestima con el temor a no ser suficiente o a ser rechazado, abriendo la posibilidad de sanar la forma de dar y recibir afecto mediante una aceptación realista.",
+      "mars": "Marte activando a Quirón toca la sensibilidad en torno al deseo, la iniciativa o la autoafirmación, pidiendo canalizar la franqueza con cuidado para no herir ni despertar reacciones a la defensiva.",
+      "mercury": "Mercurio en contacto con Quirón vuelve muy significativas las palabras y la escucha, ofreciendo la oportunidad de poner en diálogo dolores silenciados siempre que se evite el tono hiriente o excesivamente crítico.",
+      "ac": "El Ascendente tocando a Quirón hace que la sola presencia y manera de encarar la vida del otro reflejen esa vulnerabilidad central, despertando una conciencia inmediata de aquello que pide comprensión y aceptación.",
+      "mc": "El Medio Cielo en contacto con Quirón conecta la sensibilidad herida con las metas, la vocación o la imagen ante el mundo, impulsando a transformar una vieja limitación en experiencia valiosa y sabiduría práctica."
+    }
+  },
+  "goldenRule": {
+    "sparkOnlySoft": "Esta sinastría fluye con gran comodidad, acuerdo espontáneo y un trato naturalmente amable, lo que hace muy grata la convivencia inicial. Sin embargo, al contar con poca fricción dinámica, conviene cultivar proyectos compartidos, desafíos nuevos e iniciativa consciente para evitar la apatía o que los golpes externos tomen desprevenida a la pareja.",
+    "sparkBalanced": "La comparación muestra una combinación especialmente rica: cuenta con suficiente magnetismo y tensión creativa para mantener vivo el interés, junto con apoyos armónicos que amortiguan los roces cotidianos. Esta mezcla brinda dinamismo, atracción y resiliencia para atravesar cambios sin perder la calidez ni el entendimiento mutuo.",
+    "sparkHighTension": "El intercambio entre ambas cartas posee una gran carga pasional, catalítica e imposible de ignorar, con retos que empujan a ambos a salir de viejas rutinas y crecer. Al haber pocos amortiguadores suaves, el diálogo honesto, la empatía cotidiana y la capacidad de sostener las diferencias sin entrar en luchas de poder resultan esenciales para convertir la fricción en evolución.",
+    "saturnAbsent": "La ausencia de contactos estrechos de Saturno hacia los planetas personales o ángulos del otro otorga al vínculo una sensación más ligera, espontánea y libre de presiones o rigidez. A cambio, la permanencia y la estructura a largo plazo no vienen dadas por inercia: requerirán acuerdos claros y una decisión consciente de sostener el compromiso cuando lleguen los desafíos.",
+    "saturnBalanced": "Los contactos armónicos o equilibrados de Saturno funcionan como el pegamento silencioso que da continuidad, lealtad y solidez práctica a la relación a lo largo del tiempo. Ayudan a enfrentar dificultades concretas con madurez y responsabilidad compartida, construyendo una base confiable paso a paso.",
+    "saturnHeavyTense": "La fuerte presencia de contactos tensos de Saturno teje un lazo intenso, serio y difícil de soltar, marcado por lecciones importantes de compromiso, límites y realismo. Pide cuidar conscientemente la calidez afectiva y el reconocimiento mutuo para no quedar atrapados en la frialdad, la autocrítica o el peso excesivo de las obligaciones."
+  },
+  "repeatedPatternThemes": {
+    "freedom_uranus": {
+      "title": "Eje Central: Libertad, Espacio y Renovación",
+      "summary": "La repetición de contactos uranianos señala una pareja que necesita aire, autenticidad y margen para la independencia individual, resistiéndose a los moldes rígidos o a la posesividad. El vínculo se mantiene vivo y leal cuando ambos comparten ideales, amistades o proyectos creativos que canalicen su impulso renovador sin exigir una fusión constante."
+    },
+    "commitment_saturn": {
+      "title": "Eje Central: Compromiso, Estructura y Estabilidad",
+      "summary": "El peso reiterado de Saturno sitúa la construcción de bases sólidas, la lealtad y la responsabilidad compartida en el centro de esta historia. Lejos de prometer un romance idealizado sin esfuerzo, invita a aceptar los límites humanos y edificar seguridad real mediante hechos constantes, paciencia y respeto mutuo."
+    },
+    "intensity_pluto": {
+      "title": "Eje Central: Intensidad, Intimidad y Transformación",
+      "summary": "Cuando los contactos plutonianos se repiten, el vínculo se vive con enorme profundidad emocional, magnetismo y una lealtad que no se conforma con lo superficial. Reconocer con honestidad el miedo a la vulnerabilidad evita caer en celos o luchas de control y permite que cada crisis fortalezca y regenere la confianza."
+    },
+    "idealism_neptune": {
+      "title": "Eje Central: Romanticismo, Empatía e Idealización",
+      "summary": "La recurrencia neptuniana envuelve la relación en un halo de romanticismo, intuición y profunda compasión, despertando el anhelo de una unión plena y sensible. El desafío central consiste en cuidar acuerdos claros con la realidad cotidiana y canalizar esa inspiración mediante el arte, la espiritualidad o la empatía sin pedirle perfección absoluta al otro."
+    },
+    "passion_venus_mars": {
+      "title": "Eje Central: Magnetismo, Romance y Polaridad Erótica",
+      "summary": "La repetición de contactos entre Venus y Marte convierte el atractivo físico, el cortejo y la polaridad erótica en un motor protagónico del vínculo. Para que esa chispa intensa perdure con el tiempo, resulta clave equilibrar el deseo y la iniciativa con gestos cotidianos de ternura, escucha y disfrute compartido."
+    },
+    "home_moon": {
+      "title": "Eje Central: Hogar, Cuidado y Convivencia Cotidiana",
+      "summary": "El protagonismo reiterado de la Luna coloca la seguridad emocional, los hábitos compartidos y la construcción de un refugio íntimo en el corazón de la relación. El bienestar de la pareja depende de atender las necesidades afectivas diarias con sensibilidad, creando una atmósfera hogareña donde ambos puedan bajar la guardia y sentirse contenidos."
+    }
+  }
+}

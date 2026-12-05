@@ -558,7 +558,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
           <Text style={styles.ctaDesc}>
             {isCompositeSR
               ? "Explora el clima anual compartido, los aspectos entre sus revoluciones solares y el puente con cada carta natal."
-              : "Explora la afinidad elemental, los aspectos clave entre ambas cartas y la dinámica vincular entre ustedes."}
+              : "Explora la Carta Compuesta (qué entidad nace juntos), los aspectos cruzados jerarquizados, la superposición de casas y los Nodos Lunares con Quirón."}
           </Text>
           <TouchableOpacity style={styles.ctaBtn} onPress={() => onRequestAnalysis(undefined, "signs")} activeOpacity={0.86}>
             <Text style={styles.ctaBtnTxt}>

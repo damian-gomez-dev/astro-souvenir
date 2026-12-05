@@ -180,8 +180,14 @@ export const NatalWheelSvg: React.FC<Props> = ({
       const lonB: Record<string, number> = {};
       for (const p of syn.personA.planets) lonA[p.key] = p.longitude;
       for (const p of syn.personB.planets) lonB[p.key] = p.longitude;
-      if (syn.personA.houses.length === 12) lonA.ac = syn.personA.houses[0].longitude;
-      if (syn.personB.houses.length === 12) lonB.ac = syn.personB.houses[0].longitude;
+      if (syn.personA.houses.length === 12) {
+        lonA.ac = syn.personA.houses[0].longitude;
+        lonA.mc = syn.personA.houses[9].longitude;
+      }
+      if (syn.personB.houses.length === 12) {
+        lonB.ac = syn.personB.houses[0].longitude;
+        lonB.mc = syn.personB.houses[9].longitude;
+      }
 
       return syn.interAspects
         .slice(0, 40)

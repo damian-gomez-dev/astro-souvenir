@@ -441,21 +441,57 @@ export interface SynastryAspectItem {
   exactAngle: number;
   orb: number;
   nature: "harmonious" | "tense" | "conjunction";
+  tier: "luminaries_angles" | "venus_mars" | "saturn_jupiter" | "transpersonal" | "mercury" | "nodes_chiron";
   priority: number;
+}
+
+export interface SynastryHouseOverlayItem {
+  planetKey: string;
+  planetEs: string;
+  planetGlyph: string;
+  signEs: string;
+  targetHouse: number;
+  category: "angular" | "intimate" | "routine" | "complementary";
+}
+
+export interface CompositeMidpointPlanet {
+  key: string;
+  nameEs: string;
+  glyph: string;
+  longitude: number;
+  signKey: string;
+  signEs: string;
+  signGlyph: string;
+  element: ElementKey;
+  degree: number;
+  minute: number;
+  formatted: string;
+  house: number | null;
+}
+
+export interface CompositeMidpointChart {
+  planets: CompositeMidpointPlanet[];
+  ascendant: { longitude: number; signKey: string; signEs: string; signGlyph: string; formatted: string } | null;
+  midheaven: { longitude: number; signKey: string; signEs: string; signGlyph: string; formatted: string } | null;
+  aspects: AspectItem[];
+  elementTotals: Record<ElementKey, number>;
+  dominantElement: ElementKey;
 }
 
 export interface SynastryData {
   personA: RawChartData;
   personB: RawChartData;
   interAspects: SynastryAspectItem[];
+  nodesAndChironAspects: SynastryAspectItem[];
   dominantElementA: ElementKey;
   dominantElementB: ElementKey;
   missingElementsA: ElementKey[];
   missingElementsB: ElementKey[];
   complementaryElements: { element: ElementKey; lacksPersonName: string; providesPersonName: string }[];
   harmonyCounts: { conjunction: number; harmonious: number; tense: number };
-  houseOverlaysAInB: { planetKey: string; planetEs: string; targetHouse: number }[];
-  houseOverlaysBInA: { planetKey: string; planetEs: string; targetHouse: number }[];
+  houseOverlaysAInB: SynastryHouseOverlayItem[];
+  houseOverlaysBInA: SynastryHouseOverlayItem[];
+  compositeChart: CompositeMidpointChart;
 }
 
 export interface SynastryAnalysisData {
@@ -463,7 +499,8 @@ export interface SynastryAnalysisData {
   personBName: string;
   affinityCards: SolarReturnCard[];
   aspectCards: SolarReturnCard[];
-  stylesAndDynamicsCards: SolarReturnCard[];
+  housesCards: SolarReturnCard[];
+  nodesAndChironCards: SolarReturnCard[];
 }
 
 export interface TransitAspectItem {
