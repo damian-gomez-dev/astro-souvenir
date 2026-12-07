@@ -13,6 +13,7 @@ import {
   buildOfflineTransitsAnalysis,
 } from "../src/core/interpreter";
 import { buildAstrodienstSvg } from "../src/core/exportAstrodienstSvg";
+import { OFFLINE_CITIES, searchOfflineCities } from "../src/core/locations";
 import { BirthProfileInput } from "../src/types/astrology";
 
 function assertEq<T>(actual: T, expected: T, msg = ""): void {
@@ -262,6 +263,22 @@ assertTrue(svgSr2026.includes("00°26'") && svgSr2026.includes("04°10'"), "SR 2
 const svgNoTime = buildAstrodienstSvg(rawNoTime);
 assertTrue(svgNoTime.includes("Sin hora"), "Chart SVG handles unknownTime gracefully");
 
+// 13. Validar catálogo ampliado de ciudades offline (foco Santa Fe, Buenos Aires, San Luis + global)
+assertTrue(OFFLINE_CITIES.length >= 250, `Expected >=250 offline cities, got ${OFFLINE_CITIES.length}`);
+const sfSearch = searchOfflineCities("Santa Fe", 10);
+assertEq(sfSearch[0].id, "ar-sf-capital", "Searching 'Santa Fe' must rank Ciudad de Santa Fe first");
+assertEq(searchOfflineCities("Ciudad de Santa Fe", 5)[0].id, "ar-sf-capital", "Ciudad de Santa Fe exact lookup");
+assertEq(searchOfflineCities("merlo san luis", 5)[0].id, "ar-sl-merlo", "Multi-token disambiguation: Merlo San Luis");
+assertEq(searchOfflineCities("merlo buenos aires", 5)[0].id, "ar-ba-merlo", "Multi-token disambiguation: Merlo Buenos Aires");
+assertEq(searchOfflineCities("san justo santa fe", 5)[0].id, "ar-sf-sanjusto", "Multi-token disambiguation: San Justo Santa Fe");
+assertEq(searchOfflineCities("San Luis", 10)[0].timezone, "America/Argentina/San_Luis", "San Luis uses historical San_Luis IANA tz");
+const sfCount = OFFLINE_CITIES.filter((c) => c.region === "Santa Fe").length;
+const baCount = OFFLINE_CITIES.filter((c) => c.region === "Buenos Aires" || c.region === "CABA").length;
+const slCount = OFFLINE_CITIES.filter((c) => c.region === "San Luis").length;
+assertTrue(sfCount >= 35, `Expected >=35 Santa Fe localities, got ${sfCount}`);
+assertTrue(baCount >= 75, `Expected >=75 Buenos Aires localities, got ${baCount}`);
+assertTrue(slCount >= 18, `Expected >=18 San Luis localities, got ${slCount}`);
+
 console.log(
-  `ALL 12 TESTS PASSED! Aika relevance: ${anaAika.relevanceStats.matchedCount} matched / ${anaAika.relevanceStats.filteredOutCount} filtered. Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG size: ${Math.round(svgAika.length / 1024)} KB.`
+  `ALL 13 TESTS PASSED! Cities: ${OFFLINE_CITIES.length} (Santa Fe: ${sfCount}, Buenos Aires: ${baCount}, San Luis: ${slCount}). Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG size: ${Math.round(svgAika.length / 1024)} KB.`
 );

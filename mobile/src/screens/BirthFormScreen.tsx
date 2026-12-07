@@ -114,8 +114,8 @@ export const BirthFormScreen: React.FC<Props> = ({
     }
   }, [savedProfiles, editingId, synAId, synBId]);
 
-  const cityResults = useMemo(() => searchOfflineCities(cityQuery, 6), [cityQuery]);
-  const srCityResults = useMemo(() => searchOfflineCities(srCityQuery, 6), [srCityQuery]);
+  const cityResults = useMemo(() => searchOfflineCities(cityQuery, 10), [cityQuery]);
+  const srCityResults = useMemo(() => searchOfflineCities(srCityQuery, 10), [srCityQuery]);
   const activeSaved =
     savedProfiles.find((p) => p.id === (editingId || initialInput?.id)) ||
     savedProfiles.find((p) => p.isFavorite) ||

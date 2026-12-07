@@ -1684,7 +1684,7 @@
 
     input.addEventListener("input", () => {
       state.cityConfirmed = false;
-      const results = searchOfflineCities(input.value.trim(), 6);
+      const results = searchOfflineCities(input.value.trim(), 10);
       if (!results.length) {
         dropdown.classList.remove("open");
         return;
@@ -1729,7 +1729,7 @@
           srDropdown.classList.remove("open");
           return;
         }
-        const results = searchOfflineCities(q, 6);
+        const results = searchOfflineCities(q, 10);
         if (!results.length) {
           srDropdown.classList.remove("open");
           return;
