@@ -8674,7 +8674,7 @@ exports.askAstroAi = askAstroAi;
  * Ejemplo: "https://astro-souvenir-ai.tu-subdominio.workers.dev"
  * Déjalo vacío mientras no lo despliegues: el chat permite pegarlo y probarlo desde la UI.
  */
-exports.DEFAULT_AI_WORKER_URL = "";
+exports.DEFAULT_AI_WORKER_URL = "https://astro-souvenir-ai.lugner-tod.workers.dev";
 function summarizeSingleChart(raw, labelPrefix) {
     const m = raw.metadata;
     const lines = [];

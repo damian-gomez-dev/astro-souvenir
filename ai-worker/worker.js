@@ -4,11 +4,11 @@
  * Variables/Secrets en Cloudflare Dashboard (Settings -> Variables and Secrets):
  * - GEMINI_API_KEY (Secret, obligatorio): tu clave gratuita de https://aistudio.google.com/apikey
  * - ALLOWED_ORIGIN (Text, opcional): ej. "https://tuusuario.github.io" (si se omite, permite "*")
- * - GEMINI_MODEL   (Text, opcional): por defecto "gemini-2.5-flash"
+ * - GEMINI_MODEL   (Text, opcional): por defecto "gemini-3.8-flash"
  */
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
-const FALLBACK_MODEL = "gemini-2.0-flash";
+const DEFAULT_MODEL = "gemini-3.8-flash";
+const FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-flash-latest"];
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutos
 const MAX_REQ_PER_WINDOW = 20;
 const MAX_BODY_CHARS = 38000;
@@ -205,20 +205,24 @@ export default {
     });
 
     const primaryModel = (env.GEMINI_MODEL || DEFAULT_MODEL).trim();
+    const candidates = [primaryModel, ...FALLBACK_MODELS.filter((m) => m !== primaryModel)];
     try {
-      let res = await callGemini(env.GEMINI_API_KEY, primaryModel, contents);
-      if ((res.status === 404 || res.status === 503) && primaryModel !== FALLBACK_MODEL) {
-        res = await callGemini(env.GEMINI_API_KEY, FALLBACK_MODEL, contents);
+      let res = null;
+      let data = {};
+      for (const modelName of candidates) {
+        res = await callGemini(env.GEMINI_API_KEY, modelName, contents);
+        data = await res.json().catch(() => ({}));
+        if (res.ok) break;
+        if (res.status !== 404 && res.status !== 503) break;
       }
-
-      const data = await res.json();
-      if (!res.ok) {
+      if (!res || !res.ok) {
+        const statusCode = res ? res.status : 502;
         const msg =
-          res.status === 429
+          statusCode === 429
             ? "La cuota gratuita de Gemini está temporalmente saturada. Probá de nuevo en 1 minuto."
             : data?.error?.message || "No se pudo obtener respuesta de Gemini.";
         return new Response(JSON.stringify({ error: msg }), {
-          status: res.status === 429 ? 429 : 502,
+          status: statusCode === 429 ? 429 : 502,
           headers: { ...cors, "Content-Type": "application/json; charset=utf-8" },
         });
       }

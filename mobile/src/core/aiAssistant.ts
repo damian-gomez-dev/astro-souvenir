@@ -5,7 +5,7 @@ import { ChartAnalysisData, RawChartData } from "../types/astrology";
  * Ejemplo: "https://astro-souvenir-ai.tu-subdominio.workers.dev"
  * Déjalo vacío mientras no lo despliegues: el chat permite pegarlo y probarlo desde la UI.
  */
-export const DEFAULT_AI_WORKER_URL = "";
+export const DEFAULT_AI_WORKER_URL = "https://astro-souvenir-ai.lugner-tod.workers.dev";
 
 export interface AiChatMessage {
   role: "user" | "assistant";

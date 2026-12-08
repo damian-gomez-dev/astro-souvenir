@@ -50,6 +50,8 @@ import { BirthProfileInput, ChartTypeKey, SavedBirthProfile, SolarReturnOptions 
 
 type MainTab = "form" | "raw" | "analysis";
 
+const AI_CHAT_ENABLED = false; // Activar a true cuando quieras mostrar el botón de Consultar IA
+
 const CHART_TYPE_LABELS: Record<ChartTypeKey, string> = {
   natal: "Carta natal",
   solar_return: "Revolución Solar",
@@ -145,11 +147,19 @@ export default function App() {
 
   const lecturaGlowBg = lecturaGlowAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: ["rgba(223, 190, 125, 0.06)", "rgba(223, 190, 125, 0.28)"],
+    outputRange: ["rgba(223, 190, 125, 0.12)", "rgba(252, 235, 184, 0.42)"],
   });
   const lecturaGlowBorder = lecturaGlowAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: ["rgba(223, 190, 125, 0.25)", "rgba(246, 229, 191, 0.92)"],
+    outputRange: ["rgba(223, 190, 125, 0.38)", "#FFF2C9"],
+  });
+  const lecturaGlowScale = lecturaGlowAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 1.04],
+  });
+  const lecturaBarOpacity = lecturaGlowAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.35, 1],
   });
 
   const rawChart = useMemo(() => {
@@ -282,13 +292,13 @@ export default function App() {
         </View>
 
         <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
-          {rawChart && (
+          {AI_CHAT_ENABLED && rawChart && (
             <TouchableOpacity
               style={styles.aiTopBtn}
               activeOpacity={0.82}
               onPress={() => setAiChatVisible(true)}
             >
-              <Text style={styles.aiTopBtnTxt}>✦ IA</Text>
+              <Text style={styles.aiTopBtnTxt}>✦ Consultar IA</Text>
             </TouchableOpacity>
           )}
           {favoriteProfile && (
@@ -397,9 +407,15 @@ export default function App() {
               style={[
                 StyleSheet.absoluteFill,
                 styles.tabPulseAura,
-                { backgroundColor: lecturaGlowBg, borderColor: lecturaGlowBorder },
+                {
+                  backgroundColor: lecturaGlowBg,
+                  borderColor: lecturaGlowBorder,
+                  transform: [{ scale: lecturaGlowScale }],
+                },
               ]}
-            />
+            >
+              <Animated.View style={[styles.tabPulseTopBar, { opacity: lecturaBarOpacity }]} />
+            </Animated.View>
           )}
           {activeTab === "analysis" && <View style={styles.tabIndicator} />}
           <IconGrimoireTab
@@ -520,18 +536,19 @@ const styles = StyleSheet.create({
     letterSpacing: 2.6,
   },
   aiTopBtn: {
-    backgroundColor: COLORS.goldSoft,
+    backgroundColor: "#24164A",
     borderWidth: 1,
-    borderColor: COLORS.borderGold,
-    borderRadius: RADIUS.xs,
-    paddingHorizontal: 9,
-    paddingVertical: 5,
+    borderColor: "rgba(223,190,125,0.68)",
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
   },
   aiTopBtnTxt: {
-    color: COLORS.goldBright,
+    color: "#F7E5B8",
     fontFamily: FONTS.display,
     fontSize: 11,
     fontWeight: "700",
+    letterSpacing: 0.4,
   },
   brandSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 10.5 },
   presetBtn: {
@@ -571,8 +588,15 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   tabPulseAura: {
-    borderRadius: RADIUS.xs,
-    borderWidth: 1.2,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    alignItems: "center",
+  },
+  tabPulseTopBar: {
+    width: "56%",
+    height: 2.5,
+    borderRadius: 2,
+    backgroundColor: "#FFF2C9",
   },
   tabBtnActive: { backgroundColor: COLORS.goldSoft },
   tabBtnLocked: { opacity: 0.38 },

@@ -345,8 +345,8 @@ export const BirthFormScreen: React.FC<Props> = ({
           <Text style={styles.kicker}>CARTAS GUARDADAS</Text>
           <View style={styles.savedHeaderActions}>
             {onOpenTutorial && (
-              <TouchableOpacity onPress={() => onOpenTutorial("app")} style={styles.tutorialMiniBtn}>
-                <Text style={styles.tutorialMiniBtnTxt}>Tutorial</Text>
+              <TouchableOpacity onPress={() => onOpenTutorial("app")} style={styles.tutorialMiniBtn} activeOpacity={0.82}>
+                <Text style={styles.tutorialMiniBtnTxt}>✦ Tutorial</Text>
               </TouchableOpacity>
             )}
             <TouchableOpacity onPress={openNewProfileModal} style={styles.newPersonBtn}>
@@ -1015,19 +1015,19 @@ const styles = StyleSheet.create({
   savedHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 },
   kicker: { color: COLORS.goldAntique, fontFamily: FONTS.display, fontSize: 10.5, letterSpacing: 2 },
   newPersonBtn: {
-    paddingHorizontal: 13,
-    paddingVertical: 6,
-    borderRadius: RADIUS.xs,
-    backgroundColor: COLORS.goldAccent,
-    borderWidth: 1,
-    borderColor: COLORS.goldBright,
-    elevation: 4,
-    shadowColor: COLORS.goldBright,
-    shadowOpacity: 0.38,
-    shadowRadius: 8,
+    paddingHorizontal: 15,
+    paddingVertical: 7.5,
+    borderRadius: 6,
+    backgroundColor: "#E7C271",
+    borderWidth: 1.5,
+    borderColor: "#FFF2CC",
+    elevation: 6,
+    shadowColor: "#FCEBB8",
+    shadowOpacity: 0.55,
+    shadowRadius: 12,
     shadowOffset: { width: 0, height: 2 },
   },
-  newPersonBtnTxt: { color: COLORS.bgVoid, fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700", letterSpacing: 0.4 },
+  newPersonBtnTxt: { color: "#120B24", fontFamily: FONTS.display, fontSize: 12, fontWeight: "700", letterSpacing: 0.5 },
   dropdownCard: { overflow: "hidden" },
   dropdownTrigger: {
     flexDirection: "row",
@@ -1400,11 +1400,11 @@ const styles = StyleSheet.create({
   savedHeaderActions: { flexDirection: "row", alignItems: "center", gap: 7 },
   tutorialMiniBtn: {
     borderWidth: 1,
-    borderColor: COLORS.borderSubtle,
-    backgroundColor: COLORS.bgElevated,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: RADIUS.xs,
+    borderColor: "rgba(223,190,125,0.42)",
+    backgroundColor: "#1F163C",
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 6,
   },
-  tutorialMiniBtnTxt: { color: COLORS.textSecondary, fontFamily: FONTS.display, fontSize: 10.5, fontWeight: "700" },
+  tutorialMiniBtnTxt: { color: "#EBD8B2", fontFamily: FONTS.display, fontSize: 11, fontWeight: "700", letterSpacing: 0.4 },
 });
