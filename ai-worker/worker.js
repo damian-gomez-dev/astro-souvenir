@@ -4,11 +4,17 @@
  * Variables/Secrets en Cloudflare Dashboard (Settings -> Variables and Secrets):
  * - GEMINI_API_KEY (Secret, obligatorio): tu clave gratuita de https://aistudio.google.com/apikey
  * - ALLOWED_ORIGIN (Text, opcional): ej. "https://tuusuario.github.io" (si se omite, permite "*")
- * - GEMINI_MODEL   (Text, opcional): por defecto "gemini-3.8-flash"
+ * - GEMINI_MODEL   (Text, opcional): por defecto "gemini-2.5-flash" (con respaldo automático)
  */
 
-const DEFAULT_MODEL = "gemini-3.8-flash";
-const FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-flash-latest"];
+const DEFAULT_MODEL = "gemini-2.5-flash";
+const FALLBACK_MODELS = [
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-flash-latest",
+  "gemini-3.8-flash",
+];
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutos
 const MAX_REQ_PER_WINDOW = 20;
 const MAX_BODY_CHARS = 38000;
@@ -209,17 +215,20 @@ export default {
     try {
       let res = null;
       let data = {};
+      let usedModel = primaryModel;
       for (const modelName of candidates) {
+        usedModel = modelName;
         res = await callGemini(env.GEMINI_API_KEY, modelName, contents);
         data = await res.json().catch(() => ({}));
         if (res.ok) break;
-        if (res.status !== 404 && res.status !== 503) break;
+        // Si el modelo está saturado, no disponible o con error temporal, probar el siguiente modelo gratuito
+        if (![404, 429, 500, 503].includes(res.status)) break;
       }
       if (!res || !res.ok) {
         const statusCode = res ? res.status : 502;
         const msg =
-          statusCode === 429
-            ? "La cuota gratuita de Gemini está temporalmente saturada. Probá de nuevo en 1 minuto."
+          statusCode === 429 || statusCode === 503
+            ? "Los modelos gratuitos de Gemini están con alta demanda en este instante. Probá de nuevo en unos segundos."
             : data?.error?.message || "No se pudo obtener respuesta de Gemini.";
         return new Response(JSON.stringify({ error: msg }), {
           status: statusCode === 429 ? 429 : 502,
@@ -236,6 +245,7 @@ export default {
       return new Response(
         JSON.stringify({
           answer,
+          model: usedModel,
           remaining: rl.remaining,
         }),
         { status: 200, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } }

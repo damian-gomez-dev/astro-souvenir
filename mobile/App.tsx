@@ -50,7 +50,7 @@ import { BirthProfileInput, ChartTypeKey, SavedBirthProfile, SolarReturnOptions 
 
 type MainTab = "form" | "raw" | "analysis";
 
-const AI_CHAT_ENABLED = false; // Activar a true cuando quieras mostrar el botón de Consultar IA
+const AI_CHAT_ENABLED = true; // Asistente IA activo con Cloudflare Worker + Gemini Free Tier
 
 const CHART_TYPE_LABELS: Record<ChartTypeKey, string> = {
   natal: "Carta natal",
