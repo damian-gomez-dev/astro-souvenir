@@ -82,24 +82,70 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
   const line2 = meta.unknownTime ? meta.locationName : `${meta.locationName} · ${meta.houseSystemEs}`;
 
   const handleShareChart = async () => {
-    const lines = [
-      `✦ ${isSolarReturn ? `Revolución Solar ${srInfo?.targetYear ?? ""}` : "Carta natal"} de ${meta.fullName} · Astro Souvenir`,
-      line1,
-      line2,
-      `Sol en ${meta.sunSignEs} · Luna en ${meta.moonSignEs}${
-        meta.ascendantSignEs ? ` · Ascendente en ${meta.ascendantSignEs}` : ""
-      }`,
-      "",
-      ...rawChart.planets.map(
-        (p) => `${p.nameEs}: ${p.formatted}${p.mathematicalHouse ? ` (Casa ${p.mathematicalHouse})` : ""}`
-      ),
-    ];
+    const lines = isSynastryLike && synInfo
+      ? [
+          `✦ ${
+            isCompositeSR
+              ? `Revolución Solar Compuesta ${compSrInfo?.targetYear ?? ""}`
+              : "Sinastría de Parejas"
+          }: ${synInfo.personA.metadata.fullName} ✦ ${synInfo.personB.metadata.fullName} · Astro Souvenir`,
+          `Interior: ${synInfo.personA.metadata.fullName} (Sol ${synInfo.personA.metadata.sunSignEs} · Luna ${synInfo.personA.metadata.moonSignEs})`,
+          `Exterior: ${synInfo.personB.metadata.fullName} (Sol ${synInfo.personB.metadata.sunSignEs} · Luna ${synInfo.personB.metadata.moonSignEs})`,
+          `Interaspectos clave: ${synInfo.interAspects.length}`,
+        ]
+      : [
+          `✦ ${isSolarReturn ? `Revolución Solar ${srInfo?.targetYear ?? ""}` : "Carta natal"} de ${meta.fullName} · Astro Souvenir`,
+          line1,
+          line2,
+          `Sol en ${meta.sunSignEs} · Luna en ${meta.moonSignEs}${
+            meta.ascendantSignEs ? ` · Ascendente en ${meta.ascendantSignEs}` : ""
+          }`,
+          "",
+          ...rawChart.planets.map(
+            (p) => `${p.nameEs}: ${p.formatted}${p.mathematicalHouse ? ` (Casa ${p.mathematicalHouse})` : ""}`
+          ),
+        ];
     try {
       await Share.share({ message: lines.join("\n") });
     } catch {
       // Cancelado por el usuario
     }
   };
+
+  const classicSheetAspectRatio = isSynastryLike ? 1400 / 1240 : 1754 / 1240;
+  const classicModalNode = (
+    <Modal
+      visible={classicModalOpen}
+      animationType="slide"
+      onRequestClose={() => setClassicModalOpen(false)}
+    >
+      <View style={styles.classicModalWrap}>
+        <View style={styles.classicModalBar}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.classicModalTitle}>
+              {isSynastryLike ? "Bi-Rueda Clásica · Vista Astrólogo" : "Lámina de Carta · Vista Astrólogo"}
+            </Text>
+            <Text style={styles.classicModalSub}>Desliza para ver en detalle o captura pantalla para compartir</Text>
+          </View>
+          <TouchableOpacity style={styles.classicShareBtn} onPress={handleShareChart}>
+            <Text style={styles.classicShareTxt}>Compartir</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.classicCloseBtn} onPress={() => setClassicModalOpen(false)}>
+            <Text style={styles.classicCloseTxt}>Cerrar</Text>
+          </TouchableOpacity>
+        </View>
+        <ScrollView style={{ flex: 1, backgroundColor: "#FFFFFF" }} contentContainerStyle={{ padding: 8, alignItems: "center" }}>
+          {classicSvgXml ? (
+            <SvgXml
+              xml={classicSvgXml}
+              width={Math.min(Dimensions.get("window").width - 16, 720)}
+              height={Math.round(Math.min(Dimensions.get("window").width - 16, 720) * classicSheetAspectRatio)}
+            />
+          ) : null}
+        </ScrollView>
+      </View>
+    </Modal>
+  );
 
   const sunObj = rawChart.planets.find((p) => p.key === "sun");
   const moonObj = rawChart.planets.find((p) => p.key === "moon");
@@ -422,9 +468,17 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
           <View style={{ gap: 11 }}>
             <ArcaneCard style={styles.wheelCard}>
               <View style={styles.wheelTopBar}>
-                <Text style={styles.wheelTopLbl}>
+                <Text style={styles.wheelTopLbl} numberOfLines={1}>
                   {isCompositeSR ? `BI-RUEDA REVOLUCIÓN SOLAR ${compSrInfo?.targetYear ?? ""}` : "BI-RUEDA DE SINASTRÍA"}
                 </Text>
+                <View style={styles.wheelTopActions}>
+                  <TouchableOpacity
+                    onPress={() => setClassicModalOpen(true)}
+                    style={[styles.miniToggle, styles.downloadBtn]}
+                  >
+                    <Text style={[styles.miniToggleTxt, styles.miniToggleTxtActive]}>↓ Descargar</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
               <NatalWheelSvg
                 rawChart={rawChart}
@@ -590,6 +644,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
             </Text>
           </TouchableOpacity>
         </ArcaneCard>
+        {classicModalNode}
       </View>
     );
   }
@@ -986,36 +1041,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
         </TouchableOpacity>
       </ArcaneCard>
 
-      {/* Modal de Lámina de Carta Natal A4 (1240×1754) para astrólogos */}
-      <Modal
-        visible={classicModalOpen}
-        animationType="slide"
-        onRequestClose={() => setClassicModalOpen(false)}
-      >
-        <View style={styles.classicModalWrap}>
-          <View style={styles.classicModalBar}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.classicModalTitle}>Lámina de Carta · Vista Astrólogo</Text>
-              <Text style={styles.classicModalSub}>Desliza para ver en detalle o captura pantalla para compartir</Text>
-            </View>
-            <TouchableOpacity style={styles.classicShareBtn} onPress={handleShareChart}>
-              <Text style={styles.classicShareTxt}>Compartir</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.classicCloseBtn} onPress={() => setClassicModalOpen(false)}>
-              <Text style={styles.classicCloseTxt}>Cerrar</Text>
-            </TouchableOpacity>
-          </View>
-          <ScrollView style={{ flex: 1, backgroundColor: "#FFFFFF" }} contentContainerStyle={{ padding: 8, alignItems: "center" }}>
-            {classicSvgXml ? (
-              <SvgXml
-                xml={classicSvgXml}
-                width={Math.min(Dimensions.get("window").width - 16, 720)}
-                height={Math.round(Math.min(Dimensions.get("window").width - 16, 720) * (1754 / 1240))}
-              />
-            ) : null}
-          </ScrollView>
-        </View>
-      </Modal>
+      {classicModalNode}
     </View>
   );
 };

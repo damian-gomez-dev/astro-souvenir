@@ -279,6 +279,23 @@ assertTrue(sfCount >= 35, `Expected >=35 Santa Fe localities, got ${sfCount}`);
 assertTrue(baCount >= 75, `Expected >=75 Buenos Aires localities, got ${baCount}`);
 assertTrue(slCount >= 18, `Expected >=18 San Luis localities, got ${slCount}`);
 
+// 14. Validar exportador Bi-Rueda (1240x1400) para Sinastría y Revolución Solar Compuesta
+const svgSyn = buildAstrodienstSvg(rawSyn);
+assertTrue(svgSyn.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'), "Synastry Bi-Wheel SVG valid XML root");
+assertTrue(svgSyn.includes('viewBox="0 0 1240 1400"'), "Synastry Bi-Wheel exact 1240x1400 viewBox");
+assertTrue(
+  svgSyn.includes("(interior)") && svgSyn.includes("(exterior)") && svgSyn.includes("Aika") && svgSyn.includes("Mateo"),
+  "Synastry Bi-Wheel includes both interior/exterior headers and names"
+);
+assertTrue(svgSyn.includes("Astro Souvenir"), "Synastry Bi-Wheel includes Astro Souvenir branding");
+
+const svgCompSr = buildAstrodienstSvg(rawCompSr);
+assertTrue(svgCompSr.includes('viewBox="0 0 1240 1400"'), "Composite SR Bi-Wheel exact 1240x1400 viewBox");
+assertTrue(
+  svgCompSr.includes("Revolución solar") && svgCompSr.includes("(interior)") && svgCompSr.includes("(exterior)"),
+  "Composite SR Bi-Wheel includes Solar Return interior/exterior labels"
+);
+
 console.log(
-  `ALL 13 TESTS PASSED! Cities: ${OFFLINE_CITIES.length} (Santa Fe: ${sfCount}, Buenos Aires: ${baCount}, San Luis: ${slCount}). Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG size: ${Math.round(svgAika.length / 1024)} KB.`
+  `ALL 14 TESTS PASSED! Cities: ${OFFLINE_CITIES.length} (Santa Fe: ${sfCount}, Buenos Aires: ${baCount}, San Luis: ${slCount}). Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG Natal: ${Math.round(svgAika.length / 1024)} KB, Bi-Wheel: ${Math.round(svgSyn.length / 1024)} KB.`
 );

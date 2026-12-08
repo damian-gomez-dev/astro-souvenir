@@ -4,6 +4,7 @@ import { BirthProfileInput, SavedBirthProfile } from "../types/astrology";
 const PROFILES_STORAGE_KEY = "@astro_souvenir_profiles_v2";
 const LEGACY_STORAGE_KEY = "@astrocarta_saved_profiles_v1";
 const DISCLAIMER_STORAGE_KEY = "@astro_souvenir_disclaimer_v1";
+const TUTORIAL_STORAGE_KEY = "@astro_souvenir_tutorial_v1";
 
 export const EMPTY_BIRTH_FORM_INPUT: BirthProfileInput = {
   fullName: "",
@@ -136,6 +137,23 @@ export async function hasAcceptedDisclaimer(): Promise<boolean> {
 export async function markDisclaimerAccepted(): Promise<void> {
   try {
     await AsyncStorage.setItem(DISCLAIMER_STORAGE_KEY, "1");
+  } catch {
+    // Ignorar error de escritura
+  }
+}
+
+export async function hasSeenAppTutorial(): Promise<boolean> {
+  try {
+    const val = await AsyncStorage.getItem(TUTORIAL_STORAGE_KEY);
+    return val === "1";
+  } catch {
+    return false;
+  }
+}
+
+export async function markAppTutorialSeen(): Promise<void> {
+  try {
+    await AsyncStorage.setItem(TUTORIAL_STORAGE_KEY, "1");
   } catch {
     // Ignorar error de escritura
   }

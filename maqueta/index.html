@@ -107,6 +107,27 @@
 
               <button type="button" id="birthSubmitBtn" class="primary-cta">Ver Carta Natal</button>
             </div>
+
+            <!-- Botones permanentes de Tutorial y Guía de Astrología Básica -->
+            <div class="tutorial-launch-section">
+              <div class="kicker" style="margin-bottom:7px;">GUÍAS INTERACTIVAS</div>
+              <div class="tutorial-launch-grid">
+                <button type="button" id="openAppTutorialBtn" class="tut-launch-btn">
+                  <span class="tut-launch-ico">▶</span>
+                  <span class="tut-launch-copy">
+                    <strong>Cómo usar la app</strong>
+                    <small>Tutorial en 3 pasos</small>
+                  </span>
+                </button>
+                <button type="button" id="openAstroGuideBtn" class="tut-launch-btn astro">
+                  <span class="tut-launch-ico">✦</span>
+                  <span class="tut-launch-copy">
+                    <strong>Astrología básica</strong>
+                    <small>Signos, casas y aspectos</small>
+                  </span>
+                </button>
+              </div>
+            </div>
           </section>
 
           <!-- PANTALLA 2: CARTA NATAL -->
@@ -528,8 +549,38 @@
     </div>
   </div>
 
+  <!-- Modal Tutorial Interactivo (Parte 1: Cómo usar la app · Parte 2: Astrología básica) -->
+  <div id="tutorialModalOverlay" class="app-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tutTitle" style="display:none;">
+    <div class="arcane-card highlighted tut-modal-card">
+      <div class="app-modal-head">
+        <div>
+          <div id="tutKicker" class="kicker">TUTORIAL DE LA APP · PASO 1 DE 3</div>
+          <h2 id="tutTitle" class="app-modal-title">Cargar datos para crear tu carta</h2>
+        </div>
+        <button type="button" id="closeTutorialModalBtn" class="app-modal-close" aria-label="Cerrar tutorial">✕</button>
+      </div>
+
+      <div class="tut-track-switcher" role="tablist" aria-label="Secciones del tutorial">
+        <button type="button" class="tut-track-pill active" data-tuttrack="app" aria-pressed="true">▶ Cómo usar la app</button>
+        <button type="button" class="tut-track-pill" data-tuttrack="astro" aria-pressed="false">✦ Astrología básica</button>
+      </div>
+
+      <div id="tutBodyMount" class="tut-body"></div>
+
+      <div class="tut-footer">
+        <div id="tutDotsMount" class="tut-dots"></div>
+        <div class="tut-footer-actions">
+          <button type="button" id="tutPrevBtn" class="secondary-cta tut-nav-btn">← Anterior</button>
+          <button type="button" id="tutCrossTrackBtn" class="secondary-cta tut-cross-btn" style="display:none;">✦ Ver Astrología básica →</button>
+          <button type="button" id="tutNextBtn" class="primary-cta tut-nav-btn">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./offline_engine.js"></script>
   <script src="./wheel.js"></script>
+  <script src="./tutorial.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

@@ -20,6 +20,7 @@ import {
   IconStarSeal,
 } from "./src/components/AstroGlyphs";
 import { StarfieldBackdrop } from "./src/components/MysticChrome";
+import { TutorialModal, TutorialTrack } from "./src/components/TutorialModal";
 import {
   calculateOfflineCompositeSolarReturnChart,
   calculateOfflineRawChart,
@@ -32,7 +33,9 @@ import {
   deleteSavedProfile,
   getFavoriteProfile,
   hasAcceptedDisclaimer,
+  hasSeenAppTutorial,
   loadSavedProfiles,
+  markAppTutorialSeen,
   markDisclaimerAccepted,
   saveBirthProfile,
   setFavoriteProfile,
@@ -81,11 +84,18 @@ export default function App() {
   const [focusedPlanetKey, setFocusedPlanetKey] = useState<string | null>(null);
   const [focusedAnaTab, setFocusedAnaTab] = useState<"signs" | "houses" | null>(null);
   const [showDisclaimer, setShowDisclaimer] = useState<boolean>(false);
+  const [tutorialVisible, setTutorialVisible] = useState<boolean>(false);
+  const [tutorialTrack, setTutorialTrack] = useState<TutorialTrack>("app");
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   useEffect(() => {
-    hasAcceptedDisclaimer().then((accepted) => {
-      if (!accepted) setShowDisclaimer(true);
+    Promise.all([hasAcceptedDisclaimer(), hasSeenAppTutorial()]).then(([accepted, seenTut]) => {
+      if (!accepted) {
+        setShowDisclaimer(true);
+      } else if (!seenTut) {
+        setTutorialTrack("app");
+        setTutorialVisible(true);
+      }
     });
     loadSavedProfiles().then((list) => {
       setSavedProfiles(list);
@@ -277,6 +287,10 @@ export default function App() {
               setProfileInput(p);
               setNavGuardNotice(null);
             }}
+            onOpenTutorial={(track) => {
+              setTutorialTrack(track);
+              setTutorialVisible(true);
+            }}
           />
         )}
 
@@ -365,6 +379,11 @@ export default function App() {
               onPress={async () => {
                 await markDisclaimerAccepted();
                 setShowDisclaimer(false);
+                const seenTut = await hasSeenAppTutorial();
+                if (!seenTut) {
+                  setTutorialTrack("app");
+                  setTutorialVisible(true);
+                }
               }}
             >
               <Text style={styles.disclaimerBtnTxt}>Entendido, comenzar</Text>
@@ -372,6 +391,17 @@ export default function App() {
           </View>
         </View>
       </Modal>
+
+      <TutorialModal
+        visible={tutorialVisible}
+        initialTrack={tutorialTrack}
+        onClose={() => {
+          if (tutorialTrack === "app") {
+            markAppTutorialSeen();
+          }
+          setTutorialVisible(false);
+        }}
+      />
     </SafeAreaView>
   );
 }

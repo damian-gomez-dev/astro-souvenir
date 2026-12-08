@@ -115,8 +115,20 @@ export const NatalWheelSvg: React.FC<Props> = ({
   const innerChart = isTransits ? trData!.natalChart : syn?.personA || null;
   const outerChart = isTransits ? trData!.skyChart : syn?.personB || null;
   const hasHouses = !rawChart.metadata.unknownTime && rawChart.houses.length === 12;
+  const hasOuterHouses = Boolean(
+    isSynastryLike && outerChart && !outerChart.metadata.unknownTime && outerChart.houses.length === 12
+  );
   const refLeftLon = hasHouses ? rawChart.houses[0].longitude : 0;
-  const rAspectEff = isDualRing ? 96 : R_ASPECT;
+
+  // En Bi-Rueda (Sinastría / RS Compuesta / Tránsitos):
+  // Zodíaco compartido EN EL MEDIO (176..212), Carta A adentro (144) y Carta B por encima afuera (244 + casas 268..290)
+  const rZodOut = isDualRing ? 212 : R_OUTER;
+  const rZodIn = isDualRing ? 176 : R_ZODIAC_IN;
+  const rAspectEff = isDualRing ? 84 : R_ASPECT;
+  const rCoreEff = isDualRing ? 26 : R_CORE;
+  const rOuterHouseIn = 268;
+  const rOuterHouseOut = 290;
+  const rOuterBezel = isDualRing ? (hasOuterHouses ? rOuterHouseOut + 6 : 276) : R_BEZEL;
 
   const spreadPlanets = useMemo(() => resolvePlanetSpread(rawChart.planets), [rawChart.planets]);
   const spreadPlanetsA = useMemo(
@@ -247,9 +259,19 @@ export const NatalWheelSvg: React.FC<Props> = ({
           </Defs>
 
           {/* Bisel exterior ornamental de astrolabio */}
-          <Circle cx={CX} cy={CY} r={R_BEZEL} fill="none" stroke="rgba(217,183,116,0.28)" strokeWidth={1} strokeDasharray="3,5" />
-          <Circle cx={CX} cy={CY} r={R_OUTER + 4} fill="url(#astrolabeBg)" stroke={COLORS.goldAntique} strokeWidth={1.6} strokeOpacity={0.75} />
-          <Circle cx={CX} cy={CY} r={R_OUTER} fill="none" stroke="rgba(217,183,116,0.22)" strokeWidth={0.8} />
+          <Circle cx={CX} cy={CY} r={rOuterBezel} fill="none" stroke="rgba(217,183,116,0.28)" strokeWidth={1} strokeDasharray="3,5" />
+          <Circle
+            cx={CX}
+            cy={CY}
+            r={isDualRing ? (hasOuterHouses ? rOuterHouseOut : 270) : R_OUTER + 4}
+            fill="url(#astrolabeBg)"
+            stroke={isDualRing ? "rgba(185,157,246,0.65)" : COLORS.goldAntique}
+            strokeWidth={1.55}
+            strokeOpacity={0.78}
+          />
+          {hasOuterHouses && (
+            <Circle cx={CX} cy={CY} r={rOuterHouseIn} fill="none" stroke="rgba(185,157,246,0.34)" strokeWidth={1} />
+          )}
 
           {/* Polvo estelar sutil en el cielo interior */}
           <G>
@@ -258,14 +280,14 @@ export const NatalWheelSvg: React.FC<Props> = ({
             ))}
           </G>
 
-          {/* 1. Anillo Zodiacal con glifos alquímicos vectoriales */}
+          {/* 1. Anillo Zodiacal (exterior en carta única; EN EL MEDIO en Bi-Rueda) */}
           <G>
             {SIGNS_META.map((s, idx) => {
               const lon0 = idx * 30;
               const lon1 = lon0 + 30;
               const midSvg = lonToSvgDeg(lon0 + 15, refLeftLon);
-              const pGlyph = polar(CX, CY, (R_OUTER + R_ZODIAC_IN) / 2, midSvg);
-              const pCuspStar = polar(CX, CY, R_OUTER + 4, lonToSvgDeg(lon0, refLeftLon));
+              const pGlyph = polar(CX, CY, (rZodOut + rZodIn) / 2, midSvg);
+              const pCuspStar = polar(CX, CY, rZodOut + 4, lonToSvgDeg(lon0, refLeftLon));
 
               const ticks = [];
               for (let deg = 0; deg < 30; deg += 2) {
@@ -273,9 +295,9 @@ export const NatalWheelSvg: React.FC<Props> = ({
                 const isMajor = deg === 0;
                 const isTen = deg % 10 === 0;
                 const isFive = deg % 5 === 0;
-                const tLen = isMajor ? 10 : isTen ? 7 : isFive ? 4.5 : 2.2;
-                const pIn = polar(CX, CY, R_ZODIAC_IN, a);
-                const pOut = polar(CX, CY, R_ZODIAC_IN + tLen, a);
+                const tLen = isMajor ? 9 : isTen ? 6.5 : isFive ? 4 : 2;
+                const pIn = polar(CX, CY, rZodIn, a);
+                const pOut = polar(CX, CY, rZodIn + tLen, a);
                 ticks.push(
                   <Line
                     key={`t-${idx}-${deg}`}
@@ -283,27 +305,44 @@ export const NatalWheelSvg: React.FC<Props> = ({
                     y1={pIn.y}
                     x2={pOut.x}
                     y2={pOut.y}
-                    stroke={isMajor ? COLORS.goldAntique : isFive ? "rgba(217,183,116,0.45)" : "rgba(168,155,184,0.2)"}
+                    stroke={isMajor ? COLORS.goldAntique : isFive ? "rgba(217,183,116,0.45)" : "rgba(168,155,184,0.22)"}
                     strokeWidth={isMajor ? 1.15 : 0.7}
                   />
                 );
+                if (isDualRing) {
+                  const po1 = polar(CX, CY, rZodOut, a);
+                  const po2 = polar(CX, CY, rZodOut - tLen * 0.85, a);
+                  ticks.push(
+                    <Line
+                      key={`to-${idx}-${deg}`}
+                      x1={po1.x}
+                      y1={po1.y}
+                      x2={po2.x}
+                      y2={po2.y}
+                      stroke={isMajor ? "#B99DF6" : isFive ? "rgba(185,157,246,0.45)" : "rgba(185,157,246,0.2)"}
+                      strokeWidth={isMajor ? 1.05 : 0.65}
+                    />
+                  );
+                }
               }
 
               return (
                 <G key={s.key}>
                   <Path
-                    d={sectorPath(R_OUTER, R_ZODIAC_IN, lon0, lon1, refLeftLon)}
+                    d={sectorPath(rZodOut, rZodIn, lon0, lon1, refLeftLon)}
                     fill={ELEMENT_SECTOR_TINT[s.element]}
-                    stroke="rgba(217,183,116,0.28)"
+                    stroke="rgba(217,183,116,0.34)"
                     strokeWidth={0.95}
                   />
                   {ticks}
-                  <Path d={diamondPath(pCuspStar.x, pCuspStar.y, 2.8)} fill={COLORS.goldAntique} opacity={0.8} />
+                  {!isDualRing && (
+                    <Path d={diamondPath(pCuspStar.x, pCuspStar.y, 2.8)} fill={COLORS.goldAntique} opacity={0.8} />
+                  )}
                   <InlineAstroGlyph
                     name={s.key}
                     cx={pGlyph.x}
                     cy={pGlyph.y}
-                    size={21}
+                    size={isDualRing ? 17.5 : 21}
                     color={ELEMENT_COLORS[s.element]}
                     strokeWidth={1.75}
                   />
@@ -318,32 +357,34 @@ export const NatalWheelSvg: React.FC<Props> = ({
           )}
 
           {/* Anillos orbitales de latón fino */}
-          <Circle cx={CX} cy={CY} r={R_ZODIAC_IN} fill="none" stroke={COLORS.goldAntique} strokeWidth={1.15} strokeOpacity={0.65} />
+          <Circle cx={CX} cy={CY} r={rZodOut} fill="none" stroke={COLORS.goldAntique} strokeWidth={1.2} strokeOpacity={0.72} />
+          <Circle cx={CX} cy={CY} r={rZodIn} fill="none" stroke={COLORS.goldAntique} strokeWidth={1.2} strokeOpacity={0.72} />
           {isDualRing ? (
             <>
-              <Circle cx={CX} cy={CY} r={151} fill="none" stroke="rgba(185,157,246,0.22)" strokeWidth={0.8} strokeDasharray="2,4" />
-              <Circle cx={CX} cy={CY} r={122} fill="none" stroke="rgba(217,183,116,0.22)" strokeWidth={0.8} strokeDasharray="2,4" />
+              <Circle cx={CX} cy={CY} r={244} fill="none" stroke="rgba(185,157,246,0.22)" strokeWidth={0.8} strokeDasharray="2,4" />
+              <Circle cx={CX} cy={CY} r={144} fill="none" stroke="rgba(217,183,116,0.22)" strokeWidth={0.8} strokeDasharray="2,4" />
+              <Circle cx={CX} cy={CY} r={104} fill="none" stroke="rgba(217,183,116,0.28)" strokeWidth={0.85} />
             </>
           ) : (
             <Circle cx={CX} cy={CY} r={R_PLANET} fill="none" stroke="rgba(217,183,116,0.1)" strokeWidth={0.8} strokeDasharray="2,4" />
           )}
-          <Circle cx={CX} cy={CY} r={rAspectEff} fill="rgba(7,5,15,0.72)" stroke="rgba(217,183,116,0.34)" strokeWidth={1.1} />
+          <Circle cx={CX} cy={CY} r={rAspectEff} fill="rgba(7,5,15,0.78)" stroke="rgba(217,183,116,0.38)" strokeWidth={1.1} />
 
-          {/* 2. Cúspides de Casas + Ejes AC/IC/DC/MC */}
+          {/* 2. Cúspides de Casas (Carta A interior + Carta B exterior en Bi-Rueda) */}
           {hasHouses && (
             <G>
               {rawChart.houses.map((h, i) => {
                 const nextH = rawChart.houses[(i + 1) % 12];
                 const a = lonToSvgDeg(h.longitude, refLeftLon);
                 const isAngle = h.house === 1 || h.house === 4 || h.house === 7 || h.house === 10;
-                const pIn = polar(CX, CY, R_CORE, a);
-                const pOut = polar(CX, CY, isAngle ? R_BEZEL + 3 : R_ZODIAC_IN, a);
+                const pIn = polar(CX, CY, isDualRing ? rAspectEff : rCoreEff, a);
+                const pOut = polar(CX, CY, isDualRing ? rZodIn : isAngle ? R_BEZEL + 3 : rZodIn, a);
                 const pLabel = polar(CX, CY, R_BEZEL + 16, a);
-                const pAngleDiamond = polar(CX, CY, R_BEZEL + 2, a);
+                const pAngleDiamond = polar(CX, CY, isDualRing ? rZodIn - 2 : R_BEZEL + 2, a);
 
                 const span = (((nextH.longitude - h.longitude) % 360) + 360) % 360;
                 const midLon = (h.longitude + span / 2) % 360;
-                const pNum = polar(CX, CY, R_CORE + 16, lonToSvgDeg(midLon, refLeftLon));
+                const pNum = polar(CX, CY, isDualRing ? 94 : rCoreEff + 16, lonToSvgDeg(midLon, refLeftLon));
                 const isSelHouse = selectedPlanet?.mathematicalHouse === h.house;
 
                 return (
@@ -356,7 +397,7 @@ export const NatalWheelSvg: React.FC<Props> = ({
                       stroke={isAngle ? COLORS.goldAccent : "rgba(217,183,116,0.28)"}
                       strokeWidth={isAngle ? 2.0 : 0.85}
                     />
-                    {isAngle && (
+                    {isAngle && !isDualRing && (
                       <>
                         <Path d={diamondPath(pAngleDiamond.x, pAngleDiamond.y, 4.2)} fill={COLORS.goldBright} />
                         <SvgText
@@ -372,12 +413,72 @@ export const NatalWheelSvg: React.FC<Props> = ({
                         </SvgText>
                       </>
                     )}
+                    {isAngle && isDualRing && (
+                      <Path d={diamondPath(pAngleDiamond.x, pAngleDiamond.y, 3.6)} fill={COLORS.goldBright} />
+                    )}
                     <SvgText
                       x={pNum.x}
                       y={pNum.y + 3.5}
-                      fill={isSelHouse ? COLORS.goldBright : "#998BB0"}
-                      fontSize={isSelHouse ? 11.5 : 10}
+                      fill={isSelHouse ? COLORS.goldBright : isDualRing ? "#DFBE7D" : "#998BB0"}
+                      fontSize={isSelHouse ? 11.5 : 9.5}
                       fontWeight={isSelHouse ? "700" : "600"}
+                      fontFamily={FONTS.display}
+                      textAnchor="middle"
+                    >
+                      {h.house}
+                    </SvgText>
+                  </G>
+                );
+              })}
+            </G>
+          )}
+
+          {/* 2B. Casas exteriores de la Persona B (por encima del Zodíaco) */}
+          {hasOuterHouses && outerChart && (
+            <G>
+              {outerChart.houses.map((h, i) => {
+                const nextH = outerChart.houses[(i + 1) % 12];
+                const a = lonToSvgDeg(h.longitude, refLeftLon);
+                const isAngle = h.house === 1 || h.house === 4 || h.house === 7 || h.house === 10;
+                const pIn = polar(CX, CY, rZodOut, a);
+                const pOut = polar(CX, CY, rOuterHouseOut, a);
+                const pDia = polar(CX, CY, rOuterHouseOut + 2, a);
+                const pLbl = polar(CX, CY, rOuterHouseOut + 14, a);
+                const span = (((nextH.longitude - h.longitude) % 360) + 360) % 360;
+                const pNum = polar(CX, CY, (rOuterHouseIn + rOuterHouseOut) / 2, lonToSvgDeg((h.longitude + span / 2) % 360, refLeftLon));
+
+                return (
+                  <G key={`hb-${h.house}`}>
+                    <Line
+                      x1={pIn.x}
+                      y1={pIn.y}
+                      x2={pOut.x}
+                      y2={pOut.y}
+                      stroke={isAngle ? "#C5A8FF" : "rgba(185,157,246,0.28)"}
+                      strokeWidth={isAngle ? 1.85 : 0.8}
+                    />
+                    {isAngle && (
+                      <>
+                        <Path d={diamondPath(pDia.x, pDia.y, 3.6)} fill="#DECFFF" />
+                        <SvgText
+                          x={pLbl.x}
+                          y={pLbl.y + 3.5}
+                          fill="#DECFFF"
+                          fontSize={10}
+                          fontWeight="700"
+                          fontFamily={FONTS.display}
+                          textAnchor="middle"
+                        >
+                          {h.label}
+                        </SvgText>
+                      </>
+                    )}
+                    <SvgText
+                      x={pNum.x}
+                      y={pNum.y + 3.5}
+                      fill="#C5A8FF"
+                      fontSize={9.5}
+                      fontWeight="600"
                       fontFamily={FONTS.display}
                       textAnchor="middle"
                     >
@@ -440,65 +541,65 @@ export const NatalWheelSvg: React.FC<Props> = ({
           )}
 
           {/* Núcleo central: Rosa celeste de 8 puntas */}
-          {hasHouses && (
-            <Circle cx={CX} cy={CY} r={R_CORE + 26} fill="none" stroke="rgba(217,183,116,0.18)" strokeWidth={0.75} />
+          {hasHouses && !isDualRing && (
+            <Circle cx={CX} cy={CY} r={rCoreEff + 26} fill="none" stroke="rgba(217,183,116,0.18)" strokeWidth={0.75} />
           )}
-          <Circle cx={CX} cy={CY} r={R_CORE} fill="url(#innerSanctum)" stroke={COLORS.goldAntique} strokeWidth={1.3} strokeOpacity={0.75} />
-          <Circle cx={CX} cy={CY} r={R_CORE - 6} fill="none" stroke="rgba(217,183,116,0.28)" strokeWidth={0.75} />
+          <Circle cx={CX} cy={CY} r={rCoreEff} fill="url(#innerSanctum)" stroke={COLORS.goldAntique} strokeWidth={1.3} strokeOpacity={0.75} />
+          <Circle cx={CX} cy={CY} r={rCoreEff - 5} fill="none" stroke="rgba(217,183,116,0.28)" strokeWidth={0.75} />
           {hasHouses ? (
             <G>
               <Path
-                d={`M ${CX} ${CY - 19} L ${CX + 3.8} ${CY - 3.8} L ${CX + 19} ${CY} L ${CX + 3.8} ${CY + 3.8} L ${CX} ${
-                  CY + 19
-                } L ${CX - 3.8} ${CY + 3.8} L ${CX - 19} ${CY} L ${CX - 3.8} ${CY - 3.8} Z`}
+                d={`M ${CX} ${CY - (isDualRing ? 13 : 19)} L ${CX + 3} ${CY - 3} L ${CX + (isDualRing ? 13 : 19)} ${CY} L ${CX + 3} ${CY + 3} L ${CX} ${
+                  CY + (isDualRing ? 13 : 19)
+                } L ${CX - 3} ${CY + 3} L ${CX - (isDualRing ? 13 : 19)} ${CY} L ${CX - 3} ${CY - 3} Z`}
                 fill="rgba(217,183,116,0.22)"
                 stroke={COLORS.goldAccent}
                 strokeWidth={1.1}
               />
-              <Circle cx={CX} cy={CY} r={3} fill={COLORS.goldBright} />
+              <Circle cx={CX} cy={CY} r={2.5} fill={COLORS.goldBright} />
             </G>
           ) : (
-            <SvgText x={CX} y={CY + 3.5} fill={COLORS.goldBright} fontSize={9} fontWeight="700" fontFamily={FONTS.display} textAnchor="middle">
+            <SvgText x={CX} y={CY + 3.5} fill={COLORS.goldBright} fontSize={8.5} fontWeight="700" fontFamily={FONTS.display} textAnchor="middle">
               SIN HORA
             </SvgText>
           )}
 
-          {/* 4. Medallones planetarios vectoriales (Bi-Rueda en Sinastría/RS Compuesta/Tránsitos o Anillo Único en Natal/RS) */}
+          {/* 4. Medallones planetarios vectoriales (Bi-Rueda: Carta A interior 144 + Zodíaco medio + Carta B exterior 244) */}
           {isDualRing && innerChart && outerChart ? (
             <G>
-              {/* Persona B (Anillo Exterior — Amatista) */}
+              {/* Persona B (Anillo Exterior — POR ENCIMA del Zodíaco — Amatista) */}
               {spreadPlanetsB.map((p) => {
                 const keyB = `B:${p.key}`;
                 const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
                 const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
-                const pRim = polar(CX, CY, R_ZODIAC_IN, trueSvg);
-                const pGlyph = polar(CX, CY, 151, dispSvg);
+                const pRim = polar(CX, CY, rZodOut, trueSvg);
+                const pGlyph = polar(CX, CY, 244, dispSvg);
                 const pDot = polar(CX, CY, rAspectEff - 3, trueSvg);
                 const isSel = selectedPlanetKey === keyB;
                 return (
                   <G key={keyB} onPress={() => onSelectPlanet(isSel ? null : keyB)}>
-                    <Circle cx={pDot.x} cy={pDot.y} r={isSel ? 3.6 : 2.1} fill={isSel ? "#E5D5FF" : "#B99DF6"} />
+                    <Circle cx={pDot.x} cy={pDot.y} r={isSel ? 3.5 : 2.0} fill={isSel ? "#E5D5FF" : "#B99DF6"} />
                     <Line
                       x1={pRim.x}
                       y1={pRim.y}
                       x2={pGlyph.x}
                       y2={pGlyph.y}
-                      stroke={isSel ? "#E5D5FF" : "rgba(185,157,246,0.5)"}
-                      strokeWidth={isSel ? 1.5 : 0.75}
+                      stroke={isSel ? "#E5D5FF" : "rgba(185,157,246,0.55)"}
+                      strokeWidth={isSel ? 1.5 : 0.85}
                     />
                     <Circle
                       cx={pGlyph.x}
                       cy={pGlyph.y}
-                      r={12.5}
+                      r={13}
                       fill={isSel ? "#35225F" : "#150F2B"}
                       stroke={isSel ? "#E5D5FF" : "#B99DF6"}
-                      strokeWidth={isSel ? 2 : 1.15}
+                      strokeWidth={isSel ? 2 : 1.2}
                     />
                     <InlineAstroGlyph
                       name={p.key}
                       cx={pGlyph.x}
                       cy={pGlyph.y}
-                      size={13.5}
+                      size={14}
                       color={isSel ? "#FFFFFF" : "#DECFFF"}
                       strokeWidth={1.7}
                     />
@@ -506,24 +607,25 @@ export const NatalWheelSvg: React.FC<Props> = ({
                 );
               })}
 
-              {/* Persona A (Anillo Interior — Oro) */}
+              {/* Persona A (Anillo Interior — DENTRO del Zodíaco — Oro) */}
               {spreadPlanetsA.map((p) => {
                 const keyA = `A:${p.key}`;
                 const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
                 const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
-                const pGlyph = polar(CX, CY, 122, dispSvg);
+                const pRim = polar(CX, CY, rZodIn, trueSvg);
+                const pGlyph = polar(CX, CY, 144, dispSvg);
                 const pDot = polar(CX, CY, rAspectEff - 3, trueSvg);
                 const isSel = selectedPlanetKey === keyA;
                 return (
                   <G key={keyA} onPress={() => onSelectPlanet(isSel ? null : keyA)}>
-                    <Circle cx={pDot.x} cy={pDot.y} r={isSel ? 3.6 : 2.1} fill={isSel ? COLORS.goldBright : COLORS.goldAccent} />
+                    <Circle cx={pDot.x} cy={pDot.y} r={isSel ? 3.5 : 2.0} fill={isSel ? COLORS.goldBright : COLORS.goldAccent} />
                     <Line
-                      x1={pDot.x}
-                      y1={pDot.y}
+                      x1={pRim.x}
+                      y1={pRim.y}
                       x2={pGlyph.x}
                       y2={pGlyph.y}
-                      stroke={isSel ? COLORS.goldBright : "rgba(217,183,116,0.5)"}
-                      strokeWidth={isSel ? 1.5 : 0.75}
+                      stroke={isSel ? COLORS.goldBright : "rgba(217,183,116,0.55)"}
+                      strokeWidth={isSel ? 1.5 : 0.85}
                     />
                     <Circle
                       cx={pGlyph.x}

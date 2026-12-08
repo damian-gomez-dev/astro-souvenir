@@ -33,6 +33,7 @@ interface Props {
   onSetFavorite: (id: string) => void;
   onDeleteProfile: (id: string) => void;
   onSelectSavedProfile: (profile: SavedBirthProfile) => void;
+  onOpenTutorial?: (track: "app" | "astro") => void;
 }
 
 export const BirthFormScreen: React.FC<Props> = ({
@@ -50,6 +51,7 @@ export const BirthFormScreen: React.FC<Props> = ({
   onSetFavorite,
   onDeleteProfile,
   onSelectSavedProfile,
+  onOpenTutorial,
 }) => {
   const seed = initialInput || EMPTY_BIRTH_FORM_INPUT;
   // editingId solo se activa cuando el usuario presiona explícitamente "Editar" en una carta guardada
@@ -587,6 +589,41 @@ export const BirthFormScreen: React.FC<Props> = ({
           </Text>
         </TouchableOpacity>
       </ArcaneCard>
+
+      {/* Botones permanentes de Tutorial de la App y Astrología Básica */}
+      {onOpenTutorial && (
+        <View style={styles.tutSection}>
+          <Text style={styles.kicker}>GUÍAS INTERACTIVAS</Text>
+          <View style={styles.tutGrid}>
+            <TouchableOpacity
+              style={styles.tutBtn}
+              activeOpacity={0.82}
+              onPress={() => onOpenTutorial("app")}
+            >
+              <View style={styles.tutIcoBox}>
+                <Text style={styles.tutIcoTxt}>▶</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.tutBtnTitle}>Cómo usar la app</Text>
+                <Text style={styles.tutBtnSub}>Tutorial en 3 pasos</Text>
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.tutBtn, styles.tutBtnAstro]}
+              activeOpacity={0.82}
+              onPress={() => onOpenTutorial("astro")}
+            >
+              <View style={[styles.tutIcoBox, styles.tutIcoBoxAstro]}>
+                <Text style={[styles.tutIcoTxt, styles.tutIcoTxtAstro]}>✦</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.tutBtnTitle}>Astrología básica</Text>
+                <Text style={styles.tutBtnSub}>Signos, casas y aspectos</Text>
+              </View>
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
 
       {/* Modal 1: Creación y Edición de Cartas Natales */}
       <Modal
@@ -1383,4 +1420,40 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   secondaryBtnTxt: { color: COLORS.goldAccent, fontFamily: FONTS.body, fontSize: 12.5, fontWeight: "700" },
+  tutSection: { gap: 8, marginTop: 4 },
+  tutGrid: { flexDirection: "row", gap: 9 },
+  tutBtn: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 9,
+    paddingHorizontal: 11,
+    paddingVertical: 11,
+    borderRadius: RADIUS.sm,
+    backgroundColor: COLORS.bgSurface,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+  },
+  tutBtnAstro: {
+    borderColor: "rgba(185,157,242,0.5)",
+    backgroundColor: "rgba(31,20,58,0.82)",
+  },
+  tutIcoBox: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: COLORS.goldSoft,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  tutIcoBoxAstro: {
+    backgroundColor: "rgba(167,134,240,0.16)",
+    borderColor: "rgba(185,157,242,0.55)",
+  },
+  tutIcoTxt: { color: COLORS.goldBright, fontSize: 11, fontWeight: "700" },
+  tutIcoTxtAstro: { color: "#DFCFFF" },
+  tutBtnTitle: { color: COLORS.textPrimary, fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700" },
+  tutBtnSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 10, marginTop: 1 },
 });

@@ -681,7 +681,7 @@
     const minorToggleBtn = document.getElementById("wheelMinorToggle");
     if (minorToggleBtn) minorToggleBtn.style.display = isSynLike || isTr ? "none" : "";
     const dlBtn = document.getElementById("downloadChartBtn");
-    if (dlBtn) dlBtn.style.display = isSynLike || isTr ? "none" : "";
+    if (dlBtn) dlBtn.style.display = isTr ? "none" : "";
 
     const synLegendEl = document.getElementById("synLegendRow");
 
@@ -1855,6 +1855,8 @@
 
     if (!accepted) {
       overlay.style.display = "flex";
+    } else if (window.AstroTutorial) {
+      window.AstroTutorial.maybeOpenFirstTime();
     }
 
     acceptBtn.addEventListener("click", () => {
@@ -1864,12 +1866,16 @@
         // Ignorar si almacenamiento local no está disponible
       }
       overlay.style.display = "none";
+      if (window.AstroTutorial) {
+        window.AstroTutorial.maybeOpenFirstTime();
+      }
     });
   }
 
   function init() {
     loadProfiles();
     setupCityAutocomplete();
+    if (window.AstroTutorial) window.AstroTutorial.init();
     setupFirstLaunchDisclaimer();
 
     const fav = getFavoriteProfile();
@@ -2185,13 +2191,26 @@
 
   function downloadAstrodienstPng(rawChart, btnEl) {
     const svgString = buildAstrodienstSvg(rawChart);
-    const safeName = (rawChart.metadata.fullName || "Carta")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-zA-Z0-9_-]+/g, "_")
-      .replace(/^_+|_+$/g, "") || "Carta";
+    const isBiWheel =
+      (rawChart.chartType === "synastry" || rawChart.chartType === "solar_return_composite") &&
+      Boolean(rawChart.synastry);
+    const cleanPart = (s) =>
+      (s || "Carta")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9_-]+/g, "_")
+        .replace(/^_+|_+$/g, "") || "Carta";
+    const safeName = isBiWheel
+      ? `${cleanPart(rawChart.synastry.personA.metadata.fullName)}_y_${cleanPart(
+          rawChart.synastry.personB.metadata.fullName
+        )}`
+      : cleanPart(rawChart.metadata.fullName);
     const suffix =
-      rawChart.chartType === "solar_return" && rawChart.solarReturn
+      rawChart.chartType === "solar_return_composite" && rawChart.compositeSolarReturn
+        ? `Revolucion_Solar_Compuesta_${rawChart.compositeSolarReturn.targetYear}`
+        : rawChart.chartType === "synastry"
+        ? "Sinastria"
+        : rawChart.chartType === "solar_return" && rawChart.solarReturn
         ? `Revolucion_Solar_${rawChart.solarReturn.targetYear}`
         : "Carta_Natal";
     const baseFile = `${safeName}_${suffix}`;
@@ -2220,7 +2239,7 @@
         try {
           const canvas = document.createElement("canvas");
           canvas.width = 1240;
-          canvas.height = 1754;
+          canvas.height = isBiWheel ? 1400 : 1754;
           const ctx = canvas.getContext("2d");
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, canvas.width, canvas.height);

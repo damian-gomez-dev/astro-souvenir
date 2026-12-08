@@ -186,9 +186,19 @@
     const innerChart = isTransits ? trData.natalChart : syn ? syn.personA : null;
     const outerChart = isTransits ? trData.skyChart : syn ? syn.personB : null;
     const hasHouses = !rawChart.metadata.unknownTime && rawChart.houses.length === 12;
+    const hasOuterHouses = Boolean(isSynastryLike && outerChart && !outerChart.metadata.unknownTime && outerChart.houses.length === 12);
     const refLeftLon = hasHouses ? rawChart.houses[0].longitude : 0;
     const selPlanet = !isDualRing ? rawChart.planets.find((p) => p.key === selectedKey) || null : null;
-    const rAspectEff = isDualRing ? 96 : R_ASPECT;
+
+    // En Bi-Rueda (Sinastría / RS Compuesta / Tránsitos):
+    // Anillo Zodiacal compartido EN EL MEDIO (176..212), Carta A adentro (144) y Carta B por encima afuera (244 + casas 268..290)
+    const rZodOut = isDualRing ? 212 : R_OUTER;
+    const rZodIn = isDualRing ? 176 : R_ZODIAC_IN;
+    const rAspectEff = isDualRing ? 84 : R_ASPECT;
+    const rCoreEff = isDualRing ? 26 : R_CORE;
+    const rOuterHouseIn = 268;
+    const rOuterHouseOut = 290;
+    const rOuterBezel = isDualRing ? (hasOuterHouses ? rOuterHouseOut + 6 : 276) : R_BEZEL;
 
     const svg = el("svg", { viewBox: `0 0 ${size} ${size}`, class: "natal-wheel-svg", role: "img" });
     const defs = el("defs");
@@ -211,24 +221,27 @@
 
     svg.appendChild(defs);
 
-    svg.appendChild(el("circle", { cx, cy, r: R_BEZEL, fill: "none", stroke: "rgba(217,183,116,0.28)", "stroke-width": 1, "stroke-dasharray": "3,5" }));
-    svg.appendChild(el("circle", { cx, cy, r: R_OUTER + 4, fill: "url(#astrolabeBg)", stroke: "#C9A25B", "stroke-width": 1.6, "stroke-opacity": 0.75 }));
+    svg.appendChild(el("circle", { cx, cy, r: rOuterBezel, fill: "none", stroke: "rgba(217,183,116,0.28)", "stroke-width": 1, "stroke-dasharray": "3,5" }));
+    svg.appendChild(el("circle", { cx, cy, r: isDualRing ? (hasOuterHouses ? rOuterHouseOut : 270) : R_OUTER + 4, fill: "url(#astrolabeBg)", stroke: isDualRing ? "rgba(185,157,246,0.65)" : "#C9A25B", "stroke-width": 1.5, "stroke-opacity": 0.78 }));
+    if (hasOuterHouses) {
+      svg.appendChild(el("circle", { cx, cy, r: rOuterHouseIn, fill: "none", stroke: "rgba(185,157,246,0.34)", "stroke-width": 1 }));
+    }
 
     // Polvo estelar
     [[240, 215, 1.1], [380, 232, 0.9], [218, 345, 1.2], [405, 355, 1.0], [280, 415, 0.9], [355, 195, 1.1]].forEach(([x, y, r]) => {
       svg.appendChild(el("circle", { cx: x, cy: y, r, fill: "#F4E0B5", opacity: 0.28 }));
     });
 
-    // 1. Anillo Zodiacal
+    // 1. Anillo Zodiacal (exterior en carta única; EN EL MEDIO en Bi-Rueda para separar Carta A interior y Carta B exterior)
     const gZodiac = el("g");
     SIGN_LIST.forEach((s, idx) => {
       const lon0 = idx * 30;
       const lon1 = lon0 + 30;
       gZodiac.appendChild(
         el("path", {
-          d: sectorPath(cx, cy, R_OUTER, R_ZODIAC_IN, lon0, lon1, refLeftLon),
+          d: sectorPath(cx, cy, rZodOut, rZodIn, lon0, lon1, refLeftLon),
           fill: EL_TINT[s.el],
-          stroke: "rgba(217,183,116,0.28)",
+          stroke: "rgba(217,183,116,0.34)",
           "stroke-width": 0.95,
         })
       );
@@ -237,54 +250,72 @@
         const a = lonToSvgDeg(lon0 + deg, refLeftLon);
         const isMajor = deg === 0;
         const isFive = deg % 5 === 0;
-        const tLen = isMajor ? 10 : deg % 10 === 0 ? 7 : isFive ? 4.5 : 2.2;
-        const pIn = polar(cx, cy, R_ZODIAC_IN, a);
-        const pOut = polar(cx, cy, R_ZODIAC_IN + tLen, a);
+        const tLen = isMajor ? 9 : deg % 10 === 0 ? 6.5 : isFive ? 4 : 2;
+        const pIn = polar(cx, cy, rZodIn, a);
+        const pOut = polar(cx, cy, rZodIn + tLen, a);
         gZodiac.appendChild(
           el("line", {
             x1: pIn.x,
             y1: pIn.y,
             x2: pOut.x,
             y2: pOut.y,
-            stroke: isMajor ? "#C9A25B" : isFive ? "rgba(217,183,116,0.45)" : "rgba(168,155,184,0.2)",
+            stroke: isMajor ? "#C9A25B" : isFive ? "rgba(217,183,116,0.45)" : "rgba(168,155,184,0.22)",
             "stroke-width": isMajor ? 1.15 : 0.7,
           })
         );
+        if (isDualRing) {
+          const po1 = polar(cx, cy, rZodOut, a);
+          const po2 = polar(cx, cy, rZodOut - tLen * 0.85, a);
+          gZodiac.appendChild(
+            el("line", {
+              x1: po1.x,
+              y1: po1.y,
+              x2: po2.x,
+              y2: po2.y,
+              stroke: isMajor ? "#B99DF6" : isFive ? "rgba(185,157,246,0.45)" : "rgba(185,157,246,0.2)",
+              "stroke-width": isMajor ? 1.05 : 0.65,
+            })
+          );
+        }
       }
 
-      const pStar = polar(cx, cy, R_OUTER + 4, lonToSvgDeg(lon0, refLeftLon));
-      gZodiac.appendChild(el("path", { d: diamondPath(pStar.x, pStar.y, 2.8), fill: "#C9A25B", opacity: 0.8 }));
+      if (!isDualRing) {
+        const pStar = polar(cx, cy, rZodOut + 4, lonToSvgDeg(lon0, refLeftLon));
+        gZodiac.appendChild(el("path", { d: diamondPath(pStar.x, pStar.y, 2.8), fill: "#C9A25B", opacity: 0.8 }));
+      }
 
-      const pGlyph = polar(cx, cy, (R_OUTER + R_ZODIAC_IN) / 2, lonToSvgDeg(lon0 + 15, refLeftLon));
-      appendGlyph(gZodiac, s.key, pGlyph.x, pGlyph.y, 21, EL_COLOR[s.el], 1.75);
+      const pGlyph = polar(cx, cy, (rZodOut + rZodIn) / 2, lonToSvgDeg(lon0 + 15, refLeftLon));
+      appendGlyph(gZodiac, s.key, pGlyph.x, pGlyph.y, isDualRing ? 17.5 : 21, EL_COLOR[s.el], 1.75);
     });
     svg.appendChild(gZodiac);
 
     // Resaltado suave de la casa activa
     if (hasHouses && selPlanet && selPlanet.mathematicalHouse) {
       const hIdx = selPlanet.mathematicalHouse - 1;
-      const d = sectorPath(cx, cy, R_ZODIAC_IN, R_CORE, rawChart.houses[hIdx].longitude, rawChart.houses[(hIdx + 1) % 12].longitude, refLeftLon);
+      const d = sectorPath(cx, cy, rZodIn, rCoreEff, rawChart.houses[hIdx].longitude, rawChart.houses[(hIdx + 1) % 12].longitude, refLeftLon);
       svg.appendChild(el("path", { d, fill: "rgba(217,183,116,0.095)" }));
     }
 
-    svg.appendChild(el("circle", { cx, cy, r: R_ZODIAC_IN, fill: "none", stroke: "#C9A25B", "stroke-width": 1.15, "stroke-opacity": 0.65 }));
+    svg.appendChild(el("circle", { cx, cy, r: rZodOut, fill: "none", stroke: "#C9A25B", "stroke-width": 1.2, "stroke-opacity": 0.72 }));
+    svg.appendChild(el("circle", { cx, cy, r: rZodIn, fill: "none", stroke: "#C9A25B", "stroke-width": 1.2, "stroke-opacity": 0.72 }));
     if (isDualRing) {
-      svg.appendChild(el("circle", { cx, cy, r: 151, fill: "none", stroke: "rgba(185,157,246,0.24)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
-      svg.appendChild(el("circle", { cx, cy, r: 122, fill: "none", stroke: "rgba(217,183,116,0.24)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
+      svg.appendChild(el("circle", { cx, cy, r: 244, fill: "none", stroke: "rgba(185,157,246,0.22)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
+      svg.appendChild(el("circle", { cx, cy, r: 144, fill: "none", stroke: "rgba(217,183,116,0.22)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
+      svg.appendChild(el("circle", { cx, cy, r: 104, fill: "none", stroke: "rgba(217,183,116,0.28)", "stroke-width": 0.85 }));
     } else {
       svg.appendChild(el("circle", { cx, cy, r: R_PLANET, fill: "none", stroke: "rgba(217,183,116,0.1)", "stroke-width": 0.8, "stroke-dasharray": "2,4" }));
     }
-    svg.appendChild(el("circle", { cx, cy, r: rAspectEff, fill: "rgba(7,5,15,0.72)", stroke: "rgba(217,183,116,0.34)", "stroke-width": 1.1 }));
+    svg.appendChild(el("circle", { cx, cy, r: rAspectEff, fill: "rgba(7,5,15,0.78)", stroke: "rgba(217,183,116,0.38)", "stroke-width": 1.1 }));
 
-    // 2. Casas y Ejes
+    // 2. Casas y Ejes (Carta A interior + Carta B exterior en Bi-Rueda)
     if (hasHouses) {
       const gHouses = el("g");
       rawChart.houses.forEach((h, i) => {
         const nextH = rawChart.houses[(i + 1) % 12];
         const a = lonToSvgDeg(h.longitude, refLeftLon);
         const isAngle = h.house === 1 || h.house === 4 || h.house === 7 || h.house === 10;
-        const pIn = polar(cx, cy, R_CORE, a);
-        const pOut = polar(cx, cy, isAngle ? R_BEZEL + 3 : R_ZODIAC_IN, a);
+        const pIn = polar(cx, cy, isDualRing ? rAspectEff : rCoreEff, a);
+        const pOut = polar(cx, cy, isDualRing ? rZodIn : isAngle ? R_BEZEL + 3 : rZodIn, a);
         gHouses.appendChild(
           el("line", {
             x1: pIn.x,
@@ -295,22 +326,61 @@
             "stroke-width": isAngle ? 2.0 : 0.85,
           })
         );
-        if (isAngle) {
+        if (isAngle && !isDualRing) {
           const pDia = polar(cx, cy, R_BEZEL + 2, a);
           gHouses.appendChild(el("path", { d: diamondPath(pDia.x, pDia.y, 4.2), fill: "#F4E0B5" }));
           const pLbl = polar(cx, cy, R_BEZEL + 16, a);
           gHouses.appendChild(
             el("text", { x: pLbl.x, y: pLbl.y, fill: "#F4E0B5", "font-size": 12, "font-weight": 700, "font-family": "Cinzel, serif", "text-anchor": "middle", "dominant-baseline": "central" }, h.label)
           );
+        } else if (isAngle && isDualRing) {
+          const pDia = polar(cx, cy, rZodIn - 2, a);
+          gHouses.appendChild(el("path", { d: diamondPath(pDia.x, pDia.y, 3.6), fill: "#F4E0B5" }));
         }
         const span = ((nextH.longitude - h.longitude) % 360 + 360) % 360;
-        const pNum = polar(cx, cy, R_CORE + 16, lonToSvgDeg((h.longitude + span / 2) % 360, refLeftLon));
+        const pNum = polar(cx, cy, isDualRing ? 94 : rCoreEff + 16, lonToSvgDeg((h.longitude + span / 2) % 360, refLeftLon));
         const isSelH = selPlanet?.mathematicalHouse === h.house;
         gHouses.appendChild(
-          el("text", { x: pNum.x, y: pNum.y, fill: isSelH ? "#F4E0B5" : "#998BB0", "font-size": isSelH ? 11.5 : 10, "font-weight": isSelH ? 700 : 600, "font-family": "Cinzel, serif", "text-anchor": "middle", "dominant-baseline": "central" }, String(h.house))
+          el("text", { x: pNum.x, y: pNum.y, fill: isSelH ? "#F4E0B5" : isDualRing ? "#DFBE7D" : "#998BB0", "font-size": isSelH ? 11.5 : 9.5, "font-weight": isSelH ? 700 : 600, "font-family": "Cinzel, serif", "text-anchor": "middle", "dominant-baseline": "central" }, String(h.house))
         );
       });
       svg.appendChild(gHouses);
+    }
+
+    // 2B. Casas exteriores de la Persona B (por encima del anillo zodiacal, igual a la referencia)
+    if (hasOuterHouses && outerChart) {
+      const gOuterHouses = el("g");
+      outerChart.houses.forEach((h, i) => {
+        const nextH = outerChart.houses[(i + 1) % 12];
+        const a = lonToSvgDeg(h.longitude, refLeftLon);
+        const isAngle = h.house === 1 || h.house === 4 || h.house === 7 || h.house === 10;
+        const pIn = polar(cx, cy, rZodOut, a);
+        const pOut = polar(cx, cy, rOuterHouseOut, a);
+        gOuterHouses.appendChild(
+          el("line", {
+            x1: pIn.x,
+            y1: pIn.y,
+            x2: pOut.x,
+            y2: pOut.y,
+            stroke: isAngle ? "#C5A8FF" : "rgba(185,157,246,0.28)",
+            "stroke-width": isAngle ? 1.85 : 0.8,
+          })
+        );
+        if (isAngle) {
+          const pDia = polar(cx, cy, rOuterHouseOut + 2, a);
+          gOuterHouses.appendChild(el("path", { d: diamondPath(pDia.x, pDia.y, 3.6), fill: "#DECFFF" }));
+          const pLbl = polar(cx, cy, rOuterHouseOut + 14, a);
+          gOuterHouses.appendChild(
+            el("text", { x: pLbl.x, y: pLbl.y, fill: "#DECFFF", "font-size": 10, "font-weight": 700, "font-family": "Cinzel, serif", "text-anchor": "middle", "dominant-baseline": "central" }, h.label)
+          );
+        }
+        const span = ((nextH.longitude - h.longitude) % 360 + 360) % 360;
+        const pNum = polar(cx, cy, (rOuterHouseIn + rOuterHouseOut) / 2, lonToSvgDeg((h.longitude + span / 2) % 360, refLeftLon));
+        gOuterHouses.appendChild(
+          el("text", { x: pNum.x, y: pNum.y, fill: "#C5A8FF", "font-size": 9.5, "font-weight": 600, "font-family": "Cinzel, serif", "text-anchor": "middle", "dominant-baseline": "central" }, String(h.house))
+        );
+      });
+      svg.appendChild(gOuterHouses);
     }
 
     // 3. Cuerdas de Aspectos: TODAS SIEMPRE VISIBLES + capa brillante para el planeta seleccionado
@@ -446,62 +516,66 @@
     }
 
     // Núcleo Rosa Celeste
-    if (hasHouses) {
-      svg.appendChild(el("circle", { cx, cy, r: R_CORE + 26, fill: "none", stroke: "rgba(217,183,116,0.18)", "stroke-width": 0.75 }));
+    if (hasHouses && !isDualRing) {
+      svg.appendChild(el("circle", { cx, cy, r: rCoreEff + 26, fill: "none", stroke: "rgba(217,183,116,0.18)", "stroke-width": 0.75 }));
     }
-    svg.appendChild(el("circle", { cx, cy, r: R_CORE, fill: "url(#innerSanctum)", stroke: "#C9A25B", "stroke-width": 1.3, "stroke-opacity": 0.75 }));
-    svg.appendChild(el("circle", { cx, cy, r: R_CORE - 6, fill: "none", stroke: "rgba(217,183,116,0.28)", "stroke-width": 0.75 }));
+    svg.appendChild(el("circle", { cx, cy, r: rCoreEff, fill: "url(#innerSanctum)", stroke: "#C9A25B", "stroke-width": 1.3, "stroke-opacity": 0.75 }));
+    svg.appendChild(el("circle", { cx, cy, r: rCoreEff - 5, fill: "none", stroke: "rgba(217,183,116,0.28)", "stroke-width": 0.75 }));
     if (hasHouses) {
+      const roseR = isDualRing ? 13 : 19;
       svg.appendChild(
         el("path", {
-          d: `M ${cx} ${cy - 19} L ${cx + 3.8} ${cy - 3.8} L ${cx + 19} ${cy} L ${cx + 3.8} ${cy + 3.8} L ${cx} ${cy + 19} L ${cx - 3.8} ${cy + 3.8} L ${cx - 19} ${cy} L ${cx - 3.8} ${cy - 3.8} Z`,
+          d: `M ${cx} ${cy - roseR} L ${cx + 3} ${cy - 3} L ${cx + roseR} ${cy} L ${cx + 3} ${cy + 3} L ${cx} ${cy + roseR} L ${cx - 3} ${cy + 3} L ${cx - roseR} ${cy} L ${cx - 3} ${cy - 3} Z`,
           fill: "rgba(217,183,116,0.22)",
           stroke: "#D9B774",
           "stroke-width": 1.1,
         })
       );
-      svg.appendChild(el("circle", { cx, cy, r: 3, fill: "#F4E0B5" }));
+      svg.appendChild(el("circle", { cx, cy, r: 2.5, fill: "#F4E0B5" }));
     } else {
       svg.appendChild(
-        el("text", { x: cx, y: cy, fill: "#F4E0B5", "font-size": 9, "font-weight": 700, "font-family": "Cinzel, serif", "text-anchor": "middle", "dominant-baseline": "central" }, "SIN HORA")
+        el("text", { x: cx, y: cy, fill: "#F4E0B5", "font-size": 8.5, "font-weight": 700, "font-family": "Cinzel, serif", "text-anchor": "middle", "dominant-baseline": "central" }, "SIN HORA")
       );
     }
 
-    // 4. Medallones Planetarios (Bi-Rueda en Sinastría/RS Compuesta/Tránsitos o Anillo Único en Natal/RS)
+    // 4. Medallones Planetarios (Bi-Rueda: Carta A interior 144 + Zodíaco en el medio + Carta B por encima afuera 244)
     const gPlanets = el("g");
     if (isDualRing && innerChart && outerChart) {
+      // Carta B (Anillo Exterior — POR ENCIMA del Zodíaco — Amatista)
       const spreadB = resolvePlanetAngles(outerChart.planets.filter((p) => p.key !== "true_node"), 8.5);
       spreadB.forEach((p) => {
         const keyB = `B:${p.key}`;
         const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
         const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
-        const pRim = polar(cx, cy, R_ZODIAC_IN, trueSvg);
-        const pGlyph = polar(cx, cy, 151, dispSvg);
+        const pRim = polar(cx, cy, rZodOut, trueSvg);
+        const pGlyph = polar(cx, cy, 244, dispSvg);
         const pDot = polar(cx, cy, rAspectEff - 3, trueSvg);
         const isSel = selectedKey === keyB;
 
-        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.6 : 2.1, fill: isSel ? "#E5D5FF" : "#B99DF6" }));
-        gPlanets.appendChild(el("line", { x1: pRim.x, y1: pRim.y, x2: pGlyph.x, y2: pGlyph.y, stroke: isSel ? "#E5D5FF" : "rgba(185,157,246,0.5)", "stroke-width": isSel ? 1.5 : 0.75 }));
+        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.5 : 2.0, fill: isSel ? "#E5D5FF" : "#B99DF6" }));
+        gPlanets.appendChild(el("line", { x1: pRim.x, y1: pRim.y, x2: pGlyph.x, y2: pGlyph.y, stroke: isSel ? "#E5D5FF" : "rgba(185,157,246,0.55)", "stroke-width": isSel ? 1.5 : 0.85 }));
         const gNode = el("g", { style: "cursor:pointer;" });
-        gNode.appendChild(el("circle", { cx: pGlyph.x, cy: pGlyph.y, r: 12.5, fill: isSel ? "#35225F" : "#150F2B", stroke: isSel ? "#E5D5FF" : "#B99DF6", "stroke-width": isSel ? 2 : 1.15 }));
-        appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 13.5, isSel ? "#FFFFFF" : "#DECFFF", 1.7);
+        gNode.appendChild(el("circle", { cx: pGlyph.x, cy: pGlyph.y, r: 13, fill: isSel ? "#35225F" : "#150F2B", stroke: isSel ? "#E5D5FF" : "#B99DF6", "stroke-width": isSel ? 2 : 1.2 }));
+        appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 14, isSel ? "#FFFFFF" : "#DECFFF", 1.7);
         gNode.addEventListener("click", () => {
           if (typeof onSelectPlanet === "function") onSelectPlanet(isSel ? null : keyB);
         });
         gPlanets.appendChild(gNode);
       });
 
+      // Carta A (Anillo Interior — DENTRO del Zodíaco — Oro)
       const spreadA = resolvePlanetAngles(innerChart.planets.filter((p) => p.key !== "true_node"), 9.5);
       spreadA.forEach((p) => {
         const keyA = `A:${p.key}`;
         const trueSvg = lonToSvgDeg(p.longitude, refLeftLon);
         const dispSvg = lonToSvgDeg(p.dispLon, refLeftLon);
-        const pGlyph = polar(cx, cy, 122, dispSvg);
+        const pRim = polar(cx, cy, rZodIn, trueSvg);
+        const pGlyph = polar(cx, cy, 144, dispSvg);
         const pDot = polar(cx, cy, rAspectEff - 3, trueSvg);
         const isSel = selectedKey === keyA;
 
-        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.6 : 2.1, fill: isSel ? "#F4E0B5" : "#D9B774" }));
-        gPlanets.appendChild(el("line", { x1: pDot.x, y1: pDot.y, x2: pGlyph.x, y2: pGlyph.y, stroke: isSel ? "#F4E0B5" : "rgba(217,183,116,0.5)", "stroke-width": isSel ? 1.5 : 0.75 }));
+        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.5 : 2.0, fill: isSel ? "#F4E0B5" : "#D9B774" }));
+        gPlanets.appendChild(el("line", { x1: pRim.x, y1: pRim.y, x2: pGlyph.x, y2: pGlyph.y, stroke: isSel ? "#F4E0B5" : "rgba(217,183,116,0.55)", "stroke-width": isSel ? 1.5 : 0.85 }));
         const gNode = el("g", { style: "cursor:pointer;" });
         gNode.appendChild(el("circle", { cx: pGlyph.x, cy: pGlyph.y, r: 12.5, fill: isSel ? "#2C1F4A" : "#110C21", stroke: isSel ? "#F4E0B5" : "#D9B774", "stroke-width": isSel ? 2 : 1.15 }));
         appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 13.5, isSel ? "#F4E0B5" : "#F2EBD9", 1.7);
