@@ -871,9 +871,27 @@ export function calculateOfflineSolarReturnChart(
     extraWarnings,
   });
 
+  // Regla de cúspide de 3° en Revolución Solar: si un planeta está a <= 3.0° de la cúspide siguiente,
+  // pertenece directamente a esa única casa siguiente para toda la carta (tabla, inspector, lectura e IA).
+  if (!natalInput.unknownTime && srBaseChart.houses.length === 12) {
+    for (const p of srBaseChart.planets) {
+      if (p.inCuspOrb3Deg && p.nextHouse) {
+        p.mathematicalHouse = p.nextHouse;
+        p.nextHouse = (p.mathematicalHouse % 12) + 1;
+        p.inCuspOrb3Deg = false;
+        p.distanceToNextCusp = null;
+      }
+    }
+  }
+
   // Superposición RS vs. Carta Natal (Volguine, Curso RS 2–8, Roverano)
   const natalCuspsRaw = natalChart.houses.map((h) => h.longitude);
   const srCuspsRaw = srBaseChart.houses.map((h) => h.longitude);
+
+  const resolveNatalHouse3Deg = (lon: number): number => {
+    const r = findHouseForLongitude(lon, natalCuspsRaw);
+    return r.distToNext <= 3.0 ? r.nextHouse : r.house;
+  };
 
   let ascInNatalHouse: number | null = null;
   let mcInNatalHouse: number | null = null;
@@ -884,8 +902,8 @@ export function calculateOfflineSolarReturnChart(
   const houseOverlays: { srHouse: number; srSignEs: string; natalHouse: number }[] = [];
 
   if (!natalInput.unknownTime && srBaseChart.houses.length === 12 && natalCuspsRaw.length === 12) {
-    ascInNatalHouse = findHouseForLongitude(srBaseChart.houses[0].longitude, natalCuspsRaw).house;
-    mcInNatalHouse = findHouseForLongitude(srBaseChart.houses[9].longitude, natalCuspsRaw).house;
+    ascInNatalHouse = resolveNatalHouse3Deg(srBaseChart.houses[0].longitude);
+    mcInNatalHouse = resolveNatalHouse3Deg(srBaseChart.houses[9].longitude);
     const ascSignMeta = SIGNS_META.find((s) => s.key === srBaseChart.houses[0].signKey);
     const mcSignMeta = SIGNS_META.find((s) => s.key === srBaseChart.houses[9].signKey);
     ascModality = ascSignMeta?.modality ?? null;
@@ -899,7 +917,7 @@ export function calculateOfflineSolarReturnChart(
       houseOverlays.push({
         srHouse: h.house,
         srSignEs: h.signEs,
-        natalHouse: findHouseForLongitude(h.longitude, natalCuspsRaw).house,
+        natalHouse: resolveNatalHouse3Deg(h.longitude),
       });
     }
   }
@@ -959,8 +977,8 @@ export function calculateOfflineSolarReturnChart(
   }
   if (!natalInput.unknownTime && srBaseChart.houses.length === 12) {
     for (const [idx, lbl] of [
-      [0, "Ascendente Solar"],
-      [9, "Medio Cielo Solar"],
+      [0, "Ascendente"],
+      [9, "Medio Cielo"],
     ] as const) {
       const h = srBaseChart.houses[idx];
       if (h.degree === 0) degree0Points.push({ label: lbl, signEs: h.signEs });

@@ -325,22 +325,19 @@ assertTrue(
   "SR Venus integrated reading includes Sign expression"
 );
 const srMars = srAna.planetsCards.find((c) => c.id === "sr_planet_mars")!;
-assertEq(srMars.title, "Marte en Virgo en Casa IV → V", "SR Mars applies 3° cusp bridge IV -> V");
-assertTrue(
-  Boolean(srMars.extraNotes?.some((n) => n.badge.includes("Puente hacia Casa V") && n.tone === "gold")),
-  "SR Mars includes gold 3° cusp bridge note toward Casa V"
-);
+assertEq(sr2026.planets.find((p) => p.key === "mars")!.mathematicalHouse, 5, "SR Mars single effective house is Casa 5 (shifted by 3° cusp rule)");
+assertEq(srMars.title, "Marte en Virgo en Casa V", "SR Mars shows single house Casa V (no arrow)");
 const srPluto = srAna.planetsCards.find((c) => c.id === "sr_planet_pluto")!;
-assertEq(srPluto.title, "Plutón en Acuario en Casa IX → X", "SR Pluto applies 3° cusp bridge IX -> X");
-assertTrue(
-  Boolean(srPluto.extraNotes?.some((n) => n.badge.includes("Puente hacia Casa X") && n.tone === "gold")),
-  "SR Pluto includes gold 3° cusp bridge note toward Casa X"
-);
+assertEq(sr2026.planets.find((p) => p.key === "pluto")!.mathematicalHouse, 10, "SR Pluto single effective house is Casa 10 (shifted by 3° cusp rule)");
+assertEq(srPluto.title, "Plutón en Acuario en Casa X", "SR Pluto shows single house Casa X (no arrow)");
 assertTrue(
   [...srAna.overviewCards, ...srAna.planetsCards].every(
-    (c) => !/Revolución Solar|Ascendente Solar|Sol Solar|Luna Solar|Casa\s+\w+\s+Solar/i.test(c.title)
+    (c) =>
+      !/Revolución Solar|Ascendente Solar|Sol Solar|Luna Solar|Casa\s+\w+\s+Solar/i.test(c.title) &&
+      !c.title.includes("→") &&
+      !(c.extraNotes || []).some((n) => n.badge.includes("Puente hacia Casa"))
   ),
-  "No redundant Solar / Revolución Solar phrasing in SR card titles"
+  "SR cards always show a single house cleanly with no arrows or dual bridge notes"
 );
 
 console.log(
