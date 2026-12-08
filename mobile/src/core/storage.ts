@@ -5,6 +5,7 @@ const PROFILES_STORAGE_KEY = "@astro_souvenir_profiles_v2";
 const LEGACY_STORAGE_KEY = "@astrocarta_saved_profiles_v1";
 const DISCLAIMER_STORAGE_KEY = "@astro_souvenir_disclaimer_v1";
 const TUTORIAL_STORAGE_KEY = "@astro_souvenir_tutorial_v1";
+const AI_WORKER_URL_STORAGE_KEY = "@astro_souvenir_ai_worker_url_v1";
 
 export const EMPTY_BIRTH_FORM_INPUT: BirthProfileInput = {
   fullName: "",
@@ -154,6 +155,22 @@ export async function hasSeenAppTutorial(): Promise<boolean> {
 export async function markAppTutorialSeen(): Promise<void> {
   try {
     await AsyncStorage.setItem(TUTORIAL_STORAGE_KEY, "1");
+  } catch {
+    // Ignorar error de escritura
+  }
+}
+
+export async function loadAiWorkerUrl(): Promise<string> {
+  try {
+    return (await AsyncStorage.getItem(AI_WORKER_URL_STORAGE_KEY)) || "";
+  } catch {
+    return "";
+  }
+}
+
+export async function saveAiWorkerUrl(url: string): Promise<void> {
+  try {
+    await AsyncStorage.setItem(AI_WORKER_URL_STORAGE_KEY, (url || "").trim());
   } catch {
     // Ignorar error de escritura
   }

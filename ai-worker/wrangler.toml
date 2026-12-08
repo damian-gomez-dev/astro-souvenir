@@ -1,0 +1,11 @@
+name = "astro-souvenir-ai"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Configurar los secretos desde Cloudflare Dashboard (Settings -> Variables and Secrets)
+# o por CLI con:
+#   npx wrangler secret put GEMINI_API_KEY
+#
+# Opcional (para restringir CORS solo a tu GitHub Pages):
+# [vars]
+# ALLOWED_ORIGIN = "https://TU_USUARIO.github.io"

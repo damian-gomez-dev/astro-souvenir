@@ -343,9 +343,16 @@ export const BirthFormScreen: React.FC<Props> = ({
       <View style={styles.savedSection}>
         <View style={styles.savedHeader}>
           <Text style={styles.kicker}>CARTAS GUARDADAS</Text>
-          <TouchableOpacity onPress={openNewProfileModal} style={styles.newPersonBtn}>
-            <Text style={styles.newPersonBtnTxt}>+ Nueva carta</Text>
-          </TouchableOpacity>
+          <View style={styles.savedHeaderActions}>
+            {onOpenTutorial && (
+              <TouchableOpacity onPress={() => onOpenTutorial("app")} style={styles.tutorialMiniBtn}>
+                <Text style={styles.tutorialMiniBtnTxt}>Tutorial</Text>
+              </TouchableOpacity>
+            )}
+            <TouchableOpacity onPress={openNewProfileModal} style={styles.newPersonBtn}>
+              <Text style={styles.newPersonBtnTxt}>+ Nueva carta</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         <ArcaneCard style={styles.dropdownCard}>
@@ -590,41 +597,6 @@ export const BirthFormScreen: React.FC<Props> = ({
         </TouchableOpacity>
       </ArcaneCard>
 
-      {/* Botones permanentes de Tutorial de la App y Astrología Básica */}
-      {onOpenTutorial && (
-        <View style={styles.tutSection}>
-          <Text style={styles.kicker}>GUÍAS INTERACTIVAS</Text>
-          <View style={styles.tutGrid}>
-            <TouchableOpacity
-              style={styles.tutBtn}
-              activeOpacity={0.82}
-              onPress={() => onOpenTutorial("app")}
-            >
-              <View style={styles.tutIcoBox}>
-                <Text style={styles.tutIcoTxt}>▶</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.tutBtnTitle}>Cómo usar la app</Text>
-                <Text style={styles.tutBtnSub}>Tutorial en 3 pasos</Text>
-              </View>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.tutBtn, styles.tutBtnAstro]}
-              activeOpacity={0.82}
-              onPress={() => onOpenTutorial("astro")}
-            >
-              <View style={[styles.tutIcoBox, styles.tutIcoBoxAstro]}>
-                <Text style={[styles.tutIcoTxt, styles.tutIcoTxtAstro]}>✦</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.tutBtnTitle}>Astrología básica</Text>
-                <Text style={styles.tutBtnSub}>Signos, casas y aspectos</Text>
-              </View>
-            </TouchableOpacity>
-          </View>
-        </View>
-      )}
-
       {/* Modal 1: Creación y Edición de Cartas Natales */}
       <Modal
         visible={profileModalOpen && !dateModalOpen && !timeModalOpen}
@@ -737,7 +709,7 @@ export const BirthFormScreen: React.FC<Props> = ({
                 <View style={styles.housePillsRow}>
                   {(
                     [
-                      ["P", "Placidus"],
+                      ["P", "Placidus (Estándar)"],
                       ["W", "Signos Enteros"],
                       ["E", "Iguales"],
                     ] as const
@@ -1043,14 +1015,19 @@ const styles = StyleSheet.create({
   savedHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 },
   kicker: { color: COLORS.goldAntique, fontFamily: FONTS.display, fontSize: 10.5, letterSpacing: 2 },
   newPersonBtn: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingHorizontal: 13,
+    paddingVertical: 6,
     borderRadius: RADIUS.xs,
-    backgroundColor: COLORS.bgElevated,
+    backgroundColor: COLORS.goldAccent,
     borderWidth: 1,
-    borderColor: COLORS.borderSubtle,
+    borderColor: COLORS.goldBright,
+    elevation: 4,
+    shadowColor: COLORS.goldBright,
+    shadowOpacity: 0.38,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
   },
-  newPersonBtnTxt: { color: COLORS.goldBright, fontFamily: FONTS.body, fontSize: 11.5, fontWeight: "600" },
+  newPersonBtnTxt: { color: COLORS.bgVoid, fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700", letterSpacing: 0.4 },
   dropdownCard: { overflow: "hidden" },
   dropdownTrigger: {
     flexDirection: "row",
@@ -1420,40 +1397,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   secondaryBtnTxt: { color: COLORS.goldAccent, fontFamily: FONTS.body, fontSize: 12.5, fontWeight: "700" },
-  tutSection: { gap: 8, marginTop: 4 },
-  tutGrid: { flexDirection: "row", gap: 9 },
-  tutBtn: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 9,
-    paddingHorizontal: 11,
-    paddingVertical: 11,
-    borderRadius: RADIUS.sm,
-    backgroundColor: COLORS.bgSurface,
+  savedHeaderActions: { flexDirection: "row", alignItems: "center", gap: 7 },
+  tutorialMiniBtn: {
     borderWidth: 1,
-    borderColor: COLORS.borderGold,
+    borderColor: COLORS.borderSubtle,
+    backgroundColor: COLORS.bgElevated,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: RADIUS.xs,
   },
-  tutBtnAstro: {
-    borderColor: "rgba(185,157,242,0.5)",
-    backgroundColor: "rgba(31,20,58,0.82)",
-  },
-  tutIcoBox: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: COLORS.goldSoft,
-    borderWidth: 1,
-    borderColor: COLORS.borderGold,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  tutIcoBoxAstro: {
-    backgroundColor: "rgba(167,134,240,0.16)",
-    borderColor: "rgba(185,157,242,0.55)",
-  },
-  tutIcoTxt: { color: COLORS.goldBright, fontSize: 11, fontWeight: "700" },
-  tutIcoTxtAstro: { color: "#DFCFFF" },
-  tutBtnTitle: { color: COLORS.textPrimary, fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700" },
-  tutBtnSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 10, marginTop: 1 },
+  tutorialMiniBtnTxt: { color: COLORS.textSecondary, fontFamily: FONTS.display, fontSize: 10.5, fontWeight: "700" },
 });

@@ -427,6 +427,7 @@
     });
     document.querySelectorAll(".tab-item").forEach((b) => {
       b.classList.toggle("active", b.dataset.screen === screenName);
+      b.classList.toggle("nav-pulse-attract", screenName === "raw" && b.dataset.screen === "analysis");
     });
     document.querySelector(".app-viewport").scrollTop = 0;
   }
@@ -1876,6 +1877,13 @@
     loadProfiles();
     setupCityAutocomplete();
     if (window.AstroTutorial) window.AstroTutorial.init();
+    if (window.AstroAiChat) {
+      window.AstroAiChat.init(() => ({
+        rawChart: state.rawChart,
+        analysis: state.analysis,
+        savedProfiles: state.savedProfiles,
+      }));
+    }
     setupFirstLaunchDisclaimer();
 
     const fav = getFavoriteProfile();
@@ -2237,9 +2245,10 @@
       const img = new Image();
       img.onload = () => {
         try {
+          const vbMatch = /viewBox="0 0 (\d+) (\d+)"/.exec(svgString);
           const canvas = document.createElement("canvas");
-          canvas.width = 1240;
-          canvas.height = isBiWheel ? 1400 : 1754;
+          canvas.width = vbMatch ? Number(vbMatch[1]) : 1240;
+          canvas.height = vbMatch ? Number(vbMatch[2]) : isBiWheel ? 1400 : 1754;
           const ctx = canvas.getContext("2d");
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, canvas.width, canvas.height);

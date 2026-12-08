@@ -158,16 +158,16 @@ const ELEMENT_COLORS: Record<ElementKey, string> = {
 };
 
 const WHEEL_PLANET_COLORS: Record<string, string> = {
-  sun: "#E0A800",
-  moon: "#5B9BD5",
-  mercury: "#7A5230",
-  venus: "#D47A00",
-  mars: "#CC0000",
+  sun: "#E6B800",
+  moon: "#7FAEE6",
+  mercury: "#8A5628",
+  venus: "#28963B",
+  mars: "#C81E1E",
   jupiter: "#E67300",
-  saturn: "#5A5A5A",
-  uranus: "#1A60C8",
-  neptune: "#2E4BA8",
-  pluto: "#222222",
+  saturn: "#787878",
+  uranus: "#1B63B8",
+  neptune: "#433AA8",
+  pluto: "#181818",
   true_node: "#4A4A4A",
   chiron: "#4A4A4A",
 };
@@ -301,29 +301,29 @@ function renderCompactCuspBox(
   font: string
 ): string {
   const hasH = !chart.metadata.unknownTime && chart.houses.length === 12;
-  const rowH = 26;
-  const h = hasH ? rowH * 12 + 18 : 66;
+  const rowH = 24.5;
+  const h = hasH ? Math.round(rowH * 12 + 14) : 62;
   const out: string[] = [];
-  out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#B8BFC9" stroke-width="1.2"/>`);
+  out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#B8BFC9" stroke-width="1.15"/>`);
   out.push(`<g font-family="${font}">`);
   if (!hasH) {
     out.push(
-      `<text x="${x + w / 2}" y="${y + 38}" text-anchor="middle" font-size="15" fill="#666666">Sin hora exacta</text>`
+      `<text x="${x + w / 2}" y="${y + 36}" text-anchor="middle" font-size="14.5" fill="#666666">Sin hora exacta</text>`
     );
   } else {
     chart.houses.forEach((cusp, idx) => {
-      const ry = y + 25 + idx * rowH;
+      const ry = y + 23 + idx * rowH;
       const lbl = cusp.house === 1 ? "AC" : cusp.house === 10 ? "MC" : String(cusp.house);
       const elCol = ELEMENT_COLORS[SIGN_ELEMENT_MAP[cusp.signKey] || "fire"];
       out.push(
-        `<text x="${x + 42}" y="${ry}" text-anchor="end" font-size="16.5" font-weight="${
+        `<text x="${x + 38}" y="${ry}" text-anchor="end" font-size="16" font-weight="${
           cusp.house === 1 || cusp.house === 10 ? "700" : "400"
         }" fill="#111111">${lbl}</text>`
       );
       out.push(
-        `<text x="${x + 52}" y="${ry}" font-size="16.5" fill="#111111">${pad2(cusp.degree)}°${pad2(cusp.minute)}'</text>`
+        `<text x="${x + 47}" y="${ry}" font-size="16" fill="#111111">${pad2(cusp.degree)}°${pad2(cusp.minute)}'</text>`
       );
-      out.push(renderGlyph(cusp.signKey, x + w - 22, ry - 5.5, 17, elCol, 1.85));
+      out.push(renderGlyph(cusp.signKey, x + w - 20, ry - 5.5, 16.5, elCol, 1.95));
     });
   }
   out.push(`</g>`);
@@ -375,13 +375,13 @@ function buildBiWheelSvg(rawChart: RawChartData): string {
   const ascLon = hasHousesA ? chartA.houses[0].longitude : 0;
 
   const CX = 620;
-  const CY = 696;
-  const R_OUTER_H_OUT = 590;
-  const R_OUTER_H_IN = 542;
+  const CY = 698;
+  const R_OUTER_H_OUT = 594;
+  const R_OUTER_H_IN = 548;
   const R_ZOD_OUT = 420;
-  const R_ZOD_IN = 358;
-  const R_INNER_H_OUT = 212;
-  const R_INNER_H_IN = 176;
+  const R_ZOD_IN = 354;
+  const R_INNER_H_OUT = 204;
+  const R_INNER_H_IN = 166;
 
   const lonToAngle = (lon: number): number => 180 - norm360(lon - ascLon);
   const polar = (r: number, lon: number): { x: number; y: number } => {
@@ -471,7 +471,7 @@ function buildBiWheelSvg(rawChart: RawChartData): string {
     );
     const pSym = polar((R_ZOD_OUT + R_ZOD_IN) / 2, startLon + 15);
     const signInfo = SIGNS_META[s];
-    parts.push(renderGlyph(signInfo.key, pSym.x, pSym.y, 29, ELEMENT_COLORS[signInfo.element], 1.9));
+    parts.push(renderGlyph(signInfo.key, pSym.x, pSym.y, 35, ELEMENT_COLORS[signInfo.element], 2.2));
   }
 
   // Marcas de grado en ambos bordes del anillo zodiacal (interior para Carta A, exterior para Carta B)
@@ -600,7 +600,7 @@ function buildBiWheelSvg(rawChart: RawChartData): string {
   // =========================================================================
   const planetsA = layoutWheelPlanets(
     chartA.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron"),
-    10.2
+    10.8
   );
   for (const item of planetsA) {
     const p = item.planet;
@@ -609,42 +609,42 @@ function buildBiWheelSvg(rawChart: RawChartData): string {
 
     const pTick1 = polar(R_ZOD_IN, p.longitude);
     const pTick2 = polar(R_ZOD_IN - 10, p.longitude);
-    const pGuide = polar(338, item.dispLon);
-    const pGlyph = polar(324, item.dispLon);
-    const pDeg = polar(296, item.dispLon);
-    const pSign = polar(278, item.dispLon);
-    const pMin = polar(260, item.dispLon);
-    const pRx = polar(243, item.dispLon);
+    const pGuide = polar(334, item.dispLon);
+    const pGlyph = polar(316, item.dispLon);
+    const pDeg = polar(283, item.dispLon);
+    const pSign = polar(262, item.dispLon);
+    const pMin = polar(243, item.dispLon);
+    const pRx = polar(224, item.dispLon);
 
     parts.push(
       `<line x1="${pTick1.x.toFixed(2)}" y1="${pTick1.y.toFixed(2)}" x2="${pTick2.x.toFixed(2)}" y2="${pTick2.y.toFixed(
         2
-      )}" stroke="${pCol}" stroke-width="1.5"/>`
+      )}" stroke="${pCol}" stroke-width="1.6"/>`
     );
     parts.push(
       `<line x1="${pTick2.x.toFixed(2)}" y1="${pTick2.y.toFixed(2)}" x2="${pGuide.x.toFixed(2)}" y2="${pGuide.y.toFixed(
         2
-      )}" stroke="#B0BAC8" stroke-width="0.85"/>`
+      )}" stroke="#B0BAC8" stroke-width="0.9"/>`
     );
-    parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 23, pCol, 1.9));
+    parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 31, pCol, 2.2));
     parts.push(
-      `<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 4.5).toFixed(
+      `<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 5).toFixed(
         2
-      )}" text-anchor="middle" font-family="${FONT}" font-size="13" font-weight="700" fill="#111111">${pad2(
+      )}" text-anchor="middle" font-family="${FONT}" font-size="14.5" font-weight="700" fill="#111111">${pad2(
         p.degree
       )}°</text>`
     );
-    parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 12.5, signCol, 1.9));
+    parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 14, signCol, 2.0));
     parts.push(
-      `<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4).toFixed(
+      `<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4.5).toFixed(
         2
-      )}" text-anchor="middle" font-family="${FONT}" font-size="11.5" fill="#555555">${pad2(p.minute)}'</text>`
+      )}" text-anchor="middle" font-family="${FONT}" font-size="12.5" fill="#6E7887">${pad2(p.minute)}'</text>`
     );
     if (p.displayRetrograde) {
       parts.push(
-        `<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 4).toFixed(
+        `<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 4.5).toFixed(
           2
-        )}" text-anchor="middle" font-family="${FONT}" font-size="11" font-weight="700" fill="#222222">Rx</text>`
+        )}" text-anchor="middle" font-family="${FONT}" font-size="12.5" font-weight="700" fill="#222222">℞</text>`
       );
     }
   }
@@ -654,7 +654,7 @@ function buildBiWheelSvg(rawChart: RawChartData): string {
   // =========================================================================
   const planetsB = layoutWheelPlanets(
     chartB.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron"),
-    8.6
+    9.2
   );
   for (const item of planetsB) {
     const p = item.planet;
@@ -664,41 +664,41 @@ function buildBiWheelSvg(rawChart: RawChartData): string {
     const pTick1 = polar(R_ZOD_OUT, p.longitude);
     const pTick2 = polar(R_ZOD_OUT + 10, p.longitude);
     const pGuide = polar(440, item.dispLon);
-    const pGlyph = polar(454, item.dispLon);
-    const pDeg = polar(482, item.dispLon);
-    const pSign = polar(500, item.dispLon);
-    const pMin = polar(518, item.dispLon);
-    const pRx = polar(533, item.dispLon);
+    const pGlyph = polar(458, item.dispLon);
+    const pDeg = polar(490, item.dispLon);
+    const pSign = polar(510, item.dispLon);
+    const pMin = polar(528, item.dispLon);
+    const pRx = polar(542, item.dispLon);
 
     parts.push(
       `<line x1="${pTick1.x.toFixed(2)}" y1="${pTick1.y.toFixed(2)}" x2="${pTick2.x.toFixed(2)}" y2="${pTick2.y.toFixed(
         2
-      )}" stroke="${pCol}" stroke-width="1.5"/>`
+      )}" stroke="${pCol}" stroke-width="1.6"/>`
     );
     parts.push(
       `<line x1="${pTick2.x.toFixed(2)}" y1="${pTick2.y.toFixed(2)}" x2="${pGuide.x.toFixed(2)}" y2="${pGuide.y.toFixed(
         2
-      )}" stroke="#B0BAC8" stroke-width="0.85"/>`
+      )}" stroke="#B0BAC8" stroke-width="0.9"/>`
     );
-    parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 23, pCol, 1.9));
+    parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 33, pCol, 2.25));
     parts.push(
-      `<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 4.5).toFixed(
+      `<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 5).toFixed(
         2
-      )}" text-anchor="middle" font-family="${FONT}" font-size="13" font-weight="700" fill="#111111">${pad2(
+      )}" text-anchor="middle" font-family="${FONT}" font-size="14.5" font-weight="700" fill="#111111">${pad2(
         p.degree
       )}°</text>`
     );
-    parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 12.5, signCol, 1.9));
+    parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 14, signCol, 2.0));
     parts.push(
-      `<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4).toFixed(
+      `<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4.5).toFixed(
         2
-      )}" text-anchor="middle" font-family="${FONT}" font-size="11.5" fill="#555555">${pad2(p.minute)}'</text>`
+      )}" text-anchor="middle" font-family="${FONT}" font-size="12.5" fill="#6E7887">${pad2(p.minute)}'</text>`
     );
     if (p.displayRetrograde) {
       parts.push(
-        `<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 4).toFixed(
+        `<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 4.5).toFixed(
           2
-        )}" text-anchor="middle" font-family="${FONT}" font-size="10.5" font-weight="700" fill="#222222">Rx</text>`
+        )}" text-anchor="middle" font-family="${FONT}" font-size="12" font-weight="700" fill="#222222">℞</text>`
       );
     }
   }
@@ -706,15 +706,220 @@ function buildBiWheelSvg(rawChart: RawChartData): string {
   // =========================================================================
   // 8. TABLAS COMPACTAS DE CÚSPIDES EN LAS ESQUINAS INFERIORES (CARTA A izq · CARTA B der)
   // =========================================================================
-  parts.push(renderCompactCuspBox(18, 1044, 174, chartA, FONT));
-  parts.push(renderCompactCuspBox(W - 192, 1044, 174, chartB, FONT));
+  parts.push(renderCompactCuspBox(14, 1076, 162, chartA, FONT));
+  parts.push(renderCompactCuspBox(W - 176, 1076, 162, chartB, FONT));
 
   parts.push(`</svg>`);
   return parts.join("\n");
 }
 
 /**
- * Genera el SVG A4 vertical (1240×1754) para Carta Natal / Revolución Solar,
+ * Genera el SVG de Revolución Solar (1240×1120) fiel a la referencia:
+ * metadatos arriba a la izquierda, cuadro compacto de cúspides arriba a la derecha,
+ * rueda central grande con planetas grandes en color, grados/signo/minutos radiales y ejes AC/MC.
+ */
+function buildSolarReturnSvg(rawChart: RawChartData): string {
+  const W = 1240;
+  const H = 1120;
+  const FONT = "Arial, Helvetica, 'DejaVu Sans', sans-serif";
+  const meta = rawChart.metadata;
+  const sr = rawChart.solarReturn!;
+  const hasHouses = !meta.unknownTime && rawChart.houses.length === 12;
+  const ascLon = hasHouses ? rawChart.houses[0].longitude : 0;
+
+  const CX = 552;
+  const CY = 562;
+  const R_OUT = 532;
+  const R_ZOD_IN = 446;
+  const R_HOUSE_RING_OUT = 266;
+  const R_HOUSE_RING_IN = 224;
+
+  const lonToAngle = (lon: number): number => 180 - norm360(lon - ascLon);
+  const polar = (r: number, lon: number): { x: number; y: number } => {
+    const rad = degToRad(lonToAngle(lon));
+    return { x: CX + r * Math.cos(rad), y: CY + r * Math.sin(rad) };
+  };
+
+  const parts: string[] = [];
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`);
+  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`);
+
+  // 1. Metadatos arriba izquierda
+  const localDate = fmtSlashDate(sr.exactLocalDate);
+  const localTime = sr.exactLocalTimeSeconds || `${sr.exactLocalTime}:00`;
+  const tzTag = meta.utcOffset ? ` (${meta.utcOffset.replace("UTC", "")})` : "";
+  const utcLine = fmtUtcLine(sr.exactUtcDateTime);
+  const coords = fmtCoordsColon(meta.latitude, meta.longitude);
+
+  parts.push(`<g font-family="${FONT}">`);
+  parts.push(`<text x="16" y="28" font-size="18.5" font-weight="700" fill="#111111">Revolución solar ${sr.targetYear}</text>`);
+  parts.push(`<text x="16" y="52" font-size="18.5" font-weight="700" fill="#2A4F9E">${escXml(meta.fullName)}</text>`);
+  parts.push(`<text x="16" y="76" font-size="17" fill="#111111">${escXml(`${localDate} ${localTime}${tzTag}`)}</text>`);
+  parts.push(`<text x="16" y="98" font-size="17" fill="#111111">${escXml(utcLine)}</text>`);
+  parts.push(`<text x="16" y="120" font-size="17" fill="#111111">${escXml(coords)}</text>`);
+  parts.push(`<text x="16" y="148" font-size="17" fill="#111111">Tropical/geocéntrico</text>`);
+  parts.push(`<text x="16" y="170" font-size="17" fill="#111111">Carta eclíptica</text>`);
+  parts.push(
+    `<text x="16" y="192" font-size="17" fill="#111111">Casas: ${escXml(
+      hasHouses ? meta.houseSystemEs : "Sin hora"
+    )}</text>`
+  );
+  parts.push(`<text x="16" y="218" font-size="18" font-weight="700" fill="#2A4F9E">Astro Souvenir</text>`);
+  parts.push(`</g>`);
+
+  // 2. Cuadro compacto de cúspides arriba derecha
+  parts.push(renderCompactCuspBox(W - 182, 18, 166, rawChart, FONT));
+
+  // 3. Anillos de la rueda
+  parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_OUT}" fill="#FFFFFF" stroke="#2B3B5E" stroke-width="1.6"/>`);
+  parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_ZOD_IN}" fill="#FFFFFF" stroke="#2B3B5E" stroke-width="1.5"/>`);
+  parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_HOUSE_RING_OUT}" fill="#FFFFFF" stroke="#8C96A5" stroke-width="1.2"/>`);
+  parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_HOUSE_RING_IN}" fill="#FFFFFF" stroke="#8C96A5" stroke-width="1.2"/>`);
+
+  // 4. Anillo zodiacal
+  for (let s = 0; s < 12; s++) {
+    const startLon = s * 30;
+    const pOut = polar(R_OUT, startLon);
+    const pIn = polar(R_ZOD_IN, startLon);
+    parts.push(
+      `<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(
+        2
+      )}" stroke="#2B3B5E" stroke-width="1.35"/>`
+    );
+    const pSym = polar((R_OUT + R_ZOD_IN) / 2, startLon + 15);
+    const signInfo = SIGNS_META[s];
+    parts.push(renderGlyph(signInfo.key, pSym.x, pSym.y, 38, ELEMENT_COLORS[signInfo.element], 2.3));
+  }
+
+  for (let d = 0; d < 360; d++) {
+    const isTen = d % 10 === 0;
+    const isFive = d % 5 === 0;
+    const tLen = isTen ? 13 : isFive ? 9 : 5.5;
+    const p1 = polar(R_ZOD_IN, d);
+    const p2 = polar(R_ZOD_IN - tLen, d);
+    parts.push(
+      `<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(
+        2
+      )}" stroke="#3B4B6B" stroke-width="${isFive ? "1.15" : "0.75"}"/>`
+    );
+  }
+
+  // 5. Casas y ejes AC/MC
+  if (hasHouses) {
+    for (let i = 0; i < 12; i++) {
+      const cusp = rawChart.houses[i];
+      const isAc = i === 0;
+      const isDc = i === 6;
+      const isMc = i === 9;
+      const pIn = polar(R_HOUSE_RING_IN, cusp.longitude);
+      const pOut = polar(R_ZOD_IN, cusp.longitude);
+      const stroke = isAc || isDc ? "#CC0000" : isMc ? "#3B62A8" : "#9AA3B2";
+      const sw = isAc || isMc ? "1.8" : isDc ? "1.45" : "1.05";
+      parts.push(
+        `<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(
+          2
+        )}" stroke="${stroke}" stroke-width="${sw}"/>`
+      );
+      if (isAc) {
+        parts.push(drawBiWheelArrow(CX, CY, R_ZOD_IN, lonToAngle(cusp.longitude), "#CC0000", true));
+      } else if (isMc) {
+        parts.push(drawBiWheelArrow(CX, CY, R_ZOD_IN, lonToAngle(cusp.longitude), "#3B62A8", true));
+      }
+
+      const nextCusp = rawChart.houses[(i + 1) % 12];
+      const span = norm360(nextCusp.longitude - cusp.longitude);
+      const pNum = polar((R_HOUSE_RING_IN + R_HOUSE_RING_OUT) / 2, norm360(cusp.longitude + span / 2));
+      parts.push(
+        `<text x="${pNum.x.toFixed(2)}" y="${(pNum.y + 6.5).toFixed(
+          2
+        )}" text-anchor="middle" font-family="${FONT}" font-size="18" fill="#222222">${i + 1}</text>`
+      );
+    }
+  }
+
+  // 6. Líneas de aspectos dentro de R_HOUSE_RING_IN
+  const lonMap = new Map<string, number>();
+  for (const p of rawChart.planets) lonMap.set(p.key, p.longitude);
+  if (hasHouses) {
+    lonMap.set("ac", rawChart.houses[0].longitude);
+    lonMap.set("mc", rawChart.houses[9].longitude);
+  }
+  const majorKeySet = new Set(["conjunction", "opposition", "square", "trine", "sextile", "quincunx"]);
+  for (const asp of rawChart.aspects) {
+    if (!majorKeySet.has(asp.aspectKey)) continue;
+    if (asp.point1Key === "true_node" || asp.point2Key === "true_node") continue;
+    if (asp.point1Key === "chiron" || asp.point2Key === "chiron") continue;
+    const l1 = lonMap.get(asp.point1Key);
+    const l2 = lonMap.get(asp.point2Key);
+    if (l1 === undefined || l2 === undefined) continue;
+    const p1 = polar(R_HOUSE_RING_IN, l1);
+    const p2 = polar(R_HOUSE_RING_IN, l2);
+    parts.push(
+      `<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(
+        2
+      )}" stroke="${aspectColor(asp.aspectKey)}" stroke-width="${asp.isPartile ? "1.95" : "1.3"}" stroke-opacity="0.88"/>`
+    );
+  }
+
+  // 7. Planetas grandes en color con grados/signo/minutos radiales
+  const wheelPlanets = layoutWheelPlanets(
+    rawChart.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron"),
+    10.4
+  );
+  for (const item of wheelPlanets) {
+    const p = item.planet;
+    const pCol = WHEEL_PLANET_COLORS[p.key] || "#222222";
+    const signCol = ELEMENT_COLORS[p.element];
+
+    const pTick1 = polar(R_ZOD_IN, p.longitude);
+    const pTick2 = polar(R_ZOD_IN - 12, p.longitude);
+    const pGuide = polar(422, item.dispLon);
+    const pGlyph = polar(402, item.dispLon);
+    const pDeg = polar(366, item.dispLon);
+    const pSign = polar(342, item.dispLon);
+    const pMin = polar(319, item.dispLon);
+    const pRx = polar(296, item.dispLon);
+
+    parts.push(
+      `<line x1="${pTick1.x.toFixed(2)}" y1="${pTick1.y.toFixed(2)}" x2="${pTick2.x.toFixed(2)}" y2="${pTick2.y.toFixed(
+        2
+      )}" stroke="${pCol}" stroke-width="1.65"/>`
+    );
+    parts.push(
+      `<line x1="${pTick2.x.toFixed(2)}" y1="${pTick2.y.toFixed(2)}" x2="${pGuide.x.toFixed(2)}" y2="${pGuide.y.toFixed(
+        2
+      )}" stroke="#B0BAC8" stroke-width="0.95"/>`
+    );
+    parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 34, pCol, 2.3));
+    parts.push(
+      `<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 5.5).toFixed(
+        2
+      )}" text-anchor="middle" font-family="${FONT}" font-size="16" font-weight="700" fill="#111111">${pad2(
+        p.degree
+      )}°</text>`
+    );
+    parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 15.5, signCol, 2.05));
+    parts.push(
+      `<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4.5).toFixed(
+        2
+      )}" text-anchor="middle" font-family="${FONT}" font-size="13.5" fill="#6E7887">${pad2(p.minute)}'</text>`
+    );
+    if (p.displayRetrograde) {
+      parts.push(
+        `<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 5).toFixed(
+          2
+        )}" text-anchor="middle" font-family="${FONT}" font-size="14" font-weight="700" fill="#222222">℞</text>`
+      );
+    }
+  }
+
+  parts.push(`</svg>`);
+  return parts.join("\n");
+}
+
+/**
+ * Genera el SVG A4 vertical (1240×1754) para Carta Natal,
+ * formato lámina (1240×1120) para Revolución Solar,
  * o Bi-Rueda (1240×1400) para Sinastría / Revolución Solar Compuesta.
  */
 export function buildAstrodienstSvg(rawChart: RawChartData): string {
@@ -723,6 +928,9 @@ export function buildAstrodienstSvg(rawChart: RawChartData): string {
     rawChart.synastry
   ) {
     return buildBiWheelSvg(rawChart);
+  }
+  if (rawChart.chartType === "solar_return" && rawChart.solarReturn) {
+    return buildSolarReturnSvg(rawChart);
   }
   const W = 1240;
   const H = 1754;

@@ -33,7 +33,10 @@
 
             <div class="saved-head-row">
               <div class="kicker">CARTAS GUARDADAS</div>
-              <button type="button" id="newChartBtn" class="new-chart-btn">+ Nueva carta</button>
+              <div class="saved-head-actions">
+                <button type="button" id="openAppTutorialBtn" class="tutorial-mini-btn">Tutorial</button>
+                <button type="button" id="newChartBtn" class="new-chart-btn">+ Nueva carta</button>
+              </div>
             </div>
 
             <div class="saved-dropdown-wrap">
@@ -107,27 +110,6 @@
 
               <button type="button" id="birthSubmitBtn" class="primary-cta">Ver Carta Natal</button>
             </div>
-
-            <!-- Botones permanentes de Tutorial y Guía de Astrología Básica -->
-            <div class="tutorial-launch-section">
-              <div class="kicker" style="margin-bottom:7px;">GUÍAS INTERACTIVAS</div>
-              <div class="tutorial-launch-grid">
-                <button type="button" id="openAppTutorialBtn" class="tut-launch-btn">
-                  <span class="tut-launch-ico">▶</span>
-                  <span class="tut-launch-copy">
-                    <strong>Cómo usar la app</strong>
-                    <small>Tutorial en 3 pasos</small>
-                  </span>
-                </button>
-                <button type="button" id="openAstroGuideBtn" class="tut-launch-btn astro">
-                  <span class="tut-launch-ico">✦</span>
-                  <span class="tut-launch-copy">
-                    <strong>Astrología básica</strong>
-                    <small>Signos, casas y aspectos</small>
-                  </span>
-                </button>
-              </div>
-            </div>
           </section>
 
           <!-- PANTALLA 2: CARTA NATAL -->
@@ -138,6 +120,7 @@
                   <div id="rawChartKicker" class="kicker">CARTA NATAL</div>
                   <h2 id="rawPersonName"></h2>
                 </div>
+                <button type="button" id="openAiFromRawBtn" class="ai-launch-pill">✦ Consultar IA</button>
               </div>
               <div id="rawMetaLine" class="chart-meta-line"></div>
               <div id="rawLocLine" class="chart-loc-line"></div>
@@ -246,8 +229,13 @@
 
           <!-- PANTALLA 3: LECTURA ASTRAL (Signos[+Asc] - Casas - Aspectos - Cúspides | Revolución Solar) -->
           <section id="screen-analysis" class="screen-view">
-            <div id="anaKicker" class="kicker">LECTURA ASTRAL</div>
-            <h2 id="anaPersonName" class="section-heading" style="margin-bottom:4px;"></h2>
+            <div class="ana-head-row">
+              <div>
+                <div id="anaKicker" class="kicker">LECTURA ASTRAL</div>
+                <h2 id="anaPersonName" class="section-heading" style="margin-bottom:4px;"></h2>
+              </div>
+              <button type="button" id="openAiFromAnaBtn" class="ai-launch-pill">✦ Consultar IA</button>
+            </div>
             <div id="anaSubLine" class="chart-loc-line" style="margin-bottom:12px;display:none;"></div>
 
             <div id="natalAnalysisWrap">
@@ -445,7 +433,7 @@
         <div class="field-group">
           <label for="houseSystemSelect">Sistema de casas</label>
           <select id="houseSystemSelect">
-            <option value="P" selected>Placidus</option>
+            <option value="P" selected>Placidus (Estándar)</option>
             <option value="W">Signos Enteros</option>
             <option value="E">Casas Iguales</option>
           </select>
@@ -568,19 +556,60 @@
       <div id="tutBodyMount" class="tut-body"></div>
 
       <div class="tut-footer">
-        <div id="tutDotsMount" class="tut-dots"></div>
+        <div class="tut-footer-top">
+          <div id="tutDotsMount" class="tut-dots"></div>
+          <span class="tut-swipe-hint">Desliza o usa los botones</span>
+        </div>
         <div class="tut-footer-actions">
           <button type="button" id="tutPrevBtn" class="secondary-cta tut-nav-btn">← Anterior</button>
-          <button type="button" id="tutCrossTrackBtn" class="secondary-cta tut-cross-btn" style="display:none;">✦ Ver Astrología básica →</button>
           <button type="button" id="tutNextBtn" class="primary-cta tut-nav-btn">Siguiente →</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Modal Asistente IA Multi-Carta (Cloudflare Worker + Gemini Free Tier) -->
+  <div id="aiChatModalOverlay" class="app-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="aiActiveChartBadge" style="display:none;">
+    <div class="arcane-card highlighted ai-modal-card">
+      <div class="app-modal-head">
+        <div style="min-width:0;flex:1;">
+          <div class="kicker">ASISTENTE IA · GEMINI GRATIS</div>
+          <h2 id="aiActiveChartBadge" class="app-modal-title" style="font-size:14px;">Carta Natal</h2>
+        </div>
+        <div class="ai-head-actions">
+          <button type="button" id="aiConfigToggleBtn" class="ai-head-btn">⚙ Servidor IA</button>
+          <button type="button" id="aiClearChatBtn" class="ai-head-btn">Limpiar</button>
+          <button type="button" id="closeAiModalBtn" class="app-modal-close" aria-label="Cerrar asistente IA">✕</button>
+        </div>
+      </div>
+
+      <div id="aiConfigBox" class="ai-config-box" style="display:none;">
+        <label for="aiWorkerUrlInput" class="ai-config-lbl">URL de tu Cloudflare Worker (gratuito):</label>
+        <div class="ai-config-row">
+          <input id="aiWorkerUrlInput" type="url" placeholder="https://astro-souvenir-ai.tu-subdominio.workers.dev" autocomplete="off" />
+          <button type="button" id="aiSaveWorkerBtn" class="primary-cta ai-save-btn">Guardar y probar</button>
+        </div>
+        <div id="aiConfigStatus" class="ai-config-status"></div>
+        <div class="ai-config-hint">Solo este chat requiere internet; el resto de la app sigue 100% offline.</div>
+      </div>
+
+      <div id="aiExtraChartsMount" class="ai-extra-wrap" style="display:none;"></div>
+
+      <div id="aiMessagesMount" class="ai-messages-list"></div>
+
+      <div id="aiSuggestionsMount" class="ai-suggestions-row"></div>
+
+      <form id="aiChatForm" class="ai-chat-form">
+        <input id="aiQuestionInput" type="text" placeholder="Escribí tu pregunta sobre la carta..." maxlength="800" autocomplete="off" />
+        <button type="submit" class="primary-cta ai-send-btn">Enviar</button>
+      </form>
+    </div>
+  </div>
+
   <script src="./offline_engine.js"></script>
   <script src="./wheel.js"></script>
   <script src="./tutorial.js"></script>
+  <script src="./ai-chat.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

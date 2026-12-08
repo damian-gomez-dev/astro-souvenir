@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Modal, PanResponder, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { COLORS, FONTS, RADIUS } from "../theme/colors";
 
 export type TutorialTrack = "app" | "astro";
@@ -35,111 +35,111 @@ interface AstroStepDef {
 
 const APP_STEPS: AppStepDef[] = [
   {
-    kicker: "TUTORIAL DE LA APP · PASO 1 DE 3",
+    kicker: "CÓMO USAR LA APP · PASO 1 DE 3",
     title: "Cargar datos para crear tu carta",
     videoLabel: "DEMO · CREAR Y GUARDAR CARTA",
     frames: [
       {
         badge: "1/4 · ABRIR REGISTRO",
         headline: "Toca «+ Nueva carta»",
-        detail: "En la pantalla de Datos, arriba a la derecha, se abre la ventana de carga.",
+        detail: "En Datos, arriba a la derecha, se abre el registro.",
         highlight: "+ Nueva carta",
       },
       {
         badge: "2/4 · COMPLETAR DATOS",
         headline: "Sofía · 15/06/1995 · 14:30 hs",
-        detail: "Escribe nombre, fecha y hora (o activa «No conozco mi hora exacta»).",
-        highlight: "Hora exacta o Mediodía solar",
+        detail: "Completa nombre, fecha y hora (o activa sin hora).",
+        highlight: "Hora exacta o Mediodía",
       },
       {
         badge: "3/4 · ELEGIR CIUDAD",
         headline: "Santa Fe, Santa Fe, Argentina",
-        detail: "El buscador local encuentra tu ciudad y ajusta huso horario y coordenadas.",
-        highlight: "340+ localidades integradas",
+        detail: "El buscador local ajusta huso horario y coordenadas.",
+        highlight: "340+ localidades",
       },
       {
         badge: "4/4 · GUARDADA",
         headline: "✓ Carta guardada en tu agenda",
-        detail: "Toca la estrella ★ para fijar tu carta principal y acceder siempre en 1 toque.",
-        highlight: "Agenda ilimitada local",
+        detail: "Toca ★ para fijar tu carta principal en 1 toque.",
+        highlight: "Agenda local",
       },
     ],
     bullets: [
-      "Toca «+ Nueva carta» en la pantalla de Datos para abrir el formulario.",
-      "Completa nombre, fecha, hora y ciudad de nacimiento (si no sabes tu hora exacta, activa el interruptor correspondiente).",
-      "Presiona «Guardar carta»: quedará guardada en tu dispositivo y puedes marcar tu carta principal con ★.",
+      "Toca «+ Nueva carta» en Datos para abrir el formulario.",
+      "Completa nombre, fecha, hora y ciudad (o marca sin hora).",
+      "Pulsa «Guardar carta»: queda en tu agenda y puedes destacarla con ★.",
     ],
   },
   {
-    kicker: "TUTORIAL DE LA APP · PASO 2 DE 3",
+    kicker: "CÓMO USAR LA APP · PASO 2 DE 3",
     title: "Visualizar tu carta y la rueda",
     videoLabel: "DEMO · EXPLORAR RUEDA Y DESCARGAR",
     frames: [
       {
         badge: "1/4 · ELEGIR CONSULTA",
         headline: "Elegir persona + tipo de carta",
-        detail: "Selecciona Carta Natal, Revolución Solar, Sinastría o Tránsitos y toca «Ver...».",
+        detail: "Selecciona Natal, Rev. Solar, Sinastría o Tránsitos.",
         highlight: "Ver Carta Natal",
       },
       {
         badge: "2/4 · TOCAR UN PLANETA",
         headline: "☉ Sol en Géminis · 24°18' · Casa 9",
-        detail: "Al tocar cualquier planeta en la rueda, se iluminan sus líneas de aspecto.",
+        detail: "Toca cualquier planeta para iluminar sus aspectos.",
         highlight: "Rueda interactiva",
       },
       {
         badge: "3/4 · TABLAS Y ELEMENTOS",
         headline: "Planetas · Casas · Elementos",
-        detail: "Cambia de pestaña para ver grados exactos, casas, balance elemental y orbes.",
+        detail: "Explora grados exactos, casas y balance elemental.",
         highlight: "Fuego · Tierra · Aire · Agua",
       },
       {
         badge: "4/4 · DESCARGAR LÁMINA",
         headline: "↓ Descargar · Vista Astrólogo",
-        detail: "Abre la lámina en formato clásico con grados y tablas lista para compartir.",
+        detail: "Abre la lámina clásica con grados lista para compartir.",
         highlight: "↓ Descargar",
       },
     ],
     bullets: [
-      "Elige a la persona y el tipo de carta y presiona «Ver Carta».",
-      "Toca cualquier planeta de la rueda para iluminar sus aspectos y ver su signo, grado y casa.",
-      "Recorre Planetas, Casas y Elementos, o presiona «↓ Descargar» para abrir y compartir la lámina clásica.",
+      "Elige persona y tipo de carta y toca «Ver Carta».",
+      "Toca cualquier planeta en la rueda para iluminar sus aspectos.",
+      "Recorre Planetas, Casas y Elementos o pulsa «↓ Descargar».",
     ],
   },
   {
-    kicker: "TUTORIAL DE LA APP · PASO 3 DE 3",
+    kicker: "CÓMO USAR LA APP · PASO 3 DE 3",
     title: "Lectura e interpretación de la carta",
     videoLabel: "DEMO · LECTURA Y ASPECTOS PARTILES",
     frames: [
       {
         badge: "1/4 · IR A LECTURA",
         headline: "Pestaña «Lectura»",
-        detail: "Desde la barra inferior o el botón al pie de tu carta accedes a toda la lectura.",
+        detail: "Desde la barra inferior accedes a toda la lectura.",
         highlight: "Explorar Interpretación →",
       },
       {
         badge: "2/4 · RECORRER SECCIONES",
         headline: "Signos · Casas · Aspectos",
-        detail: "Cada bloque se despliega con un toque para leer a tu propio ritmo.",
-        highlight: "Lectura clara y ordenada",
+        detail: "Cada bloque se despliega con un toque para leer cómodo.",
+        highlight: "Lectura ordenada",
       },
       {
         badge: "3/4 · DETECTAR PARTILES",
         headline: "☉ Sol △ ☽ Luna · 0.4° · ★ PARTIL",
-        detail: "Los avisos dorados PARTIL destacan los aspectos exactos (menos de 1°), los más intensos.",
+        detail: "Los avisos PARTIL marcan aspectos exactos (< 1°).",
         highlight: "★ PARTIL (< 1°)",
       },
       {
         badge: "4/4 · CÚSPIDES Y PUENTES",
         headline: "♀ Venus en Casa 7 · Puente a Casa 8",
-        detail: "Cuando un planeta está a menos de 3° de la siguiente casa, ves ambas influencias.",
-        highlight: "Regla de puente 3°",
+        detail: "A menos de 3° de la casa siguiente, ves ambas influencias.",
+        highlight: "Puente 3°",
       },
     ],
     bullets: [
-      "Entra en la pestaña «Lectura» para recorrer la interpretación completa de la carta elegida.",
-      "Alterna entre Signos, Casas y Aspectos (o afinidad e interaspectos si elegiste Sinastría).",
-      "Presta atención a los avisos dorados «★ PARTIL»: marcan aspectos casi exactos, los más potentes en la vida real.",
+      "Abre la pestaña «Lectura» para ver la interpretación completa.",
+      "Alterna entre Signos, Casas y Aspectos (o afinidad en Sinastría).",
+      "Los avisos dorados «★ PARTIL» destacan aspectos exactos (< 1°).",
     ],
   },
 ];
@@ -148,98 +148,98 @@ const ASTRO_STEPS: AstroStepDef[] = [
   {
     kicker: "ASTROLOGÍA BÁSICA · PASO 1 DE 3",
     title: "¿Qué es cada tipo de carta?",
-    subtitle: "Cada consulta observa el cielo desde un ángulo distinto para acompañarte en diferentes momentos.",
+    subtitle: "Cada modalidad observa el cielo desde un ángulo distinto.",
     cards: [
       {
         icon: "☉",
         color: "#F6E5BF",
         name: "Carta Natal",
-        desc: "Es la foto exacta del cielo al nacer. Funciona como tu mapa base: muestra tu forma de sentir, pensar, vincularte y tus talentos.",
+        desc: "Foto del cielo al nacer: tu mapa base de talentos y temperamento.",
       },
       {
         icon: "↻",
         color: "#DFBE7D",
         name: "Revolución Solar",
-        desc: "Se calcula cada año cerca de tu cumpleaños (cuando el Sol vuelve a su grado natal). Muestra el foco y clima de tu nuevo año personal.",
+        desc: "Mapa de tu año personal (de cumpleaños a cumpleaños).",
       },
       {
         icon: "◎",
         color: "#C4A8FF",
-        name: "Revolución Solar Compuesta",
-        desc: "Compara la Revolución Solar de dos personas en un mismo año para ver cómo sintonizan sus ciclos anuales compartidos.",
+        name: "Rev. Solar Compuesta",
+        desc: "Compara el año solar de dos personas y sus ciclos compartidos.",
       },
       {
         icon: "✦",
         color: "#E09AD0",
         name: "Sinastría de Parejas",
-        desc: "Superpone dos cartas natales para explorar la dinámica del vínculo: química afectiva, ritmo emocional, comunicación y desafíos.",
+        desc: "Superpone dos cartas natales: química, ritmo emocional y vínculo.",
       },
       {
         icon: "☄",
         color: "#75A3E0",
         name: "Tránsitos",
-        desc: "Muestra dónde están hoy los planetas en el cielo y qué puntos de tu carta natal activan en este momento.",
+        desc: "Planetas moviéndose hoy y qué puntos natales activan.",
       },
     ],
   },
   {
     kicker: "ASTROLOGÍA BÁSICA · PASO 2 DE 3",
     title: "Signos, Planetas, Casas y Elementos",
-    subtitle: "Regla simple: el Planeta es QUÉ actúa, el Signo es CÓMO se expresa y la Casa es DÓNDE se vive.",
+    subtitle: "Planeta = QUÉ actúa · Signo = CÓMO · Casa = DÓNDE.",
     formula: [
-      ["Planeta", "QUÉ energía"],
-      ["Signo", "CÓMO actúa"],
-      ["Casa", "DÓNDE se vive"],
+      ["Planeta", "QUÉ"],
+      ["Signo", "CÓMO"],
+      ["Casa", "DÓNDE"],
     ],
     cards: [
       {
         icon: "☉",
         color: "#F6E5BF",
-        name: "Planetas (el «qué»)",
-        desc: "Cada astro simboliza una función humana: Sol = identidad, Luna = emociones, Mercurio = mente, Venus = afecto, Marte = deseo e iniciativa.",
+        name: "Planetas",
+        desc: "Sol (identidad), Luna (emoción), Mercurio (mente), Venus (afecto), Marte (acción).",
       },
       {
         icon: "♈",
         color: "#DFBE7D",
-        name: "Signos (el «cómo»)",
-        desc: "Los 12 signos describen el estilo con que se expresa cada planeta (ej. Marte en Libra busca acuerdos; Marte en Aries va directo a la acción).",
+        name: "Signos",
+        desc: "Los 12 estilos con los que se expresa cada planeta en la carta.",
       },
       {
         icon: "⌂",
         color: "#B99DF2",
-        name: "Casas (el «dónde»)",
-        desc: "Son los 12 escenarios concretos de la vida: yo (Casa 1), recursos (2), hogar (4), romance (5), pareja (7), vocación (10)... Requieren tu hora exacta.",
+        name: "Casas",
+        desc: "Los 12 escenarios de la vida (yo, hogar, pareja, vocación). Requieren hora exacta.",
       },
       {
         icon: "❖",
         color: "#75C496",
-        name: "Los 4 Elementos",
-        desc: "Fuego (impulso), Tierra (estabilidad), Aire (ideas y diálogo) y Agua (sensibilidad). Su equilibrio refleja tu temperamento natural.",
+        name: "Elementos",
+        desc: "Fuego (impulso), Tierra (estabilidad), Aire (ideas) y Agua (sensibilidad).",
       },
     ],
   },
   {
     kicker: "ASTROLOGÍA BÁSICA · PASO 3 DE 3",
     title: "Aspectos y Cúspides",
-    subtitle: "Los aspectos muestran cómo dialogan los planetas entre sí; las cúspides son las puertas de cada casa.",
+    subtitle: "Cómo dialogan los planetas y dónde empieza cada casa.",
     cards: [
       {
         icon: "△",
         color: "#75A3E0",
-        name: "Aspectos (diálogo planetario)",
-        desc: "Son ángulos entre dos planetas. Armónicos (Trígono y Sextil) traen fluidez; Tensos (Cuadratura y Oposición) traen retos que te impulsan; la Conjunción une ambas energías.",
+        name: "Aspectos",
+        desc: "Ángulos entre planetas: armónicos (fluidez), tensos (reto y motor) y conjunción (unión).",
       },
       {
         icon: "★",
         color: "#F6E5BF",
-        name: "Aspecto Partil (orbe menor a 1°)",
-        desc: "Cuando dos planetas coinciden casi en el mismo grado exacto, el aspecto es Partil: es la manifestación más directa e intensa de la carta.",
+        name: "Aspecto Partil (< 1°)",
+        desc: "Dos planetas casi en el mismo grado exacto: es el contacto más directo e intenso.",
       },
       {
         icon: "⟁",
         color: "#DFBE7D",
-        name: "Cúspides (las puertas de las casas)",
-        desc: "Es el borde donde empieza cada casa (el Ascendente abre la Casa 1 y el Medio Cielo la Casa 10). A menos de 3° de la casa siguiente, un planeta actúa como puente entre ambas.",
+        name: "Cúspides y Puente 3°",
+        desc: "Borde donde empieza cada casa (Ascendente = 1, MC = 10). A < 3° de la siguiente hace puente.",
       },
     ],
   },
@@ -249,7 +249,12 @@ export const TutorialModal: React.FC<Props> = ({ visible, initialTrack, onClose 
   const [track, setTrack] = useState<TutorialTrack>(initialTrack);
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [tick, setTick] = useState(0); // 0..99
+  const [tick, setTick] = useState(0);
+
+  const trackRef = useRef(track);
+  const stepRef = useRef(step);
+  trackRef.current = track;
+  stepRef.current = step;
 
   useEffect(() => {
     if (visible) {
@@ -268,6 +273,24 @@ export const TutorialModal: React.FC<Props> = ({ visible, initialTrack, onClose 
     return () => clearInterval(id);
   }, [visible, track, paused, step]);
 
+  const panResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 18 && Math.abs(g.dx) > Math.abs(g.dy) * 1.2,
+        onPanResponderRelease: (_, g) => {
+          const total = trackRef.current === "app" ? APP_STEPS.length : ASTRO_STEPS.length;
+          if (g.dx <= -42 && stepRef.current < total - 1) {
+            setStep((s) => Math.min(total - 1, s + 1));
+            setTick(0);
+          } else if (g.dx >= 42 && stepRef.current > 0) {
+            setStep((s) => Math.max(0, s - 1));
+            setTick(0);
+          }
+        },
+      }),
+    []
+  );
+
   const isApp = track === "app";
   const totalSteps = isApp ? APP_STEPS.length : ASTRO_STEPS.length;
   const appStep = APP_STEPS[Math.min(step, APP_STEPS.length - 1)];
@@ -279,18 +302,18 @@ export const TutorialModal: React.FC<Props> = ({ visible, initialTrack, onClose 
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.overlay}>
         <View style={styles.card}>
-          {/* Cabecera */}
           <View style={styles.head}>
             <View style={{ flex: 1 }}>
               <Text style={styles.kicker}>{isApp ? appStep.kicker : astroStep.kicker}</Text>
-              <Text style={styles.title}>{isApp ? appStep.title : astroStep.title}</Text>
+              <Text style={styles.title} numberOfLines={1}>
+                {isApp ? appStep.title : astroStep.title}
+              </Text>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <Text style={styles.closeTxt}>✕</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Selector de parte (App vs Astrología básica) */}
           <View style={styles.switcher}>
             <TouchableOpacity
               onPress={() => {
@@ -314,8 +337,8 @@ export const TutorialModal: React.FC<Props> = ({ visible, initialTrack, onClose 
             </TouchableOpacity>
           </View>
 
-          {/* Contenido con scroll */}
-          <ScrollView style={{ maxHeight: 430 }} contentContainerStyle={{ gap: 11, paddingBottom: 4 }}>
+          {/* Contenedor uniforme de altura fija con swipe horizontal, sin necesidad de scroll */}
+          <View style={styles.uniformBody} {...panResponder.panHandlers}>
             {isApp ? (
               <>
                 <View style={styles.videoStage}>
@@ -359,7 +382,7 @@ export const TutorialModal: React.FC<Props> = ({ visible, initialTrack, onClose 
                   </View>
                 </View>
 
-                <View style={{ gap: 7 }}>
+                <View style={{ gap: 6 }}>
                   {appStep.bullets.map((b, i) => (
                     <View key={i} style={styles.bulletRow}>
                       <Text style={styles.bulletDot}>✦</Text>
@@ -384,7 +407,7 @@ export const TutorialModal: React.FC<Props> = ({ visible, initialTrack, onClose 
                     ))}
                   </View>
                 )}
-                <View style={{ gap: 8 }}>
+                <View style={{ gap: 6 }}>
                   {astroStep.cards.map((c) => (
                     <View key={c.name} style={styles.astroCard}>
                       <View style={[styles.astroIconBox, { borderColor: `${c.color}66` }]}>
@@ -399,21 +422,23 @@ export const TutorialModal: React.FC<Props> = ({ visible, initialTrack, onClose 
                 </View>
               </>
             )}
-          </ScrollView>
+          </View>
 
-          {/* Puntos y Navegación */}
           <View style={styles.footer}>
-            <View style={styles.dotsRow}>
-              {Array.from({ length: totalSteps }).map((_, i) => (
-                <TouchableOpacity
-                  key={i}
-                  onPress={() => {
-                    setStep(i);
-                    setTick(0);
-                  }}
-                  style={[styles.dot, i === step && styles.dotActive]}
-                />
-              ))}
+            <View style={styles.footerTop}>
+              <View style={styles.dotsRow}>
+                {Array.from({ length: totalSteps }).map((_, i) => (
+                  <TouchableOpacity
+                    key={i}
+                    onPress={() => {
+                      setStep(i);
+                      setTick(0);
+                    }}
+                    style={[styles.dot, i === step && styles.dotActive]}
+                  />
+                ))}
+              </View>
+              <Text style={styles.swipeHint}>Desliza o usa los botones</Text>
             </View>
             <View style={styles.navRow}>
               {step > 0 ? (
@@ -427,19 +452,7 @@ export const TutorialModal: React.FC<Props> = ({ visible, initialTrack, onClose 
                   <Text style={styles.secBtnTxt}>← Anterior</Text>
                 </TouchableOpacity>
               ) : (
-                <View style={{ flex: 0.5 }} />
-              )}
-
-              {isApp && step === totalSteps - 1 && (
-                <TouchableOpacity
-                  style={styles.crossBtn}
-                  onPress={() => {
-                    setTrack("astro");
-                    setStep(0);
-                  }}
-                >
-                  <Text style={styles.crossBtnTxt}>✦ Astrología →</Text>
-                </TouchableOpacity>
+                <View style={{ flex: 1 }} />
               )}
 
               <TouchableOpacity
@@ -468,19 +481,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "rgba(6, 4, 14, 0.88)",
     justifyContent: "center",
-    padding: 16,
+    padding: 15,
   },
   card: {
     backgroundColor: COLORS.bgSurface,
     borderWidth: 1,
     borderColor: COLORS.borderGold,
     borderRadius: RADIUS.md,
-    padding: 16,
-    gap: 11,
+    padding: 15,
+    gap: 10,
   },
   head: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
-  kicker: { color: COLORS.goldAccent, fontFamily: FONTS.display, fontSize: 9.5, letterSpacing: 1.4 },
-  title: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 16.5, fontWeight: "700", marginTop: 2 },
+  kicker: { color: COLORS.goldAccent, fontFamily: FONTS.display, fontSize: 9.2, letterSpacing: 1.3 },
+  title: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 15.5, fontWeight: "700", marginTop: 2 },
   closeBtn: {
     width: 28,
     height: 28,
@@ -499,9 +512,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,
     borderRadius: RADIUS.sm,
-    padding: 4,
+    padding: 3.5,
   },
-  switchPill: { flex: 1, paddingVertical: 7, borderRadius: RADIUS.xs, alignItems: "center" },
+  switchPill: { flex: 1, paddingVertical: 6.5, borderRadius: RADIUS.xs, alignItems: "center" },
   switchPillActive: {
     backgroundColor: COLORS.goldSoft,
     borderWidth: 1,
@@ -509,6 +522,12 @@ const styles = StyleSheet.create({
   },
   switchTxt: { color: COLORS.textSecondary, fontFamily: FONTS.display, fontSize: 10.5 },
   switchTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
+  uniformBody: {
+    height: 350,
+    justifyContent: "space-between",
+    gap: 8,
+    overflow: "hidden",
+  },
   videoStage: {
     borderRadius: RADIUS.sm,
     borderWidth: 1,
@@ -521,28 +540,28 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     paddingHorizontal: 10,
-    paddingVertical: 7,
+    paddingVertical: 6,
     backgroundColor: "#171030",
     borderBottomWidth: 1,
     borderBottomColor: COLORS.borderSubtle,
   },
-  videoLabel: { color: COLORS.goldAccent, fontFamily: FONTS.display, fontSize: 9, letterSpacing: 1 },
-  videoLive: { color: "#7BE0A8", fontFamily: FONTS.body, fontSize: 9.5, fontWeight: "700" },
-  videoViewport: { padding: 13, gap: 7, minHeight: 126, justifyContent: "center" },
+  videoLabel: { color: COLORS.goldAccent, fontFamily: FONTS.display, fontSize: 8.8, letterSpacing: 1 },
+  videoLive: { color: "#7BE0A8", fontFamily: FONTS.body, fontSize: 9, fontWeight: "700" },
+  videoViewport: { padding: 12, gap: 6, minHeight: 118, justifyContent: "center" },
   frameBadgeRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 6 },
-  frameBadge: { color: COLORS.textSecondary, fontFamily: FONTS.display, fontSize: 9, letterSpacing: 0.8 },
+  frameBadge: { color: COLORS.textSecondary, fontFamily: FONTS.display, fontSize: 8.8, letterSpacing: 0.7 },
   frameHighlightPill: {
     backgroundColor: COLORS.goldSoft,
     borderWidth: 1,
     borderColor: COLORS.borderGold,
     borderRadius: 99,
-    paddingHorizontal: 8,
+    paddingHorizontal: 7,
     paddingVertical: 2,
   },
-  frameHighlightTxt: { color: COLORS.goldBright, fontFamily: FONTS.body, fontSize: 10, fontWeight: "700" },
-  frameHeadline: { color: COLORS.textPrimary, fontFamily: FONTS.display, fontSize: 15, fontWeight: "700" },
-  frameDetail: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 12.2, lineHeight: 17.5 },
-  frameMiniDots: { flexDirection: "row", gap: 5, marginTop: 4 },
+  frameHighlightTxt: { color: COLORS.goldBright, fontFamily: FONTS.body, fontSize: 9.5, fontWeight: "700" },
+  frameHeadline: { color: COLORS.textPrimary, fontFamily: FONTS.display, fontSize: 14.5, fontWeight: "700" },
+  frameDetail: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 11.8, lineHeight: 16.5 },
+  frameMiniDots: { flexDirection: "row", gap: 5, marginTop: 2 },
   frameMiniDot: { width: 16, height: 3, borderRadius: 2, backgroundColor: "rgba(255,255,255,0.16)" },
   frameMiniDotActive: { backgroundColor: COLORS.goldBright },
   videoControls: {
@@ -550,7 +569,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 8,
     paddingHorizontal: 10,
-    paddingVertical: 7,
+    paddingVertical: 6,
     backgroundColor: "#140D2A",
     borderTopWidth: 1,
     borderTopColor: COLORS.borderSubtle,
@@ -561,15 +580,15 @@ const styles = StyleSheet.create({
     borderColor: COLORS.borderGold,
     borderRadius: RADIUS.xs,
     paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingVertical: 3.5,
   },
-  ctrlBtnTxt: { color: COLORS.goldBright, fontFamily: FONTS.body, fontSize: 10.5, fontWeight: "700" },
-  progressTrack: { flex: 1, height: 5, borderRadius: 99, backgroundColor: "rgba(255,255,255,0.12)", overflow: "hidden" },
+  ctrlBtnTxt: { color: COLORS.goldBright, fontFamily: FONTS.body, fontSize: 10, fontWeight: "700" },
+  progressTrack: { flex: 1, height: 4.5, borderRadius: 99, backgroundColor: "rgba(255,255,255,0.12)", overflow: "hidden" },
   progressFill: { height: "100%", backgroundColor: COLORS.goldBright, borderRadius: 99 },
   bulletRow: { flexDirection: "row", alignItems: "flex-start", gap: 7 },
-  bulletDot: { color: COLORS.goldAccent, fontSize: 11, marginTop: 2 },
-  bulletTxt: { flex: 1, color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 12.6, lineHeight: 18 },
-  astroSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12.2, lineHeight: 17.5 },
+  bulletDot: { color: COLORS.goldAccent, fontSize: 10.5, marginTop: 2 },
+  bulletTxt: { flex: 1, color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 12, lineHeight: 17 },
+  astroSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 11.8, lineHeight: 16 },
   formulaStrip: {
     flexDirection: "row",
     alignItems: "center",
@@ -577,64 +596,58 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.bgVoid,
     borderWidth: 1,
     borderColor: COLORS.borderGold,
-    borderRadius: RADIUS.sm,
-    padding: 9,
+    borderRadius: RADIUS.xs,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
   },
   formulaBox: { flex: 1, alignItems: "center" },
-  formulaTop: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700" },
-  formulaSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 10, marginTop: 1 },
-  formulaOp: { color: COLORS.goldAccent, fontSize: 14, fontWeight: "700" },
+  formulaTop: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 11, fontWeight: "700" },
+  formulaSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 9.5 },
+  formulaOp: { color: COLORS.goldAccent, fontSize: 13, fontWeight: "700" },
   astroCard: {
     flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 9,
-    padding: 10,
-    borderRadius: RADIUS.sm,
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 9,
+    paddingVertical: 7,
+    borderRadius: RADIUS.xs,
     backgroundColor: COLORS.bgVoid,
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,
   },
   astroIconBox: {
-    width: 28,
-    height: 28,
-    borderRadius: 7,
+    width: 24,
+    height: 24,
+    borderRadius: 6,
     borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
   },
-  astroIconTxt: { fontSize: 14, fontWeight: "700" },
-  astroCardTitle: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 12, fontWeight: "700", marginBottom: 2 },
-  astroCardDesc: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 12, lineHeight: 17 },
-  footer: { borderTopWidth: 1, borderTopColor: COLORS.borderSubtle, paddingTop: 10, gap: 9 },
-  dotsRow: { flexDirection: "row", justifyContent: "center", gap: 8 },
+  astroIconTxt: { fontSize: 12.5, fontWeight: "700" },
+  astroCardTitle: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 11.4, fontWeight: "700" },
+  astroCardDesc: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 11.4, lineHeight: 15.2 },
+  footer: { borderTopWidth: 1, borderTopColor: COLORS.borderSubtle, paddingTop: 9, gap: 8 },
+  footerTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  dotsRow: { flexDirection: "row", gap: 7 },
   dot: { width: 8, height: 8, borderRadius: 4, borderWidth: 1, borderColor: COLORS.borderGold },
   dotActive: { backgroundColor: COLORS.goldBright },
+  swipeHint: { color: COLORS.textMuted, fontFamily: FONTS.body, fontSize: 10 },
   navRow: { flexDirection: "row", gap: 8, alignItems: "center" },
   secBtn: {
     flex: 1,
     borderWidth: 1,
     borderColor: COLORS.borderGold,
     borderRadius: RADIUS.xs,
-    paddingVertical: 10,
+    paddingVertical: 9.5,
     alignItems: "center",
   },
   secBtnTxt: { color: COLORS.goldAccent, fontFamily: FONTS.display, fontSize: 11.5, fontWeight: "700" },
-  crossBtn: {
-    flex: 1.1,
-    borderWidth: 1,
-    borderColor: "rgba(185,157,242,0.55)",
-    borderRadius: RADIUS.xs,
-    paddingVertical: 10,
-    alignItems: "center",
-    backgroundColor: "rgba(167,134,240,0.12)",
-  },
-  crossBtnTxt: { color: "#DFCFFF", fontFamily: FONTS.display, fontSize: 11, fontWeight: "700" },
   priBtn: {
     flex: 1,
     backgroundColor: COLORS.goldAccent,
     borderRadius: RADIUS.xs,
-    paddingVertical: 10,
+    paddingVertical: 9.5,
     alignItems: "center",
   },
-  priBtnTxt: { color: COLORS.bgVoid, fontFamily: FONTS.display, fontSize: 12, fontWeight: "700" },
+  priBtnTxt: { color: COLORS.bgVoid, fontFamily: FONTS.display, fontSize: 11.8, fontWeight: "700" },
 });

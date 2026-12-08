@@ -7779,16 +7779,16 @@ const ELEMENT_COLORS = {
     water: "#1A60C8",
 };
 const WHEEL_PLANET_COLORS = {
-    sun: "#E0A800",
-    moon: "#5B9BD5",
-    mercury: "#7A5230",
-    venus: "#D47A00",
-    mars: "#CC0000",
+    sun: "#E6B800",
+    moon: "#7FAEE6",
+    mercury: "#8A5628",
+    venus: "#28963B",
+    mars: "#C81E1E",
     jupiter: "#E67300",
-    saturn: "#5A5A5A",
-    uranus: "#1A60C8",
-    neptune: "#2E4BA8",
-    pluto: "#222222",
+    saturn: "#787878",
+    uranus: "#1B63B8",
+    neptune: "#433AA8",
+    pluto: "#181818",
     true_node: "#4A4A4A",
     chiron: "#4A4A4A",
 };
@@ -7904,22 +7904,22 @@ function wrapTextLines(str, maxChars) {
 }
 function renderCompactCuspBox(x, y, w, chart, font) {
     const hasH = !chart.metadata.unknownTime && chart.houses.length === 12;
-    const rowH = 26;
-    const h = hasH ? rowH * 12 + 18 : 66;
+    const rowH = 24.5;
+    const h = hasH ? Math.round(rowH * 12 + 14) : 62;
     const out = [];
-    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#B8BFC9" stroke-width="1.2"/>`);
+    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#B8BFC9" stroke-width="1.15"/>`);
     out.push(`<g font-family="${font}">`);
     if (!hasH) {
-        out.push(`<text x="${x + w / 2}" y="${y + 38}" text-anchor="middle" font-size="15" fill="#666666">Sin hora exacta</text>`);
+        out.push(`<text x="${x + w / 2}" y="${y + 36}" text-anchor="middle" font-size="14.5" fill="#666666">Sin hora exacta</text>`);
     }
     else {
         chart.houses.forEach((cusp, idx) => {
-            const ry = y + 25 + idx * rowH;
+            const ry = y + 23 + idx * rowH;
             const lbl = cusp.house === 1 ? "AC" : cusp.house === 10 ? "MC" : String(cusp.house);
             const elCol = ELEMENT_COLORS[SIGN_ELEMENT_MAP[cusp.signKey] || "fire"];
-            out.push(`<text x="${x + 42}" y="${ry}" text-anchor="end" font-size="16.5" font-weight="${cusp.house === 1 || cusp.house === 10 ? "700" : "400"}" fill="#111111">${lbl}</text>`);
-            out.push(`<text x="${x + 52}" y="${ry}" font-size="16.5" fill="#111111">${pad2(cusp.degree)}°${pad2(cusp.minute)}'</text>`);
-            out.push(renderGlyph(cusp.signKey, x + w - 22, ry - 5.5, 17, elCol, 1.85));
+            out.push(`<text x="${x + 38}" y="${ry}" text-anchor="end" font-size="16" font-weight="${cusp.house === 1 || cusp.house === 10 ? "700" : "400"}" fill="#111111">${lbl}</text>`);
+            out.push(`<text x="${x + 47}" y="${ry}" font-size="16" fill="#111111">${pad2(cusp.degree)}°${pad2(cusp.minute)}'</text>`);
+            out.push(renderGlyph(cusp.signKey, x + w - 20, ry - 5.5, 16.5, elCol, 1.95));
         });
     }
     out.push(`</g>`);
@@ -7957,13 +7957,13 @@ function buildBiWheelSvg(rawChart) {
     const hasHousesB = !chartB.metadata.unknownTime && chartB.houses.length === 12;
     const ascLon = hasHousesA ? chartA.houses[0].longitude : 0;
     const CX = 620;
-    const CY = 696;
-    const R_OUTER_H_OUT = 590;
-    const R_OUTER_H_IN = 542;
+    const CY = 698;
+    const R_OUTER_H_OUT = 594;
+    const R_OUTER_H_IN = 548;
     const R_ZOD_OUT = 420;
-    const R_ZOD_IN = 358;
-    const R_INNER_H_OUT = 212;
-    const R_INNER_H_IN = 176;
+    const R_ZOD_IN = 354;
+    const R_INNER_H_OUT = 204;
+    const R_INNER_H_IN = 166;
     const lonToAngle = (lon) => 180 - norm360(lon - ascLon);
     const polar = (r, lon) => {
         const rad = degToRad(lonToAngle(lon));
@@ -8028,7 +8028,7 @@ function buildBiWheelSvg(rawChart) {
         parts.push(`<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(2)}" stroke="#2B3B5E" stroke-width="1.35"/>`);
         const pSym = polar((R_ZOD_OUT + R_ZOD_IN) / 2, startLon + 15);
         const signInfo = SIGNS_META[s];
-        parts.push(renderGlyph(signInfo.key, pSym.x, pSym.y, 29, ELEMENT_COLORS[signInfo.element], 1.9));
+        parts.push(renderGlyph(signInfo.key, pSym.x, pSym.y, 35, ELEMENT_COLORS[signInfo.element], 2.2));
     }
     // Marcas de grado en ambos bordes del anillo zodiacal (interior para Carta A, exterior para Carta B)
     for (let d = 0; d < 360; d++) {
@@ -8122,33 +8122,33 @@ function buildBiWheelSvg(rawChart) {
     // =========================================================================
     // 6. PLANETAS INTERIORES (CARTA A) CON GRADOS RADIALES HACIA EL CENTRO
     // =========================================================================
-    const planetsA = layoutWheelPlanets(chartA.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron"), 10.2);
+    const planetsA = layoutWheelPlanets(chartA.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron"), 10.8);
     for (const item of planetsA) {
         const p = item.planet;
         const pCol = WHEEL_PLANET_COLORS[p.key] || "#222222";
         const signCol = ELEMENT_COLORS[p.element];
         const pTick1 = polar(R_ZOD_IN, p.longitude);
         const pTick2 = polar(R_ZOD_IN - 10, p.longitude);
-        const pGuide = polar(338, item.dispLon);
-        const pGlyph = polar(324, item.dispLon);
-        const pDeg = polar(296, item.dispLon);
-        const pSign = polar(278, item.dispLon);
-        const pMin = polar(260, item.dispLon);
-        const pRx = polar(243, item.dispLon);
-        parts.push(`<line x1="${pTick1.x.toFixed(2)}" y1="${pTick1.y.toFixed(2)}" x2="${pTick2.x.toFixed(2)}" y2="${pTick2.y.toFixed(2)}" stroke="${pCol}" stroke-width="1.5"/>`);
-        parts.push(`<line x1="${pTick2.x.toFixed(2)}" y1="${pTick2.y.toFixed(2)}" x2="${pGuide.x.toFixed(2)}" y2="${pGuide.y.toFixed(2)}" stroke="#B0BAC8" stroke-width="0.85"/>`);
-        parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 23, pCol, 1.9));
-        parts.push(`<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 4.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="13" font-weight="700" fill="#111111">${pad2(p.degree)}°</text>`);
-        parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 12.5, signCol, 1.9));
-        parts.push(`<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="11.5" fill="#555555">${pad2(p.minute)}'</text>`);
+        const pGuide = polar(334, item.dispLon);
+        const pGlyph = polar(316, item.dispLon);
+        const pDeg = polar(283, item.dispLon);
+        const pSign = polar(262, item.dispLon);
+        const pMin = polar(243, item.dispLon);
+        const pRx = polar(224, item.dispLon);
+        parts.push(`<line x1="${pTick1.x.toFixed(2)}" y1="${pTick1.y.toFixed(2)}" x2="${pTick2.x.toFixed(2)}" y2="${pTick2.y.toFixed(2)}" stroke="${pCol}" stroke-width="1.6"/>`);
+        parts.push(`<line x1="${pTick2.x.toFixed(2)}" y1="${pTick2.y.toFixed(2)}" x2="${pGuide.x.toFixed(2)}" y2="${pGuide.y.toFixed(2)}" stroke="#B0BAC8" stroke-width="0.9"/>`);
+        parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 31, pCol, 2.2));
+        parts.push(`<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="14.5" font-weight="700" fill="#111111">${pad2(p.degree)}°</text>`);
+        parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 14, signCol, 2.0));
+        parts.push(`<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="12.5" fill="#6E7887">${pad2(p.minute)}'</text>`);
         if (p.displayRetrograde) {
-            parts.push(`<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 4).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="11" font-weight="700" fill="#222222">Rx</text>`);
+            parts.push(`<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 4.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="12.5" font-weight="700" fill="#222222">℞</text>`);
         }
     }
     // =========================================================================
     // 7. PLANETAS EXTERIORES (CARTA B) POR ENCIMA DEL ZODÍACO CON GRADOS RADIALES
     // =========================================================================
-    const planetsB = layoutWheelPlanets(chartB.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron"), 8.6);
+    const planetsB = layoutWheelPlanets(chartB.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron"), 9.2);
     for (const item of planetsB) {
         const p = item.planet;
         const pCol = WHEEL_PLANET_COLORS[p.key] || "#222222";
@@ -8156,37 +8156,185 @@ function buildBiWheelSvg(rawChart) {
         const pTick1 = polar(R_ZOD_OUT, p.longitude);
         const pTick2 = polar(R_ZOD_OUT + 10, p.longitude);
         const pGuide = polar(440, item.dispLon);
-        const pGlyph = polar(454, item.dispLon);
-        const pDeg = polar(482, item.dispLon);
-        const pSign = polar(500, item.dispLon);
-        const pMin = polar(518, item.dispLon);
-        const pRx = polar(533, item.dispLon);
-        parts.push(`<line x1="${pTick1.x.toFixed(2)}" y1="${pTick1.y.toFixed(2)}" x2="${pTick2.x.toFixed(2)}" y2="${pTick2.y.toFixed(2)}" stroke="${pCol}" stroke-width="1.5"/>`);
-        parts.push(`<line x1="${pTick2.x.toFixed(2)}" y1="${pTick2.y.toFixed(2)}" x2="${pGuide.x.toFixed(2)}" y2="${pGuide.y.toFixed(2)}" stroke="#B0BAC8" stroke-width="0.85"/>`);
-        parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 23, pCol, 1.9));
-        parts.push(`<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 4.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="13" font-weight="700" fill="#111111">${pad2(p.degree)}°</text>`);
-        parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 12.5, signCol, 1.9));
-        parts.push(`<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="11.5" fill="#555555">${pad2(p.minute)}'</text>`);
+        const pGlyph = polar(458, item.dispLon);
+        const pDeg = polar(490, item.dispLon);
+        const pSign = polar(510, item.dispLon);
+        const pMin = polar(528, item.dispLon);
+        const pRx = polar(542, item.dispLon);
+        parts.push(`<line x1="${pTick1.x.toFixed(2)}" y1="${pTick1.y.toFixed(2)}" x2="${pTick2.x.toFixed(2)}" y2="${pTick2.y.toFixed(2)}" stroke="${pCol}" stroke-width="1.6"/>`);
+        parts.push(`<line x1="${pTick2.x.toFixed(2)}" y1="${pTick2.y.toFixed(2)}" x2="${pGuide.x.toFixed(2)}" y2="${pGuide.y.toFixed(2)}" stroke="#B0BAC8" stroke-width="0.9"/>`);
+        parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 33, pCol, 2.25));
+        parts.push(`<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="14.5" font-weight="700" fill="#111111">${pad2(p.degree)}°</text>`);
+        parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 14, signCol, 2.0));
+        parts.push(`<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="12.5" fill="#6E7887">${pad2(p.minute)}'</text>`);
         if (p.displayRetrograde) {
-            parts.push(`<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 4).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="10.5" font-weight="700" fill="#222222">Rx</text>`);
+            parts.push(`<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 4.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="12" font-weight="700" fill="#222222">℞</text>`);
         }
     }
     // =========================================================================
     // 8. TABLAS COMPACTAS DE CÚSPIDES EN LAS ESQUINAS INFERIORES (CARTA A izq · CARTA B der)
     // =========================================================================
-    parts.push(renderCompactCuspBox(18, 1044, 174, chartA, FONT));
-    parts.push(renderCompactCuspBox(W - 192, 1044, 174, chartB, FONT));
+    parts.push(renderCompactCuspBox(14, 1076, 162, chartA, FONT));
+    parts.push(renderCompactCuspBox(W - 176, 1076, 162, chartB, FONT));
     parts.push(`</svg>`);
     return parts.join("\n");
 }
 /**
- * Genera el SVG A4 vertical (1240×1754) para Carta Natal / Revolución Solar,
+ * Genera el SVG de Revolución Solar (1240×1120) fiel a la referencia:
+ * metadatos arriba a la izquierda, cuadro compacto de cúspides arriba a la derecha,
+ * rueda central grande con planetas grandes en color, grados/signo/minutos radiales y ejes AC/MC.
+ */
+function buildSolarReturnSvg(rawChart) {
+    const W = 1240;
+    const H = 1120;
+    const FONT = "Arial, Helvetica, 'DejaVu Sans', sans-serif";
+    const meta = rawChart.metadata;
+    const sr = rawChart.solarReturn;
+    const hasHouses = !meta.unknownTime && rawChart.houses.length === 12;
+    const ascLon = hasHouses ? rawChart.houses[0].longitude : 0;
+    const CX = 552;
+    const CY = 562;
+    const R_OUT = 532;
+    const R_ZOD_IN = 446;
+    const R_HOUSE_RING_OUT = 266;
+    const R_HOUSE_RING_IN = 224;
+    const lonToAngle = (lon) => 180 - norm360(lon - ascLon);
+    const polar = (r, lon) => {
+        const rad = degToRad(lonToAngle(lon));
+        return { x: CX + r * Math.cos(rad), y: CY + r * Math.sin(rad) };
+    };
+    const parts = [];
+    parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`);
+    parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`);
+    // 1. Metadatos arriba izquierda
+    const localDate = fmtSlashDate(sr.exactLocalDate);
+    const localTime = sr.exactLocalTimeSeconds || `${sr.exactLocalTime}:00`;
+    const tzTag = meta.utcOffset ? ` (${meta.utcOffset.replace("UTC", "")})` : "";
+    const utcLine = fmtUtcLine(sr.exactUtcDateTime);
+    const coords = fmtCoordsColon(meta.latitude, meta.longitude);
+    parts.push(`<g font-family="${FONT}">`);
+    parts.push(`<text x="16" y="28" font-size="18.5" font-weight="700" fill="#111111">Revolución solar ${sr.targetYear}</text>`);
+    parts.push(`<text x="16" y="52" font-size="18.5" font-weight="700" fill="#2A4F9E">${escXml(meta.fullName)}</text>`);
+    parts.push(`<text x="16" y="76" font-size="17" fill="#111111">${escXml(`${localDate} ${localTime}${tzTag}`)}</text>`);
+    parts.push(`<text x="16" y="98" font-size="17" fill="#111111">${escXml(utcLine)}</text>`);
+    parts.push(`<text x="16" y="120" font-size="17" fill="#111111">${escXml(coords)}</text>`);
+    parts.push(`<text x="16" y="148" font-size="17" fill="#111111">Tropical/geocéntrico</text>`);
+    parts.push(`<text x="16" y="170" font-size="17" fill="#111111">Carta eclíptica</text>`);
+    parts.push(`<text x="16" y="192" font-size="17" fill="#111111">Casas: ${escXml(hasHouses ? meta.houseSystemEs : "Sin hora")}</text>`);
+    parts.push(`<text x="16" y="218" font-size="18" font-weight="700" fill="#2A4F9E">Astro Souvenir</text>`);
+    parts.push(`</g>`);
+    // 2. Cuadro compacto de cúspides arriba derecha
+    parts.push(renderCompactCuspBox(W - 182, 18, 166, rawChart, FONT));
+    // 3. Anillos de la rueda
+    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_OUT}" fill="#FFFFFF" stroke="#2B3B5E" stroke-width="1.6"/>`);
+    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_ZOD_IN}" fill="#FFFFFF" stroke="#2B3B5E" stroke-width="1.5"/>`);
+    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_HOUSE_RING_OUT}" fill="#FFFFFF" stroke="#8C96A5" stroke-width="1.2"/>`);
+    parts.push(`<circle cx="${CX}" cy="${CY}" r="${R_HOUSE_RING_IN}" fill="#FFFFFF" stroke="#8C96A5" stroke-width="1.2"/>`);
+    // 4. Anillo zodiacal
+    for (let s = 0; s < 12; s++) {
+        const startLon = s * 30;
+        const pOut = polar(R_OUT, startLon);
+        const pIn = polar(R_ZOD_IN, startLon);
+        parts.push(`<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(2)}" stroke="#2B3B5E" stroke-width="1.35"/>`);
+        const pSym = polar((R_OUT + R_ZOD_IN) / 2, startLon + 15);
+        const signInfo = SIGNS_META[s];
+        parts.push(renderGlyph(signInfo.key, pSym.x, pSym.y, 38, ELEMENT_COLORS[signInfo.element], 2.3));
+    }
+    for (let d = 0; d < 360; d++) {
+        const isTen = d % 10 === 0;
+        const isFive = d % 5 === 0;
+        const tLen = isTen ? 13 : isFive ? 9 : 5.5;
+        const p1 = polar(R_ZOD_IN, d);
+        const p2 = polar(R_ZOD_IN - tLen, d);
+        parts.push(`<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="#3B4B6B" stroke-width="${isFive ? "1.15" : "0.75"}"/>`);
+    }
+    // 5. Casas y ejes AC/MC
+    if (hasHouses) {
+        for (let i = 0; i < 12; i++) {
+            const cusp = rawChart.houses[i];
+            const isAc = i === 0;
+            const isDc = i === 6;
+            const isMc = i === 9;
+            const pIn = polar(R_HOUSE_RING_IN, cusp.longitude);
+            const pOut = polar(R_ZOD_IN, cusp.longitude);
+            const stroke = isAc || isDc ? "#CC0000" : isMc ? "#3B62A8" : "#9AA3B2";
+            const sw = isAc || isMc ? "1.8" : isDc ? "1.45" : "1.05";
+            parts.push(`<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(2)}" stroke="${stroke}" stroke-width="${sw}"/>`);
+            if (isAc) {
+                parts.push(drawBiWheelArrow(CX, CY, R_ZOD_IN, lonToAngle(cusp.longitude), "#CC0000", true));
+            }
+            else if (isMc) {
+                parts.push(drawBiWheelArrow(CX, CY, R_ZOD_IN, lonToAngle(cusp.longitude), "#3B62A8", true));
+            }
+            const nextCusp = rawChart.houses[(i + 1) % 12];
+            const span = norm360(nextCusp.longitude - cusp.longitude);
+            const pNum = polar((R_HOUSE_RING_IN + R_HOUSE_RING_OUT) / 2, norm360(cusp.longitude + span / 2));
+            parts.push(`<text x="${pNum.x.toFixed(2)}" y="${(pNum.y + 6.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="18" fill="#222222">${i + 1}</text>`);
+        }
+    }
+    // 6. Líneas de aspectos dentro de R_HOUSE_RING_IN
+    const lonMap = new Map();
+    for (const p of rawChart.planets)
+        lonMap.set(p.key, p.longitude);
+    if (hasHouses) {
+        lonMap.set("ac", rawChart.houses[0].longitude);
+        lonMap.set("mc", rawChart.houses[9].longitude);
+    }
+    const majorKeySet = new Set(["conjunction", "opposition", "square", "trine", "sextile", "quincunx"]);
+    for (const asp of rawChart.aspects) {
+        if (!majorKeySet.has(asp.aspectKey))
+            continue;
+        if (asp.point1Key === "true_node" || asp.point2Key === "true_node")
+            continue;
+        if (asp.point1Key === "chiron" || asp.point2Key === "chiron")
+            continue;
+        const l1 = lonMap.get(asp.point1Key);
+        const l2 = lonMap.get(asp.point2Key);
+        if (l1 === undefined || l2 === undefined)
+            continue;
+        const p1 = polar(R_HOUSE_RING_IN, l1);
+        const p2 = polar(R_HOUSE_RING_IN, l2);
+        parts.push(`<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${aspectColor(asp.aspectKey)}" stroke-width="${asp.isPartile ? "1.95" : "1.3"}" stroke-opacity="0.88"/>`);
+    }
+    // 7. Planetas grandes en color con grados/signo/minutos radiales
+    const wheelPlanets = layoutWheelPlanets(rawChart.planets.filter((p) => p.key !== "true_node" && p.key !== "chiron"), 10.4);
+    for (const item of wheelPlanets) {
+        const p = item.planet;
+        const pCol = WHEEL_PLANET_COLORS[p.key] || "#222222";
+        const signCol = ELEMENT_COLORS[p.element];
+        const pTick1 = polar(R_ZOD_IN, p.longitude);
+        const pTick2 = polar(R_ZOD_IN - 12, p.longitude);
+        const pGuide = polar(422, item.dispLon);
+        const pGlyph = polar(402, item.dispLon);
+        const pDeg = polar(366, item.dispLon);
+        const pSign = polar(342, item.dispLon);
+        const pMin = polar(319, item.dispLon);
+        const pRx = polar(296, item.dispLon);
+        parts.push(`<line x1="${pTick1.x.toFixed(2)}" y1="${pTick1.y.toFixed(2)}" x2="${pTick2.x.toFixed(2)}" y2="${pTick2.y.toFixed(2)}" stroke="${pCol}" stroke-width="1.65"/>`);
+        parts.push(`<line x1="${pTick2.x.toFixed(2)}" y1="${pTick2.y.toFixed(2)}" x2="${pGuide.x.toFixed(2)}" y2="${pGuide.y.toFixed(2)}" stroke="#B0BAC8" stroke-width="0.95"/>`);
+        parts.push(renderGlyph(p.key, pGlyph.x, pGlyph.y, 34, pCol, 2.3));
+        parts.push(`<text x="${pDeg.x.toFixed(2)}" y="${(pDeg.y + 5.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="16" font-weight="700" fill="#111111">${pad2(p.degree)}°</text>`);
+        parts.push(renderGlyph(p.signKey, pSign.x, pSign.y, 15.5, signCol, 2.05));
+        parts.push(`<text x="${pMin.x.toFixed(2)}" y="${(pMin.y + 4.5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="13.5" fill="#6E7887">${pad2(p.minute)}'</text>`);
+        if (p.displayRetrograde) {
+            parts.push(`<text x="${pRx.x.toFixed(2)}" y="${(pRx.y + 5).toFixed(2)}" text-anchor="middle" font-family="${FONT}" font-size="14" font-weight="700" fill="#222222">℞</text>`);
+        }
+    }
+    parts.push(`</svg>`);
+    return parts.join("\n");
+}
+/**
+ * Genera el SVG A4 vertical (1240×1754) para Carta Natal,
+ * formato lámina (1240×1120) para Revolución Solar,
  * o Bi-Rueda (1240×1400) para Sinastría / Revolución Solar Compuesta.
  */
 function buildAstrodienstSvg(rawChart) {
     if ((rawChart.chartType === "synastry" || rawChart.chartType === "solar_return_composite") &&
         rawChart.synastry) {
         return buildBiWheelSvg(rawChart);
+    }
+    if (rawChart.chartType === "solar_return" && rawChart.solarReturn) {
+        return buildSolarReturnSvg(rawChart);
     }
     const W = 1240;
     const H = 1754;
@@ -8510,6 +8658,264 @@ function buildAstrodienstSvg(rawChart) {
     parts.push(`</g>`);
     parts.push(`</svg>`);
     return parts.join("\n");
+}
+
+  };
+  __mods["./aiAssistant"] = function(exports, module, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.DEFAULT_AI_WORKER_URL = void 0;
+exports.buildChartAiContext = buildChartAiContext;
+exports.getSuggestedAiQuestions = getSuggestedAiQuestions;
+exports.testAiWorkerConnection = testAiWorkerConnection;
+exports.askAstroAi = askAstroAi;
+/**
+ * URL pública de tu Cloudflare Worker (Opción A: Cloudflare Free + Gemini Free Tier).
+ * Ejemplo: "https://astro-souvenir-ai.tu-subdominio.workers.dev"
+ * Déjalo vacío mientras no lo despliegues: el chat permite pegarlo y probarlo desde la UI.
+ */
+exports.DEFAULT_AI_WORKER_URL = "";
+function summarizeSingleChart(raw, labelPrefix) {
+    const m = raw.metadata;
+    const lines = [];
+    const head = labelPrefix ? `${labelPrefix}: ${m.fullName}` : m.fullName;
+    lines.push(`=== ${head} (${raw.chartType}) ===`);
+    lines.push(`Fecha: ${m.birthDate} · Hora: ${m.unknownTime ? "DESCONOCIDA (mediodía, sin casas ni Ascendente)" : `${m.effectiveLocalTime} hs (${m.utcOffset})`} · Lugar: ${m.locationName}`);
+    const mcSignEs = !m.unknownTime && raw.houses.length === 12 ? raw.houses[9].signEs : null;
+    lines.push(`Sol: ${m.sunSignEs} · Luna: ${m.moonSignEs}${m.ascendantSignEs ? ` · Ascendente: ${m.ascendantSignEs}` : ""}${mcSignEs ? ` · Medio Cielo: ${mcSignEs}` : ""}`);
+    lines.push(`Elementos -> Fuego: ${raw.elementTotals.fire}, Tierra: ${raw.elementTotals.earth}, Aire: ${raw.elementTotals.air}, Agua: ${raw.elementTotals.water}`);
+    if (raw.interceptedAxes.length) {
+        lines.push(`Signos interceptados: ${raw.interceptedAxes
+            .map((ax) => `${ax.sign1Es}/${ax.sign2Es} en Casas ${ax.house1}/${ax.house2}`)
+            .join("; ")}`);
+    }
+    lines.push("Planetas:");
+    for (const p of raw.planets) {
+        const rx = p.displayRetrograde ? " Rx" : "";
+        const houseTxt = p.mathematicalHouse
+            ? ` · Casa ${p.mathematicalHouse}${p.inCuspOrb3Deg && p.distanceToNextCusp !== null
+                ? ` (puente 3° a Casa ${(p.mathematicalHouse % 12) + 1})`
+                : ""}`
+            : "";
+        lines.push(`- ${p.nameEs}: ${p.formatted}${rx}${houseTxt}`);
+    }
+    if (!m.unknownTime && raw.houses.length === 12) {
+        lines.push(`Cúspides (${m.houseSystemEs}): ${raw.houses
+            .map((h) => `C${h.house} ${h.signEs} ${h.formatted}`)
+            .join(" | ")}`);
+    }
+    if (raw.aspects.length) {
+        const topAspects = raw.aspects
+            .filter((a) => a.major)
+            .slice(0, 22)
+            .map((a) => `${a.point1Es} ${a.aspectEs} ${a.point2Es} (orbe ${a.orb.toFixed(1)}°${a.isPartile ? " ★PARTIL" : ""})`);
+        if (topAspects.length) {
+            lines.push(`Aspectos mayores: ${topAspects.join("; ")}`);
+        }
+    }
+    return lines.join("\n");
+}
+/**
+ * Construye un dossier estructurado y fiel con los datos calculados reales de la carta activa
+ * más cualquier carta adicional que el usuario elija combinar en la misma consulta.
+ */
+function buildChartAiContext(primaryChart, primaryAnalysis, extraCharts = []) {
+    const sections = [];
+    if (primaryChart.chartType === "synastry" && primaryChart.synastry) {
+        const syn = primaryChart.synastry;
+        sections.push(`MODALIDAD ACTIVA: SINASTRÍA DE PAREJAS (${syn.personA.metadata.fullName} y ${syn.personB.metadata.fullName})`);
+        sections.push(summarizeSingleChart(syn.personA, "Persona A (interior)"));
+        sections.push(summarizeSingleChart(syn.personB, "Persona B (exterior)"));
+        sections.push(`Interaspectos clave (${syn.interAspects.length}): ` +
+            syn.interAspects
+                .slice(0, 26)
+                .map((a) => `${a.person1PointEs} (A) ${a.aspectEs} ${a.person2PointEs} (B) [${a.orb.toFixed(1)}°${a.isPartile ? " ★PARTIL" : ""}]`)
+                .join("; "));
+        if (syn.houseOverlaysAInB.length) {
+            sections.push(`Superposición A en casas de B: ` +
+                syn.houseOverlaysAInB.slice(0, 12).map((o) => `${o.planetEs} de A en Casa ${o.targetHouse} de B`).join("; "));
+        }
+        if (syn.houseOverlaysBInA.length) {
+            sections.push(`Superposición B en casas de A: ` +
+                syn.houseOverlaysBInA.slice(0, 12).map((o) => `${o.planetEs} de B en Casa ${o.targetHouse} de A`).join("; "));
+        }
+        if (primaryAnalysis?.synastryAnalysis?.affinityCards?.length) {
+            sections.push("Síntesis de afinidad:\n" +
+                primaryAnalysis.synastryAnalysis.affinityCards
+                    .map((p) => `- ${p.title}: ${p.summary}`)
+                    .join("\n"));
+        }
+    }
+    else if (primaryChart.chartType === "solar_return_composite" && primaryChart.compositeSolarReturn) {
+        const csr = primaryChart.compositeSolarReturn;
+        sections.push(`MODALIDAD ACTIVA: REVOLUCIÓN SOLAR COMPUESTA ${csr.targetYear} (${csr.srA.metadata.fullName} y ${csr.srB.metadata.fullName})`);
+        sections.push(summarizeSingleChart(csr.srA, `RS ${csr.targetYear} A (interior)`));
+        sections.push(summarizeSingleChart(csr.srB, `RS ${csr.targetYear} B (exterior)`));
+        sections.push(`Aspectos entre ambas Revoluciones Solares: ` +
+            csr.interSynastry.interAspects
+                .slice(0, 24)
+                .map((a) => `${a.person1PointEs} (RS A) ${a.aspectEs} ${a.person2PointEs} (RS B) [${a.orb.toFixed(1)}°${a.isPartile ? " ★PARTIL" : ""}]`)
+                .join("; "));
+    }
+    else if (primaryChart.chartType === "solar_return" && primaryChart.solarReturn) {
+        const sr = primaryChart.solarReturn;
+        const srSunHouse = primaryChart.planets.find((p) => p.key === "sun")?.mathematicalHouse ?? null;
+        sections.push(`MODALIDAD ACTIVA: REVOLUCIÓN SOLAR ${sr.targetYear} (${primaryChart.metadata.fullName})`);
+        sections.push(`Retorno exacto: ${sr.exactLocalDate} ${sr.exactLocalTime} hs · Ascendente RS en Casa Natal ${sr.ascInNatalHouse ?? "sin hora"} · Sol RS en Casa ${srSunHouse ?? "sin hora"}`);
+        sections.push(summarizeSingleChart(primaryChart, `Carta Revolución Solar ${sr.targetYear}`));
+        if (sr.crossAspects.length) {
+            sections.push(`Contactos RS sobre Natal: ` +
+                sr.crossAspects
+                    .slice(0, 18)
+                    .map((c) => `${c.srPointEs} (RS) ${c.aspectEs} ${c.natalPointEs} (Natal) [${c.orb.toFixed(1)}°${c.isPartile ? " ★PARTIL" : ""}]`)
+                    .join("; "));
+        }
+    }
+    else if (primaryChart.chartType === "transits" && primaryChart.transits) {
+        const tr = primaryChart.transits;
+        sections.push(`MODALIDAD ACTIVA: TRÁNSITOS (${tr.targetDate} ${tr.targetTime} hs) sobre ${tr.natalChart.metadata.fullName}`);
+        sections.push(summarizeSingleChart(tr.natalChart, "Carta Natal Base"));
+        sections.push(`Tránsitos activos sobre Natal (${tr.transitAspects.length}): ` +
+            tr.transitAspects
+                .slice(0, 22)
+                .map((a) => `${a.transitPointEs}${a.transitRetrograde ? " Rx" : ""} ${a.aspectEs} ${a.natalPointEs} natal [${a.orb.toFixed(1)}° ${a.movement}${a.isPartile ? " ★PARTIL" : ""}]`)
+                .join("; "));
+        if (tr.transitsInHouses.length) {
+            sections.push(`Tránsitos en casas natales: ` +
+                tr.transitsInHouses
+                    .filter((t) => t.natalHouse)
+                    .map((t) => `${t.planetEs} en Casa ${t.natalHouse}`)
+                    .join("; "));
+        }
+    }
+    else {
+        sections.push(`MODALIDAD ACTIVA: CARTA NATAL (${primaryChart.metadata.fullName})`);
+        sections.push(summarizeSingleChart(primaryChart, "Carta Natal"));
+        if (primaryAnalysis) {
+            const notes = [];
+            if (primaryAnalysis.ascendantCard?.summary) {
+                notes.push(`Ascendente: ${primaryAnalysis.ascendantCard.summary.slice(0, 260)}`);
+            }
+            for (const s of primaryAnalysis.planetsInSigns.slice(0, 5)) {
+                notes.push(`${s.planetEs} en ${s.signEs}: ${s.summary.slice(0, 190)}`);
+            }
+            if (notes.length) {
+                sections.push("Claves interpretativas de referencia:\n" + notes.join("\n"));
+            }
+        }
+    }
+    // Cartas adicionales combinadas por el usuario
+    for (const extra of extraCharts.slice(0, 3)) {
+        sections.push(summarizeSingleChart(extra, "Carta adicional incluida por el usuario"));
+    }
+    return sections.join("\n\n");
+}
+function getSuggestedAiQuestions(chartType) {
+    if (chartType === "synastry") {
+        return [
+            "¿Cuál es la mayor fortaleza y el mayor desafío de este vínculo?",
+            "¿Qué significan los aspectos Partiles que tenemos juntos?",
+            "¿Cómo podemos mejorar nuestra comunicación y convivencia cotidiana?",
+        ];
+    }
+    if (chartType === "solar_return") {
+        return [
+            "¿Cuál es el tema central de este año según mi Ascendente y Sol solar?",
+            "¿Qué áreas de mi vida piden más atención o cambios este año?",
+            "¿Cómo dialoga esta Revolución Solar con mi carta natal?",
+        ];
+    }
+    if (chartType === "solar_return_composite") {
+        return [
+            "¿Cuál es el clima compartido más fuerte entre ambos este año?",
+            "¿Dónde nos potenciamos y dónde conviene tener paciencia este ciclo?",
+            "¿Qué aspectos exactos marcan el año juntos?",
+        ];
+    }
+    if (chartType === "transits") {
+        return [
+            "¿Cuáles son los tránsitos más importantes activos hoy en mi carta?",
+            "¿Qué área de mi vida está siendo movilizada en este momento?",
+            "¿Cómo puedo aprovechar mejor la energía de hoy?",
+        ];
+    }
+    return [
+        "¿Cómo se combinan mi Sol, mi Luna y mi Ascendente?",
+        "¿Cuáles son los aspectos más intensos (Partiles) de mi carta?",
+        "¿Qué talentos naturales y desafíos principales muestra mi carta?",
+    ];
+}
+async function testAiWorkerConnection(workerUrl) {
+    const clean = (workerUrl || "").trim().replace(/\/+$/, "");
+    if (!clean || !/^https?:\/\//i.test(clean)) {
+        return { ok: false, message: "Ingresá una URL válida (ej. https://astro-souvenir-ai.xxx.workers.dev)." };
+    }
+    try {
+        const res = await fetch(clean, { method: "GET" });
+        if (!res.ok)
+            return { ok: false, message: `El servidor respondió con código ${res.status}.` };
+        const data = (await res.json());
+        if (!data?.ok)
+            return { ok: false, message: "La URL respondió, pero no parece ser el Worker de Astro Souvenir." };
+        if (data.configured === false) {
+            return {
+                ok: false,
+                message: "Worker conectado, pero falta agregar el Secret GEMINI_API_KEY en Cloudflare.",
+            };
+        }
+        return { ok: true, message: "✓ Conectado y listo con Gemini API." };
+    }
+    catch {
+        return { ok: false, message: "No se pudo conectar. Verificá tu internet o la URL del Worker." };
+    }
+}
+async function askAstroAi(params) {
+    const cleanUrl = (params.workerUrl || "").trim().replace(/\/+$/, "");
+    if (!cleanUrl) {
+        return {
+            ok: false,
+            error: "Todavía no configuraste la URL de tu Cloudflare Worker gratuito. Tocá «⚙ Configurar servidor IA» arriba para pegarla.",
+        };
+    }
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 32000) : null;
+    try {
+        const res = await fetch(cleanUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                question: params.question,
+                chartContext: params.chartContext,
+                history: params.history.slice(-6),
+            }),
+            signal: controller ? controller.signal : undefined,
+        });
+        const data = (await res.json().catch(() => ({})));
+        if (!res.ok) {
+            return {
+                ok: false,
+                error: data.error || `Error del servidor (${res.status}). Volvé a intentar en unos instantes.`,
+            };
+        }
+        return {
+            ok: true,
+            answer: data.answer || "No se recibió texto de respuesta.",
+            remaining: data.remaining,
+        };
+    }
+    catch (err) {
+        const isAbort = err instanceof Error && err.name === "AbortError";
+        return {
+            ok: false,
+            error: isAbort
+                ? "La consulta tardó demasiado. Verificá tu conexión y volvé a intentar."
+                : "Sin conexión a internet o el servidor IA no está disponible. El resto de la app sigue funcionando offline.",
+        };
+    }
+    finally {
+        if (timer)
+            clearTimeout(timer);
+    }
 }
 
   };
@@ -20868,6 +21274,7 @@ function buildAstrodienstSvg(rawChart) {
   const eph = __req("./ephemeris");
   const intp = __req("./interpreter");
   const expSvg = __req("./exportAstrodienstSvg");
+  const aiMod = __req("./aiAssistant");
   window.AstroOfflineEngine = {
     OFFLINE_CITIES: loc.OFFLINE_CITIES,
     searchOfflineCities: loc.searchOfflineCities,
@@ -20883,5 +21290,10 @@ function buildAstrodienstSvg(rawChart) {
     buildOfflineTransitsAnalysis: intp.buildOfflineTransitsAnalysis,
     buildOfflineCompositeSolarReturnAnalysis: intp.buildOfflineCompositeSolarReturnAnalysis,
     buildAstrodienstSvg: expSvg.buildAstrodienstSvg,
+    DEFAULT_AI_WORKER_URL: aiMod.DEFAULT_AI_WORKER_URL,
+    buildChartAiContext: aiMod.buildChartAiContext,
+    getSuggestedAiQuestions: aiMod.getSuggestedAiQuestions,
+    testAiWorkerConnection: aiMod.testAiWorkerConnection,
+    askAstroAi: aiMod.askAstroAi,
   };
 })();

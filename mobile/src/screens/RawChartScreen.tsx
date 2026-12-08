@@ -112,7 +112,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
     }
   };
 
-  const classicSheetAspectRatio = isSynastryLike ? 1400 / 1240 : 1754 / 1240;
+  const classicSheetAspectRatio = isSynastryLike ? 1400 / 1240 : isSolarReturn ? 1120 / 1240 : 1754 / 1240;
   const classicModalNode = (
     <Modal
       visible={classicModalOpen}

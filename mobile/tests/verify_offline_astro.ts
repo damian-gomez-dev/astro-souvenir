@@ -13,6 +13,7 @@ import {
   buildOfflineTransitsAnalysis,
 } from "../src/core/interpreter";
 import { buildAstrodienstSvg } from "../src/core/exportAstrodienstSvg";
+import { buildChartAiContext, getSuggestedAiQuestions } from "../src/core/aiAssistant";
 import { OFFLINE_CITIES, searchOfflineCities } from "../src/core/locations";
 import { BirthProfileInput } from "../src/types/astrology";
 
@@ -257,9 +258,11 @@ assertTrue(
 );
 assertTrue(svgAika.includes("Astro Souvenir"), "Chart SVG includes Astro Souvenir branding");
 const svgSr2026 = buildAstrodienstSvg(sr2026);
+assertTrue(svgSr2026.includes('viewBox="0 0 1240 1120"'), "SR 2026 SVG uses exact reference 1240x1120 viewBox");
 assertTrue(svgSr2026.includes("Revolución solar 2026"), "SR 2026 SVG includes Solar Return title");
 assertTrue(svgSr2026.includes("23°") && svgSr2026.includes("48'"), "SR 2026 SVG includes radial Sun degree/minute");
 assertTrue(svgSr2026.includes("00°26'") && svgSr2026.includes("04°10'"), "SR 2026 SVG matches AC/MC exact degrees");
+assertTrue(svgSr2026.includes("#28963B"), "SR 2026 SVG uses green Venus color matching reference");
 const svgNoTime = buildAstrodienstSvg(rawNoTime);
 assertTrue(svgNoTime.includes("Sin hora"), "Chart SVG handles unknownTime gracefully");
 
@@ -296,6 +299,21 @@ assertTrue(
   "Composite SR Bi-Wheel includes Solar Return interior/exterior labels"
 );
 
+// 15. Validar constructor de contexto IA multi-carta (Opción A: Cloudflare + Gemini)
+const aiCtxMulti = buildChartAiContext(rawAika, anaAika, [calculateOfflineRawChart(partnerInput)]);
+assertTrue(
+  aiCtxMulti.includes("CARTA NATAL (Aika)") &&
+    aiCtxMulti.includes("Carta adicional incluida por el usuario: Mateo") &&
+    aiCtxMulti.includes("★PARTIL"),
+  "AI context combines primary natal chart + extra saved chart + Partil markers"
+);
+const aiCtxSyn = buildChartAiContext(rawSyn, buildOfflineCuratedAnalysis(rawSyn, "bridge_3", 3.0));
+assertTrue(
+  aiCtxSyn.includes("SINASTRÍA DE PAREJAS") && aiCtxSyn.includes("Síntesis de afinidad"),
+  "AI context includes synastry inter-aspects and affinity pillars"
+);
+assertTrue(getSuggestedAiQuestions("synastry").length === 3, "Suggested AI questions returns 3 items");
+
 console.log(
-  `ALL 14 TESTS PASSED! Cities: ${OFFLINE_CITIES.length} (Santa Fe: ${sfCount}, Buenos Aires: ${baCount}, San Luis: ${slCount}). Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG Natal: ${Math.round(svgAika.length / 1024)} KB, Bi-Wheel: ${Math.round(svgSyn.length / 1024)} KB.`
+  `ALL 15 TESTS PASSED! Cities: ${OFFLINE_CITIES.length} (Santa Fe: ${sfCount}, Buenos Aires: ${baCount}, San Luis: ${slCount}). Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG Natal: ${Math.round(svgAika.length / 1024)} KB, SR: ${Math.round(svgSr2026.length / 1024)} KB, Bi-Wheel: ${Math.round(svgSyn.length / 1024)} KB.`
 );

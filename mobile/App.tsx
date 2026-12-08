@@ -1,6 +1,7 @@
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Animated,
   Linking,
   Modal,
   Platform,
@@ -19,6 +20,7 @@ import {
   IconHourglassTab,
   IconStarSeal,
 } from "./src/components/AstroGlyphs";
+import { AiChatModal } from "./src/components/AiChatModal";
 import { StarfieldBackdrop } from "./src/components/MysticChrome";
 import { TutorialModal, TutorialTrack } from "./src/components/TutorialModal";
 import {
@@ -86,7 +88,9 @@ export default function App() {
   const [showDisclaimer, setShowDisclaimer] = useState<boolean>(false);
   const [tutorialVisible, setTutorialVisible] = useState<boolean>(false);
   const [tutorialTrack, setTutorialTrack] = useState<TutorialTrack>("app");
+  const [aiChatVisible, setAiChatVisible] = useState<boolean>(false);
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const lecturaGlowAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     Promise.all([hasAcceptedDisclaimer(), hasSeenAppTutorial()]).then(([accepted, seenTut]) => {
@@ -112,6 +116,41 @@ export default function App() {
 
   const favoriteProfile = useMemo(() => getFavoriteProfile(savedProfiles), [savedProfiles]);
   const hasSavedCharts = savedProfiles.length > 0 && profileInput !== null;
+
+  useEffect(() => {
+    if (activeTab === "raw" && hasSavedCharts) {
+      const loop = Animated.loop(
+        Animated.sequence([
+          Animated.timing(lecturaGlowAnim, {
+            toValue: 1,
+            duration: 1300,
+            useNativeDriver: false,
+          }),
+          Animated.timing(lecturaGlowAnim, {
+            toValue: 0,
+            duration: 1300,
+            useNativeDriver: false,
+          }),
+        ])
+      );
+      loop.start();
+      return () => {
+        loop.stop();
+        lecturaGlowAnim.setValue(0);
+      };
+    }
+    lecturaGlowAnim.setValue(0);
+    return undefined;
+  }, [activeTab, hasSavedCharts, lecturaGlowAnim]);
+
+  const lecturaGlowBg = lecturaGlowAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: ["rgba(223, 190, 125, 0.06)", "rgba(223, 190, 125, 0.28)"],
+  });
+  const lecturaGlowBorder = lecturaGlowAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: ["rgba(223, 190, 125, 0.25)", "rgba(246, 229, 191, 0.92)"],
+  });
 
   const rawChart = useMemo(() => {
     if (chartType === "synastry" || chartType === "solar_return_composite") {
@@ -242,23 +281,34 @@ export default function App() {
           </View>
         </View>
 
-        {favoriteProfile && (
-          <TouchableOpacity
-            style={styles.presetBtn}
-            activeOpacity={0.8}
-            onPress={() => {
-              setProfileInput(favoriteProfile);
-              setNavGuardNotice(null);
-              setActiveTab("raw");
-              scrollRef.current?.scrollTo({ y: 0, animated: false });
-            }}
-          >
-            <IconStarSeal size={12} filled color={COLORS.goldBright} />
-            <Text style={styles.presetBtnTxt} numberOfLines={1}>
-              {favoriteProfile.fullName}
-            </Text>
-          </TouchableOpacity>
-        )}
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
+          {rawChart && (
+            <TouchableOpacity
+              style={styles.aiTopBtn}
+              activeOpacity={0.82}
+              onPress={() => setAiChatVisible(true)}
+            >
+              <Text style={styles.aiTopBtnTxt}>✦ IA</Text>
+            </TouchableOpacity>
+          )}
+          {favoriteProfile && (
+            <TouchableOpacity
+              style={styles.presetBtn}
+              activeOpacity={0.8}
+              onPress={() => {
+                setProfileInput(favoriteProfile);
+                setNavGuardNotice(null);
+                setActiveTab("raw");
+                scrollRef.current?.scrollTo({ y: 0, animated: false });
+              }}
+            >
+              <IconStarSeal size={12} filled color={COLORS.goldBright} />
+              <Text style={styles.presetBtnTxt} numberOfLines={1}>
+                {favoriteProfile.fullName}
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
 
       {/* Contenido Principal */}
@@ -341,9 +391,30 @@ export default function App() {
             !hasSavedCharts && styles.tabBtnLocked,
           ]}
         >
+          {activeTab === "raw" && hasSavedCharts && (
+            <Animated.View
+              pointerEvents="none"
+              style={[
+                StyleSheet.absoluteFill,
+                styles.tabPulseAura,
+                { backgroundColor: lecturaGlowBg, borderColor: lecturaGlowBorder },
+              ]}
+            />
+          )}
           {activeTab === "analysis" && <View style={styles.tabIndicator} />}
-          <IconGrimoireTab size={18} color={activeTab === "analysis" ? COLORS.goldBright : COLORS.textMuted} />
-          <Text style={[styles.tabLabel, activeTab === "analysis" && styles.tabTxtActive]}>Lectura</Text>
+          <IconGrimoireTab
+            size={18}
+            color={activeTab === "analysis" || (activeTab === "raw" && hasSavedCharts) ? COLORS.goldBright : COLORS.textMuted}
+          />
+          <Text
+            style={[
+              styles.tabLabel,
+              (activeTab === "analysis" || (activeTab === "raw" && hasSavedCharts)) && styles.tabTxtActive,
+            ]}
+            numberOfLines={1}
+          >
+            Lectura
+          </Text>
         </TouchableOpacity>
       </View>
 
@@ -402,6 +473,14 @@ export default function App() {
           setTutorialVisible(false);
         }}
       />
+
+      <AiChatModal
+        visible={aiChatVisible}
+        rawChart={rawChart}
+        analysis={analysis}
+        savedProfiles={savedProfiles}
+        onClose={() => setAiChatVisible(false)}
+      />
     </SafeAreaView>
   );
 }
@@ -440,6 +519,20 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     letterSpacing: 2.6,
   },
+  aiTopBtn: {
+    backgroundColor: COLORS.goldSoft,
+    borderWidth: 1,
+    borderColor: COLORS.borderGold,
+    borderRadius: RADIUS.xs,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+  },
+  aiTopBtnTxt: {
+    color: COLORS.goldBright,
+    fontFamily: FONTS.display,
+    fontSize: 11,
+    fontWeight: "700",
+  },
   brandSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 10.5 },
   presetBtn: {
     flexDirection: "row",
@@ -468,11 +561,18 @@ const styles = StyleSheet.create({
   },
   tabBtn: {
     flex: 1,
+    minWidth: 0,
+    paddingHorizontal: 4,
     borderRadius: RADIUS.xs,
     alignItems: "center",
     justifyContent: "center",
     gap: 3,
     position: "relative",
+    overflow: "hidden",
+  },
+  tabPulseAura: {
+    borderRadius: RADIUS.xs,
+    borderWidth: 1.2,
   },
   tabBtnActive: { backgroundColor: COLORS.goldSoft },
   tabBtnLocked: { opacity: 0.38 },
