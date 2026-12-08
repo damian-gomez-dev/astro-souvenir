@@ -5874,7 +5874,9 @@ function buildOfflineCuratedAnalysis(rawChart, cuspRuleMode = "bridge_3", cuspOr
             housesBySignAnalogy: [],
             interceptedAxesCards: [],
             interceptedNotice: interceptedBundle.notice,
-            solarReturnAnalysis: rawChart.chartType === "solar_return" ? buildOfflineSolarReturnAnalysis(rawChart) : null,
+            solarReturnAnalysis: rawChart.chartType === "solar_return"
+                ? buildOfflineSolarReturnAnalysis(rawChart, cuspRuleMode, cuspOrbDeg)
+                : null,
         };
     }
     const planetsInHouses = rawChart.planets.map((p) => {
@@ -5953,7 +5955,9 @@ function buildOfflineCuratedAnalysis(rawChart, cuspRuleMode = "bridge_3", cuspOr
             block,
         };
     });
-    const solarReturnAnalysis = rawChart.chartType === "solar_return" ? buildOfflineSolarReturnAnalysis(rawChart) : null;
+    const solarReturnAnalysis = rawChart.chartType === "solar_return"
+        ? buildOfflineSolarReturnAnalysis(rawChart, cuspRuleMode, cuspOrbDeg)
+        : null;
     return {
         chartType: rawChart.chartType || "natal",
         housesAvailable: true,
@@ -5981,7 +5985,21 @@ function fmtSlashDateSimple(iso) {
     const [y, m, d] = iso.split("-");
     return `${d}/${m}/${y}`;
 }
-function buildOfflineSolarReturnAnalysis(srChart) {
+function cleanSrText(text) {
+    if (!text)
+        return "";
+    return text
+        .replace(/\bde\s+Revolución\s+Solar\b/gi, "")
+        .replace(/\bAscendente\s+Solar\b/gi, "Ascendente")
+        .replace(/\bSol\s+Solar\b/gi, "Sol")
+        .replace(/\bLuna\s+Solar\b/gi, "Luna")
+        .replace(/\bMedio\s+Cielo\s+Solar\b/gi, "Medio Cielo")
+        .replace(/\b(Casa\s+(?:XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I|\d+))\s+Solar\b/gi, "$1")
+        .replace(/\s{2,}/g, " ")
+        .replace(/\s+([,.;:])/g, "$1")
+        .trim();
+}
+function buildOfflineSolarReturnAnalysis(srChart, cuspRuleMode = "bridge_3", cuspOrbDeg = 3.0) {
     const ov = srChart.solarReturn;
     const meta = srChart.metadata;
     const housesAvailable = !meta.unknownTime && srChart.houses.length === 12;
@@ -5998,6 +6016,7 @@ function buildOfflineSolarReturnAnalysis(srChart) {
     const moonData = moon_in_sr_json_1.default;
     const planetsHousesData = planets_in_houses_json_1.default;
     const patternsData = annual_patterns_json_1.default;
+    const outerSignData = outer_json_1.default;
     const formatRuledListExplained = (houses) => {
         if (!houses.length)
             return "";
@@ -6005,7 +6024,84 @@ function buildOfflineSolarReturnAnalysis(srChart) {
             .map((h) => `la Casa ${exports.ROMAN_HOUSES[h]} (${getHouseShort(h)})`)
             .join(" y ");
     };
-    const describeNatalRoot = (planetKey, srHouseNum) => {
+    const getPlanetSignSummary = (pk, signKey) => {
+        const arroyo = SIGN_KB[pk]?.signs?.[signKey];
+        if (arroyo?.summary)
+            return arroyo.summary;
+        const outer = outerSignData.planets?.[pk];
+        if (outer?.summary)
+            return outer.summary;
+        return null;
+    };
+    const describeOwnChartAspects = (planetKey) => {
+        const hits = srChart.aspects
+            .filter((a) => a.major && (a.point1Key === planetKey || a.point2Key === planetKey))
+            .sort((a, b) => a.orb - b.orb)
+            .slice(0, 4);
+        if (!hits.length)
+            return null;
+        return hits
+            .map((a) => {
+            const otherKey = a.point1Key === planetKey ? a.point2Key : a.point1Key;
+            const otherEs = a.point1Key === planetKey ? a.point2Es : a.point1Es;
+            const natureForExplain = a.nature === "tense" ? "tense" : a.nature === "harmonious" ? "harmonious" : "conjunction";
+            const meaning = explainConcreteAspect(planetKey, otherKey, natureForExplain);
+            const partilTag = a.isPartile ? " · ★ PARTIL" : "";
+            const partilNote = a.isPartile
+                ? "\n  [Aspecto Partil (< 1°): manifestación directa, intensa y muy visible durante el año.]"
+                : "";
+            return `• ${a.aspectEs} ${otherEs} (${a.orb.toFixed(1)}°${partilTag}).${meaning ? `\n  ${meaning}` : ""}${partilNote}`;
+        })
+            .join("\n\n");
+    };
+    const buildIntegratedHouseReading = (p, houseNum, entry, pBalance, signSummary) => {
+        const rom = exports.ROMAN_HOUSES[houseNum];
+        const cleanCore = cleanSrText(entry.summary);
+        const cleanHarm = cleanSrText(entry.harmoniousOutcome || "");
+        const cleanTense = cleanSrText(entry.tenseOutcome || "");
+        const retroPrefix = p.displayRetrograde
+            ? `Al estar retrógrado en ${p.signEs}, ${p.nameEs} lleva esta energía hacia adentro para revisarla y madurarla antes de exteriorizarla. `
+            : "";
+        const parts = [];
+        if (pBalance.status === "tense") {
+            const aspTxt = pBalance.tenseLabels.slice(0, 3).join(", ");
+            const lead = `${retroPrefix}En ${p.signEs} y Casa ${rom} (${getHouseShort(houseNum)}), ${p.nameEs} recibe tensión predominante (${aspTxt}), ` +
+                `lo que modifica la vivencia de esta casa y la vuelve un terreno de exigencia y ajuste consciente.`;
+            parts.push(lead);
+            if (cleanTense)
+                parts.push(cleanTense);
+            parts.push(cleanCore);
+        }
+        else if (pBalance.status === "harmonious") {
+            const aspTxt = pBalance.harmoniousLabels.slice(0, 3).join(", ");
+            const lead = `${retroPrefix}En ${p.signEs} y Casa ${rom} (${getHouseShort(houseNum)}), ${p.nameEs} recibe aspectos armónicos predominantes (${aspTxt}), ` +
+                `favoreciendo que los temas de esta casa fluyan con respaldo y apertura.`;
+            parts.push(lead);
+            if (cleanHarm)
+                parts.push(cleanHarm);
+            parts.push(cleanCore);
+        }
+        else if (pBalance.status === "mixed") {
+            const hTxt = pBalance.harmoniousLabels.slice(0, 2).join(", ");
+            const tTxt = pBalance.tenseLabels.slice(0, 2).join(", ");
+            const lead = `${retroPrefix}En ${p.signEs} y Casa ${rom} (${getHouseShort(houseNum)}), ${p.nameEs} combina apoyos (${hTxt}) con tensiones activas (${tTxt}), ` +
+                `alternando oportunidades concretas y retos de ajuste.`;
+            parts.push(lead);
+            parts.push(cleanCore);
+            if (cleanHarm)
+                parts.push(`En su faceta armónica: ${cleanHarm}`);
+            if (cleanTense)
+                parts.push(`En su faceta de tensión: ${cleanTense}`);
+        }
+        else {
+            parts.push(`${retroPrefix}${cleanCore}`);
+        }
+        if (signSummary) {
+            parts.push(`Expresión en ${p.signEs}: ${signSummary}`);
+        }
+        return parts.filter(Boolean).join("\n\n");
+    };
+    const describeNatalRoot = (planetKey, srHouseNum, nextBridgeHouse) => {
         const link = ov?.planetNatalLinks?.find((l) => l.planetKey === planetKey);
         if (!link)
             return null;
@@ -6019,9 +6115,14 @@ function buildOfflineSolarReturnAnalysis(srChart) {
         if (link.natalRuledHouses.length) {
             parts.push(`rige ${formatRuledListExplained(link.natalRuledHouses)}`);
         }
-        const targetTxt = srHouseNum
-            ? `Durante este año solar, traslada los asuntos vinculados a ${link.natalHouse ? getHouseShort(link.natalHouse) : "su naturaleza natal"} hacia el escenario de tu Casa ${exports.ROMAN_HOUSES[srHouseNum]} Solar (${getHouseShort(srHouseNum)}), haciendo que ambos planos se influyan mutuamente.`
-            : "Durante este año solar, reactiva esa base natal de forma directa.";
+        const targetHouseStr = srHouseNum
+            ? nextBridgeHouse
+                ? `la Casa ${exports.ROMAN_HOUSES[srHouseNum]} (${getHouseShort(srHouseNum)}) con proyección directa hacia la Casa ${exports.ROMAN_HOUSES[nextBridgeHouse]} (${getHouseShort(nextBridgeHouse)})`
+                : `la Casa ${exports.ROMAN_HOUSES[srHouseNum]} (${getHouseShort(srHouseNum)})`
+            : null;
+        const targetTxt = targetHouseStr
+            ? `Durante este año, traslada los asuntos vinculados a ${link.natalHouse ? getHouseShort(link.natalHouse) : "su naturaleza natal"} hacia ${targetHouseStr}, haciendo que ambos planos se influyan mutuamente.`
+            : "Durante este año, reactiva esa base natal de forma directa.";
         return `En tu Carta Natal, ${link.planetEs} ${parts.join(" y ")}. ${targetTxt}`;
     };
     const describeDirectNatalActivations = (srPointKey) => {
@@ -6047,7 +6148,7 @@ function buildOfflineSolarReturnAnalysis(srChart) {
         })
             .join("\n\n");
     };
-    // 1. ASCENDENTE SOLAR (Escenario Natal activado + Signo + Regente del Año + MC + Modalidad/Elemento)
+    // 1. ASCENDENTE DEL AÑO (Escenario Natal activado + Signo + Regente del Año + MC + Modalidad/Elemento)
     if (housesAvailable) {
         const ac = srChart.houses[0];
         const mc = srChart.houses[9];
@@ -6057,41 +6158,52 @@ function buildOfflineSolarReturnAnalysis(srChart) {
             const extraNotes = [];
             if (ascNatInfo) {
                 const matizNatal = ov?.natalAscSignEs
-                    ? `Este año tu Ascendente natal (${ov.natalAscSignEs}) se matiza con la energía de ${ac.signEs}, activando el escenario de tu Casa ${ov.ascInNatalHouse} natal.\n\n`
+                    ? `Este año tu Ascendente natal (${ov.natalAscSignEs}) se matiza con la energía de ${ac.signEs}, activando el escenario de tu Casa ${exports.ROMAN_HOUSES[ov.ascInNatalHouse]} natal.\n\n`
                     : "";
                 extraNotes.push({
-                    badge: `✦ Escenario natal activado · ${ascNatInfo.title}`,
-                    text: `${matizNatal}${ascNatInfo.summary}`,
+                    badge: `✦ Escenario natal activado · ${cleanSrText(ascNatInfo.title)}`,
+                    text: `${matizNatal}${cleanSrText(ascNatInfo.summary)}`,
                 });
             }
             if (ov?.yearRulerEs && ov?.yearRulerSrHouse) {
+                const rulerPlanet = srChart.planets.find((x) => x.key === ov.yearRulerKey);
+                const rulerBridgeHouse = rulerPlanet &&
+                    rulerPlanet.distanceToNextCusp !== null &&
+                    rulerPlanet.distanceToNextCusp <= cuspOrbDeg &&
+                    cuspRuleMode !== "strict" &&
+                    rulerPlanet.nextHouse
+                    ? rulerPlanet.nextHouse
+                    : null;
+                const rulerHouseTxt = rulerBridgeHouse
+                    ? `la Casa ${exports.ROMAN_HOUSES[ov.yearRulerSrHouse]} (${getHouseShort(ov.yearRulerSrHouse)}) en puente de cúspide hacia la Casa ${exports.ROMAN_HOUSES[rulerBridgeHouse]} (${getHouseShort(rulerBridgeHouse)})`
+                    : `la Casa ${exports.ROMAN_HOUSES[ov.yearRulerSrHouse]} (${getHouseShort(ov.yearRulerSrHouse)})`;
                 const natRootRuler = ov.yearRulerNatalHouse
                     ? ` En tu Carta Natal ocupa la Casa ${exports.ROMAN_HOUSES[ov.yearRulerNatalHouse]} (${getHouseShort(ov.yearRulerNatalHouse)})${ov.yearRulerNatalRuledHouses.length
                         ? ` y rige ${formatRuledListExplained(ov.yearRulerNatalRuledHouses)}`
-                        : ""}, haciendo que esos temas natales cobren protagonismo directo a través de ${getHouseShort(ov.yearRulerSrHouse)}.`
+                        : ""}, haciendo que esos temas natales cobren protagonismo directo a través de ${getHouseShort(rulerBridgeHouse || ov.yearRulerSrHouse)}.`
                     : "";
                 extraNotes.push({
                     badge: `✦ Regente del Año: ${ov.yearRulerEs}`,
-                    text: `${ov.yearRulerEs} actúa como director de orquesta de tu año desde ${ov.yearRulerSrSignEs} en la Casa ${exports.ROMAN_HOUSES[ov.yearRulerSrHouse]} Solar (${getHouseShort(ov.yearRulerSrHouse)}).${natRootRuler}`,
+                    text: `${ov.yearRulerEs} actúa como director de orquesta de tu año desde ${ov.yearRulerSrSignEs} en ${rulerHouseTxt}.${natRootRuler}`,
                 });
             }
             const ascNatalHits = describeDirectNatalActivations("ac");
             if (ascNatalHits) {
                 extraNotes.push({
-                    badge: "✦ Planetas natales tocados por tu Ascendente Solar",
+                    badge: "✦ Planetas natales tocados por el Ascendente",
                     text: `El Ascendente del año activa directamente posiciones clave de tu Carta Natal:\n${ascNatalHits}`,
                 });
             }
             if (ov?.ascModality && ascSignsData.modalities[ov.ascModality]) {
                 extraNotes.push({
                     badge: "✦ Ritmo y modalidad anual",
-                    text: ascSignsData.modalities[ov.ascModality],
+                    text: cleanSrText(ascSignsData.modalities[ov.ascModality]),
                 });
             }
             if (ov?.ascElement && ascSignsData.elements[ov.ascElement]) {
                 extraNotes.push({
                     badge: "✦ Motivación elemental",
-                    text: ascSignsData.elements[ov.ascElement],
+                    text: cleanSrText(ascSignsData.elements[ov.ascElement]),
                 });
             }
             if (ov?.ascModality && ov?.mcModality && ov.ascModality !== ov.mcModality) {
@@ -6099,53 +6211,84 @@ function buildOfflineSolarReturnAnalysis(srChart) {
                 if (ascNatalData.ascMcModalityCombos[comboKey]) {
                     extraNotes.push({
                         badge: "✦ Combinación Ascendente / Medio Cielo",
-                        text: ascNatalData.ascMcModalityCombos[comboKey],
+                        text: cleanSrText(ascNatalData.ascMcModalityCombos[comboKey]),
                     });
                 }
             }
             if (ov?.mcInNatalHouse) {
                 extraNotes.push({
-                    badge: `✦ Medio Cielo Solar en ${mc.signEs} (Casa ${ov.mcInNatalHouse} Natal)`,
-                    text: ascNatalData.mcInNatalHouseNote,
+                    badge: `✦ Medio Cielo en ${mc.signEs} (Casa ${exports.ROMAN_HOUSES[ov.mcInNatalHouse]} Natal)`,
+                    text: cleanSrText(ascNatalData.mcInNatalHouseNote),
                 });
             }
             overviewCards.push({
                 id: "sr_asc",
                 iconKey: ac.signKey,
-                title: ascSignInfo.title,
-                subtitle: `${ac.formatted}${ov?.ascInNatalHouse ? ` · Activa Casa ${ov.ascInNatalHouse} Natal` : ""} · Regente: ${ac.rulerEs}`,
-                summary: `Estado de ánimo: ${ascSignInfo.mood}\n\nTemáticas del año: ${ascSignInfo.themes}\n\nHechos típicos: ${ascSignInfo.typicalEvents}`,
+                title: `Ascendente en ${ac.signEs}`,
+                subtitle: `${ac.formatted}${ov?.ascInNatalHouse ? ` · Activa Casa ${exports.ROMAN_HOUSES[ov.ascInNatalHouse]} Natal` : ""} · Regente: ${ac.rulerEs}`,
+                summary: `Estado de ánimo: ${cleanSrText(ascSignInfo.mood)}\n\nTemáticas del año: ${cleanSrText(ascSignInfo.themes)}\n\nHechos típicos: ${cleanSrText(ascSignInfo.typicalEvents)}`,
                 extraNotes,
                 keywords: ascSignInfo.keywords,
                 light: [],
                 shadow: [],
-                growthAdvice: ascSignInfo.growthAdvice,
+                growthAdvice: cleanSrText(ascSignInfo.growthAdvice),
             });
         }
     }
-    // 2. SOL EN LA REVOLUCIÓN SOLAR (con raíz natal)
+    // 2. SOL EN CASA (con Regla de Cúspide 3°, Signo, Aspectos reales y Raíz Natal)
     const srSun = srChart.planets.find((p) => p.key === "sun");
     if (srSun && housesAvailable && srSun.mathematicalHouse) {
-        const sh = sunHousesData.houses[String(srSun.mathematicalHouse)];
+        const sunMathH = srSun.mathematicalHouse;
+        const sunDist = srSun.distanceToNextCusp ?? 30;
+        const sunInCusp = sunDist <= cuspOrbDeg && Boolean(srSun.nextHouse) && cuspRuleMode !== "strict";
+        const sunPrimaryH = sunInCusp && cuspRuleMode === "shift_3" ? srSun.nextHouse : sunMathH;
+        const sunBridgeH = sunInCusp ? (cuspRuleMode === "shift_3" ? sunMathH : srSun.nextHouse) : null;
+        const sh = sunHousesData.houses[String(sunPrimaryH)];
         if (sh) {
+            const sunBalance = (0, relevance_1.evaluatePlanetAspectBalance)("sun", srChart);
+            const sunOwnAspects = describeOwnChartAspects("sun");
             const extraNotes = [];
-            const sunNatalRoot = describeNatalRoot("sun", srSun.mathematicalHouse);
+            if (sunBridgeH) {
+                const shBridge = sunHousesData.houses[String(sunBridgeH)];
+                extraNotes.push({
+                    badge: `✦ Regla de cúspide (≤ ${cuspOrbDeg}°) · Puente hacia Casa ${exports.ROMAN_HOUSES[sunBridgeH]}`,
+                    tone: "gold",
+                    text: `El Sol se encuentra a solo ${sunDist.toFixed(1)}° de la cúspide de Casa ${exports.ROMAN_HOUSES[sunBridgeH]} (${getHouseShort(sunBridgeH)}). ` +
+                        `Por regla de cúspide de ${cuspOrbDeg}°, su foco vital también se proyecta sobre esta casa:` +
+                        (shBridge ? `\n\n${cleanSrText(shBridge.summary)}` : ""),
+                });
+            }
+            if (sunBalance.summaryText) {
+                extraNotes.push({
+                    badge: sunBalance.status === "harmonious"
+                        ? "✦ Aspectos armónicos del Sol"
+                        : sunBalance.status === "tense"
+                            ? "✦ Aspectos tensos del Sol"
+                            : sunBalance.status === "mixed"
+                                ? "✦ Balance de aspectos del Sol"
+                                : "✦ Aspectos del Sol",
+                    text: sunBalance.summaryText + (sunOwnAspects ? `\n\n${sunOwnAspects}` : ""),
+                });
+            }
+            const sunNatalRoot = describeNatalRoot("sun", sunPrimaryH, sunBridgeH);
             if (sunNatalRoot) {
                 extraNotes.push({ badge: "✦ Base natal que activa el Sol", text: sunNatalRoot });
             }
-            extraNotes.push({ badge: "✦ Mochila del año anterior", text: sh.previousBackpack }, { badge: "✦ Desafío hacia el año próximo", text: sh.nextChallenge });
+            extraNotes.push({ badge: "✦ Mochila del año anterior", text: cleanSrText(sh.previousBackpack) }, { badge: "✦ Desafío hacia el año próximo", text: cleanSrText(sh.nextChallenge) });
             if (ov?.leoCuspHouse) {
                 extraNotes.push({
                     badge: `✦ Cúspide de Casa ${exports.ROMAN_HOUSES[ov.leoCuspHouse]} en Leo`,
-                    text: sunHousesData.leoCuspNote,
+                    text: cleanSrText(sunHousesData.leoCuspNote),
                 });
             }
             overviewCards.push({
                 id: "sr_sun",
                 iconKey: "sun",
-                title: sh.title,
-                subtitle: `${srSun.formatted} · Foco vital del año`,
-                summary: sh.summary,
+                title: `Sol en ${srSun.signEs} en Casa ${exports.ROMAN_HOUSES[sunPrimaryH]}${sunBridgeH ? ` → ${exports.ROMAN_HOUSES[sunBridgeH]}` : ""}`,
+                subtitle: sunBridgeH
+                    ? `${srSun.formatted} · A ${sunDist.toFixed(1)}° de Casa ${exports.ROMAN_HOUSES[sunBridgeH]} (Puente ${cuspOrbDeg}°)`
+                    : `${srSun.formatted} · Foco vital del año`,
+                summary: cleanSrText(sh.summary),
                 extraNotes,
                 keywords: sh.keywords,
                 light: [],
@@ -6153,21 +6296,54 @@ function buildOfflineSolarReturnAnalysis(srChart) {
             });
         }
     }
-    // 3. LUNA EN LA REVOLUCIÓN SOLAR (Signo + Casa + Fase Lunar + Cruce Natal)
+    // 3. LUNA EN SIGNO Y CASA (con Regla de Cúspide 3°, Aspectos reales, Fase Lunar y Cruce Natal)
     const srMoon = srChart.planets.find((p) => p.key === "moon");
     if (srMoon) {
         const mSign = moonData.signs[srMoon.signKey];
-        const mHouseTxt = housesAvailable && srMoon.mathematicalHouse ? moonData.houses[String(srMoon.mathematicalHouse)] : null;
+        const moonMathH = housesAvailable ? srMoon.mathematicalHouse : null;
+        const moonDist = srMoon.distanceToNextCusp ?? 30;
+        const moonInCusp = Boolean(moonMathH && srMoon.nextHouse) && moonDist <= cuspOrbDeg && cuspRuleMode !== "strict";
+        const moonPrimaryH = moonMathH
+            ? moonInCusp && cuspRuleMode === "shift_3"
+                ? srMoon.nextHouse
+                : moonMathH
+            : null;
+        const moonBridgeH = moonMathH && moonInCusp ? (cuspRuleMode === "shift_3" ? moonMathH : srMoon.nextHouse) : null;
+        const mHouseTxt = moonPrimaryH ? moonData.houses[String(moonPrimaryH)] : null;
         const phaseInfo = ov ? moonData.phases[ov.lunarPhase] : null;
         if (mSign) {
+            const moonBalance = (0, relevance_1.evaluatePlanetAspectBalance)("moon", srChart);
+            const moonOwnAspects = describeOwnChartAspects("moon");
             const extraNotes = [];
-            if (mHouseTxt && srMoon.mathematicalHouse) {
+            if (moonBridgeH) {
+                const mBridgeTxt = moonData.houses[String(moonBridgeH)];
                 extraNotes.push({
-                    badge: `✦ Luna Solar en Casa ${exports.ROMAN_HOUSES[srMoon.mathematicalHouse]}`,
-                    text: mHouseTxt,
+                    badge: `✦ Regla de cúspide (≤ ${cuspOrbDeg}°) · Puente hacia Casa ${exports.ROMAN_HOUSES[moonBridgeH]}`,
+                    tone: "gold",
+                    text: `La Luna está a solo ${moonDist.toFixed(1)}° de la cúspide de Casa ${exports.ROMAN_HOUSES[moonBridgeH]} (${getHouseShort(moonBridgeH)}), ` +
+                        `proyectando también su tono emocional hacia esa área:` +
+                        (mBridgeTxt ? `\n\n${cleanSrText(mBridgeTxt)}` : ""),
                 });
             }
-            const moonNatalRoot = describeNatalRoot("moon", srMoon.mathematicalHouse);
+            if (mHouseTxt && moonPrimaryH) {
+                extraNotes.push({
+                    badge: `✦ Luna en Casa ${exports.ROMAN_HOUSES[moonPrimaryH]}`,
+                    text: cleanSrText(mHouseTxt),
+                });
+            }
+            if (moonBalance.summaryText) {
+                extraNotes.push({
+                    badge: moonBalance.status === "harmonious"
+                        ? "✦ Aspectos armónicos de la Luna"
+                        : moonBalance.status === "tense"
+                            ? "✦ Aspectos tensos de la Luna"
+                            : moonBalance.status === "mixed"
+                                ? "✦ Balance de aspectos de la Luna"
+                                : "✦ Aspectos de la Luna",
+                    text: moonBalance.summaryText + (moonOwnAspects ? `\n\n${moonOwnAspects}` : ""),
+                });
+            }
+            const moonNatalRoot = describeNatalRoot("moon", moonPrimaryH, moonBridgeH);
             if (moonNatalRoot) {
                 extraNotes.push({ badge: "✦ Raíz natal de tu Luna", text: moonNatalRoot });
             }
@@ -6177,16 +6353,20 @@ function buildOfflineSolarReturnAnalysis(srChart) {
             }
             if (phaseInfo) {
                 extraNotes.push({
-                    badge: `✦ ${phaseInfo.title}`,
-                    text: phaseInfo.summary,
+                    badge: `✦ ${cleanSrText(phaseInfo.title)}`,
+                    text: cleanSrText(phaseInfo.summary),
                 });
             }
             overviewCards.push({
                 id: "sr_moon",
                 iconKey: "moon",
-                title: `${mSign.title}${srMoon.mathematicalHouse ? ` · Casa ${srMoon.mathematicalHouse}` : ""}`,
-                subtitle: srMoon.formatted,
-                summary: mSign.summary,
+                title: `Luna en ${srMoon.signEs}${moonPrimaryH
+                    ? ` en Casa ${exports.ROMAN_HOUSES[moonPrimaryH]}${moonBridgeH ? ` → ${exports.ROMAN_HOUSES[moonBridgeH]}` : ""}`
+                    : ""}`,
+                subtitle: moonBridgeH
+                    ? `${srMoon.formatted} · A ${moonDist.toFixed(1)}° de Casa ${exports.ROMAN_HOUSES[moonBridgeH]} (Puente ${cuspOrbDeg}°)`
+                    : srMoon.formatted,
+                summary: cleanSrText(mSign.summary),
                 extraNotes,
                 keywords: mSign.keywords,
                 light: [],
@@ -6194,40 +6374,53 @@ function buildOfflineSolarReturnAnalysis(srChart) {
             });
         }
     }
-    // 4. PLANETAS EN CASAS DE REVOLUCIÓN SOLAR (Mercurio a Plutón + Balance Real de Aspectos + Raíz Natal Explicada + Retrógrados)
+    // 4. PLANETAS EN SIGNO Y CASA (Mercurio a Plutón · Planeta + Signo + Casa + Aspectos reales + Regla Cúspide 3° + Retrógrados)
     if (housesAvailable) {
         const srPlanetOrder = ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"];
         for (const pk of srPlanetOrder) {
             const p = srChart.planets.find((x) => x.key === pk);
             if (!p || !p.mathematicalHouse)
                 continue;
-            const entry = planetsHousesData.planets[pk]?.[String(p.mathematicalHouse)];
+            const mathH = p.mathematicalHouse;
+            const dist = p.distanceToNextCusp ?? 30;
+            const inCusp = dist <= cuspOrbDeg && Boolean(p.nextHouse) && cuspRuleMode !== "strict";
+            const primaryH = inCusp && cuspRuleMode === "shift_3" ? p.nextHouse : mathH;
+            const bridgeH = inCusp ? (cuspRuleMode === "shift_3" ? mathH : p.nextHouse) : null;
+            const entry = planetsHousesData.planets[pk]?.[String(primaryH)];
             if (!entry)
                 continue;
             const pBalance = (0, relevance_1.evaluatePlanetAspectBalance)(pk, srChart);
             const { light, shadow } = (0, relevance_1.selectPolaritiesByBalance)(entry.light || [], entry.shadow || [], pBalance);
-            // Componemos el resumen concreto según los aspectos REALES que recibe este planeta en la RS (y hacia la Natal)
-            const summaryParts = [entry.summary];
-            if ((pBalance.status === "harmonious" || pBalance.status === "mixed") && entry.harmoniousOutcome) {
-                summaryParts.push(entry.harmoniousOutcome);
-            }
-            if ((pBalance.status === "tense" || pBalance.status === "mixed") && entry.tenseOutcome) {
-                summaryParts.push(entry.tenseOutcome);
-            }
+            const signSummary = getPlanetSignSummary(pk, p.signKey);
+            const integratedSummary = buildIntegratedHouseReading(p, primaryH, entry, pBalance, signSummary);
             const extraNotes = [];
-            if (pBalance.summaryText) {
+            // Regla de Cúspide 3° (Dual / Puente hacia la casa siguiente, idéntica a Carta Natal)
+            if (bridgeH) {
+                const bridgeEntry = planetsHousesData.planets[pk]?.[String(bridgeH)];
+                const bridgeText = bridgeEntry
+                    ? buildIntegratedHouseReading(p, bridgeH, bridgeEntry, pBalance, null)
+                    : `Se proyecta sobre los temas de ${getHouseShort(bridgeH)}.`;
                 extraNotes.push({
-                    badge: pBalance.status === "harmonious"
-                        ? "✦ Aspectos armónicos activos este año"
-                        : pBalance.status === "tense"
-                            ? "✦ Aspectos tensos activos este año"
-                            : pBalance.status === "mixed"
-                                ? "✦ Balance de aspectos este año"
-                                : "✦ Estado de aspectos este año",
-                    text: pBalance.summaryText,
+                    badge: `✦ Regla de cúspide (≤ ${cuspOrbDeg}°) · Puente hacia Casa ${exports.ROMAN_HOUSES[bridgeH]}`,
+                    tone: "gold",
+                    text: `${p.nameEs} está a solo ${dist.toFixed(1)}° de la cúspide de Casa ${exports.ROMAN_HOUSES[bridgeH]} (${getHouseShort(bridgeH)}). ` +
+                        `Por la regla de cúspide de ${cuspOrbDeg}°, también actúa directamente sobre esta casa:\n\n${bridgeText}`,
                 });
             }
-            const natalRoot = describeNatalRoot(pk, p.mathematicalHouse);
+            const ownAspectsTxt = describeOwnChartAspects(pk);
+            if (pBalance.summaryText || ownAspectsTxt) {
+                extraNotes.push({
+                    badge: pBalance.status === "harmonious"
+                        ? "✦ Aspectos armónicos que sostienen esta posición"
+                        : pBalance.status === "tense"
+                            ? "✦ Aspectos tensos que condicionan esta posición"
+                            : pBalance.status === "mixed"
+                                ? "✦ Aspectos activos (apoyos y tensiones)"
+                                : "✦ Estado de aspectos",
+                    text: [pBalance.summaryText, ownAspectsTxt].filter(Boolean).join("\n\n"),
+                });
+            }
+            const natalRoot = describeNatalRoot(pk, primaryH, bridgeH);
             if (natalRoot) {
                 extraNotes.push({ badge: "✦ Qué arrastra de tu Carta Natal", text: natalRoot });
             }
@@ -6241,24 +6434,33 @@ function buildOfflineSolarReturnAnalysis(srChart) {
             if (pk === "mercury" && ov?.mercurySunRelation && patternsData.mercuryRelationToSun[ov.mercurySunRelation]) {
                 extraNotes.push({
                     badge: "✦ Relación Mercurio–Sol anual",
-                    text: patternsData.mercuryRelationToSun[ov.mercurySunRelation],
+                    text: cleanSrText(patternsData.mercuryRelationToSun[ov.mercurySunRelation]),
                 });
             }
             if (p.displayRetrograde) {
                 const retroTxt = patternsData.retrogradePersonal[pk] || RETRO_HOUSES_DATA.natalRetrogrades?.[pk]?.summary || "";
                 if (retroTxt) {
                     extraNotes.push({
-                        badge: `✦ ${p.nameEs} retrógrado en el retorno`,
-                        text: retroTxt,
+                        badge: `✦ ${p.nameEs} retrógrado`,
+                        text: cleanSrText(retroTxt),
                     });
                 }
             }
+            const aspectTag = pBalance.status === "tense"
+                ? "Tensión predominante"
+                : pBalance.status === "harmonious"
+                    ? "Armonía predominante"
+                    : pBalance.status === "mixed"
+                        ? "Aspectos mixtos"
+                        : "Sin aspectos mayores";
             planetsCards.push({
                 id: `sr_planet_${pk}`,
                 iconKey: pk,
-                title: `${p.nameEs}${p.displayRetrograde ? " Retrógrado" : ""} en Casa ${exports.ROMAN_HOUSES[p.mathematicalHouse]} Solar`,
-                subtitle: `${p.formatted} · ${p.signEs}`,
-                summary: summaryParts.join("\n\n"),
+                title: `${p.nameEs}${p.displayRetrograde ? " Retrógrado" : ""} en ${p.signEs} en Casa ${exports.ROMAN_HOUSES[primaryH]}${bridgeH ? ` → ${exports.ROMAN_HOUSES[bridgeH]}` : ""}`,
+                subtitle: bridgeH
+                    ? `${p.formatted} · A ${dist.toFixed(1)}° de Casa ${exports.ROMAN_HOUSES[bridgeH]} (Puente ${cuspOrbDeg}°) · ${aspectTag}`
+                    : `${p.formatted} · ${aspectTag}`,
+                summary: integratedSummary,
                 extraNotes: extraNotes.length ? extraNotes : undefined,
                 keywords: entry.keywords || [],
                 light,
@@ -8837,7 +9039,7 @@ function getSuggestedAiQuestions(chartType) {
     }
     if (chartType === "solar_return") {
         return [
-            "¿Cuál es el tema central de este año según mi Ascendente y Sol solar?",
+            "¿Cuál es el tema central de este año según mi Ascendente y mi Sol?",
             "¿Qué áreas de mi vida piden más atención o cambios este año?",
             "¿Cómo dialoga esta Revolución Solar con mi carta natal?",
         ];
@@ -8891,48 +9093,61 @@ async function askAstroAi(params) {
     if (!cleanUrl) {
         return {
             ok: false,
-            error: "Todavía no configuraste la URL de tu Cloudflare Worker gratuito. Tocá «⚙ Configurar servidor IA» arriba para pegarla.",
+            error: "El servicio del asistente no está configurado en este momento.",
         };
     }
-    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 45000) : null;
-    try {
-        const res = await fetch(cleanUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                question: params.question,
-                chartContext: params.chartContext,
-                history: params.history.slice(-6),
-            }),
-            signal: controller ? controller.signal : undefined,
-        });
-        const data = (await res.json().catch(() => ({})));
-        if (!res.ok) {
+    const bodyStr = JSON.stringify({
+        question: params.question,
+        chartContext: (params.chartContext || "").slice(0, 10000),
+        history: params.history.slice(-6),
+    });
+    const executeAttempt = async (timeoutMs) => {
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+        try {
+            const res = await fetch(cleanUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: bodyStr,
+                signal: controller ? controller.signal : undefined,
+            });
+            const data = (await res.json().catch(() => ({})));
+            if (!res.ok) {
+                return {
+                    ok: false,
+                    retryable: res.status === 502 || res.status === 503 || res.status === 504,
+                    error: data.error || `Error del servidor (${res.status}). Volvé a intentar en unos instantes.`,
+                };
+            }
             return {
-                ok: false,
-                error: data.error || `Error del servidor (${res.status}). Volvé a intentar en unos instantes.`,
+                ok: true,
+                answer: data.answer || "No se recibió texto de respuesta.",
+                remaining: data.remaining,
             };
         }
-        return {
-            ok: true,
-            answer: data.answer || "No se recibió texto de respuesta.",
-            remaining: data.remaining,
-        };
+        catch (err) {
+            const isAbort = err instanceof Error && err.name === "AbortError";
+            return {
+                ok: false,
+                retryable: true,
+                error: isAbort
+                    ? "La consulta tardó demasiado. Verificá tu conexión y volvé a intentar."
+                    : "Sin conexión a internet o el servidor IA no está disponible. El resto de la app sigue funcionando offline.",
+            };
+        }
+        finally {
+            if (timer)
+                clearTimeout(timer);
+        }
+    };
+    // Intento 1 + reintento automático silencioso si hubo un pico temporal de latencia o 502/503/504
+    const first = await executeAttempt(22000);
+    if (first.ok || !first.retryable) {
+        return first;
     }
-    catch (err) {
-        const isAbort = err instanceof Error && err.name === "AbortError";
-        return {
-            ok: false,
-            error: isAbort
-                ? "La consulta tardó demasiado. Verificá tu conexión y volvé a intentar."
-                : "Sin conexión a internet o el servidor IA no está disponible. El resto de la app sigue funcionando offline.",
-        };
-    }
-    finally {
-        if (timer)
-            clearTimeout(timer);
-    }
+    await new Promise((resolve) => setTimeout(resolve, 750));
+    const second = await executeAttempt(24000);
+    return second;
 }
 
   };

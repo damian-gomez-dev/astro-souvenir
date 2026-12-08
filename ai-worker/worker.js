@@ -14,7 +14,8 @@ const FALLBACK_MODELS = [
   "gemini-2.5-flash",
   "gemini-flash-latest",
 ];
-const PER_MODEL_TIMEOUT_MS = 11000;
+const PER_MODEL_TIMEOUT_MS = 9000;
+const RETRY_DELAY_MS = 400;
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutos
 const MAX_REQ_PER_WINDOW = 20;
 const MAX_BODY_CHARS = 38000;
@@ -227,41 +228,56 @@ export default {
     const primaryModel = (env.GEMINI_MODEL || DEFAULT_MODEL).trim();
     const candidates = [primaryModel, ...FALLBACK_MODELS.filter((m) => m !== primaryModel)];
 
-    let lastStatus = 502;
-    let lastErrMsg = "";
-    for (const modelName of candidates) {
-      try {
-        const res = await callGemini(env.GEMINI_API_KEY, modelName, contents);
-        const data = await res.json().catch(() => ({}));
-        if (res.ok) {
-          const answer =
-            data?.candidates?.[0]?.content?.parts
-              ?.map((p) => p.text || "")
-              .join("")
-              .trim() || "No se generó una respuesta. Intentá reformular tu pregunta.";
-          return new Response(
-            JSON.stringify({
-              answer,
-              model: modelName,
-              remaining: rl.remaining,
-            }),
-            { status: 200, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } }
-          );
+    const tryPass = async (modelList) => {
+      let lastStatus = 502;
+      let lastErrMsg = "";
+      for (const modelName of modelList) {
+        try {
+          const res = await callGemini(env.GEMINI_API_KEY, modelName, contents);
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            const answer =
+              data?.candidates?.[0]?.content?.parts
+                ?.map((p) => p.text || "")
+                .join("")
+                .trim() || "No se generó una respuesta. Intentá reformular tu pregunta.";
+            return { ok: true, answer, model: modelName };
+          }
+          lastStatus = res.status;
+          lastErrMsg = data?.error?.message || "";
+          if (![404, 429, 500, 503].includes(res.status)) {
+            return { ok: false, fatal: true, status: lastStatus, error: lastErrMsg };
+          }
+        } catch {
+          lastStatus = 504;
         }
-        lastStatus = res.status;
-        lastErrMsg = data?.error?.message || "";
-        // Solo abortar el loop si el error es definitivo (ej. 400/401/403)
-        if (![404, 429, 500, 503].includes(res.status)) break;
-      } catch {
-        // Timeout de este modelo o fallo de red puntual -> pasar rápido al siguiente modelo
-        lastStatus = 504;
       }
+      return { ok: false, fatal: false, status: lastStatus, error: lastErrMsg };
+    };
+
+    let outcome = await tryPass(candidates);
+    // Si hubo un pico momentáneo (503/504/429), reintento automático rápido en los 2 modelos más ágiles
+    if (!outcome.ok && !outcome.fatal) {
+      await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+      outcome = await tryPass(candidates.slice(0, 2));
     }
 
+    if (outcome.ok) {
+      return new Response(
+        JSON.stringify({
+          answer: outcome.answer,
+          model: outcome.model,
+          remaining: rl.remaining,
+        }),
+        { status: 200, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } }
+      );
+    }
+
+    const lastStatus = outcome.status || 502;
     const msg =
       lastStatus === 429 || lastStatus === 503 || lastStatus === 504
         ? "El asistente está recibiendo muchas consultas en este momento. Probá nuevamente en unos segundos."
-        : lastErrMsg || "No se pudo obtener respuesta en este momento. Volvé a intentar.";
+        : outcome.error || "No se pudo obtener respuesta en este momento. Volvé a intentar.";
 
     return new Response(JSON.stringify({ error: msg }), {
       status: lastStatus === 429 ? 429 : 502,

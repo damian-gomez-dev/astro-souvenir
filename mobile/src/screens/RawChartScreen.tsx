@@ -702,7 +702,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis, o
         {isSolarReturn && srInfo && (
           <Text style={styles.srDetailLine}>
             Retorno del Sol: {srInfo.srSunFormatted}
-            {srInfo.ascInNatalHouse ? ` · Ascendente Solar en Casa ${srInfo.ascInNatalHouse} Natal` : ""}
+            {srInfo.ascInNatalHouse ? ` · Ascendente en Casa ${srInfo.ascInNatalHouse} Natal` : ""}
           </Text>
         )}
 
@@ -882,8 +882,12 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis, o
                 {p.degree}°{String(p.minute).padStart(2, "0")}'{String(p.second).padStart(2, "0")}"
                 {p.displayRetrograde ? " Rx" : ""}
               </Text>
-              <Text style={[styles.tdHouse, { flex: 0.55 }]} numberOfLines={1}>
-                {p.mathematicalHouse ? `C.${p.mathematicalHouse}` : "—"}
+              <Text style={[styles.tdHouse, { flex: 0.65 }]} numberOfLines={1} adjustsFontSizeToFit>
+                {p.mathematicalHouse
+                  ? p.inCuspOrb3Deg && p.nextHouse
+                    ? `C.${p.mathematicalHouse}→${p.nextHouse}`
+                    : `C.${p.mathematicalHouse}`
+                  : "—"}
               </Text>
             </TouchableOpacity>
           ))}
@@ -1056,7 +1060,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis, o
         </Text>
         <Text style={styles.ctaDesc}>
           {isSolarReturn
-            ? "Explora tu Ascendente solar, el foco anual del Sol y la Luna, los planetas en casas y la comparación con tu carta natal."
+            ? "Explora tu Ascendente del año, el foco del Sol y la Luna, los planetas en casas y la comparación con tu carta natal."
             : "Adéntrate en el significado de tus signos, tu ascendente, tus casas y tus aspectos."}
         </Text>
         <TouchableOpacity style={styles.ctaBtn} onPress={() => onRequestAnalysis(undefined, "signs")} activeOpacity={0.86}>

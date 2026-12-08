@@ -237,7 +237,7 @@ export function getSuggestedAiQuestions(chartType: RawChartData["chartType"]): s
   }
   if (chartType === "solar_return") {
     return [
-      "¿Cuál es el tema central de este año según mi Ascendente y Sol solar?",
+      "¿Cuál es el tema central de este año según mi Ascendente y mi Sol?",
       "¿Qué áreas de mi vida piden más atención o cambios este año?",
       "¿Cómo dialoga esta Revolución Solar con mi carta natal?",
     ];
@@ -290,47 +290,60 @@ export async function askAstroAi(params: AskAstroAiParams): Promise<AskAstroAiRe
   if (!cleanUrl) {
     return {
       ok: false,
-      error:
-        "Todavía no configuraste la URL de tu Cloudflare Worker gratuito. Tocá «⚙ Configurar servidor IA» arriba para pegarla.",
+      error: "El servicio del asistente no está configurado en este momento.",
     };
   }
 
-  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), 45000) : null;
+  const bodyStr = JSON.stringify({
+    question: params.question,
+    chartContext: (params.chartContext || "").slice(0, 10000),
+    history: params.history.slice(-6),
+  });
 
-  try {
-    const res = await fetch(cleanUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        question: params.question,
-        chartContext: params.chartContext,
-        history: params.history.slice(-6),
-      }),
-      signal: controller ? controller.signal : undefined,
-    });
+  const executeAttempt = async (timeoutMs: number): Promise<AskAstroAiResult & { retryable?: boolean }> => {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(cleanUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: bodyStr,
+        signal: controller ? controller.signal : undefined,
+      });
 
-    const data = (await res.json().catch(() => ({}))) as { answer?: string; error?: string; remaining?: number };
-    if (!res.ok) {
+      const data = (await res.json().catch(() => ({}))) as { answer?: string; error?: string; remaining?: number };
+      if (!res.ok) {
+        return {
+          ok: false,
+          retryable: res.status === 502 || res.status === 503 || res.status === 504,
+          error: data.error || `Error del servidor (${res.status}). Volvé a intentar en unos instantes.`,
+        };
+      }
+      return {
+        ok: true,
+        answer: data.answer || "No se recibió texto de respuesta.",
+        remaining: data.remaining,
+      };
+    } catch (err: unknown) {
+      const isAbort = err instanceof Error && err.name === "AbortError";
       return {
         ok: false,
-        error: data.error || `Error del servidor (${res.status}). Volvé a intentar en unos instantes.`,
+        retryable: true,
+        error: isAbort
+          ? "La consulta tardó demasiado. Verificá tu conexión y volvé a intentar."
+          : "Sin conexión a internet o el servidor IA no está disponible. El resto de la app sigue funcionando offline.",
       };
+    } finally {
+      if (timer) clearTimeout(timer);
     }
-    return {
-      ok: true,
-      answer: data.answer || "No se recibió texto de respuesta.",
-      remaining: data.remaining,
-    };
-  } catch (err: unknown) {
-    const isAbort = err instanceof Error && err.name === "AbortError";
-    return {
-      ok: false,
-      error: isAbort
-        ? "La consulta tardó demasiado. Verificá tu conexión y volvé a intentar."
-        : "Sin conexión a internet o el servidor IA no está disponible. El resto de la app sigue funcionando offline.",
-    };
-  } finally {
-    if (timer) clearTimeout(timer);
+  };
+
+  // Intento 1 + reintento automático silencioso si hubo un pico temporal de latencia o 502/503/504
+  const first = await executeAttempt(22000);
+  if (first.ok || !first.retryable) {
+    return first;
   }
+  await new Promise((resolve) => setTimeout(resolve, 750));
+  const second = await executeAttempt(24000);
+  return second;
 }

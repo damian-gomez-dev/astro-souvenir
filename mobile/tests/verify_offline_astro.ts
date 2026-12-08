@@ -314,6 +314,35 @@ assertTrue(
 );
 assertTrue(getSuggestedAiQuestions("synastry").length === 3, "Suggested AI questions returns 3 items");
 
+// 16. Validar mejoras de Revolución Solar (títulos limpios, planeta+signo+casa+aspectos y regla de cúspide 3°)
+assertEq(srAna.overviewCards[0].title, "Ascendente en Tauro", "SR overview Ascendant clean title");
+assertEq(srAna.overviewCards[1].title, "Sol en Sagitario en Casa VIII", "SR overview Sun clean title");
+assertEq(srAna.overviewCards[2].title, "Luna en Piscis en Casa XI", "SR overview Moon clean title");
+const srVenus = srAna.planetsCards.find((c) => c.id === "sr_planet_venus")!;
+assertEq(srVenus.title, "Venus en Escorpio en Casa VII", "SR Venus format: Planeta en Signo en Casa");
+assertTrue(
+  srVenus.summary.includes("Expresión en Escorpio"),
+  "SR Venus integrated reading includes Sign expression"
+);
+const srMars = srAna.planetsCards.find((c) => c.id === "sr_planet_mars")!;
+assertEq(srMars.title, "Marte en Virgo en Casa IV → V", "SR Mars applies 3° cusp bridge IV -> V");
+assertTrue(
+  Boolean(srMars.extraNotes?.some((n) => n.badge.includes("Puente hacia Casa V") && n.tone === "gold")),
+  "SR Mars includes gold 3° cusp bridge note toward Casa V"
+);
+const srPluto = srAna.planetsCards.find((c) => c.id === "sr_planet_pluto")!;
+assertEq(srPluto.title, "Plutón en Acuario en Casa IX → X", "SR Pluto applies 3° cusp bridge IX -> X");
+assertTrue(
+  Boolean(srPluto.extraNotes?.some((n) => n.badge.includes("Puente hacia Casa X") && n.tone === "gold")),
+  "SR Pluto includes gold 3° cusp bridge note toward Casa X"
+);
+assertTrue(
+  [...srAna.overviewCards, ...srAna.planetsCards].every(
+    (c) => !/Revolución Solar|Ascendente Solar|Sol Solar|Luna Solar|Casa\s+\w+\s+Solar/i.test(c.title)
+  ),
+  "No redundant Solar / Revolución Solar phrasing in SR card titles"
+);
+
 console.log(
-  `ALL 15 TESTS PASSED! Cities: ${OFFLINE_CITIES.length} (Santa Fe: ${sfCount}, Buenos Aires: ${baCount}, San Luis: ${slCount}). Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG Natal: ${Math.round(svgAika.length / 1024)} KB, SR: ${Math.round(svgSr2026.length / 1024)} KB, Bi-Wheel: ${Math.round(svgSyn.length / 1024)} KB.`
+  `ALL 16 TESTS PASSED! Cities: ${OFFLINE_CITIES.length} (Santa Fe: ${sfCount}, Buenos Aires: ${baCount}, San Luis: ${slCount}). Partil natal: ${rawAika.aspects.filter((a) => a.isPartile).length}. SVG Natal: ${Math.round(svgAika.length / 1024)} KB, SR: ${Math.round(svgSr2026.length / 1024)} KB, Bi-Wheel: ${Math.round(svgSyn.length / 1024)} KB.`
 );

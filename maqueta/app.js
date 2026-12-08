@@ -1020,7 +1020,7 @@
     if (isSR && srInfo) {
       srDetEl.style.display = "block";
       srDetEl.textContent = `Retorno del Sol: ${srInfo.srSunFormatted}${
-        srInfo.ascInNatalHouse ? ` · Ascendente Solar en Casa ${srInfo.ascInNatalHouse} Natal` : ""
+        srInfo.ascInNatalHouse ? ` · Ascendente en Casa ${srInfo.ascInNatalHouse} Natal` : ""
       }`;
     } else {
       srDetEl.style.display = "none";
@@ -1030,7 +1030,7 @@
       ? `Desvelar tu año solar ${srInfo ? srInfo.targetYear : ""}`
       : "Desvelar la lectura de tu cielo";
     document.getElementById("rawCtaDesc").textContent = isSR
-      ? "Explora tu Ascendente solar, el foco anual del Sol y la Luna, los planetas en casas y la comparación con tu carta natal."
+      ? "Explora tu Ascendente del año, el foco del Sol y la Luna, los planetas en casas y la comparación con tu carta natal."
       : "Adéntrate en el significado de tus signos, tu ascendente, tus casas y tus aspectos.";
     document.getElementById("goToAnalysisBtn").textContent = isSR
       ? "Explorar Lectura Anual →"
@@ -1095,7 +1095,11 @@
           p.displayRetrograde ? '<span class="rx-tag">Rx</span>' : ""
         }</td>
           <td style="color:var(--gold-accent);font-family:var(--font-display);font-size:11.5px;">${
-            p.mathematicalHouse ? `C.${p.mathematicalHouse}` : "—"
+            p.mathematicalHouse
+              ? p.inCuspOrb3Deg && p.nextHouse
+                ? `C.${p.mathematicalHouse}→${p.nextHouse}`
+                : `C.${p.mathematicalHouse}`
+              : "—"
           }</td>
         </tr>`
       )
