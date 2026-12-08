@@ -12,15 +12,15 @@ import { ElementKey, RawChartData } from "../types/astrology";
 interface Props {
   rawChart: RawChartData;
   onRequestAnalysis: (planetKey?: string, targetTab?: "signs" | "houses") => void;
+  onOpenAiChat?: () => void;
 }
 
 type SubTab = "wheel" | "planets" | "houses" | "matrix";
 type AspectFilter = "major" | "all" | "tense" | "harmonious" | "conjunction";
 
-export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis }) => {
+export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis, onOpenAiChat }) => {
   const [subTab, setSubTab] = useState<SubTab>("wheel");
   const [selectedPlanetKey, setSelectedPlanetKey] = useState<string | null>(null);
-  const [showMinorInWheel, setShowMinorInWheel] = useState(true);
   const [aspectFilter, setAspectFilter] = useState<AspectFilter>("all");
   const [classicModalOpen, setClassicModalOpen] = useState(false);
 
@@ -112,7 +112,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
     }
   };
 
-  const classicSheetAspectRatio = isSynastryLike ? 1400 / 1240 : isSolarReturn ? 1120 / 1240 : 1754 / 1240;
+  const classicSheetAspectRatio = isSynastryLike || isTransits ? 1400 / 1240 : isSolarReturn ? 1120 / 1240 : 1754 / 1240;
   const classicModalNode = (
     <Modal
       visible={classicModalOpen}
@@ -190,8 +190,17 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
     return (
       <View style={styles.container}>
         <ArcaneCard style={styles.summaryCard}>
-          <Text style={styles.kicker}>TRÁNSITOS ASTROLÓGICOS</Text>
-          <Text style={styles.personName}>{nat.metadata.fullName}</Text>
+          <View style={styles.summaryTop}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.kicker}>TRÁNSITOS ASTROLÓGICOS</Text>
+              <Text style={styles.personName}>{nat.metadata.fullName}</Text>
+            </View>
+            {onOpenAiChat && (
+              <TouchableOpacity style={styles.aiSummaryBtn} onPress={onOpenAiChat} activeOpacity={0.82}>
+                <Text style={styles.aiSummaryBtnTxt}>✦ Consultar IA</Text>
+              </TouchableOpacity>
+            )}
+          </View>
           <Text style={styles.metaLine}>
             Cielo {trInfo.isLiveNow ? "del instante" : "del día"}: {formatSlashDateEs(trInfo.targetDate)} · {trInfo.targetTime} hs
           </Text>
@@ -228,13 +237,21 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
           <View style={{ gap: 11 }}>
             <ArcaneCard style={styles.wheelCard}>
               <View style={styles.wheelTopBar}>
-                <Text style={styles.wheelTopLbl}>BI-RUEDA NATAL + TRÁNSITOS</Text>
+                <Text style={styles.wheelTopLbl} numberOfLines={1}>BI-RUEDA NATAL + TRÁNSITOS</Text>
+                <View style={styles.wheelTopActions}>
+                  <TouchableOpacity
+                    onPress={() => setClassicModalOpen(true)}
+                    style={[styles.miniToggle, styles.downloadBtn]}
+                  >
+                    <Text style={[styles.miniToggleTxt, styles.miniToggleTxtActive]}>↓ Descargar</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
               <NatalWheelSvg
                 rawChart={rawChart}
                 selectedPlanetKey={selectedPlanetKey}
                 onSelectPlanet={(key) => setSelectedPlanetKey((prev) => (prev === key ? null : key))}
-                showMinorAspects={false}
+                showMinorAspects={true}
               />
             </ArcaneCard>
 
@@ -384,6 +401,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
             <Text style={styles.ctaBtnTxt}>Explorar Tránsitos →</Text>
           </TouchableOpacity>
         </ArcaneCard>
+        {classicModalNode}
       </View>
     );
   }
@@ -426,10 +444,19 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
     return (
       <View style={styles.container}>
         <ArcaneCard style={styles.summaryCard}>
-          <Text style={styles.kicker}>{chartTitleLabel}</Text>
-          <Text style={styles.personName}>
-            {pA.metadata.fullName} ✦ {pB.metadata.fullName}
-          </Text>
+          <View style={styles.summaryTop}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.kicker}>{chartTitleLabel}</Text>
+              <Text style={styles.personName}>
+                {pA.metadata.fullName} ✦ {pB.metadata.fullName}
+              </Text>
+            </View>
+            {onOpenAiChat && (
+              <TouchableOpacity style={styles.aiSummaryBtn} onPress={onOpenAiChat} activeOpacity={0.82}>
+                <Text style={styles.aiSummaryBtnTxt}>✦ Consultar IA</Text>
+              </TouchableOpacity>
+            )}
+          </View>
           <Text style={styles.metaLine}>
             {isCompositeSR ? `RS ${pA.metadata.fullName}` : pA.metadata.fullName}: Sol {pA.metadata.sunSignEs} · Luna {pA.metadata.moonSignEs}
             {pA.metadata.ascendantSignEs ? ` · Asc ${pA.metadata.ascendantSignEs}` : ""}
@@ -658,10 +685,16 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
             <Text style={styles.kicker}>{chartTitleLabel}</Text>
             <Text style={styles.personName}>{meta.fullName}</Text>
           </View>
-          <TouchableOpacity style={styles.shareBtn} onPress={handleShareChart} activeOpacity={0.8}>
-            <IconShareArcane size={14} color={COLORS.goldBright} />
-            <Text style={styles.shareBtnTxt}>Compartir</Text>
-          </TouchableOpacity>
+          {onOpenAiChat ? (
+            <TouchableOpacity style={styles.aiSummaryBtn} onPress={onOpenAiChat} activeOpacity={0.82}>
+              <Text style={styles.aiSummaryBtnTxt}>✦ Consultar IA</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity style={styles.shareBtn} onPress={handleShareChart} activeOpacity={0.8}>
+              <IconShareArcane size={14} color={COLORS.goldBright} />
+              <Text style={styles.shareBtnTxt}>Compartir</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         <Text style={styles.metaLine}>{line1}</Text>
@@ -745,14 +778,6 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
                 >
                   <Text style={[styles.miniToggleTxt, styles.miniToggleTxtActive]}>↓ Descargar</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => setShowMinorInWheel((v) => !v)}
-                  style={[styles.miniToggle, showMinorInWheel && styles.miniToggleActive]}
-                >
-                  <Text style={[styles.miniToggleTxt, showMinorInWheel && styles.miniToggleTxtActive]}>
-                    {showMinorInWheel ? "Aspectos: Todos" : "Aspectos: Mayores"}
-                  </Text>
-                </TouchableOpacity>
               </View>
             </View>
 
@@ -760,7 +785,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis })
               rawChart={rawChart}
               selectedPlanetKey={selectedPlanetKey}
               onSelectPlanet={(key) => setSelectedPlanetKey((prev) => (prev === key ? null : key))}
-              showMinorAspects={showMinorInWheel}
+              showMinorAspects={true}
             />
           </ArcaneCard>
 
@@ -1067,6 +1092,21 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.xs,
   },
   shareBtnTxt: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 11.5 },
+  aiSummaryBtn: {
+    backgroundColor: "#24164A",
+    borderWidth: 1,
+    borderColor: "rgba(223,190,125,0.68)",
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  aiSummaryBtnTxt: {
+    color: "#F7E5B8",
+    fontFamily: FONTS.display,
+    fontSize: 10.8,
+    fontWeight: "700",
+    letterSpacing: 0.4,
+  },
   metaLine: { color: COLORS.textBody, fontFamily: FONTS.body, fontSize: 12.5, marginTop: 6 },
   metaSubLine: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 12, marginTop: 2 },
   triadRow: { flexDirection: "row", gap: 7, marginTop: 13 },

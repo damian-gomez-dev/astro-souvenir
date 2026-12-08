@@ -125,12 +125,12 @@ export default function App() {
         Animated.sequence([
           Animated.timing(lecturaGlowAnim, {
             toValue: 1,
-            duration: 1300,
+            duration: 2100,
             useNativeDriver: false,
           }),
           Animated.timing(lecturaGlowAnim, {
             toValue: 0,
-            duration: 1300,
+            duration: 2100,
             useNativeDriver: false,
           }),
         ])
@@ -147,19 +147,15 @@ export default function App() {
 
   const lecturaGlowBg = lecturaGlowAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: ["rgba(223, 190, 125, 0.12)", "rgba(252, 235, 184, 0.42)"],
+    outputRange: ["rgba(223, 190, 125, 0.04)", "rgba(223, 190, 125, 0.21)"],
   });
   const lecturaGlowBorder = lecturaGlowAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: ["rgba(223, 190, 125, 0.38)", "#FFF2C9"],
-  });
-  const lecturaGlowScale = lecturaGlowAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1, 1.04],
+    outputRange: ["rgba(223, 190, 125, 0.18)", "rgba(240, 212, 147, 0.68)"],
   });
   const lecturaBarOpacity = lecturaGlowAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [0.35, 1],
+    outputRange: [0.15, 0.82],
   });
 
   const rawChart = useMemo(() => {
@@ -292,7 +288,7 @@ export default function App() {
         </View>
 
         <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
-          {AI_CHAT_ENABLED && rawChart && (
+          {AI_CHAT_ENABLED && rawChart && activeTab === "analysis" && (
             <TouchableOpacity
               style={styles.aiTopBtn}
               activeOpacity={0.82}
@@ -355,7 +351,11 @@ export default function App() {
         )}
 
         {activeTab === "raw" && rawChart && (
-          <RawChartScreen rawChart={rawChart} onRequestAnalysis={handleRequestAnalysis} />
+          <RawChartScreen
+            rawChart={rawChart}
+            onRequestAnalysis={handleRequestAnalysis}
+            onOpenAiChat={AI_CHAT_ENABLED ? () => setAiChatVisible(true) : undefined}
+          />
         )}
 
         {activeTab === "analysis" && rawChart && analysis && (
@@ -410,7 +410,6 @@ export default function App() {
                 {
                   backgroundColor: lecturaGlowBg,
                   borderColor: lecturaGlowBorder,
-                  transform: [{ scale: lecturaGlowScale }],
                 },
               ]}
             >

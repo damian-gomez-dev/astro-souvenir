@@ -7946,10 +7946,12 @@ function drawBiWheelArrow(cx, cy, rTarget, angleDeg, color, pointingOutward) {
  * Carta B por encima en el exterior, metadatos en esquinas superiores y cúspides en esquinas inferiores.
  */
 function buildBiWheelSvg(rawChart) {
+    const isTransits = rawChart.chartType === "transits" && Boolean(rawChart.transits);
     const syn = rawChart.synastry;
+    const tr = rawChart.transits;
     const isCompSR = rawChart.chartType === "solar_return_composite" && Boolean(rawChart.compositeSolarReturn);
-    const chartA = syn.personA;
-    const chartB = syn.personB;
+    const chartA = isTransits ? tr.natalChart : syn.personA;
+    const chartB = isTransits ? tr.skyChart : syn.personB;
     const W = 1240;
     const H = 1400;
     const FONT = "Arial, Helvetica, 'DejaVu Sans', sans-serif";
@@ -8004,9 +8006,11 @@ function buildBiWheelSvg(rawChart) {
     const titleA = isCompSR
         ? `Revolución solar ${rawChart.compositeSolarReturn.targetYear} (interior)`
         : "Carta natal (interior)";
-    const titleB = isCompSR
-        ? `Revolución solar ${rawChart.compositeSolarReturn.targetYear} (exterior)`
-        : "Carta natal (exterior)";
+    const titleB = isTransits
+        ? `Tránsitos ${fmtSlashDate(tr.targetDate)} (exterior)`
+        : isCompSR
+            ? `Revolución solar ${rawChart.compositeSolarReturn.targetYear} (exterior)`
+            : "Carta natal (exterior)";
     fmtChartHeader(chartA, titleA, 18, "start", true);
     fmtChartHeader(chartB, titleB, W - 18, "end", false);
     // =========================================================================
@@ -8108,9 +8112,22 @@ function buildBiWheelSvg(rawChart) {
         lonMapB.set("ac", chartB.houses[0].longitude);
         lonMapB.set("mc", chartB.houses[9].longitude);
     }
-    for (const asp of syn.interAspects.slice(0, 32)) {
-        const l1 = lonMapA.get(asp.person1PointKey);
-        const l2 = lonMapB.get(asp.person2PointKey);
+    const biAspects = isTransits
+        ? tr.transitAspects.slice(0, 32).map((a) => ({
+            keyA: a.natalPointKey,
+            keyB: a.transitPointKey,
+            aspectKey: a.aspectKey,
+            isPartile: a.isPartile,
+        }))
+        : syn.interAspects.slice(0, 32).map((a) => ({
+            keyA: a.person1PointKey,
+            keyB: a.person2PointKey,
+            aspectKey: a.aspectKey,
+            isPartile: a.isPartile,
+        }));
+    for (const asp of biAspects) {
+        const l1 = lonMapA.get(asp.keyA);
+        const l2 = lonMapB.get(asp.keyB);
         if (l1 === undefined || l2 === undefined)
             continue;
         const p1 = polar(R_INNER_H_IN, l1);
@@ -8329,8 +8346,8 @@ function buildSolarReturnSvg(rawChart) {
  * o Bi-Rueda (1240×1400) para Sinastría / Revolución Solar Compuesta.
  */
 function buildAstrodienstSvg(rawChart) {
-    if ((rawChart.chartType === "synastry" || rawChart.chartType === "solar_return_composite") &&
-        rawChart.synastry) {
+    if (((rawChart.chartType === "synastry" || rawChart.chartType === "solar_return_composite") && rawChart.synastry) ||
+        (rawChart.chartType === "transits" && rawChart.transits)) {
         return buildBiWheelSvg(rawChart);
     }
     if (rawChart.chartType === "solar_return" && rawChart.solarReturn) {
@@ -8878,7 +8895,7 @@ async function askAstroAi(params) {
         };
     }
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 32000) : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 45000) : null;
     try {
         const res = await fetch(cleanUrl, {
             method: "POST",

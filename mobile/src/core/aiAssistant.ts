@@ -296,7 +296,7 @@ export async function askAstroAi(params: AskAstroAiParams): Promise<AskAstroAiRe
   }
 
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), 32000) : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 45000) : null;
 
   try {
     const res = await fetch(cleanUrl, {

@@ -1,13 +1,10 @@
 /* ai-chat.js — Astro Souvenir (A Starosta) · Asistente IA Multi-Carta (Cloudflare Worker + Gemini Free Tier) */
 (function () {
-  const WORKER_URL_KEY = "astro_souvenir_ai_worker_url_v1";
-
   const chatState = {
     getContext: null,
     history: [],
     extraProfileIds: new Set(),
     sending: false,
-    configOpen: false,
     lastChartSignature: "",
   };
 
@@ -29,22 +26,8 @@
       .replace(/\n/g, "<br/>");
   }
 
-  function getSavedWorkerUrl() {
-    try {
-      const saved = (localStorage.getItem(WORKER_URL_KEY) || "").trim();
-      if (saved) return saved;
-    } catch {
-      // Ignorar si almacenamiento local no está disponible
-    }
+  function getWorkerUrl() {
     return (getEngine().DEFAULT_AI_WORKER_URL || "").trim();
-  }
-
-  function saveWorkerUrl(url) {
-    try {
-      localStorage.setItem(WORKER_URL_KEY, (url || "").trim());
-    } catch {
-      // Ignorar
-    }
   }
 
   function describeActiveChart(raw) {
@@ -138,7 +121,7 @@
       listEl.innerHTML = `
         <div class="ai-empty-state">
           <div class="ai-empty-ico">✦</div>
-          <p>Preguntá cualquier duda sobre la carta seleccionada. La IA analiza únicamente tus posiciones, casas, aspectos partiles y lecturas calculadas.</p>
+          <p>Preguntá cualquier duda sobre la carta seleccionada. El asistente analiza únicamente tus posiciones, casas, aspectos partiles y lecturas calculadas.</p>
         </div>
       `;
       return;
@@ -162,20 +145,6 @@
     listEl.scrollTop = listEl.scrollHeight;
   }
 
-  function syncConfigPanel() {
-    const box = document.getElementById("aiConfigBox");
-    const inp = document.getElementById("aiWorkerUrlInput");
-    const toggleBtn = document.getElementById("aiConfigToggleBtn");
-    if (!box || !inp) return;
-    const curUrl = getSavedWorkerUrl();
-    inp.value = curUrl;
-    box.style.display = chatState.configOpen ? "block" : "none";
-    if (toggleBtn) {
-      toggleBtn.classList.toggle("active", chatState.configOpen);
-      toggleBtn.textContent = curUrl ? "⚙ Servidor IA" : "⚙ Configurar IA";
-    }
-  }
-
   async function sendQuestion(rawQuestion) {
     if (chatState.sending) return;
     const q = String(rawQuestion || "").trim();
@@ -185,18 +154,7 @@
     const raw = ctx && ctx.rawChart;
     if (!raw) return;
 
-    const workerUrl = getSavedWorkerUrl();
-    if (!workerUrl) {
-      chatState.configOpen = true;
-      syncConfigPanel();
-      const statusEl = document.getElementById("aiConfigStatus");
-      if (statusEl) {
-        statusEl.textContent = "Primero pegá la URL de tu Cloudflare Worker gratuito y tocá Guardar.";
-        statusEl.className = "ai-config-status err";
-      }
-      return;
-    }
-
+    const workerUrl = getWorkerUrl();
     const inputEl = document.getElementById("aiQuestionInput");
     if (inputEl) inputEl.value = "";
 
@@ -237,7 +195,7 @@
     } else {
       chatState.history.push({
         role: "assistant",
-        text: res.error || "No se pudo consultar la IA en este momento.",
+        text: res.error || "No se pudo consultar el asistente en este momento.",
       });
     }
     renderMessages();
@@ -260,8 +218,6 @@
     const badgeEl = document.getElementById("aiActiveChartBadge");
     if (badgeEl) badgeEl.textContent = describeActiveChart(raw);
 
-    chatState.configOpen = !getSavedWorkerUrl();
-    syncConfigPanel();
     renderExtraProfilesPicker(ctx);
     renderSuggestedQuestions(raw);
     renderMessages();
@@ -281,9 +237,6 @@
     const closeBtn = document.getElementById("closeAiModalBtn");
     const overlay = document.getElementById("aiChatModalOverlay");
     const form = document.getElementById("aiChatForm");
-    const clearBtn = document.getElementById("aiClearChatBtn");
-    const cfgToggleBtn = document.getElementById("aiConfigToggleBtn");
-    const saveCfgBtn = document.getElementById("aiSaveWorkerBtn");
 
     if (openRawBtn) openRawBtn.addEventListener("click", open);
     if (openAnaBtn) openAnaBtn.addEventListener("click", open);
@@ -291,52 +244,6 @@
     if (overlay) {
       overlay.addEventListener("click", (ev) => {
         if (ev.target.id === "aiChatModalOverlay") close();
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => {
-        chatState.history = [];
-        const ctx = chatState.getContext ? chatState.getContext() : null;
-        renderSuggestedQuestions(ctx && ctx.rawChart);
-        renderMessages();
-      });
-    }
-
-    if (cfgToggleBtn) {
-      cfgToggleBtn.addEventListener("click", () => {
-        chatState.configOpen = !chatState.configOpen;
-        syncConfigPanel();
-      });
-    }
-
-    if (saveCfgBtn) {
-      saveCfgBtn.addEventListener("click", async () => {
-        const inp = document.getElementById("aiWorkerUrlInput");
-        const statusEl = document.getElementById("aiConfigStatus");
-        const url = inp ? inp.value.trim() : "";
-        saveWorkerUrl(url);
-        if (!statusEl) return;
-        if (!url) {
-          statusEl.textContent = "URL limpiada.";
-          statusEl.className = "ai-config-status";
-          syncConfigPanel();
-          return;
-        }
-        statusEl.textContent = "Probando conexión…";
-        statusEl.className = "ai-config-status";
-        const eng = getEngine();
-        const check = eng.testAiWorkerConnection
-          ? await eng.testAiWorkerConnection(url)
-          : { ok: true, message: "URL guardada." };
-        statusEl.textContent = check.message;
-        statusEl.className = `ai-config-status ${check.ok ? "ok" : "err"}`;
-        if (check.ok) {
-          setTimeout(() => {
-            chatState.configOpen = false;
-            syncConfigPanel();
-          }, 950);
-        }
       });
     }
 

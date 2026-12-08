@@ -131,13 +131,11 @@
       <!-- Datos del usuario SIEMPRE arriba de la rueda astrológica -->
       <div class="natal-top-header">
         <div class="arcane-card chart-summary-banner">
+          <button type="button" id="openAiFromRawBtn" class="ai-launch-pill chart-summary-ai-btn">✦ Consultar IA</button>
           <div class="chart-summary-meta">
             <div class="chart-summary-top">
-              <div>
-                <div id="rawChartKicker" class="kicker">CARTA NATAL</div>
-                <h2 id="rawPersonName"></h2>
-              </div>
-              <button type="button" id="openAiFromRawBtn" class="ai-launch-pill">✦ Consultar IA</button>
+              <div id="rawChartKicker" class="kicker">CARTA NATAL</div>
+              <h2 id="rawPersonName"></h2>
             </div>
             <div id="rawMetaLine" class="chart-meta-line"></div>
             <div id="rawLocLine" class="chart-loc-line"></div>
@@ -165,8 +163,7 @@
               <div class="wheel-topbar">
                 <span id="wheelTitleSpan">ASTROLABIO · PLACIDUS</span>
                 <div class="wheel-topbar-actions">
-                  <button type="button" id="downloadChartBtn" class="mini-toggle download-btn" title="Descargar lámina de carta natal en alta resolución para astrólogos">↓ Descargar</button>
-                  <button type="button" id="wheelMinorToggle" class="mini-toggle active">Aspectos: Todos</button>
+                  <button type="button" id="downloadChartBtn" class="mini-toggle download-btn" title="Descargar lámina de carta en alta resolución para astrólogos">↓ Descargar</button>
                 </div>
               </div>
               <div id="wheelSvgMount"></div>
@@ -603,29 +600,15 @@
     </div>
   </div>
 
-  <!-- Modal Asistente IA Multi-Carta (Cloudflare Worker + Gemini Free Tier) -->
+  <!-- Modal Asistente IA Multi-Carta -->
   <div id="aiChatModalOverlay" class="app-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="aiActiveChartBadge" style="display:none;">
     <div class="arcane-card highlighted ai-modal-card">
       <div class="app-modal-head">
         <div style="min-width:0;flex:1;">
-          <div class="kicker">ASISTENTE IA · GEMINI GRATIS</div>
+          <div class="kicker">ASISTENTE ASTROLÓGICO</div>
           <h2 id="aiActiveChartBadge" class="app-modal-title" style="font-size:15px;">Carta Natal</h2>
         </div>
-        <div class="ai-head-actions">
-          <button type="button" id="aiConfigToggleBtn" class="ai-head-btn">⚙ Servidor IA</button>
-          <button type="button" id="aiClearChatBtn" class="ai-head-btn">Limpiar</button>
-          <button type="button" id="closeAiModalBtn" class="app-modal-close" aria-label="Cerrar asistente IA">✕</button>
-        </div>
-      </div>
-
-      <div id="aiConfigBox" class="ai-config-box" style="display:none;">
-        <label for="aiWorkerUrlInput" class="ai-config-lbl">URL de tu Cloudflare Worker (gratuito):</label>
-        <div class="ai-config-row">
-          <input id="aiWorkerUrlInput" type="url" placeholder="https://astro-souvenir-ai.tu-subdominio.workers.dev" autocomplete="off" />
-          <button type="button" id="aiSaveWorkerBtn" class="primary-cta ai-save-btn">Guardar y probar</button>
-        </div>
-        <div id="aiConfigStatus" class="ai-config-status"></div>
-        <div class="ai-config-hint">Solo este chat requiere internet; el resto de la app sigue 100% offline.</div>
+        <button type="button" id="closeAiModalBtn" class="app-modal-close" aria-label="Cerrar asistente IA">✕</button>
       </div>
 
       <div id="aiExtraChartsMount" class="ai-extra-wrap" style="display:none;"></div>

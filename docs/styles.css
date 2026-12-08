@@ -287,14 +287,14 @@ body::before {
 
   .chart-summary-banner {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    padding: 16px 20px;
+    padding: 18px 20px;
   }
 
   .chart-summary-banner .triad-row {
-    margin-top: 0;
+    margin-top: 34px;
     min-width: 420px;
   }
 
@@ -418,36 +418,33 @@ body::before {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.saved-head-row .kicker {
+  letter-spacing: 0.14em;
+  white-space: nowrap;
 }
 
 .new-chart-btn {
-  background: linear-gradient(135deg, #FCEBB8 0%, #DFB563 52%, #C08B38 100%);
-  border: 1.5px solid #FFF2CC;
+  background: linear-gradient(135deg, #F5DA97 0%, #DCA952 100%);
+  border: 1px solid #F8E5B5;
   color: #120B24;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 7px 15px;
+  letter-spacing: 0.04em;
+  padding: 6px 13px;
   border-radius: 6px;
   cursor: pointer;
-  animation: newChartBeacon 3s ease-in-out infinite;
-  transition: transform 0.16s ease, filter 0.16s ease;
+  white-space: nowrap;
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .new-chart-btn:hover {
-  transform: translateY(-1.5px) scale(1.02);
-  filter: brightness(1.08);
-}
-
-@keyframes newChartBeacon {
-  0%, 100% {
-    box-shadow: 0 0 10px rgba(223, 190, 125, 0.35), 0 2px 8px rgba(0, 0, 0, 0.42);
-  }
-  50% {
-    box-shadow: 0 0 22px rgba(252, 235, 184, 0.68), 0 0 8px rgba(246, 229, 191, 0.45), 0 3px 12px rgba(0, 0, 0, 0.48);
-  }
+  transform: translateY(-1px);
+  filter: brightness(1.06);
 }
 
 .saved-dropdown-wrap {
@@ -1155,7 +1152,19 @@ body::before {
 
 /* ==================== CARTA NATAL ==================== */
 .chart-summary-banner {
+  position: relative;
   padding: 15px;
+}
+
+.chart-summary-ai-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+}
+
+.chart-summary-top {
+  padding-right: 128px;
 }
 
 .chart-summary-top h2 {
@@ -1688,52 +1697,50 @@ body::before {
   background: var(--gold-soft);
 }
 
-/* Pulso luminoso llamativo en "Lectura" SOLO cuando el usuario está en el módulo 2 (Carta) */
+/* Pulso luminoso sutil y lento en "Lectura" SOLO cuando el usuario está en el módulo 2 (Carta) */
 .desktop-nav-btn.nav-pulse-attract,
 .tab-item.nav-pulse-attract {
   overflow: visible;
-  color: #FFF6DC;
+  color: #ECD39A;
   font-weight: 700;
-  border: 1.5px solid rgba(246, 229, 191, 0.72);
-  animation: lecturaBreatheGlow 2.4s ease-in-out infinite;
+  border: 1px solid rgba(223, 190, 125, 0.42);
+  animation: lecturaBreatheGlow 4.2s ease-in-out infinite;
   z-index: 2;
 }
 
 .tab-item.nav-pulse-attract::after {
   content: "";
   position: absolute;
-  top: -1px;
-  left: 18%;
-  right: 18%;
-  height: 2.5px;
+  top: 0;
+  left: 24%;
+  right: 24%;
+  height: 2px;
   border-radius: 99px;
-  background: linear-gradient(90deg, transparent, #FFF1C4, transparent);
-  animation: lecturaBarGlow 2.4s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(246, 229, 191, 0.85), transparent);
+  animation: lecturaBarGlow 4.2s ease-in-out infinite;
 }
 
 @keyframes lecturaBreatheGlow {
   0%, 100% {
-    background: linear-gradient(180deg, rgba(223, 190, 125, 0.12) 0%, rgba(190, 148, 72, 0.08) 100%);
-    border-color: rgba(223, 190, 125, 0.38);
-    box-shadow: 0 0 6px rgba(223, 190, 125, 0.2), inset 0 0 8px rgba(223, 190, 125, 0.1);
-    color: #E7CC92;
-    transform: scale(1);
+    background: rgba(223, 190, 125, 0.04);
+    border-color: rgba(223, 190, 125, 0.18);
+    box-shadow: 0 0 0 rgba(223, 190, 125, 0);
+    color: #CBB07A;
   }
   50% {
-    background: linear-gradient(180deg, rgba(252, 235, 184, 0.42) 0%, rgba(212, 165, 84, 0.3) 100%);
-    border-color: #FFF2C9;
-    box-shadow: 0 0 24px rgba(252, 235, 184, 0.78), 0 0 10px rgba(223, 190, 125, 0.5), inset 0 0 16px rgba(255, 245, 214, 0.34);
-    color: #FFF9E8;
-    transform: scale(1.035);
+    background: rgba(223, 190, 125, 0.21);
+    border-color: rgba(240, 212, 147, 0.68);
+    box-shadow: 0 0 12px rgba(223, 190, 125, 0.34), inset 0 0 9px rgba(246, 229, 191, 0.15);
+    color: #F7E7BE;
   }
 }
 
 @keyframes lecturaBarGlow {
   0%, 100% {
-    opacity: 0.35;
+    opacity: 0.15;
   }
   50% {
-    opacity: 1;
+    opacity: 0.82;
   }
 }
 
@@ -1883,29 +1890,31 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .tutorial-mini-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   background: linear-gradient(135deg, rgba(34, 24, 64, 0.92) 0%, rgba(19, 13, 38, 0.96) 100%);
   border: 1px solid rgba(223, 190, 125, 0.38);
   color: #E7D5AE;
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  padding: 7px 12px;
+  letter-spacing: 0.05em;
+  padding: 6px 10px;
   border-radius: 6px;
   cursor: pointer;
+  white-space: nowrap;
   box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.08);
-  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .tutorial-mini-btn::before {
   content: "✦";
-  font-size: 9.5px;
+  font-size: 9px;
   color: var(--gold-accent);
 }
 
@@ -1913,7 +1922,27 @@ body::before {
   transform: translateY(-1px);
   border-color: var(--gold-bright);
   color: var(--gold-bright);
-  box-shadow: 0 0 12px rgba(223, 190, 125, 0.25), inset 0 1px 0 rgba(255, 244, 214, 0.15);
+}
+
+@media (max-width: 430px) {
+  .saved-head-row {
+    gap: 8px;
+  }
+  .saved-head-row .kicker {
+    font-size: 8.6px;
+    letter-spacing: 0.09em;
+  }
+  .saved-head-actions {
+    gap: 6px;
+  }
+  .tutorial-mini-btn {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  .new-chart-btn {
+    padding: 5.5px 10px;
+    font-size: 10.5px;
+  }
 }
 
 .tut-modal-card {

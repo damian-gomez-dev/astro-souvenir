@@ -679,10 +679,8 @@
     if (planetsTabBtn) planetsTabBtn.textContent = isTr ? "Tránsitos" : "Planetas";
     if (housesTabBtn) housesTabBtn.textContent = isSynLike || isTr ? "Aspectos" : "Casas";
 
-    const minorToggleBtn = document.getElementById("wheelMinorToggle");
-    if (minorToggleBtn) minorToggleBtn.style.display = isSynLike || isTr ? "none" : "";
     const dlBtn = document.getElementById("downloadChartBtn");
-    if (dlBtn) dlBtn.style.display = isTr ? "none" : "";
+    if (dlBtn) dlBtn.style.display = "";
 
     const synLegendEl = document.getElementById("synLegendRow");
 
@@ -1966,14 +1964,6 @@
       btn.addEventListener("click", () => switchAnaTab(btn.dataset.anatab));
     });
 
-    const minorToggle = document.getElementById("wheelMinorToggle");
-    minorToggle.addEventListener("click", () => {
-      state.showMinorInWheel = !state.showMinorInWheel;
-      minorToggle.classList.toggle("active", state.showMinorInWheel);
-      minorToggle.textContent = state.showMinorInWheel ? "Aspectos: Todos" : "Aspectos: Mayores";
-      renderRawChart();
-    });
-
     const downloadBtn = document.getElementById("downloadChartBtn");
     if (downloadBtn) {
       downloadBtn.addEventListener("click", () => {
@@ -2200,24 +2190,28 @@
   function downloadAstrodienstPng(rawChart, btnEl) {
     const svgString = buildAstrodienstSvg(rawChart);
     const isBiWheel =
-      (rawChart.chartType === "synastry" || rawChart.chartType === "solar_return_composite") &&
-      Boolean(rawChart.synastry);
+      ((rawChart.chartType === "synastry" || rawChart.chartType === "solar_return_composite") &&
+        Boolean(rawChart.synastry)) ||
+      (rawChart.chartType === "transits" && Boolean(rawChart.transits));
     const cleanPart = (s) =>
       (s || "Carta")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-zA-Z0-9_-]+/g, "_")
         .replace(/^_+|_+$/g, "") || "Carta";
-    const safeName = isBiWheel
-      ? `${cleanPart(rawChart.synastry.personA.metadata.fullName)}_y_${cleanPart(
-          rawChart.synastry.personB.metadata.fullName
-        )}`
-      : cleanPart(rawChart.metadata.fullName);
+    const safeName =
+      rawChart.synastry && (rawChart.chartType === "synastry" || rawChart.chartType === "solar_return_composite")
+        ? `${cleanPart(rawChart.synastry.personA.metadata.fullName)}_y_${cleanPart(
+            rawChart.synastry.personB.metadata.fullName
+          )}`
+        : cleanPart(rawChart.metadata.fullName);
     const suffix =
       rawChart.chartType === "solar_return_composite" && rawChart.compositeSolarReturn
         ? `Revolucion_Solar_Compuesta_${rawChart.compositeSolarReturn.targetYear}`
         : rawChart.chartType === "synastry"
         ? "Sinastria"
+        : rawChart.chartType === "transits" && rawChart.transits
+        ? `Transitos_${rawChart.transits.targetDate}`
         : rawChart.chartType === "solar_return" && rawChart.solarReturn
         ? `Revolucion_Solar_${rawChart.solarReturn.targetYear}`
         : "Carta_Natal";

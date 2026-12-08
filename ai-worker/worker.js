@@ -3,18 +3,18 @@
  *
  * Variables/Secrets en Cloudflare Dashboard (Settings -> Variables and Secrets):
  * - GEMINI_API_KEY (Secret, obligatorio): tu clave gratuita de https://aistudio.google.com/apikey
- * - ALLOWED_ORIGIN (Text, opcional): ej. "https://tuusuario.github.io" (si se omite, permite "*")
- * - GEMINI_MODEL   (Text, opcional): por defecto "gemini-2.5-flash" (con respaldo automático)
+ * - ALLOWED_ORIGIN (Text, opcional): ej. "https://damian-gomez-dev.github.io" (sin subcarpeta ni / final)
+ * - GEMINI_MODEL   (Text, opcional): por defecto "gemini-flash-lite-latest" (ultra rápido)
  */
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-flash-lite-latest";
 const FALLBACK_MODELS = [
-  "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
   "gemini-flash-lite-latest",
+  "gemini-2.5-flash-lite",
+  "gemini-2.5-flash",
   "gemini-flash-latest",
-  "gemini-3.8-flash",
 ];
+const PER_MODEL_TIMEOUT_MS = 11000;
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutos
 const MAX_REQ_PER_WINDOW = 20;
 const MAX_BODY_CHARS = 38000;
@@ -35,13 +35,13 @@ const SYSTEM_INSTRUCTION = [
 ].join("\n");
 
 function buildCorsHeaders(request, env) {
-  const configured = (env.ALLOWED_ORIGIN || "*").trim();
-  const reqOrigin = request.headers.get("Origin") || "";
+  const configured = (env.ALLOWED_ORIGIN || "*").trim().replace(/\/+$/, "");
+  const reqOrigin = (request.headers.get("Origin") || "").trim();
   let allowOrigin = "*";
   if (configured !== "*") {
     const allowedList = configured
       .split(",")
-      .map((s) => s.trim())
+      .map((s) => s.trim().replace(/\/+$/, ""))
       .filter(Boolean);
     allowOrigin = allowedList.includes(reqOrigin) ? reqOrigin : allowedList[0] || "*";
   }
@@ -73,19 +73,32 @@ async function callGemini(apiKey, model, contents) {
     model
   )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-  return fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-      contents,
-      generationConfig: {
-        temperature: 0.55,
-        topP: 0.9,
-        maxOutputTokens: 900,
-      },
-    }),
-  });
+  const generationConfig = {
+    temperature: 0.55,
+    topP: 0.9,
+    maxOutputTokens: 780,
+  };
+  // Desactivar pensamiento largo en 2.5-flash para responder en 2-4 segundos
+  if (model.includes("2.5-flash")) {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PER_MODEL_TIMEOUT_MS);
+  try {
+    return await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+        contents,
+        generationConfig,
+      }),
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export default {
@@ -103,6 +116,7 @@ export default {
           ok: true,
           service: "astro-souvenir-ai",
           configured: Boolean(env.GEMINI_API_KEY),
+          defaultModel: (env.GEMINI_MODEL || DEFAULT_MODEL).trim(),
           path: url.pathname,
         }),
         { status: 200, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } }
@@ -182,7 +196,7 @@ export default {
           {
             text: `DATOS REALES DE LA(S) CARTA(S) SELECCIONADA(S) (NO INVENTES NINGÚN DATO FUERA DE ESTO):\n${chartContext.slice(
               0,
-              24000
+              20000
             )}`,
           },
         ],
@@ -201,60 +215,57 @@ export default {
       if (!msg || !msg.text) continue;
       contents.push({
         role: msg.role === "assistant" ? "model" : "user",
-        parts: [{ text: String(msg.text).slice(0, 2000) }],
+        parts: [{ text: String(msg.text).slice(0, 1800) }],
       });
     }
 
     contents.push({
       role: "user",
-      parts: [{ text: question.slice(0, 1500) }],
+      parts: [{ text: question.slice(0, 1200) }],
     });
 
     const primaryModel = (env.GEMINI_MODEL || DEFAULT_MODEL).trim();
     const candidates = [primaryModel, ...FALLBACK_MODELS.filter((m) => m !== primaryModel)];
-    try {
-      let res = null;
-      let data = {};
-      let usedModel = primaryModel;
-      for (const modelName of candidates) {
-        usedModel = modelName;
-        res = await callGemini(env.GEMINI_API_KEY, modelName, contents);
-        data = await res.json().catch(() => ({}));
-        if (res.ok) break;
-        // Si el modelo está saturado, no disponible o con error temporal, probar el siguiente modelo gratuito
+
+    let lastStatus = 502;
+    let lastErrMsg = "";
+    for (const modelName of candidates) {
+      try {
+        const res = await callGemini(env.GEMINI_API_KEY, modelName, contents);
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          const answer =
+            data?.candidates?.[0]?.content?.parts
+              ?.map((p) => p.text || "")
+              .join("")
+              .trim() || "No se generó una respuesta. Intentá reformular tu pregunta.";
+          return new Response(
+            JSON.stringify({
+              answer,
+              model: modelName,
+              remaining: rl.remaining,
+            }),
+            { status: 200, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } }
+          );
+        }
+        lastStatus = res.status;
+        lastErrMsg = data?.error?.message || "";
+        // Solo abortar el loop si el error es definitivo (ej. 400/401/403)
         if (![404, 429, 500, 503].includes(res.status)) break;
+      } catch {
+        // Timeout de este modelo o fallo de red puntual -> pasar rápido al siguiente modelo
+        lastStatus = 504;
       }
-      if (!res || !res.ok) {
-        const statusCode = res ? res.status : 502;
-        const msg =
-          statusCode === 429 || statusCode === 503
-            ? "Los modelos gratuitos de Gemini están con alta demanda en este instante. Probá de nuevo en unos segundos."
-            : data?.error?.message || "No se pudo obtener respuesta de Gemini.";
-        return new Response(JSON.stringify({ error: msg }), {
-          status: statusCode === 429 ? 429 : 502,
-          headers: { ...cors, "Content-Type": "application/json; charset=utf-8" },
-        });
-      }
-
-      const answer =
-        data?.candidates?.[0]?.content?.parts
-          ?.map((p) => p.text || "")
-          .join("")
-          .trim() || "No se generó una respuesta. Intentá reformular tu pregunta.";
-
-      return new Response(
-        JSON.stringify({
-          answer,
-          model: usedModel,
-          remaining: rl.remaining,
-        }),
-        { status: 200, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } }
-      );
-    } catch {
-      return new Response(
-        JSON.stringify({ error: "Error de conexión con el servicio de IA. Reintentá en unos segundos." }),
-        { status: 502, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } }
-      );
     }
+
+    const msg =
+      lastStatus === 429 || lastStatus === 503 || lastStatus === 504
+        ? "El asistente está recibiendo muchas consultas en este momento. Probá nuevamente en unos segundos."
+        : lastErrMsg || "No se pudo obtener respuesta en este momento. Volvé a intentar.";
+
+    return new Response(JSON.stringify({ error: msg }), {
+      status: lastStatus === 429 ? 429 : 502,
+      headers: { ...cors, "Content-Type": "application/json; charset=utf-8" },
+    });
   },
 };

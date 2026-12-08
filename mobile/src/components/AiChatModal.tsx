@@ -17,10 +17,8 @@ import {
   buildChartAiContext,
   DEFAULT_AI_WORKER_URL,
   getSuggestedAiQuestions,
-  testAiWorkerConnection,
 } from "../core/aiAssistant";
 import { calculateOfflineRawChart } from "../core/ephemeris";
-import { loadAiWorkerUrl, saveAiWorkerUrl } from "../core/storage";
 import { COLORS, FONTS, RADIUS } from "../theme/colors";
 import { ChartAnalysisData, RawChartData, SavedBirthProfile } from "../types/astrology";
 
@@ -50,10 +48,6 @@ function describeChart(raw: RawChartData | null): string {
 }
 
 export const AiChatModal: React.FC<Props> = ({ visible, rawChart, analysis, savedProfiles, onClose }) => {
-  const [workerUrl, setWorkerUrl] = useState<string>(DEFAULT_AI_WORKER_URL);
-  const [draftUrl, setDraftUrl] = useState<string>(DEFAULT_AI_WORKER_URL);
-  const [configOpen, setConfigOpen] = useState<boolean>(false);
-  const [configStatus, setConfigStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [extraIds, setExtraIds] = useState<string[]>([]);
   const [history, setHistory] = useState<AiChatMessage[]>([]);
   const [inputText, setInputText] = useState<string>("");
@@ -68,17 +62,6 @@ export const AiChatModal: React.FC<Props> = ({ visible, rawChart, analysis, save
     setHistory([]);
     setExtraIds([]);
   }, [chartSig]);
-
-  useEffect(() => {
-    if (!visible) return;
-    loadAiWorkerUrl().then((saved) => {
-      const effective = (saved || DEFAULT_AI_WORKER_URL || "").trim();
-      setWorkerUrl(effective);
-      setDraftUrl(effective);
-      setConfigOpen(!effective);
-      setConfigStatus(null);
-    });
-  }, [visible]);
 
   const otherProfiles = useMemo(() => {
     if (!rawChart) return [];
@@ -102,33 +85,9 @@ export const AiChatModal: React.FC<Props> = ({ visible, rawChart, analysis, save
     );
   };
 
-  const handleSaveConfig = async () => {
-    const clean = draftUrl.trim();
-    await saveAiWorkerUrl(clean);
-    setWorkerUrl(clean);
-    if (!clean) {
-      setConfigStatus({ ok: false, text: "URL limpiada." });
-      return;
-    }
-    setConfigStatus({ ok: true, text: "Probando conexión…" });
-    const res = await testAiWorkerConnection(clean);
-    setConfigStatus({ ok: res.ok, text: res.message });
-    if (res.ok) {
-      setTimeout(() => setConfigOpen(false), 900);
-    }
-  };
-
   const handleSend = async (rawQ?: string) => {
     const q = (rawQ ?? inputText).trim();
     if (!q || sending || !rawChart) return;
-    if (!workerUrl) {
-      setConfigOpen(true);
-      setConfigStatus({
-        ok: false,
-        text: "Primero pegá la URL de tu Cloudflare Worker gratuito y tocá Guardar.",
-      });
-      return;
-    }
 
     setInputText("");
     const prevHistory = history.slice();
@@ -149,7 +108,7 @@ export const AiChatModal: React.FC<Props> = ({ visible, rawChart, analysis, save
 
     const chartContext = buildChartAiContext(rawChart, analysis, extraCharts);
     const res = await askAstroAi({
-      workerUrl,
+      workerUrl: DEFAULT_AI_WORKER_URL,
       question: q,
       chartContext,
       history: prevHistory,
@@ -160,7 +119,7 @@ export const AiChatModal: React.FC<Props> = ({ visible, rawChart, analysis, save
       ...h,
       {
         role: "assistant",
-        text: res.ok && res.answer ? res.answer : res.error || "No se pudo consultar la IA.",
+        text: res.ok && res.answer ? res.answer : res.error || "No se pudo consultar el asistente.",
       },
     ]);
     setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 80);
@@ -173,60 +132,18 @@ export const AiChatModal: React.FC<Props> = ({ visible, rawChart, analysis, save
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <View style={styles.sheet}>
-          {/* Cabecera */}
           <View style={styles.head}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.kicker}>ASISTENTE IA · GEMINI GRATIS</Text>
+              <Text style={styles.kicker}>ASISTENTE ASTROLÓGICO</Text>
               <Text style={styles.title} numberOfLines={1}>
                 {describeChart(rawChart)}
               </Text>
             </View>
-            <TouchableOpacity
-              onPress={() => setConfigOpen((v) => !v)}
-              style={[styles.headPill, configOpen && styles.headPillActive]}
-            >
-              <Text style={styles.headPillTxt}>⚙</Text>
-            </TouchableOpacity>
-            {history.length > 0 && (
-              <TouchableOpacity onPress={() => setHistory([])} style={styles.headPill}>
-                <Text style={styles.headPillTxt}>Limpiar</Text>
-              </TouchableOpacity>
-            )}
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <Text style={styles.closeTxt}>✕</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Panel de configuración del Cloudflare Worker */}
-          {configOpen && (
-            <View style={styles.configBox}>
-              <Text style={styles.configLabel}>URL de tu Cloudflare Worker (gratuito):</Text>
-              <View style={styles.configRow}>
-                <TextInput
-                  style={styles.configInput}
-                  value={draftUrl}
-                  onChangeText={setDraftUrl}
-                  placeholder="https://astro-souvenir-ai.xxx.workers.dev"
-                  placeholderTextColor={COLORS.textMuted}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                />
-                <TouchableOpacity style={styles.configSaveBtn} onPress={handleSaveConfig}>
-                  <Text style={styles.configSaveTxt}>Guardar</Text>
-                </TouchableOpacity>
-              </View>
-              {configStatus && (
-                <Text style={[styles.configStatus, { color: configStatus.ok ? "#7BE0A8" : "#F38F7A" }]}>
-                  {configStatus.text}
-                </Text>
-              )}
-              <Text style={styles.configHint}>
-                Requiere internet solo para este chat. El resto de la app sigue funcionando offline.
-              </Text>
-            </View>
-          )}
-
-          {/* Combinar otras cartas guardadas */}
           {otherProfiles.length > 0 && (
             <View style={styles.extraWrap}>
               <Text style={styles.extraLabel}>Combinar con otras cartas guardadas:</Text>
@@ -250,14 +167,13 @@ export const AiChatModal: React.FC<Props> = ({ visible, rawChart, analysis, save
             </View>
           )}
 
-          {/* Historial de mensajes */}
           <ScrollView ref={scrollRef} style={styles.msgList} contentContainerStyle={{ gap: 10, paddingVertical: 8 }}>
             {history.length === 0 && !sending ? (
               <View style={styles.emptyBox}>
                 <Text style={styles.emptyIco}>✦</Text>
                 <Text style={styles.emptyTxt}>
-                  Preguntá sobre tu carta actual (o combiná varias cartas guardadas). La IA usa tus posiciones, casas y
-                  aspectos partiles reales.
+                  Preguntá sobre tu carta actual (o combiná varias cartas guardadas). El asistente usa tus posiciones,
+                  casas y aspectos partiles reales.
                 </Text>
                 <View style={{ gap: 6, width: "100%", marginTop: 8 }}>
                   {suggestions.map((s) => (
@@ -288,7 +204,6 @@ export const AiChatModal: React.FC<Props> = ({ visible, rawChart, analysis, save
             )}
           </ScrollView>
 
-          {/* Barra de escritura */}
           <View style={styles.inputRow}>
             <TextInput
               style={styles.chatInput}
@@ -328,16 +243,6 @@ const styles = StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", gap: 7 },
   kicker: { color: COLORS.goldAccent, fontFamily: FONTS.display, fontSize: 9, letterSpacing: 1.3 },
   title: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 14, fontWeight: "700", marginTop: 1 },
-  headPill: {
-    borderWidth: 1,
-    borderColor: COLORS.borderSubtle,
-    backgroundColor: COLORS.bgElevated,
-    borderRadius: RADIUS.xs,
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-  },
-  headPillActive: { borderColor: COLORS.borderGold, backgroundColor: COLORS.goldSoft },
-  headPillTxt: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 11, fontWeight: "700" },
   closeBtn: {
     width: 28,
     height: 28,
@@ -349,37 +254,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   closeTxt: { color: COLORS.textSecondary, fontSize: 13, fontWeight: "700" },
-  configBox: {
-    backgroundColor: COLORS.bgVoid,
-    borderWidth: 1,
-    borderColor: COLORS.borderGold,
-    borderRadius: RADIUS.sm,
-    padding: 10,
-    gap: 6,
-  },
-  configLabel: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 10.5 },
-  configRow: { flexDirection: "row", gap: 6 },
-  configInput: {
-    flex: 1,
-    backgroundColor: COLORS.bgInput,
-    borderWidth: 1,
-    borderColor: COLORS.borderSubtle,
-    borderRadius: RADIUS.xs,
-    paddingHorizontal: 9,
-    paddingVertical: 6,
-    color: COLORS.textPrimary,
-    fontFamily: FONTS.body,
-    fontSize: 11.5,
-  },
-  configSaveBtn: {
-    backgroundColor: COLORS.goldAccent,
-    borderRadius: RADIUS.xs,
-    paddingHorizontal: 11,
-    justifyContent: "center",
-  },
-  configSaveTxt: { color: COLORS.bgVoid, fontFamily: FONTS.display, fontSize: 11, fontWeight: "700" },
-  configStatus: { fontFamily: FONTS.body, fontSize: 11, fontWeight: "600" },
-  configHint: { color: COLORS.textMuted, fontFamily: FONTS.body, fontSize: 10 },
   extraWrap: { gap: 5 },
   extraLabel: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 10.5 },
   extraChip: {
