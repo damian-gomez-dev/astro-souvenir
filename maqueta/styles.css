@@ -1890,18 +1890,20 @@ body::before {
 }
 
 .tut-body {
-  height: 350px;
+  height: 396px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-  overflow: hidden;
+  justify-content: flex-start;
+  gap: 7px;
+  overflow-y: auto;
+  overflow-x: hidden;
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
 }
 
 .tut-video-stage {
+  flex-shrink: 0;
   border-radius: 9px;
   border: 1px solid var(--border-gold);
   background: #0B0718;
@@ -1942,7 +1944,7 @@ body::before {
 
 .tut-anim-svg {
   width: 100%;
-  height: 184px;
+  height: 176px;
   display: block;
 }
 
@@ -1983,13 +1985,13 @@ body::before {
 }
 
 .tut-bullets {
-  margin: 0;
+  margin: 4px 0 0;
   padding-left: 16px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   color: var(--text-primary);
-  font-size: 11.8px;
+  font-size: 11.6px;
   line-height: 1.38;
 }
 
@@ -1999,12 +2001,14 @@ body::before {
 
 .tut-astro-sub {
   margin: 0;
-  font-size: 11.8px;
+  flex-shrink: 0;
+  font-size: 11.4px;
   color: var(--text-secondary);
-  line-height: 1.36;
+  line-height: 1.32;
 }
 
 .astro-formula-strip {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2026,24 +2030,25 @@ body::before {
 
 .astro-formula-box strong {
   font-family: var(--font-display);
-  font-size: 10.6px;
+  font-size: 10.4px;
   color: var(--gold-bright);
 }
 
 .astro-formula-box span {
-  font-size: 9.5px;
+  font-size: 9.2px;
   color: var(--text-secondary);
 }
 
 .astro-formula-op {
   color: var(--gold-accent);
   font-weight: 700;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .astro-mini-svg {
+  flex-shrink: 0;
   width: 100%;
-  height: 82px;
+  height: 76px;
   display: block;
 }
 
@@ -2051,15 +2056,14 @@ body::before {
   display: flex;
   flex-direction: column;
   gap: 5.5px;
-  flex: 1;
-  justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .tut-astro-card {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6.5px 9px;
+  padding: 6px 8px;
   border-radius: 7px;
   background: rgba(19, 13, 38, 0.9);
   border: 1px solid var(--border-subtle);
@@ -2073,23 +2077,35 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 11.5px;
   flex-shrink: 0;
 }
 
-.tut-astro-copy strong {
+.tut-astro-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.tut-astro-copy > strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 10.8px;
   color: var(--gold-bright);
   margin-bottom: 1px;
 }
 
 .tut-astro-copy p {
   margin: 0;
-  font-size: 11.4px;
-  line-height: 1.33;
+  font-size: 11px;
+  line-height: 1.3;
   color: var(--text-primary);
+}
+
+.tut-astro-copy p strong {
+  display: inline;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--gold-bright);
 }
 
 .tut-footer {

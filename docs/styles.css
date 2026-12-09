@@ -1949,10 +1949,15 @@ body::before {
   width: 100%;
   max-width: 536px;
   max-height: 94vh;
-  padding: 15px 17px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
+}
+
+.tut-modal-card .app-modal-title {
+  font-size: 15px;
+  line-height: 1.24;
 }
 
 .tut-track-switcher {
@@ -1970,7 +1975,7 @@ body::before {
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 10.8px;
   font-weight: 600;
   padding: 6px 8px;
   border-radius: 5px;
@@ -1984,14 +1989,15 @@ body::before {
   color: var(--gold-bright);
 }
 
-/* Altura fija idéntica para TODAS las páginas (Tutorial 1 y Tutorial 2, sin scroll vertical) */
+/* Altura fija uniforme para TODAS las páginas (Tutorial 1 y 2) sin recortes en móvil ni PC */
 .tut-body {
-  height: 368px;
+  height: 410px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 9px;
-  overflow: hidden;
+  justify-content: flex-start;
+  gap: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
@@ -2002,6 +2008,7 @@ body::before {
 }
 
 .tut-video-stage {
+  flex-shrink: 0;
   border-radius: 9px;
   border: 1px solid var(--border-gold);
   background: #0B0718;
@@ -2086,14 +2093,14 @@ body::before {
 }
 
 .tut-bullets {
-  margin: 0;
+  margin: 4px 0 0;
   padding-left: 17px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
   color: var(--text-primary);
   font-size: 12.2px;
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .tut-bullets strong {
@@ -2102,17 +2109,19 @@ body::before {
 
 .tut-astro-sub {
   margin: 0;
-  font-size: 12.2px;
+  flex-shrink: 0;
+  font-size: 11.8px;
   color: var(--text-secondary);
-  line-height: 1.38;
+  line-height: 1.34;
 }
 
 .astro-formula-strip {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 5.5px 9px;
   border-radius: 7px;
   background: rgba(22, 15, 44, 0.95);
   border: 1px solid var(--border-gold);
@@ -2124,29 +2133,30 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .astro-formula-box strong {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 10.6px;
   color: var(--gold-bright);
 }
 
 .astro-formula-box span {
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--text-secondary);
 }
 
 .astro-formula-op {
   color: var(--gold-accent);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .astro-mini-svg {
+  flex-shrink: 0;
   width: 100%;
-  height: 86px;
+  height: 82px;
   display: block;
 }
 
@@ -2154,15 +2164,14 @@ body::before {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  flex: 1;
-  justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .tut-astro-card {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 10px;
+  gap: 8px;
+  padding: 6.5px 9px;
   border-radius: 7px;
   background: rgba(19, 13, 38, 0.9);
   border: 1px solid var(--border-subtle);
@@ -2177,23 +2186,62 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12.5px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 
-.tut-astro-copy strong {
+.tut-astro-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.tut-astro-copy > strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--gold-bright);
-  margin-bottom: 1px;
+  margin-bottom: 1.5px;
 }
 
 .tut-astro-copy p {
   margin: 0;
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 11.4px;
+  line-height: 1.32;
   color: var(--text-primary);
+}
+
+.tut-astro-copy p strong {
+  display: inline;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+@media (max-width: 480px) {
+  .tut-modal-card {
+    padding: 12px 13px;
+    gap: 8px;
+  }
+  .tut-modal-card .app-modal-title {
+    font-size: 14px;
+  }
+  .tut-body {
+    height: 416px;
+    gap: 7px;
+  }
+  .tut-anim-svg {
+    height: 176px;
+  }
+  .astro-mini-svg {
+    height: 76px;
+  }
+  .tut-astro-card {
+    padding: 6px 8px;
+  }
+  .tut-astro-copy p {
+    font-size: 11.2px;
+    line-height: 1.3;
+  }
 }
 
 .tut-footer {

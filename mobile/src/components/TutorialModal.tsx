@@ -523,8 +523,8 @@ const styles = StyleSheet.create({
   switchTxt: { color: COLORS.textSecondary, fontFamily: FONTS.display, fontSize: 10.5 },
   switchTxtActive: { color: COLORS.goldBright, fontWeight: "700" },
   uniformBody: {
-    height: 350,
-    justifyContent: "space-between",
+    height: 392,
+    justifyContent: "flex-start",
     gap: 8,
     overflow: "hidden",
   },
