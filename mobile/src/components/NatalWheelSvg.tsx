@@ -660,6 +660,7 @@ export const NatalWheelSvg: React.FC<Props> = ({
                 const pDeg = polar(CX, CY, R_DEG_LABEL, dispSvg);
                 const pDot = polar(CX, CY, R_ASPECT - 3, trueSvg);
                 const isSel = selectedPlanetKey === p.key;
+                const pColor = ELEMENT_COLORS[p.element] || COLORS.goldAccent;
 
                 return (
                   <G key={p.key} onPress={() => onSelectPlanet(isSel ? null : p.key)}>
@@ -667,14 +668,14 @@ export const NatalWheelSvg: React.FC<Props> = ({
                       cx={pDot.x}
                       cy={pDot.y}
                       r={isSel ? 3.8 : 2.3}
-                      fill={isSel ? COLORS.goldBright : ELEMENT_COLORS[p.element]}
+                      fill={isSel ? COLORS.goldBright : pColor}
                     />
                     <Path
                       d={`M ${pRim.x.toFixed(1)} ${pRim.y.toFixed(1)} L ${pTick.x.toFixed(1)} ${pTick.y.toFixed(
                         1
                       )} L ${pGuideEnd.x.toFixed(1)} ${pGuideEnd.y.toFixed(1)}`}
                       fill="none"
-                      stroke={isSel ? COLORS.goldBright : ELEMENT_COLORS[p.element]}
+                      stroke={isSel ? COLORS.goldBright : pColor}
                       strokeWidth={isSel ? 1.8 : 0.9}
                       strokeOpacity={isSel ? 1 : 0.72}
                     />
@@ -684,16 +685,17 @@ export const NatalWheelSvg: React.FC<Props> = ({
                       cy={pGlyph.y}
                       r={15}
                       fill={isSel ? "#291D4A" : "#110C21"}
-                      stroke={isSel ? COLORS.goldBright : "rgba(217,183,116,0.42)"}
-                      strokeWidth={isSel ? 2 : 1.05}
+                      stroke={isSel ? COLORS.goldBright : pColor}
+                      strokeOpacity={isSel ? 1 : 0.65}
+                      strokeWidth={isSel ? 2.1 : 1.25}
                     />
                     <InlineAstroGlyph
                       name={p.key}
                       cx={pGlyph.x}
                       cy={pGlyph.y}
                       size={16.5}
-                      color={isSel ? COLORS.goldBright : COLORS.textPrimary}
-                      strokeWidth={1.75}
+                      color={pColor}
+                      strokeWidth={isSel ? 2.0 : 1.85}
                     />
                     {p.displayRetrograde && (
                       <SvgText

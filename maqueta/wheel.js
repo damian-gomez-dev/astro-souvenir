@@ -596,13 +596,14 @@
         const pDeg = polar(cx, cy, R_DEG_LABEL, dispSvg);
         const pDot = polar(cx, cy, R_ASPECT - 3, trueSvg);
         const isSel = selectedKey === p.key;
+        const pColor = EL_COLOR[p.element] || "#DDB96A";
 
-        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.8 : 2.3, fill: isSel ? "#F4E0B5" : EL_COLOR[p.element] }));
+        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.8 : 2.3, fill: isSel ? "#F4E0B5" : pColor }));
         gPlanets.appendChild(
           el("path", {
             d: `M ${pRim.x.toFixed(1)} ${pRim.y.toFixed(1)} L ${pTick.x.toFixed(1)} ${pTick.y.toFixed(1)} L ${pGuideEnd.x.toFixed(1)} ${pGuideEnd.y.toFixed(1)}`,
             fill: "none",
-            stroke: isSel ? "#F4E0B5" : EL_COLOR[p.element],
+            stroke: isSel ? "#F4E0B5" : pColor,
             "stroke-width": isSel ? 1.8 : 0.9,
             "stroke-opacity": isSel ? 1 : 0.72,
           })
@@ -616,11 +617,12 @@
             cy: pGlyph.y,
             r: 15,
             fill: isSel ? "#291D4A" : "#110C21",
-            stroke: isSel ? "#F4E0B5" : "rgba(217,183,116,0.42)",
-            "stroke-width": isSel ? 2 : 1.05,
+            stroke: isSel ? "#F4E0B5" : pColor,
+            "stroke-opacity": isSel ? 1 : 0.65,
+            "stroke-width": isSel ? 2.1 : 1.25,
           })
         );
-        appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 16.5, isSel ? "#F4E0B5" : "#F2EBD9", 1.75);
+        appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 16.5, pColor, isSel ? 2.0 : 1.85);
         if (p.displayRetrograde) {
           gNode.appendChild(el("text", { x: pGlyph.x + 12, y: pGlyph.y + 11, fill: "#D96B52", "font-size": 9, "font-weight": 700, "font-family": "Cinzel, serif", "text-anchor": "middle" }, "Rx"));
         }

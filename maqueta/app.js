@@ -1096,9 +1096,7 @@
         }</td>
           <td style="color:var(--gold-accent);font-family:var(--font-display);font-size:11.5px;">${
             p.mathematicalHouse
-              ? p.inCuspOrb3Deg && p.nextHouse
-                ? `C.${p.mathematicalHouse}→${p.nextHouse}`
-                : `C.${p.mathematicalHouse}`
+              ? `C.${p.inCuspOrb3Deg && p.nextHouse ? p.nextHouse : p.mathematicalHouse}`
               : "—"
           }</td>
         </tr>`
@@ -1269,12 +1267,13 @@
       .slice(0, 5)
       .map((a) => `${a.aspectEs} ${a.point1Key === p.key ? a.point2Es : a.point1Es} (${a.orb.toFixed(1)}°${a.isPartile ? " · ★ Partil" : ""})`);
 
+    const effHouse = p.inCuspOrb3Deg && p.nextHouse ? p.nextHouse : p.mathematicalHouse;
     box.innerHTML = `
       <div class="planet-inspector-head">
         <div style="display:flex;align-items:center;gap:9px;">
           ${window.astroGlyphHtml(p.key, 18, EL_COLOR[p.element])}
           <div>
-            <div class="planet-inspector-title">${p.nameEs} en ${p.signEs}${p.mathematicalHouse ? ` · Casa ${p.mathematicalHouse}` : ""}</div>
+            <div class="planet-inspector-title">${p.nameEs} en ${p.signEs}${effHouse ? ` · Casa ${effHouse}` : ""}</div>
             <div class="mono-deg">${p.formatted}</div>
           </div>
         </div>
@@ -1282,7 +1281,7 @@
       </div>
       <div style="margin-top:6px;font-size:12.5px;color:var(--text-secondary);">
         ${p.retrograde ? "Movimiento retrógrado" : "Movimiento directo"}${
-      p.inCuspOrb3Deg && p.nextHouse ? ` · Umbral hacia Casa ${p.nextHouse} (${p.distanceToNextCusp.toFixed(1)}°)` : ""
+      p.inCuspOrb3Deg && p.nextHouse ? ` · Por regla de cúspide (a ${p.distanceToNextCusp.toFixed(1)}° de Casa ${p.nextHouse})` : ""
     }
       </div>
       <div style="margin-top:5px;font-size:13px;color:var(--text-body);">

@@ -101,9 +101,10 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis, o
             meta.ascendantSignEs ? ` · Ascendente en ${meta.ascendantSignEs}` : ""
           }`,
           "",
-          ...rawChart.planets.map(
-            (p) => `${p.nameEs}: ${p.formatted}${p.mathematicalHouse ? ` (Casa ${p.mathematicalHouse})` : ""}`
-          ),
+          ...rawChart.planets.map((p) => {
+            const effHouse = p.inCuspOrb3Deg && p.nextHouse ? p.nextHouse : p.mathematicalHouse;
+            return `${p.nameEs}: ${p.formatted}${effHouse ? ` (Casa ${effHouse})` : ""}`;
+          }),
         ];
     try {
       await Share.share({ message: lines.join("\n") });
@@ -807,7 +808,13 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis, o
                   <View style={{ flex: 1 }}>
                     <Text style={styles.inspectorTitle}>
                       {selectedPlanet.nameEs} en {selectedPlanet.signEs}
-                      {selectedPlanet.mathematicalHouse ? ` · Casa ${selectedPlanet.mathematicalHouse}` : ""}
+                      {selectedPlanet.mathematicalHouse
+                        ? ` · Casa ${
+                            selectedPlanet.inCuspOrb3Deg && selectedPlanet.nextHouse
+                              ? selectedPlanet.nextHouse
+                              : selectedPlanet.mathematicalHouse
+                          }`
+                        : ""}
                     </Text>
                     <Text style={styles.mono}>{selectedPlanet.formatted}</Text>
                   </View>
@@ -824,7 +831,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis, o
               <Text style={styles.inspectorSub}>
                 {selectedPlanet.retrograde ? "Movimiento retrógrado" : "Movimiento directo"}
                 {selectedPlanet.inCuspOrb3Deg && selectedPlanet.nextHouse
-                  ? ` · Umbral hacia Casa ${selectedPlanet.nextHouse} (${selectedPlanet.distanceToNextCusp?.toFixed(1)}°)`
+                  ? ` · Por regla de cúspide (a ${selectedPlanet.distanceToNextCusp?.toFixed(1)}° de Casa ${selectedPlanet.nextHouse})`
                   : ""}
               </Text>
 
@@ -884,9 +891,7 @@ export const RawChartScreen: React.FC<Props> = ({ rawChart, onRequestAnalysis, o
               </Text>
               <Text style={[styles.tdHouse, { flex: 0.65 }]} numberOfLines={1} adjustsFontSizeToFit>
                 {p.mathematicalHouse
-                  ? p.inCuspOrb3Deg && p.nextHouse
-                    ? `C.${p.mathematicalHouse}→${p.nextHouse}`
-                    : `C.${p.mathematicalHouse}`
+                  ? `C.${p.inCuspOrb3Deg && p.nextHouse ? p.nextHouse : p.mathematicalHouse}`
                   : "—"}
               </Text>
             </TouchableOpacity>

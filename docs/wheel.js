@@ -72,7 +72,7 @@
     { key: "pisces", el: "water" },
   ];
 
-  const EL_COLOR = { fire: "#D96B52", earth: "#6EA687", air: "#DDB96A", water: "#6D9AD8" };
+  const EL_COLOR = { fire: "#E0755C", earth: "#74B08E", air: "#E3C072", water: "#75A3E0" };
   const EL_TINT = {
     fire: "rgba(217, 107, 82, 0.085)",
     earth: "rgba(110, 166, 135, 0.085)",
@@ -596,13 +596,14 @@
         const pDeg = polar(cx, cy, R_DEG_LABEL, dispSvg);
         const pDot = polar(cx, cy, R_ASPECT - 3, trueSvg);
         const isSel = selectedKey === p.key;
+        const pColor = EL_COLOR[p.element] || "#E3C072";
 
-        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.8 : 2.3, fill: isSel ? "#F4E0B5" : EL_COLOR[p.element] }));
+        gPlanets.appendChild(el("circle", { cx: pDot.x, cy: pDot.y, r: isSel ? 3.8 : 2.3, fill: isSel ? "#F6E5BF" : pColor }));
         gPlanets.appendChild(
           el("path", {
             d: `M ${pRim.x.toFixed(1)} ${pRim.y.toFixed(1)} L ${pTick.x.toFixed(1)} ${pTick.y.toFixed(1)} L ${pGuideEnd.x.toFixed(1)} ${pGuideEnd.y.toFixed(1)}`,
             fill: "none",
-            stroke: isSel ? "#F4E0B5" : EL_COLOR[p.element],
+            stroke: isSel ? "#F6E5BF" : pColor,
             "stroke-width": isSel ? 1.8 : 0.9,
             "stroke-opacity": isSel ? 1 : 0.72,
           })
@@ -616,11 +617,12 @@
             cy: pGlyph.y,
             r: 15,
             fill: isSel ? "#291D4A" : "#110C21",
-            stroke: isSel ? "#F4E0B5" : "rgba(217,183,116,0.42)",
-            "stroke-width": isSel ? 2 : 1.05,
+            stroke: isSel ? "#F6E5BF" : pColor,
+            "stroke-opacity": isSel ? 1 : 0.65,
+            "stroke-width": isSel ? 2.1 : 1.25,
           })
         );
-        appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 16.5, isSel ? "#F4E0B5" : "#F2EBD9", 1.75);
+        appendGlyph(gNode, p.key, pGlyph.x, pGlyph.y, 16.5, pColor, isSel ? 2.0 : 1.85);
         if (p.displayRetrograde) {
           gNode.appendChild(el("text", { x: pGlyph.x + 12, y: pGlyph.y + 11, fill: "#D96B52", "font-size": 9, "font-weight": 700, "font-family": "Cinzel, serif", "text-anchor": "middle" }, "Rx"));
         }
