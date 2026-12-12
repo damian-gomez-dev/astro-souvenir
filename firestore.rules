@@ -1,0 +1,170 @@
+rules_version = '2';
+
+// ===============================================================
+// Astro Souvenir — Cloud Firestore Security Rules
+// Firebase Project: astro-souvenir (Plan Spark)
+// ===============================================================
+//
+// Assumed Data Model / Modelo de Datos Asumido
+// ===============================================================
+//
+// Only ONE user-owned subcollection is enabled:
+//   Collection: users/{userId}/profiles/{profileId}
+//   Auth:       Firebase Authentication (Google or Email/Password)
+//   Ownership:  Path-scoped strictly to request.auth.uid == userId
+//   Doc ID:     {profileId} (string, length 1..80, must equal data.id)
+//
+// Note: Parent document `users/{userId}` is NOT used and remains
+// denied by default. All other collections and collectionGroup
+// queries are denied by default.
+//
+// Fields (all 13 fields are REQUIRED on both create and update;
+// no extraneous fields are permitted):
+//   - id:           string  (required, immutable, size 1..80, == profileId)
+//   - fullName:     string  (required, size 1..120)
+//   - birthDate:    string  (required, YYYY-MM-DD, matches ^[0-9]{4}-[0-9]{2}-[0-9]{2}$)
+//   - birthTime:    string  (required, HH:MM, matches ^[0-9]{2}:[0-9]{2}$)
+//   - unknownTime:  bool    (required)
+//   - locationName: string  (required, size 0..160)
+//   - latitude:     number  (required, int or float, -90 <= latitude <= 90)
+//   - longitude:    number  (required, int or float, -180 <= longitude <= 180)
+//   - timezone:     string  (required, size 1..80, IANA timezone ID)
+//   - houseSystem:  string  (required, enum: 'P' | 'W' | 'E')
+//   - isFavorite:   bool    (required)
+//   - createdAt:    string  (required, immutable, size 1..40, offline-first ISO string)
+//   - updatedAt:    string  (required, size 1..40, offline-first ISO string)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions / Funciones Auxiliares
+    // ===============================================================
+
+    // Verifica que la solicitud provenga de un usuario autenticado en Firebase Auth
+    // Checks that the caller is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Verifica propiedad estricta por UID en la ruta (evita acceso y consultas cruzadas)
+    // Enforces strict path-based ownership (blocks cross-user reads/writes/lists)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Exige exactamente la lista de campos permitidos y requeridos (sin campos extra ni faltantes)
+    // Enforces strict field allowlist (no extraneous fields) and requires all fields
+    function hasExactFields(data, fields) {
+      return data.keys().hasOnly(fields) && data.keys().hasAll(fields);
+    }
+
+    // Protege campos inmutables frente a modificaciones en update
+    // Ensures immutable fields are not modified during an update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Valida tipo string y límites de longitud (previene payloads gigantes / DoS)
+    // Validates string type and bounded length (prevents oversized payload DoS)
+    function isValidString(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Valida número estricto (int o float) dentro de rango (rechaza NaN e Infinity)
+    // Validates strict numeric type (int or float) within bounds (rejects NaN/Infinity)
+    function isValidNumberInRange(value, minVal, maxVal) {
+      return (value is int || value is float) &&
+        value >= minVal &&
+        value <= maxVal;
+    }
+
+    // Valida longitud del ID del documento {profileId} (1..80 caracteres)
+    // Validates the {profileId} document ID length (1..80 chars)
+    function isValidProfileId(profileId) {
+      return isValidString(profileId, 1, 80);
+    }
+
+    // ===============================================================
+    // Domain Validator / Validador de Dominio (Create & Update)
+    // ===============================================================
+
+    function isValidProfile(data, profileId) {
+      let allowedFields = [
+        'id',
+        'fullName',
+        'birthDate',
+        'birthTime',
+        'unknownTime',
+        'locationName',
+        'latitude',
+        'longitude',
+        'timezone',
+        'houseSystem',
+        'isFavorite',
+        'createdAt',
+        'updatedAt'
+      ];
+
+      return isValidProfileId(profileId) &&
+        hasExactFields(data, allowedFields) &&
+        isValidString(data.id, 1, 80) &&
+        data.id == profileId &&
+        isValidString(data.fullName, 1, 120) &&
+        isValidString(data.birthDate, 10, 10) &&
+        data.birthDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        isValidString(data.birthTime, 5, 5) &&
+        data.birthTime.matches('^[0-9]{2}:[0-9]{2}$') &&
+        data.unknownTime is bool &&
+        isValidString(data.locationName, 0, 160) &&
+        isValidNumberInRange(data.latitude, -90, 90) &&
+        isValidNumberInRange(data.longitude, -180, 180) &&
+        isValidString(data.timezone, 1, 80) &&
+        data.houseSystem is string &&
+        data.houseSystem in ['P', 'W', 'E'] &&
+        data.isFavorite is bool &&
+        isValidString(data.createdAt, 1, 40) &&
+        isValidString(data.updatedAt, 1, 40);
+    }
+
+    // ===============================================================
+    // Collection Rules / Reglas de Colección
+    // ===============================================================
+
+    // Perfiles natales privados de cada usuario (única subcolección habilitada)
+    // Private user-owned natal chart profiles (only enabled subcollection)
+    match /users/{userId}/profiles/{profileId} {
+      // Lectura individual (get) y consultas de colección (list):
+      // solo el usuario dueño sobre su propia ruta users/{uid}/profiles.
+      // Bloquea accesos anónimos, consultas cruzadas y collectionGroup.
+      allow get, list: if isOwner(userId);
+
+      // Creación: dueño autenticado + esquema estricto de 13 campos + id == profileId
+      allow create: if isOwner(userId) &&
+        isValidProfile(request.resource.data, profileId);
+
+      // Actualización: dueño autenticado + revalidación completa (evita Update Bypass)
+      // + inmutabilidad estricta de `id` y `createdAt`.
+      allow update: if isOwner(userId) &&
+        isValidProfile(request.resource.data, profileId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']) &&
+        request.resource.data.createdAt == resource.data.createdAt;
+
+      // Eliminación: solo el dueño autenticado
+      allow delete: if isOwner(userId);
+    }
+
+    // ===============================================================
+    // Default Deny / Denegación por Defecto
+    // ===============================================================
+    // Cualquier otro documento o colección (incluido /users/{userId}) queda denegado.
+    // Every other document or collection (including /users/{userId}) is denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

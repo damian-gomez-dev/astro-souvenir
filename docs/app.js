@@ -100,9 +100,12 @@
 
   function normalizeProfiles(list) {
     if (!Array.isArray(list) || !list.length) return [];
+    const nowIso = new Date().toISOString();
     const hasFav = list.some((p) => p.isFavorite);
     const normalized = list.map((p, idx) => ({
       ...p,
+      createdAt: p.createdAt || nowIso,
+      updatedAt: p.updatedAt || p.createdAt || nowIso,
       isFavorite: hasFav ? Boolean(p.isFavorite) : idx === 0,
     }));
     const fav = normalized.find((p) => p.isFavorite);
@@ -590,8 +593,14 @@
       btn.addEventListener("click", (ev) => {
         ev.stopPropagation();
         const favId = btn.dataset.favid;
-        state.savedProfiles = state.savedProfiles.map((p) => ({ ...p, isFavorite: p.id === favId }));
+        const nowIso = new Date().toISOString();
+        state.savedProfiles = state.savedProfiles.map((p) => ({
+          ...p,
+          isFavorite: p.id === favId,
+          updatedAt: p.id === favId || p.isFavorite ? nowIso : p.updatedAt || p.createdAt || nowIso,
+        }));
         persistProfiles();
+        if (window.AstroCloudSync) window.AstroCloudSync.syncFavoriteChange(favId, state.savedProfiles);
       });
     });
 
@@ -653,6 +662,7 @@
           }
           persistProfiles();
         }
+        if (window.AstroCloudSync) window.AstroCloudSync.deleteProfile(delId, state.savedProfiles);
       });
     });
   }
@@ -1848,9 +1858,16 @@
     const existingByEdit = state.editingId ? state.savedProfiles.find((x) => x.id === state.editingId) : null;
     const existingDup = !existingByEdit ? state.savedProfiles.find((x) => isSamePersonSignature(x, validData)) : null;
     const existing = existingByEdit || existingDup;
+    const nowIso = new Date().toISOString();
     const id = existing ? existing.id : `prof-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const isFavorite = state.savedProfiles.length === 0 ? true : Boolean(existing?.isFavorite);
-    const next = { ...validData, id, isFavorite };
+    const next = {
+      ...validData,
+      id,
+      isFavorite,
+      createdAt: (existing && existing.createdAt) || nowIso,
+      updatedAt: nowIso,
+    };
     state.savedProfiles = normalizeProfiles([next, ...state.savedProfiles.filter((x) => x.id !== id)]);
     state.activeProfileId = id;
     state.editingId = undefined;
@@ -1859,6 +1876,7 @@
     syncEditingBanner();
     recomputeAll();
     persistProfiles();
+    if (window.AstroCloudSync) window.AstroCloudSync.saveProfile(next, state.savedProfiles);
     return next;
   }
 
@@ -1903,6 +1921,51 @@
         analysis: state.analysis,
         savedProfiles: state.savedProfiles,
       }));
+    }
+    if (window.AstroCloudSync) {
+      window.AstroCloudSync.init({
+        getLocalProfiles: () => state.savedProfiles,
+        onCloudProfilesMerged: (mergedList) => {
+          state.savedProfiles = normalizeProfiles(mergedList);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedProfiles));
+          } catch (_) {}
+          const active =
+            state.savedProfiles.find((p) => p.id === state.activeProfileId) || getFavoriteProfile();
+          if (active) {
+            state.activeProfileId = active.id;
+            state.editingId = undefined;
+            state.currentInput = { ...active };
+            applyInputToForm(active);
+            recomputeAll();
+          } else {
+            state.activeProfileId = undefined;
+            state.rawChart = null;
+            state.analysis = null;
+            state.currentInput = { ...EMPTY_INPUT };
+            resetFormToEmpty();
+          }
+          renderSavedProfilesDropdown();
+          syncSynastryPickers();
+          updateNavLockState();
+        },
+        onSignedOut: () => {
+          state.savedProfiles = [];
+          state.activeProfileId = undefined;
+          state.editingId = undefined;
+          state.rawChart = null;
+          state.analysis = null;
+          state.currentInput = { ...EMPTY_INPUT };
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (_) {}
+          resetFormToEmpty();
+          renderSavedProfilesDropdown();
+          syncSynastryPickers();
+          updateNavLockState();
+          switchScreen("form");
+        },
+      });
     }
     setupFirstLaunchDisclaimer();
 
