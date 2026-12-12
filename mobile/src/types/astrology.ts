@@ -68,6 +68,7 @@ export interface BirthProfileInput {
 export interface SavedBirthProfile extends BirthProfileInput {
   id: string;
   createdAt: string;
+  updatedAt?: string;
   isFavorite: boolean;
 }
 

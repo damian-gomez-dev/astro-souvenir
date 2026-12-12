@@ -18,11 +18,19 @@ import {
   IconCrescentSeal,
   IconGrimoireTab,
   IconHourglassTab,
-  IconStarSeal,
 } from "./src/components/AstroGlyphs";
+import { AccountModal, SyncState } from "./src/components/AccountModal";
 import { AiChatModal } from "./src/components/AiChatModal";
 import { StarfieldBackdrop } from "./src/components/MysticChrome";
 import { TutorialModal, TutorialTrack } from "./src/components/TutorialModal";
+import {
+  CloudUserSession,
+  deleteProfileFromCloud,
+  restoreCloudSession,
+  syncFavoriteToCloud,
+  syncProfilesWithCloud,
+  syncSingleProfileToCloud,
+} from "./src/core/cloudSync";
 import {
   calculateOfflineCompositeSolarReturnChart,
   calculateOfflineRawChart,
@@ -32,6 +40,7 @@ import {
 } from "./src/core/ephemeris";
 import { buildOfflineCuratedAnalysis } from "./src/core/interpreter";
 import {
+  clearAllSavedProfiles,
   deleteSavedProfile,
   getFavoriteProfile,
   hasAcceptedDisclaimer,
@@ -39,6 +48,7 @@ import {
   loadSavedProfiles,
   markAppTutorialSeen,
   markDisclaimerAccepted,
+  replaceAllSavedProfiles,
   saveBirthProfile,
   setFavoriteProfile,
 } from "./src/core/storage";
@@ -91,8 +101,28 @@ export default function App() {
   const [tutorialVisible, setTutorialVisible] = useState<boolean>(false);
   const [tutorialTrack, setTutorialTrack] = useState<TutorialTrack>("app");
   const [aiChatVisible, setAiChatVisible] = useState<boolean>(false);
+  const [accountModalVisible, setAccountModalVisible] = useState<boolean>(false);
+  const [cloudSession, setCloudSession] = useState<CloudUserSession | null>(null);
+  const [syncState, setSyncState] = useState<SyncState>("idle");
+  const [lastSyncTime, setLastSyncTime] = useState<string | null>(null);
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const lecturaGlowAnim = useRef(new Animated.Value(0)).current;
+
+  const runCloudMerge = async (session: CloudUserSession, localList: SavedBirthProfile[]) => {
+    setSyncState("syncing");
+    try {
+      const { session: fresh, merged } = await syncProfilesWithCloud(session, localList);
+      setCloudSession(fresh);
+      const savedList = await replaceAllSavedProfiles(merged);
+      setSavedProfiles(savedList);
+      const active = savedList.find((p) => p.id === profileInput?.id) || getFavoriteProfile(savedList);
+      setProfileInput(active || null);
+      setSyncState("synced");
+      setLastSyncTime(getLocalNowHHMM());
+    } catch {
+      setSyncState("offline");
+    }
+  };
 
   useEffect(() => {
     Promise.all([hasAcceptedDisclaimer(), hasSeenAppTutorial()]).then(([accepted, seenTut]) => {
@@ -103,7 +133,7 @@ export default function App() {
         setTutorialVisible(true);
       }
     });
-    loadSavedProfiles().then((list) => {
+    Promise.all([loadSavedProfiles(), restoreCloudSession()]).then(([list, restoredSession]) => {
       setSavedProfiles(list);
       const fav = getFavoriteProfile(list);
       if (fav) {
@@ -113,10 +143,13 @@ export default function App() {
       }
       // Siempre iniciar en "Datos" para que el usuario elija qué persona y qué tipo de carta consultar
       setActiveTab("form");
+      if (restoredSession) {
+        setCloudSession(restoredSession);
+        runCloudMerge(restoredSession, list);
+      }
     });
   }, []);
 
-  const favoriteProfile = useMemo(() => getFavoriteProfile(savedProfiles), [savedProfiles]);
   const hasSavedCharts = savedProfiles.length > 0 && profileInput !== null;
 
   useEffect(() => {
@@ -216,6 +249,15 @@ export default function App() {
     setNavGuardNotice(null);
     setActiveTab("raw");
     scrollRef.current?.scrollTo({ y: 0, animated: false });
+    if (cloudSession) {
+      syncSingleProfileToCloud(cloudSession, saved, profiles)
+        .then((fresh) => {
+          setCloudSession(fresh);
+          setSyncState("synced");
+          setLastSyncTime(getLocalNowHHMM());
+        })
+        .catch(() => setSyncState("offline"));
+    }
   };
 
   const handleCalculatePairChart = (
@@ -247,6 +289,15 @@ export default function App() {
     setSavedProfiles(profiles);
     setProfileInput(saved);
     setNavGuardNotice(null);
+    if (cloudSession) {
+      syncSingleProfileToCloud(cloudSession, saved, profiles)
+        .then((fresh) => {
+          setCloudSession(fresh);
+          setSyncState("synced");
+          setLastSyncTime(getLocalNowHHMM());
+        })
+        .catch(() => setSyncState("offline"));
+    }
     return saved;
   };
 
@@ -256,6 +307,15 @@ export default function App() {
     if (profileInput?.id) {
       const refreshed = updated.find((p) => p.id === profileInput.id);
       if (refreshed) setProfileInput(refreshed);
+    }
+    if (cloudSession) {
+      syncFavoriteToCloud(cloudSession, id, updated)
+        .then((fresh) => {
+          setCloudSession(fresh);
+          setSyncState("synced");
+          setLastSyncTime(getLocalNowHHMM());
+        })
+        .catch(() => setSyncState("offline"));
     }
   };
 
@@ -267,6 +327,15 @@ export default function App() {
       setActiveTab("form");
     } else if (profileInput?.id === id) {
       setProfileInput(getFavoriteProfile(updated));
+    }
+    if (cloudSession) {
+      deleteProfileFromCloud(cloudSession, id, updated)
+        .then((fresh) => {
+          setCloudSession(fresh);
+          setSyncState("synced");
+          setLastSyncTime(getLocalNowHHMM());
+        })
+        .catch(() => setSyncState("offline"));
     }
   };
 
@@ -297,23 +366,22 @@ export default function App() {
               <Text style={styles.aiTopBtnTxt}>✦ Consultar IA</Text>
             </TouchableOpacity>
           )}
-          {favoriteProfile && (
-            <TouchableOpacity
-              style={styles.presetBtn}
-              activeOpacity={0.8}
-              onPress={() => {
-                setProfileInput(favoriteProfile);
-                setNavGuardNotice(null);
-                setActiveTab("raw");
-                scrollRef.current?.scrollTo({ y: 0, animated: false });
-              }}
-            >
-              <IconStarSeal size={12} filled color={COLORS.goldBright} />
-              <Text style={styles.presetBtnTxt} numberOfLines={1}>
-                {favoriteProfile.fullName}
-              </Text>
-            </TouchableOpacity>
-          )}
+          <TouchableOpacity
+            style={[styles.accountBtn, cloudSession && styles.accountBtnSignedIn]}
+            activeOpacity={0.8}
+            onPress={() => setAccountModalVisible(true)}
+          >
+            {cloudSession ? (
+              <View style={styles.accountAvatarDot}>
+                <Text style={styles.accountAvatarDotTxt}>
+                  {(cloudSession.displayName || cloudSession.email || "U").slice(0, 1).toUpperCase()}
+                </Text>
+              </View>
+            ) : null}
+            <Text style={styles.accountBtnTxt} numberOfLines={1}>
+              {cloudSession ? cloudSession.displayName.split(/\s+/)[0] : "Cuenta"}
+            </Text>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -496,6 +564,33 @@ export default function App() {
         savedProfiles={savedProfiles}
         onClose={() => setAiChatVisible(false)}
       />
+
+      <AccountModal
+        visible={accountModalVisible}
+        session={cloudSession}
+        syncState={syncState}
+        syncedCount={savedProfiles.length}
+        lastSyncTime={lastSyncTime}
+        onClose={() => setAccountModalVisible(false)}
+        onAuthenticated={async (nextSession) => {
+          setCloudSession(nextSession);
+          await runCloudMerge(nextSession, savedProfiles);
+        }}
+        onSyncNow={async () => {
+          if (cloudSession) {
+            await runCloudMerge(cloudSession, savedProfiles);
+          }
+        }}
+        onSignedOut={async () => {
+          setCloudSession(null);
+          setSyncState("idle");
+          setLastSyncTime(null);
+          await clearAllSavedProfiles();
+          setSavedProfiles([]);
+          setProfileInput(null);
+          setActiveTab("form");
+        }}
+      />
     </SafeAreaView>
   );
 }
@@ -550,19 +645,41 @@ const styles = StyleSheet.create({
     letterSpacing: 0.4,
   },
   brandSub: { color: COLORS.textSecondary, fontFamily: FONTS.body, fontSize: 10.5 },
-  presetBtn: {
+  accountBtn: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    maxWidth: 130,
-    backgroundColor: COLORS.bgElevated,
+    maxWidth: 120,
+    backgroundColor: "rgba(20, 14, 40, 0.9)",
     borderWidth: 1,
     borderColor: COLORS.borderGold,
-    paddingHorizontal: 10,
+    paddingHorizontal: 11,
     paddingVertical: 6,
-    borderRadius: RADIUS.xs,
+    borderRadius: 99,
   },
-  presetBtnTxt: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 11.5, letterSpacing: 0.5 },
+  accountBtnSignedIn: {
+    paddingLeft: 5,
+    paddingRight: 10,
+    paddingVertical: 4,
+    borderColor: "rgba(116, 176, 142, 0.58)",
+  },
+  accountAvatarDot: {
+    width: 21,
+    height: 21,
+    borderRadius: 11,
+    backgroundColor: "#1E3A2D",
+    borderWidth: 1.3,
+    borderColor: COLORS.earth,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  accountAvatarDotTxt: {
+    color: "#DFF4E8",
+    fontFamily: FONTS.display,
+    fontSize: 10.5,
+    fontWeight: "700",
+  },
+  accountBtnTxt: { color: COLORS.goldBright, fontFamily: FONTS.display, fontSize: 11, letterSpacing: 0.5 },
   viewport: { flex: 1 },
   viewportInner: { padding: 15 },
   bottomBar: {

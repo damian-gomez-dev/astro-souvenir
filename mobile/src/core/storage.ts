@@ -21,9 +21,12 @@ export const EMPTY_BIRTH_FORM_INPUT: BirthProfileInput = {
 
 function normalizeProfiles(list: SavedBirthProfile[]): SavedBirthProfile[] {
   if (!list.length) return [];
+  const nowIso = new Date().toISOString();
   const hasFav = list.some((p) => p.isFavorite);
   const normalized = list.map((p, idx) => ({
     ...p,
+    createdAt: p.createdAt || nowIso,
+    updatedAt: p.updatedAt || p.createdAt || nowIso,
     isFavorite: hasFav ? Boolean(p.isFavorite) : idx === 0,
   }));
   // Mantener la carta favorita (estrella) siempre primera en el desplegable
@@ -88,16 +91,18 @@ export async function saveBirthProfile(
   const shouldBeFavorite =
     current.length === 0 ? true : input.isFavorite !== undefined ? Boolean(input.isFavorite) : Boolean(existing?.isFavorite);
 
+  const nowIso = new Date().toISOString();
   const entry: SavedBirthProfile = {
     ...input,
     id,
-    createdAt: existing?.createdAt || new Date().toISOString(),
+    createdAt: existing?.createdAt || nowIso,
+    updatedAt: nowIso,
     isFavorite: shouldBeFavorite,
   };
 
   const others = current
     .filter((p) => p.id !== id)
-    .map((p) => (shouldBeFavorite ? { ...p, isFavorite: false } : p));
+    .map((p) => (shouldBeFavorite && p.isFavorite ? { ...p, isFavorite: false, updatedAt: nowIso } : p));
 
   const updated = normalizeProfiles([entry, ...others]);
   await AsyncStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(updated));
@@ -108,14 +113,30 @@ export async function saveBirthProfile(
 export async function setFavoriteProfile(id: string): Promise<SavedBirthProfile[]> {
   const current = await loadSavedProfiles();
   if (!current.some((p) => p.id === id)) return current;
+  const nowIso = new Date().toISOString();
   const updated = normalizeProfiles(
     current.map((p) => ({
       ...p,
       isFavorite: p.id === id,
+      updatedAt: p.id === id || p.isFavorite ? nowIso : p.updatedAt || p.createdAt || nowIso,
     }))
   );
   await AsyncStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(updated));
   return updated;
+}
+
+export async function replaceAllSavedProfiles(list: SavedBirthProfile[]): Promise<SavedBirthProfile[]> {
+  const normalized = normalizeProfiles(list);
+  await AsyncStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(normalized));
+  return normalized;
+}
+
+export async function clearAllSavedProfiles(): Promise<void> {
+  try {
+    await AsyncStorage.removeItem(PROFILES_STORAGE_KEY);
+  } catch {
+    // Ignorar error de borrado
+  }
 }
 
 export async function deleteSavedProfile(id: string): Promise<SavedBirthProfile[]> {
