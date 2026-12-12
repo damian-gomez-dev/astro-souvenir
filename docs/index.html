@@ -4,12 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06040C" />
+  <meta name="description" content="Cartas natales, revoluciones solares, sinastrías y tránsitos con cálculo astronómico local." />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Astro Souvenir" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Astro Souvenir — A Starosta</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./styles.css?v=20261211r3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest?v=20261211r4" />
+  <link rel="stylesheet" href="./styles.css?v=20261211r4" />
 </head>
 <body>
   <!-- Cabecera Adaptativa (Móvil y PC) -->
@@ -722,11 +727,18 @@
     </div>
   </div>
 
-  <script src="./offline_engine.js?v=20261211r3"></script>
-  <script src="./wheel.js?v=20261211r3"></script>
-  <script src="./tutorial.js?v=20261211r3"></script>
-  <script src="./ai-chat.js?v=20261211r3"></script>
-  <script src="./cloud-sync.js?v=20261211r3"></script>
-  <script src="./app.js?v=20261211r3"></script>
+  <script src="./offline_engine.js?v=20261211r4"></script>
+  <script src="./wheel.js?v=20261211r4"></script>
+  <script src="./tutorial.js?v=20261211r4"></script>
+  <script src="./ai-chat.js?v=20261211r4"></script>
+  <script src="./cloud-sync.js?v=20261211r4"></script>
+  <script src="./app.js?v=20261211r4"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
