@@ -308,9 +308,13 @@
         t.setAttribute("aria-selected", active ? "true" : "false");
       });
 
+      const nameGroup = document.getElementById("accountDisplayNameGroup");
+      const nameInput = document.getElementById("accountDisplayNameInput");
       const submitBtn = document.getElementById("accountEmailSubmitBtn");
       const resetBtn = document.getElementById("accountResetPwdBtn");
       const pwdInput = document.getElementById("accountPasswordInput");
+      if (nameGroup) nameGroup.style.display = authMode === "register" ? "flex" : "none";
+      if (nameInput) nameInput.required = authMode === "register";
       if (submitBtn) submitBtn.textContent = authMode === "register" ? "Crear cuenta gratis" : "Iniciar sesión";
       if (resetBtn) resetBtn.style.display = authMode === "login" ? "inline-block" : "none";
       if (pwdInput) pwdInput.setAttribute("autocomplete", authMode === "register" ? "new-password" : "current-password");
@@ -596,11 +600,17 @@
       setModalFeedback("El acceso con correo funciona en la web publicada (HTTPS) o servidor local.", "error");
       return;
     }
+    const nameEl = document.getElementById("accountDisplayNameInput");
     const emailEl = document.getElementById("accountEmailInput");
     const pwdEl = document.getElementById("accountPasswordInput");
+    const displayName = (nameEl ? nameEl.value : "").trim().slice(0, 40);
     const email = (emailEl ? emailEl.value : "").trim();
     const password = pwdEl ? pwdEl.value : "";
 
+    if (authMode === "register" && displayName.length < 2) {
+      setModalFeedback("Ingresá un nombre de usuario (al menos 2 caracteres).", "error");
+      return;
+    }
     if (!email || !email.includes("@")) {
       setModalFeedback("Ingresá un correo electrónico válido.", "error");
       return;
@@ -618,10 +628,19 @@
         setModalFeedback("Sin conexión con el servidor de cuentas. Verificá tu internet.", "error");
         return;
       }
-      const { signInWithEmailAndPassword, createUserWithEmailAndPassword } = sdk.authMod;
+      const { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } = sdk.authMod;
       if (authMode === "register") {
-        await createUserWithEmailAndPassword(auth, email, password);
-        setModalFeedback("¡Cuenta creada! Sincronizando tus cartas...", "ok");
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        try {
+          await updateProfile(cred.user, { displayName });
+        } catch (_) {
+          // Si falla la actualización opcional del perfil, la cuenta ya quedó creada
+        }
+        currentUser = auth.currentUser || cred.user;
+        renderHeaderButton();
+        renderModalContent();
+        setModalFeedback(`¡Cuenta creada, ${displayName}! Sincronizando tus cartas...`, "ok");
+        if (nameEl) nameEl.value = "";
       } else {
         await signInWithEmailAndPassword(auth, email, password);
         setModalFeedback("¡Bienvenido! Sincronizando tus cartas...", "ok");

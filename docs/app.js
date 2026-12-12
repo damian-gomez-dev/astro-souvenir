@@ -246,16 +246,6 @@
       btn.setAttribute("aria-disabled", unlocked ? "false" : "true");
     });
 
-    const fav = getFavoriteProfile();
-    const favBtn = document.getElementById("favoriteQuickBtn");
-    if (fav) {
-      favBtn.style.display = "inline-flex";
-      favBtn.innerHTML = `${starSvgHtml(true, 12)}<span>${escapeHtml(fav.fullName)}</span>`;
-    } else {
-      favBtn.style.display = "none";
-      favBtn.innerHTML = "";
-    }
-
     const newBtn = document.getElementById("newChartBtn");
     if (newBtn) newBtn.style.display = "inline-block";
   }
@@ -2235,20 +2225,6 @@
       state.selectedPlanetKey = null;
       recomputeAll();
       closeChartParamsModal();
-      switchScreen("raw");
-    });
-
-    document.getElementById("favoriteQuickBtn").addEventListener("click", () => {
-      const favProf = getFavoriteProfile();
-      if (!favProf) return;
-      if (state.chartType === "synastry" || state.chartType === "solar_return_composite") state.chartType = "natal";
-      state.activeProfileId = favProf.id;
-      state.editingId = undefined;
-      state.currentInput = { ...favProf };
-      applyInputToForm(favProf);
-      state.selectedPlanetKey = null;
-      recomputeAll();
-      renderSavedProfilesDropdown();
       switchScreen("raw");
     });
 

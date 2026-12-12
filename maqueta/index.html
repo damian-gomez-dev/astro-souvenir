@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Astro Souvenir — A Starosta</title>
-  <link rel="stylesheet" href="./styles.css?v=20261211r1" />
+  <link rel="stylesheet" href="./styles.css?v=20261211r3" />
 </head>
 <body>
   <main class="observatory-stage">
@@ -24,7 +24,6 @@
             </div>
           </div>
           <div class="header-right-actions">
-            <button type="button" id="favoriteQuickBtn" class="preset-btn" style="display:none;"></button>
             <button type="button" id="accountHeaderBtn" class="account-header-btn" aria-label="Cuenta y sincronización en la nube">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="8" r="4"/>
@@ -640,6 +639,10 @@
         </div>
 
         <form id="accountEmailForm" class="account-email-form" novalidate>
+          <div id="accountDisplayNameGroup" class="field-group" style="display:none;">
+            <label for="accountDisplayNameInput">Nombre de usuario</label>
+            <input id="accountDisplayNameInput" type="text" placeholder="¿Cómo querés que te llamemos?" maxlength="40" autocomplete="nickname" />
+          </div>
           <div class="field-group">
             <label for="accountEmailInput">Correo electrónico</label>
             <input id="accountEmailInput" type="email" placeholder="tu@correo.com" autocomplete="email" required />
@@ -683,11 +686,11 @@
     </div>
   </div>
 
-  <script src="./offline_engine.js?v=20261211r1"></script>
-  <script src="./wheel.js?v=20261211r1"></script>
-  <script src="./tutorial.js?v=20261211r1"></script>
-  <script src="./ai-chat.js?v=20261211r1"></script>
-  <script src="./cloud-sync.js?v=20261211r1"></script>
-  <script src="./app.js?v=20261211r1"></script>
+  <script src="./offline_engine.js?v=20261211r3"></script>
+  <script src="./wheel.js?v=20261211r3"></script>
+  <script src="./tutorial.js?v=20261211r3"></script>
+  <script src="./ai-chat.js?v=20261211r3"></script>
+  <script src="./cloud-sync.js?v=20261211r3"></script>
+  <script src="./app.js?v=20261211r3"></script>
 </body>
 </html>
